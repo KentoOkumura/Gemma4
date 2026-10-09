@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check submission bundles while delegating CSV validation to the repository validator."""
+"""Check submission bundles through the canonical CSV/agent ZIP validator."""
 
 from __future__ import annotations
 
@@ -11,6 +11,8 @@ import sys
 import tempfile
 import zipfile
 from pathlib import Path
+
+import yaml
 
 REPO_ROOT = Path(__file__).resolve().parents[4]
 CANONICAL_CSV_VALIDATOR = REPO_ROOT / "scripts" / "validate_submission.py"
@@ -55,6 +57,8 @@ def check_csv(path: Path, reporter: Reporter, sample: Path | None = None) -> Non
         str(path.resolve()),
         "--format",
         "json",
+        "--submission-format",
+        "csv",
     ]
     if sample is not None:
         command.extend(["--sample", str(sample.resolve())])
@@ -77,7 +81,41 @@ def check_csv(path: Path, reporter: Reporter, sample: Path | None = None) -> Non
         reporter.fail(f"{path}: {error}")
 
 
+def submission_format() -> str:
+    config_path = REPO_ROOT / "project.yml"
+    config = yaml.safe_load(config_path.read_text()) if config_path.exists() else {}
+    return config.get("submission", {}).get("format", "csv")
+
+
 def check_zip(path: Path, reporter: Reporter, sample: Path | None = None) -> None:
+    if submission_format() == "agent_zip":
+        process = subprocess.run(
+            [
+                sys.executable,
+                str(CANONICAL_CSV_VALIDATOR),
+                "--submission",
+                str(path.resolve()),
+                "--submission-format",
+                "agent_zip",
+                "--format",
+                "json",
+            ],
+            text=True,
+            capture_output=True,
+        )
+        try:
+            result = json.loads(process.stdout)
+        except json.JSONDecodeError:
+            reporter.fail(f"{path}: agent ZIP validator failed: {process.stderr or process.stdout}")
+            return
+        if result.get("passed") and process.returncode == 0:
+            reporter.ok(f"{path}: static agent ZIP validation passed; files={result['file_count']}")
+        else:
+            for error in result.get("errors") or ["agent ZIP validation failed"]:
+                reporter.fail(f"{path}: {error}")
+        for warning in result.get("warnings", []):
+            reporter.warn(warning)
+        return
     try:
         archive = zipfile.ZipFile(path)
     except (OSError, zipfile.BadZipFile) as exc:
@@ -132,10 +170,10 @@ def check_metadata(path: Path, reporter: Reporter) -> None:
 def check_dir(path: Path, reporter: Reporter, sample: Path | None = None) -> None:
     files = [item for item in path.iterdir() if item.is_file()]
     names = {item.name for item in files}
-    csvs = sorted(path.glob("*.csv"))
+    csvs = sorted(path.glob("*.csv")) if submission_format() == "csv" else []
     zips = sorted(path.glob("*.zip"))
     metadata = path / "kernel-metadata.json"
-    if "submission.csv" in names:
+    if csvs and "submission.csv" in names:
         check_csv(path / "submission.csv", reporter, sample)
     elif len(csvs) == 1:
         reporter.warn(f"{path}: no submission.csv; checking {csvs[0].name}")

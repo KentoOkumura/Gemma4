@@ -213,7 +213,11 @@ def project_experiment_defaults(project_config: dict[str, Any]) -> dict[str, Any
         "data": {
             "raw_dir": raw_dir,
             "train_dir": get_nested(project_config, "data.train_dir") or f"{raw_dir}/train",
-            "test_dir": get_nested(project_config, "data.test_dir") or f"{raw_dir}/test",
+            "test_dir": (
+                get_nested(project_config, "data.test_dir")
+                if get_nested(project_config, "submission.format") == "agent_zip"
+                else get_nested(project_config, "data.test_dir") or f"{raw_dir}/test"
+            ),
             "processed_dir": processed_dir,
             "sample_submission": get_nested(project_config, "submission.sample_file"),
             "target_column": get_nested(project_config, "data.target_column"),

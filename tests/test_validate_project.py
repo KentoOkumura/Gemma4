@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import copy
+import shutil
 import sys
 from pathlib import Path
 
@@ -19,6 +20,36 @@ def set_nested(config: dict[str, object], key_path: str, value: object) -> None:
     for part in parts[:-1]:
         current = current[part]  # type: ignore[assignment]
     current[parts[-1]] = value
+
+
+def test_agent_zip_strict_accepts_only_explicit_nonapplicable_nulls(tmp_path, monkeypatch, capsys):
+    config = copy.deepcopy(load_project_config())
+    shutil.copytree(ROOT / "templates", tmp_path / "templates")
+    raw = tmp_path / "data" / "raw"
+    raw.mkdir(parents=True)
+    (raw / "agent.yaml").write_text("name: reference\n")
+    config["submission"]["sample_file"] = "data/raw/agent.yaml"
+    monkeypatch.setattr(validate_project, "ROOT", tmp_path)
+    monkeypatch.setattr(validate_project, "load_project_config", lambda: config)
+    monkeypatch.setattr(sys, "argv", ["validate_project.py", "--strict"])
+    validate_project.main()
+    assert "validation passed" in capsys.readouterr().out
+    del config["defaults"]["n_folds"]
+    with pytest.raises(SystemExit):
+        validate_project.main()
+    assert "missing required key: defaults.n_folds" in capsys.readouterr().out
+
+
+def test_csv_does_not_inherit_zip_nullable_exemptions(monkeypatch, capsys):
+    config = copy.deepcopy(load_project_config())
+    config["submission"]["format"] = "csv"
+    monkeypatch.setattr(validate_project, "load_project_config", lambda: config)
+    monkeypatch.setattr(sys, "argv", ["validate_project.py", "--strict"])
+    with pytest.raises(SystemExit):
+        validate_project.main()
+    output = capsys.readouterr().out
+    assert "defaults.n_folds" in output
+    assert "submission.target_columns must be a non-empty list" in output
 
 
 def test_all_required_scalar_project_fields_are_strict() -> None:
@@ -95,6 +126,7 @@ def test_strict_validation_rejects_invalid_target_columns(
     capsys: pytest.CaptureFixture[str],
 ) -> None:
     config = copy.deepcopy(load_project_config())
+    config["submission"]["format"] = "csv"
     config["submission"]["target_columns"] = target_columns
     monkeypatch.setattr(validate_project, "load_project_config", lambda: config)
     monkeypatch.setattr(sys, "argv", ["validate_project.py", "--strict"])

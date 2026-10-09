@@ -22,7 +22,7 @@ Harness説明書 §§2–4による主要条件:
 | --- | --- |
 | 基盤モデル | 全agentで `gemma-4-31b-it-qat-w4a16-ct` を使用 |
 | LoRA | 任意。含める場合はPEFT形式の設定とsafetensors重み |
-| 提出サイズ | 展開後3 GiB未満。adapterを含む |
+| 提出サイズ | 展開後3 GiB以下。adapterを含む。取得した公式実装の境界を採用 |
 | GPU | NVIDIA L4×4、合計96 GB VRAM |
 | context上限 | 32,768 tokens |
 | Docker sandbox | 各コンテナ4 GiB RAM、2 vCPU、ネットワークなし |
@@ -39,3 +39,7 @@ Overviewでは**全課題のパッチ生成に合計12時間**。sandboxの準�
 ## 公式例との照合
 
 公式サンプルの `agent.yaml` を参照用に取得した段階。ZIPのcompile、推論実行、採点結果の一致確認は未実施。テンプレート付属のCSV checkerではこの照合はできない。
+
+## 2026-10-09の追加確認
+
+[公式APIの全ページ本文](archive/competition-pages.json)と公式wheelを取得済み。規約は[規約要約](rules.md)、実装に照らした制約とZIP検証の範囲は[提出仕様](submission.md)を参照。12時間は全hidden課題のagent予算であり、Notebookセッション上限の代替値にしない。

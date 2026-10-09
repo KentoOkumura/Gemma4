@@ -5,6 +5,7 @@ import csv
 import hashlib
 import json
 import re
+import zipfile
 from datetime import date, datetime
 from pathlib import Path
 from typing import Any
@@ -391,7 +392,12 @@ def main() -> None:
     display_file = display_path(file_path)
     rows, columns, file_hash = "-", "-", "-"
     if file_path.exists():
-        rows, columns = csv_shape(file_path)
+        if file_path.suffix.lower() == ".zip":
+            # Agent archives have no prediction rows/columns; still record their SHA.
+            if not zipfile.is_zipfile(file_path):
+                raise SystemExit(f"invalid ZIP submission: {display_file}")
+        else:
+            rows, columns = csv_shape(file_path)
         file_hash = sha256_file(file_path)
 
     lines = SUBMISSIONS_PATH.read_text().splitlines()

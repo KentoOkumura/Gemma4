@@ -53,6 +53,20 @@ uv run python .agents/skills/kaggle-submit-check/scripts/check_submission.py PAT
 
 提出前は対応テストの結果を確認する。既存のCSV・metadata validatorのPASSは、この入力差し替え検証を実行したことを意味しない。
 
+## Gemma 4 の agent ZIP
+
+本リポジトリは `project.yml` の `submission.format: agent_zip` を使う。
+`task submit-check SUBMISSION=/path/to/submission.zip` は正のvalidator
+`scripts/validate_submission.py` から `scripts/validate_agent_submission.py` を呼ぶ。
+ZIP内のCSVを要求しない。sampleの `agent.yaml` は完全な実行例ではなく参照資料。
+検証対象・固定した公式wheel版・未検証範囲は
+[ZIP提出物の検証](../../../docs/official/submission.md)を参照する。
+静的PASSを公式ADKコンパイル、モデル実行、採点成功と解釈しない。
+
+このコンペの `record-submission` はZIPのSHAを記録し、行数・列数を `-` にする。
+以下のCSVの行・列・sample照合は `submission.format: csv` のコンペだけに適用する。
+実際の提出承認は `AGENTS.md` に従う。
+
 ## リポジトリ内の提出フロー
 
 Kaggle 実験リポジトリ内で作業する場合:
@@ -93,7 +107,7 @@ task record-submission EXP=expXXX SUBMISSION=submission.csv SUBMISSION_REF=12345
 ## 提出物の種類
 
 - CSV: header、行数、重複 ID、空値/NaN/Inf、sample 互換性を検証する。
-- Zip: member、hidden file、nested path、含まれる CSV があればその内容を検証する。
+- Zip: agent_zip設定では公式agent schema、参照ファイル、モデル、tools、サイズ、ZIPの構造を検証する。CSV設定では従来の単一CSV入りZIPを検証する。
 - Kaggle Notebook: 正のpackage validatorで`kernel-metadata.json`、Notebookの存在、bootstrapとsourceの整合性、internet/GPU flagsを検証する。期待するoutput fileの存在・内容はmetadataだけでは証明できないため、Kaggle実行後のfiles一覧・UIまたは取得済みoutputで別に確認する。
 
 このスキルは提出前検証に集中する。アップロード済みの提出監視、またはコンペ終了・Private LB公開後の結果照合は[kaggle-submit-monitor](../kaggle-submit-monitor/SKILL.md)を使う。

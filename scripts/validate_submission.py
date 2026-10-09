@@ -12,6 +12,7 @@ from typing import Any
 import pandas as pd
 from config_utils import ROOT, configured_project_path, get_nested, is_todo, load_project_config
 from update_experiment_summary import collect_records, render_auto_block, update_summary
+from validate_agent_submission import AgentSubmissionReport, validate_agent_zip
 
 MISSING_VALUE_STRINGS = {"", "na", "n/a", "nan", "none", "null"}
 INFINITE_VALUE_STRINGS = {"inf", "+inf", "-inf", "infinity", "+infinity", "-infinity"}
@@ -61,9 +62,10 @@ class SubmissionValidationReport:
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="Validate a submission CSV against sample submission."
+        description="Validate the configured CSV or Gemma 4 agent ZIP submission."
     )
-    parser.add_argument("--submission", required=True, help="Submission CSV path")
+    parser.add_argument("--submission", required=True, help="Submission file path")
+    parser.add_argument("--submission-format", choices=("csv", "agent_zip"), default=None)
     parser.add_argument("--sample", default=None, help="Override sample submission path")
     parser.add_argument(
         "--experiment",
@@ -305,7 +307,7 @@ def regenerate_experiment_summary() -> None:
 
 def record_validation(
     experiment: str,
-    report: SubmissionValidationReport,
+    report: SubmissionValidationReport | AgentSubmissionReport,
     *,
     regenerate_summary: bool = True,
 ) -> None:
@@ -329,7 +331,11 @@ def record_validation(
     validation = evidence.setdefault("submission_validation", {})
     if not isinstance(validation, dict):
         raise ValueError("metrics.json evidence.submission_validation must be a JSON object")
-    validation.update(report.evidence())
+    if isinstance(report, AgentSubmissionReport):
+        # Do not carry stale tabular prediction evidence into an archive check.
+        evidence["submission_validation"] = report.evidence()
+    else:
+        validation.update(report.evidence())
     artifacts = evidence.setdefault("artifacts", {})
     if not isinstance(artifacts, dict):
         raise ValueError("metrics.json evidence.artifacts must be a JSON object")
@@ -340,8 +346,15 @@ def record_validation(
         regenerate_experiment_summary()
 
 
-def build_report(args: argparse.Namespace) -> SubmissionValidationReport:
+def build_report(args: argparse.Namespace) -> SubmissionValidationReport | AgentSubmissionReport:
     config = load_project_config()
+    submission_format = (
+        getattr(args, "submission_format", None) or get_nested(config, "submission.format") or "csv"
+    )
+    if submission_format == "agent_zip":
+        return validate_agent_zip(resolve_path(args.submission))
+    if submission_format != "csv":
+        raise ValueError(f"unsupported submission format: {submission_format}")
     sample_value = args.sample or get_nested(config, "submission.sample_file")
     if is_todo(sample_value):
         raise ValueError("submission.sample_file is TODO in project.yml")
@@ -363,19 +376,29 @@ def build_report(args: argparse.Namespace) -> SubmissionValidationReport:
     )
 
 
-def print_report(report: SubmissionValidationReport, output_format: str) -> None:
+def print_report(
+    report: SubmissionValidationReport | AgentSubmissionReport, output_format: str
+) -> None:
     if output_format == "json":
         print(json.dumps(asdict(report), ensure_ascii=False, sort_keys=True))
         return
     if report.passed:
         print(f"submission validation passed: {report.submission}")
-        print(
-            f"rows={report.row_count}, duplicate_ids={report.duplicate_id_count}, "
-            f"missing={report.missing_value_count}, infinite={report.infinite_value_count}"
-        )
+        if isinstance(report, AgentSubmissionReport):
+            print(
+                f"files={report.file_count}, unpacked_bytes={report.unpacked_bytes}, "
+                f"agents={report.agent_count}, scope={report.validation_scope}"
+            )
+        else:
+            print(
+                f"rows={report.row_count}, duplicate_ids={report.duplicate_id_count}, "
+                f"missing={report.missing_value_count}, infinite={report.infinite_value_count}"
+            )
     else:
         for error in report.errors:
             print(f"ERROR: {error}")
+    for warning in getattr(report, "warnings", []):
+        print(f"WARN: {warning}")
 
 
 def main() -> int:

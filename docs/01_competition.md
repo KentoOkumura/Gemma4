@@ -36,10 +36,9 @@
 - 評価器が生成する `submission.parquet` と、参加者が提出するZIPを混同しない。ZIPにはCSVのID列・ターゲット列・固定行数という指定はない。
 - L4を使うNotebookはinternet無効が必要。公式案内ではL4×4、GPUメモリ合計96 GB、GPU quota消費は従来機の2倍とされている。[公式Overview](https://www.kaggle.com/competitions/gemma-4-developer-agent/overview)
 
-## 初期設定時点の未確認事項
+## 現在の準備状況
 
-1. [Rules](https://www.kaggle.com/competitions/gemma-4-developer-agent/rules)本文は今回の取得方法では確認できなかった。チーム人数上限、日次提出上限、最終選択数、外部データ・外部モデルの利用条件、受賞時の公開義務は未確認。
-2. アカウントの規約同意・参加登録状態は確認していない。APIからファイルを取得できたことを参加登録完了の根拠にはしない。
-3. Notebookセッション自体の時間上限とaccelerator指定値は未確認。全課題のエージェント実行予算とは別に確認する。
-4. 学習方法、公開課題の分割、最初の実験は未決定。[検証方針](03_validation.md)を参照。
-5. CSV向け提出検証・履歴記録のZIP対応は未実装。[README](../README.md#このコンペでの初期状態)に制限を記載した。
+- [公式規約](official/rules.md)を認証済みKaggle APIで取得した。チーム・提出上限・外部データ・公開条件は同文書を参照。
+- 公開129課題を開発評価に使う方針をユーザーが承認済み。[検証方針](03_validation.md)
+- [ZIPの静的検証・履歴記録](official/submission.md)に対応済み。
+- 規約同意・参加登録状態の確認、Notebookの実行環境確定、最初の実験、モデル推論、Kaggle提出は未実施。

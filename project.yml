@@ -16,7 +16,10 @@ documentation:
   # Repository-relative files or directories containing unmodified external
   # sources or frozen study inputs. Default math/link checks exclude these.
   # List exact paths, not globs. Keep authored indexes and summaries outside.
-  archived_paths: []
+  archived_paths:
+    - docs/official/archive
+    - docs/notebooks/gemma-4-developer-agent
+    - docs/discussions/gemma-4-developer-agent
 
 data:
   # Canonical repository-relative data paths. Keep train_dir and test_dir
@@ -25,36 +28,36 @@ data:
   # Public tasks live directly under raw_dir. Hidden test data is only available
   # during scoring; do not create a local test set to satisfy validation.
   train_dir: data/raw
-  test_dir: TODO
+  test_dir: null  # Hidden tasks are provided only by the scoring harness.
   processed_dir: data/processed
   target_column: patch
   group_column: repo
   # Hidden evaluation task count is not a fixed CSV row count.
-  score_rows: TODO
+  score_rows: null  # Agent ZIPs have no fixed prediction row count.
 
 defaults:
   seed: 42  # Repository default, not an official evaluation requirement.
   metric: resolution_rate
-  primary_validation: TODO
-  n_folds: TODO
+  primary_validation: public_tasks
+  n_folds: null  # All 129 tasks are development evaluation; no held-out CV yet.
 
 submission:
+  format: agent_zip
   # Reference config only: its includes/adapters have not been downloaded.
-  # The template's CSV checker cannot validate this YAML or submission.zip.
   sample_file: data/raw/sample_submission/agent.yaml
   output_file: submission.zip
-  # ZIP submissions have no tabular ID/target columns. These legacy fields
-  # remain unresolved until automation supports this competition's format.
-  id_column: TODO
+  # ZIP submissions have no tabular ID/target columns.
+  id_column: null
   target_columns: []
   allow_extra_columns: false
 
 metadata:
   owner: kentookumura
   notes: >-
-    Initialized 2026-10-09 from Kaggle-Template. Official overview and downloaded
-    HARNESS_README.md checked; 129 public tasks inspected. ZIP submission needs
-    competition-specific validation. No experiment or submission has run.
+    Initialized 2026-10-09 from Kaggle-Template. Official rules and general rules
+    retrieved via authenticated Kaggle API. User approved all 129 public tasks
+    for development evaluation. Agent ZIP static checks supported. No experiment
+    or submission has run.
 
 runtime:
   kaggle:
@@ -62,17 +65,22 @@ runtime:
     # Notebook package generation does not support TPU.
     enable_internet: false
     # The official 12-hour aggregate agent budget below is not a verified
-    # Notebook session limit. Confirm this field before creating a Notebook.
-    time_limit_hours: TODO
+    # Notebook session limit. Set an actual bound in each runtime experiment.
+    time_limit_hours: null
 
-# Competition-specific reference metadata; existing template scripts do not
-# consume these fields. See docs/official/evaluation.md for sources and caveats.
+# Competition-specific reference metadata. See docs/official/evaluation.md.
 agent:
   base_model: gemma-4-31b-it-qat-w4a16-ct
   root_config: agent.yaml
   lora_optional: true
 
 evaluation:
+  public_tasks_file: data/raw/tasks.jsonl
+  public_task_count: 129
+  development_denominator: all_public_tasks
+  include_failed_and_incomplete: true
+  gold_patch_checks_separate: true
+  holdout_required_before_training: true
   direction: maximize
   score_range: [0.0, 1.0]
   total_agent_budget_hours: 12

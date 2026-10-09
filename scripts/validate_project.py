@@ -67,6 +67,13 @@ REPOSITORY_PATH_KEYS = {
     "data.processed_dir",
     "submission.sample_file",
 }
+AGENT_ZIP_NULLABLE_KEYS = {
+    "data.test_dir",
+    "data.score_rows",
+    "defaults.n_folds",
+    "submission.id_column",
+    "runtime.kaggle.time_limit_hours",
+}
 
 
 def parse_args() -> argparse.Namespace:
@@ -82,14 +89,28 @@ def parse_args() -> argparse.Namespace:
 def main() -> None:
     args = parse_args()
     config = load_project_config()
+    submission_format = get_nested(config, "submission.format") or "csv"
+    nullable_keys = AGENT_ZIP_NULLABLE_KEYS if submission_format == "agent_zip" else set()
+
+    def is_inapplicable(key: str) -> bool:
+        parent, child = key.rsplit(".", 1)
+        container = get_nested(config, parent)
+        return (
+            key in nullable_keys
+            and isinstance(container, dict)
+            and child in container
+            and container[child] is None
+        )
 
     errors: list[str] = []
+    if submission_format not in ("csv", "agent_zip"):
+        errors.append(f"unsupported submission.format: {submission_format}")
     try:
         archived_document_paths(config, ROOT)
     except ValueError as exc:
         errors.append(str(exc))
     for key in REQUIRED_SCHEMA_KEYS:
-        if get_nested(config, key) is None:
+        if get_nested(config, key) is None and not is_inapplicable(key):
             errors.append(f"missing required key: {key}")
 
     for key in sorted(REPOSITORY_PATH_KEYS):
@@ -120,7 +141,7 @@ def main() -> None:
     if args.strict:
         for key in STRICT_KEYS:
             value = get_nested(config, key)
-            if is_todo(value):
+            if is_todo(value) and not is_inapplicable(key):
                 errors.append(f"strict value still TODO: {key}")
 
         for key in sorted(STRING_KEYS):
@@ -162,7 +183,15 @@ def main() -> None:
                 errors.append("runtime.kaggle.enable_tpu=true is unsupported by this repository")
 
         target_columns = get_nested(config, "submission.target_columns")
-        if not isinstance(target_columns, list) or not target_columns:
+        if submission_format == "agent_zip":
+            if target_columns != []:
+                errors.append("agent_zip submission.target_columns must be an empty list")
+            if get_nested(config, "submission.id_column") is not None:
+                errors.append("agent_zip submission.id_column must be null")
+            output_file = get_nested(config, "submission.output_file")
+            if not isinstance(output_file, str) or not output_file.endswith(".zip"):
+                errors.append("agent_zip submission.output_file must end in .zip")
+        elif not isinstance(target_columns, list) or not target_columns:
             errors.append("submission.target_columns must be a non-empty list")
         else:
             for index, column in enumerate(target_columns):

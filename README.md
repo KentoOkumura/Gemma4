@@ -10,8 +10,10 @@ GitHub: [KentoOkumura/Gemma4](https://github.com/KentoOkumura/Gemma4)（private�
 - [project.yml](project.yml)にコンペ、モデル、提出形式、評価、締切を設定。[初期セットアップ記録](docs/official/setup.md)に出典・取得ファイル・未確認項目を記録。
 - 公開タスク129件、公式Harness説明書、サンプルの `agent.yaml` を取得済み。データ全体・モデル重みは未取得。実験・Kaggle実行・提出は未開始。
 - 提出物は **`submission.zip`**。評価器内部で生成される `submission.parquet` とは別のファイル。
-- テンプレートの `submit-check` とローカルファイルを読む `record-submission` はCSV前提で、ZIP対応は未実装。以下の汎用手順にある `submission.csv` の例は本コンペにそのまま適用しない。
-- `validate-template` は構成検査用。`validate-config` のstrict検査は、未決定の検証分割・Notebook時間上限と、CSV専用項目が残るため、現時点では通らない。検査を通すための架空値は設定しない。
+- [公式規約](docs/official/rules.md)の本文を取得済み。チーム最大5人、1日1提出、最終選択2件、データ・外部モデル・受賞時の条件を整理。
+- 公開Notebook 6件とDiscussion 7件を保存し、[調査結果](docs/surveys/gemma4-validation-submission_20261009.md)を記録。ユーザー承認により129課題を開発評価に使用する。
+- `submit-check` と `record-submission` は[agent ZIPに対応](docs/official/submission.md)。YAML・参照・モデル・ZIP構造の静的検証とSHAの記録を行う。
+- `validate-config` はZIPに該当しないCSV項目を明示的なnullとして扱う。Notebookのセッション上限は実行環境を決める際に確認する。静的検査のPASSは公式コンパイル・モデル実行・採点の成功を意味しない。
 
 ## テンプレートから引き継いだ運用
 
@@ -103,7 +105,7 @@ make validate-exp EXP=expXXX_name EXTRA_ARGS="--allow-todo"
 | 公開Notebook資料 | 取得した公開Notebookとmetadataを `docs/notebooks/` に保存 |
 | 調査レポート | 完了した実験調査、モデル説明、OOF／結果EDA、外部調査を `docs/surveys/` に集約し、上位仮説・実験番号・種類・トピック別の生成索引で検索 |
 | 調査コード | その場限りの分析コードと生の表・図を `studies/` に保存 |
-| 提出管理 | `submission.csv` の形式検証、Kaggle Notebook 実行、提出履歴の記録 |
+| 提出管理 | agent ZIPの静的検証、Kaggle Notebook実行、提出履歴の記録（CSVコンペにも対応） |
 | 実験比較 | `metrics.json`、`experiment_summary.md`、`SUBMISSIONS.md` で結果を追跡 |
 
 ## 機能一覧
@@ -132,7 +134,7 @@ make validate-exp EXP=expXXX_name EXTRA_ARGS="--allow-todo"
 | `kaggle-oof-readout` | OOF、feature importance、feature cache、group別metricsを結合した誤差分析。仮説・候補の保存はStrategyへ引き渡す |
 | `kaggle-idea-forge` | 反証可能な候補の独立生成。検証中の仮説やbacklogへ直接保存しない |
 | `kaggle-strategy` | 上位仮説、戦略、優先順位を整理し、検証中の仮説とアイデアbacklogを作成・更新・削除する唯一のSkill |
-| `kaggle-submit-check` | `submission.csv`、Kaggle Notebook、`kernel-metadata.json` の提出前検証 |
+| `kaggle-submit-check` | agent ZIP（本コンペ）、CSV、Kaggle Notebook、metadataの提出前検証 |
 | `kaggle-submit-monitor` | `kaggle competitions submit` 後の scoring 監視と LB 記録 |
 | `kaggle-notebook-fetch` | 上位公開 notebook をメタデータ付きでローカル保存 |
 | `kaggle-survey-papers` | 関連論文、過去解法、公開 notebook、ディスカッションの調査 |

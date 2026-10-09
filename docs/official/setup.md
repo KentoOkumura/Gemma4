@@ -1,5 +1,7 @@
 # 初期セットアップ記録
 
+現行の準備状況は末尾の「追加依頼による更新」を参照。以下の初期セットアップ時点の未対応・失敗記録は当時の履歴として残す。
+
 作業日: 2026-10-09（Asia/Tokyo）。依頼範囲はテンプレートのコピーとコンペ初期情報の記入。
 
 ## コピー元と初期化
@@ -45,7 +47,7 @@ PYTHONDONTWRITEBYTECODE=1 UV_CACHE_DIR=/tmp/uv-cache uv run kaggle competitions 
 
 このCLIの単一ファイル取得は保存先にbasenameで保存する。取得後にファイル名・ハッシュを確認する。
 
-## 未決定・未対応の設定
+## 初期セットアップ時点の未決定・未対応（履歴）
 
 | 項目 | 状態・理由 |
 | --- | --- |
@@ -58,7 +60,7 @@ PYTHONDONTWRITEBYTECODE=1 UV_CACHE_DIR=/tmp/uv-cache uv run kaggle competitions 
 
 追加した `agent`・`evaluation`・`timeline` セクションはコンペ情報の記録用で、既存スクリプトはまだ参照しない。
 
-## 検証
+## 初期セットアップ時点の検証（履歴）
 
 - `uv sync --locked --extra dev`: コピー先の仮想環境へ依存関係を導入。
 - `uv lock --offline`: Pythonプロジェクト名の変更を反映。依存パッケージの版は継承。
@@ -70,3 +72,24 @@ PYTHONDONTWRITEBYTECODE=1 UV_CACHE_DIR=/tmp/uv-cache uv run kaggle competitions 
 - rawデータ3ファイル、仮想環境、ルートの `submission.zip` がGit除外されることを確認。コピー元の変更なし、テンプレートファイルのコピー漏れなし。
 
 初期情報の整備が完了した段階。実験、Notebook push・実行、Kaggle提出、規約同意操作は行っていない。
+
+## 追加依頼による更新
+
+2026-10-09、規約・公開事例の調査とZIP対応の追加依頼を反映。
+
+- 認証済みKaggle APIの `competition_list_pages` でRules・General rulesを含む全10ページを取得。[原文と要約](rules.md)
+- 公開Notebook 6件、Discussion 7件とコメント、公式wheel 2件を取得した。[調査報告](../surveys/gemma4-validation-submission_20261009.md)
+- ユーザーが公開129課題を開発評価に使う方針を承認。[現行の検証方針](../03_validation.md)
+- `submission.format: agent_zip` を追加し、静的検証・履歴記録・Task/Make・提出チェックスキルを対応させた。[検証範囲](submission.md)
+- CSV専用項目、hidden testのローカル保存先、Notebookセッション上限は明示的なnullとし、ZIP形式でのstrict検証に対応。セッション上限は実行環境を決める際に確定する。
+- モデル重みや課題snapshotは未取得。規約同意、モデル推論、学習、Kaggle Notebook push・実行、提出は行っていない。
+
+### 追加対応の検証結果
+
+- `make test-common`: 633 passed。
+- その後のAgentTool参照テスト追加、診断CSVを提出物と誤認しない修正、テスト入力の自己完結化を含む対象回帰テスト: 109 passed（`test_agent_submission`、`test_submission_check_helper`、`test_validate_project`、`test_record_submission`、`test_validate_submission`）。
+- `make validate-template`、`make validate-config VALIDATE_ARGS='--expected-competition gemma-4-developer-agent'`、`make validate-surveys`、`make check-skills`: 成功。
+- 変更したPythonのRuff lint・format確認: 成功。
+- Makeのdry-runで、検証・提出コマンドの既定ファイルが `submission.zip` になることを確認。実際の提出コマンドは実行していない。Task CLIは未導入のためTaskfileの実行確認は未実施。
+- 公式compiler・モデル推論・採点の実行確認は未実施。静的検証の範囲は[ZIP検証](submission.md)に記録。
+- GitHubリポジトリがprivateであること、コピー元 `Kaggle-Template` が未変更であることを確認。

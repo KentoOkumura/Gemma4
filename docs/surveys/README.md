@@ -39,7 +39,7 @@ task validate-surveys
 
 | 日付 | レポート | 種類 | 上位仮説 | 実験 | トピック | 状態 | 後継 | 一行要約 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| - | - | - | - | - | - | - | - | - |
+| 2026-10-09 | [Gemma 4 公開課題の検証方針と提出仕様](gemma4-validation-submission_20261009.md) | `survey` | - | - | `validation`, `submission` | `final` | - | 公開129課題を開発評価に使い、環境確認を別記録する。公式規約を取得し、agent ZIPの静的検証・履歴記録に対応した。 |
 
 ## 上位仮説別
 
@@ -57,11 +57,12 @@ task validate-surveys
 
 | キー | レポート |
 | --- | --- |
-| - | - |
+| `survey` | [Gemma 4 公開課題の検証方針と提出仕様](gemma4-validation-submission_20261009.md) |
 
 ## トピック別
 
 | キー | レポート |
 | --- | --- |
-| - | - |
+| `submission` | [Gemma 4 公開課題の検証方針と提出仕様](gemma4-validation-submission_20261009.md) |
+| `validation` | [Gemma 4 公開課題の検証方針と提出仕様](gemma4-validation-submission_20261009.md) |
 <!-- END AUTO SURVEY INDEX -->

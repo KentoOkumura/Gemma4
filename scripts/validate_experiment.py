@@ -266,6 +266,12 @@ def validate_config_contract(
 
         for key in STRICT_EFFECTIVE_CONFIG_KEYS:
             value = get_nested(effective_config, key)
+            if (
+                get_nested(project_defaults, "project.submission.format") == "agent_zip"
+                and key in {"validation.n_folds", "data.id_column", "data.submission_target_column"}
+                and value is None
+            ):
+                continue
             if is_todo(value):
                 errors.append(f"effective config value still TODO: {key}")
 

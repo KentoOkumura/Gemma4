@@ -4,7 +4,7 @@ SURVEY_TITLE ?=
 SURVEY_SLUG ?=
 EXTRA_ARGS ?=
 VALIDATE_ARGS ?=
-SUBMISSION ?= submission.csv
+SUBMISSION ?= $(PROJECT_SUBMISSION_FILE)
 SUBMISSION_REF ?=
 STATUS ?=
 CV ?=
@@ -18,11 +18,12 @@ KERNEL ?=
 KERNEL_VERSION ?= 1
 COMPETITION ?=
 PROJECT_COMPETITION = $(shell PYTHONDONTWRITEBYTECODE=1 .venv/bin/python scripts/project_value.py competition.slug)
+PROJECT_SUBMISSION_FILE = $(shell PYTHONDONTWRITEBYTECODE=1 .venv/bin/python scripts/project_value.py submission.output_file)
 PROJECT_EXPERIMENTS_DIR = $(shell PYTHONDONTWRITEBYTECODE=1 .venv/bin/python scripts/project_value.py paths.experiments_dir)
 RESOLVED_COMPETITION = $(if $(strip $(COMPETITION)),$(COMPETITION),$(PROJECT_COMPETITION))
 EXPERIMENTS_DIR = $(PROJECT_EXPERIMENTS_DIR)
 MESSAGE ?= $(EXP)
-OUTPUT_FILE ?= submission.csv
+OUTPUT_FILE ?= $(PROJECT_SUBMISSION_FILE)
 OUT ?= /tmp/kaggle-output/$(EXP)/$(NOTEBOOK)
 UV_CACHE_DIR ?= /tmp/uv-cache
 PYTHONDONTWRITEBYTECODE ?= 1

@@ -104,6 +104,8 @@ def test_helper_fails_when_it_cannot_identify_what_to_validate(tmp_path, monkeyp
 
 
 def test_helper_checks_every_zip_in_the_selected_directory(tmp_path, monkeypatch):
+    (tmp_path / "project.yml").write_text("submission:\n  format: csv\n")
+    monkeypatch.setattr(helper, "REPO_ROOT", tmp_path)
     for index in range(3):
         with zipfile.ZipFile(tmp_path / f"{index}.zip", "w") as archive:
             archive.writestr("submission.csv", "id,target\n1,0\n")
@@ -112,3 +114,21 @@ def test_helper_checks_every_zip_in_the_selected_directory(tmp_path, monkeypatch
     reporter = helper.Reporter()
     helper.check_dir(tmp_path, reporter)
     assert any("3.zip: invalid zip archive" in message for message in reporter.failures)
+
+
+def test_helper_checks_agent_zip_with_canonical_validator(tmp_path):
+    path = tmp_path / "submission.zip"
+    with zipfile.ZipFile(path, "w") as archive:
+        archive.writestr(
+            "agent.yaml",
+            "name: developer\nmodel: gemma-4-31b-it-qat-w4a16-ct\ninstruction: Fix it.\n",
+        )
+    reporter = helper.Reporter()
+    helper.check_zip(path, reporter)
+    assert not reporter.failures
+    assert any("static agent ZIP validation passed" in item for item in reporter.passes)
+    assert any("official ADK compilation" in item for item in reporter.warnings)
+    (tmp_path / "diagnostics.csv").write_text("task,error\n1,none\n")
+    directory_reporter = helper.Reporter()
+    helper.check_dir(tmp_path, directory_reporter)
+    assert not directory_reporter.failures

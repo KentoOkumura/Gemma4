@@ -4,6 +4,7 @@ version = "0.1.0"
 description = "Kaggle Gemma 4 Developer Agent Competition workspace"
 requires-python = ">=3.11"
 dependencies = [
+    "jsonschema>=4",
     "kaggle==2.2.4",
     "markdown-it-py",
     "numpy",
