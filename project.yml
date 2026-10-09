@@ -1,0 +1,90 @@
+competition:
+  name: Google - The Gemma 4 Developer Agent Competition
+  platform: kaggle
+  slug: gemma-4-developer-agent
+  url: https://www.kaggle.com/competitions/gemma-4-developer-agent
+  is_code_competition: true
+
+paths:
+  # Repository-relative paths used by automation. If these directories move,
+  # move the files and update Markdown links and .gitignore in the same change.
+  experiments_dir: experiments
+  docs_dir: docs
+  submissions_file: SUBMISSIONS.md
+
+documentation:
+  # Repository-relative files or directories containing unmodified external
+  # sources or frozen study inputs. Default math/link checks exclude these.
+  # List exact paths, not globs. Keep authored indexes and summaries outside.
+  archived_paths: []
+
+data:
+  # Canonical repository-relative data paths. Keep train_dir and test_dir
+  # inside raw_dir; processed_dir is the reusable derived-data location.
+  raw_dir: data/raw
+  # Public tasks live directly under raw_dir. Hidden test data is only available
+  # during scoring; do not create a local test set to satisfy validation.
+  train_dir: data/raw
+  test_dir: TODO
+  processed_dir: data/processed
+  target_column: patch
+  group_column: repo
+  # Hidden evaluation task count is not a fixed CSV row count.
+  score_rows: TODO
+
+defaults:
+  seed: 42  # Repository default, not an official evaluation requirement.
+  metric: resolution_rate
+  primary_validation: TODO
+  n_folds: TODO
+
+submission:
+  # Reference config only: its includes/adapters have not been downloaded.
+  # The template's CSV checker cannot validate this YAML or submission.zip.
+  sample_file: data/raw/sample_submission/agent.yaml
+  output_file: submission.zip
+  # ZIP submissions have no tabular ID/target columns. These legacy fields
+  # remain unresolved until automation supports this competition's format.
+  id_column: TODO
+  target_columns: []
+  allow_extra_columns: false
+
+metadata:
+  owner: kentookumura
+  notes: >-
+    Initialized 2026-10-09 from Kaggle-Template. Official overview and downloaded
+    HARNESS_README.md checked; 129 public tasks inspected. ZIP submission needs
+    competition-specific validation. No experiment or submission has run.
+
+runtime:
+  kaggle:
+    enable_gpu: true
+    # Notebook package generation does not support TPU.
+    enable_internet: false
+    # The official 12-hour aggregate agent budget below is not a verified
+    # Notebook session limit. Confirm this field before creating a Notebook.
+    time_limit_hours: TODO
+
+# Competition-specific reference metadata; existing template scripts do not
+# consume these fields. See docs/official/evaluation.md for sources and caveats.
+agent:
+  base_model: gemma-4-31b-it-qat-w4a16-ct
+  root_config: agent.yaml
+  lora_optional: true
+
+evaluation:
+  direction: maximize
+  score_range: [0.0, 1.0]
+  total_agent_budget_hours: 12
+  includes_sandbox_setup: true
+  includes_patch_validation: false
+  generated_file: submission.parquet
+  id_column: id
+  prediction_column: prediction
+
+timeline:
+  start_date: '2026-09-23'
+  optional_paper_deadline_utc: '2026-11-12T23:59:00Z'
+  entry_deadline_utc: '2026-11-25T23:59:00Z'
+  team_merger_deadline_utc: '2026-11-25T23:59:00Z'
+  final_submission_deadline_utc: '2026-12-02T23:59:00Z'
