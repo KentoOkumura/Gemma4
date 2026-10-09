@@ -93,3 +93,14 @@ PYTHONDONTWRITEBYTECODE=1 UV_CACHE_DIR=/tmp/uv-cache uv run kaggle competitions 
 - Makeのdry-runで、検証・提出コマンドの既定ファイルが `submission.zip` になることを確認。実際の提出コマンドは実行していない。Task CLIは未導入のためTaskfileの実行確認は未実施。
 - 公式compiler・モデル推論・採点の実行確認は未実施。静的検証の範囲は[ZIP検証](submission.md)に記録。
 - GitHubリポジトリがprivateであること、コピー元 `Kaggle-Template` が未変更であることを確認。
+
+### L4実行設定・運用手順の修正
+
+2026-10-09、GPU運用の確認と修正依頼を反映。
+
+- 公式APIの`competition_list_pages`でUpgraded Acceleratorsを再確認した。利用条件は[コンペ概要](../01_competition.md)、実行手順は[kaggle-platform](../../.agents/skills/kaggle-platform/SKILL.md#gemma-4-developer-agent-competitionのl4利用)を参照。
+- `project.yml`にGPU Notebookの既定acceleratorを指定した。CPU Notebookは実験側でGPU無効とmachine shapeの解除を指定する。
+- L4のGPU有効・internet無効・接続コンペを、設定検証・Notebook準備・push前のmetadata検証で確認するよう変更した。
+- Notebook実行時のGPU名・台数・メモリ確認と、quota消費倍率を確認する手順をskillに追加した。
+- 検証: `make test-common`は648 passed。`make check-skills`、skill-creatorの`quick_validate.py`、`make validate-config VALIDATE_ARGS='--expected-competition gemma-4-developer-agent'`、変更したPythonのRuff lint・format確認が成功。
+- Kaggle Notebookのpush・実行は行っていない。L4の実機割り当てとGPUメモリは未検証。

@@ -62,6 +62,8 @@ metadata:
 runtime:
   kaggle:
     enable_gpu: true
+    # L4 x4 for GPU notebooks; CPU-only kinds must also clear machine_shape.
+    machine_shape: NvidiaL4
     # Notebook package generation does not support TPU.
     enable_internet: false
     # The official 12-hour aggregate agent budget below is not a verified

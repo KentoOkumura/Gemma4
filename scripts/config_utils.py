@@ -124,6 +124,7 @@ def kaggle_runtime_errors(
     settings: dict[str, Any],
     *,
     require_core_fields: bool = True,
+    competition_sources: list[str] | None = None,
 ) -> list[str]:
     errors: list[str] = []
     for key in ("enable_gpu", "enable_internet"):
@@ -144,6 +145,17 @@ def kaggle_runtime_errors(
         not isinstance(machine_shape, str) or not machine_shape.strip()
     ):
         errors.append("runtime.kaggle.machine_shape must be a non-empty string")
+    if machine_shape == "NvidiaL4":
+        # Competition-specific conditions from its Upgraded Accelerators page.
+        if settings.get("enable_gpu") is not True:
+            errors.append("NvidiaL4 requires enable_gpu=true")
+        if settings.get("enable_internet") is not False:
+            errors.append("NvidiaL4 requires enable_internet=false")
+        if competition_sources is not None and (
+            not isinstance(competition_sources, list)
+            or "gemma-4-developer-agent" not in competition_sources
+        ):
+            errors.append("NvidiaL4 requires gemma-4-developer-agent in competition_sources")
     return errors
 
 

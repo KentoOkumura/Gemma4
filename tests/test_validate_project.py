@@ -52,6 +52,32 @@ def test_csv_does_not_inherit_zip_nullable_exemptions(monkeypatch, capsys):
     assert "submission.target_columns must be a non-empty list" in output
 
 
+@pytest.mark.parametrize(
+    ("key", "value", "expected_error"),
+    [
+        ("runtime.kaggle.enable_internet", True, "NvidiaL4 requires enable_internet=false"),
+        ("runtime.kaggle.enable_gpu", False, "NvidiaL4 requires enable_gpu=true"),
+        (
+            "competition.slug",
+            "other-competition",
+            "NvidiaL4 requires gemma-4-developer-agent in competition_sources",
+        ),
+    ],
+)
+def test_project_validation_rejects_invalid_l4_configuration(
+    monkeypatch, capsys, key, value, expected_error
+):
+    config = copy.deepcopy(load_project_config())
+    set_nested(config, key, value)
+    monkeypatch.setattr(validate_project, "load_project_config", lambda: config)
+    monkeypatch.setattr(sys, "argv", ["validate_project.py"])
+
+    with pytest.raises(SystemExit):
+        validate_project.main()
+
+    assert expected_error in capsys.readouterr().out
+
+
 def test_all_required_scalar_project_fields_are_strict() -> None:
     assert set(validate_project.STRICT_KEYS) == set(validate_project.REQUIRED_SCHEMA_KEYS) - {
         "submission.target_columns"

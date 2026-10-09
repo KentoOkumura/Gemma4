@@ -152,7 +152,7 @@ uv run python .agents/skills/kaggle-platform/modules/kllm/hackathon/scripts/fetc
    - `defaults`: `seed`、`metric`、`primary_validation`、`n_folds`
    - `submission`: `sample_file`、`output_file`、`id_column`、`target_columns`、`allow_extra_columns`
    - `metadata`: `owner`、`notes`
-   - `runtime.kaggle`: `enable_gpu`、`enable_internet`、`time_limit_hours`
+   - `runtime.kaggle`: `enable_gpu`、`enable_internet`、`machine_shape`、`time_limit_hours`。コンペ専用acceleratorの台数、GPUメモリ、quota消費倍率、接続先・internet条件も公式案内で確認する。
    - リポジトリ構成を変える場合だけ`paths`も更新する。
 4. `docs/01_competition.md`から`docs/04_data.md`と`docs/official/evaluation.md`を新しい公式情報へ更新する。旧コンペの`backlog/KAGGLE_DIRECTION.md`、`backlog/`、`SUBMISSIONS.md`、`experiments/`、`docs/surveys/`を新コンペの証拠として引き継がない。残す履歴が必要なら新コンペの現行索引から分離する。
 5. raw competition dataは`data.raw_dir`で設定した場所へ置く。`task dl-kaggle-comp`はcompetition archiveを取得し、path traversalとsymbolic linkを拒否して安全に展開する。既存ファイルはsizeとZIP memberのchecksumが一致する場合だけスキップし、異なる場合は上書きせず停止する。外部データは`data/external/`に分ける。
@@ -225,9 +225,20 @@ task push-kaggle-notebook EXP=expXXX_title NOTEBOOK=audit
 
 `task push-kaggle-notebook`またはそのtrain/inference用aliasの直前に次を行う。prepareだけでpushしない場合は対象外。リポジトリ内ではvalidatorを迂回する直接の`kaggle kernels push`を使わない。
 
-1. 生成済み`kernel-metadata.json`の`enable_gpu`、`enable_tpu`、`machine_shape`を読み、`enable_tpu`が`false`で、今回のnotebookがCPU / GPUのどちらを使うか特定する。
-2. GPUを使う場合は`uv run kaggle quota --format json`で週次残時間とrefresh時刻を確認する。枯渇や既知の利用制限は記録して対処し、完走時間を予測するgateは設けない。資源と実測の扱いは`AGENTS.md`の「仮説の探索と実験の進め方」に従う。CPU pushではquota commandは不要。
-3. 確認時刻、push対象resource、GPU残時間、判断を対象実験の`SESSION_NOTES.md`に記録する。
+1. 生成済み`kernel-metadata.json`の`enable_gpu`、`enable_tpu`、`machine_shape`、`enable_internet`、`competition_sources`を読み、今回のnotebookのCPU / GPUとacceleratorの種類を特定する。対象acceleratorの利用条件を満たし、正の設定と一致することを確認する。
+2. GPUを使う場合は`uv run kaggle quota --format json`で週次残時間とrefresh時刻を確認し、対象acceleratorの消費倍率を公式案内で確認する。表示残時間はquota残量であり、消費倍率が異なるGPUの実行可能時間としてそのまま扱わない。枯渇や既知の利用制限は記録して対処し、完走時間を予測するgateは設けない。資源と実測の扱いは`AGENTS.md`の「仮説の探索と実験の進め方」に従う。CPU pushではquota commandは不要。
+3. 確認時刻、push対象resource、GPU quota残時間、refresh時刻、消費倍率と出典、判断を対象実験の`SESSION_NOTES.md`に記録する。取得できない項目は未取得とし、推測で埋めない。
+
+#### Gemma 4 Developer Agent CompetitionのL4利用
+
+`competition.slug: gemma-4-developer-agent`では、GPU Notebookの既定値を`project.yml`の`runtime.kaggle.machine_shape: NvidiaL4`とする。L4×4、GPUメモリ合計96 GB、internet無効、このコンペへの接続が必要。2026-10-09に再確認した[公式Upgraded Accelerators](https://www.kaggle.com/competitions/gemma-4-developer-agent/overview/upgraded-accelerators)では、quota消費はT4×2 / P100の2倍で、倍率を変更する可能性が明記されている。push直前にも同じ公式案内を確認する。`NvidiaL4X1`をL4×4の代用にしない。
+
+- `prepare-kaggle-notebooks`とpush前validatorは、`NvidiaL4`に対して`enable_gpu: true`、`enable_internet: false`、`competition_sources`への`gemma-4-developer-agent`接続を検証する。コンペを変更するときは、旧コンペのL4設定を流用せず公式条件を再確認する。
+- ZIPの組み立て・静的検査などGPUを必要としないNotebookでは、正の`config.yaml`の`runtime.kaggle.<kind>`へ`enable_gpu: false`と`machine_shape: null`を両方記録し、packageを再生成する。GPU利用の既定を理由にCPU処理へGPUを割り当てない。
+- GPU Notebookの正のsourceに、モデル読み込み前の`nvidia-smi --query-gpu=name,memory.total --format=csv,noheader`の確認を実装する。L4が4台見えることを確認し、GPU名、台数、各GPUの実測メモリ（MiB）を出力する。公称96 GBを単一GPUの容量や1プロセスから自動的に使える容量として扱わず、分散実行・モデル配置は対象実験で設定する。実測メモリは公称値との厳密な一致を要求しない。
+- push後のmetadata確認と実機確認を区別する。L4以外・台数不足・GPU情報未取得ならモデル処理へ進まず、既定GPUへの切り替えや別resourceへの再pushを自動で行わない。実測GPU情報は`metrics.json.evidence.kaggle.gpus`へGPUごとの`name`と`memory_total_mib`を記録し、`resource`には確認した`machine_shape`を記録する。未実行の段階で実機確認済みと記録しない。
+
+#### 共通設定と反映確認
 
 このリポジトリの`prepare-kaggle-notebooks`はTPUに対応しない。生成metadataは`enable_tpu: false`固定で、metadata検証も`true`を拒否する。TPUが必要な実験では生成packageを手編集せず、未対応として停止する。
 
@@ -237,9 +248,9 @@ Kaggle CLI 2.2.4はアカウント全体のActive Sessions数を取得できな�
 - 通常は`--kernel-id`と`--title`を省略し、`prepare-kaggle-notebooks`が`project.yml`のowner、実験名、notebook種別から互いに一致するcanonical kernel id / titleを生成する。生成された`kernel-metadata.json`の`id`末尾slugと`title`由来slugが一致し、50文字以内で、既存notebookと衝突しないことを確認する。
 - `prepare-kaggle-notebooks`はowner、competition source、50文字上限、id/title由来slugの一致を検証し、不正なら失敗する。`push-kaggle-notebook`とtrain/inference用aliasも生成済みpackageを再検証してからKaggle CLIを呼ぶため、warningを無視してpushしない。
 - 自動生成slugが50文字を超える場合、既存notebookと衝突する場合、または意味のある短縮が必要な場合だけ、実験番号、識別に必要な短縮名、notebook種別を残した`--kernel-id`と`--title`を明示する。機械的な末尾切り捨てや実験番号だけの短縮は行わず、実験名との対応を`SESSION_NOTES.md`に記録する。片方だけ指定した場合は、`--kernel-id` / `--kernel-id-prefix`からtitle、または`--title`からidを生成する。上限超過、不一致、衝突を解消できない場合はpushしない。
-- Kaggle runtime は CPU がデフォルト。GPU、internet、machine shapeの正は、共通値を`project.yml`の`runtime.kaggle`、実験全体の上書きを`experiments/<exp>/config.yaml`の`runtime.kaggle`、notebook別の上書きを`runtime.kaggle.<kind>`へ記録する。この順で後の設定を優先し、生成済み`kernel-metadata.json`は手編集しない。prepare後とpush直前の検証は、現在の正のNotebook・設定と生成package、bootstrap ZIPのmanifest・内容を比較し、同じ有効値から計算した`enable_gpu`、`enable_internet`、`machine_shape`との不一致も拒否する。
-- P100ではなくT4を使う必要があるnotebookは、正の`config.yaml`へ`runtime.kaggle.<kind>.enable_gpu: true`と`runtime.kaggle.<kind>.machine_shape: NvidiaTeslaT4`を記録してpackageを再生成し、`task push-kaggle-notebook`でpushする。
-- Kaggle 側に反映された accelerator は、push 後に `uv run kaggle kernels pull <kernel> -p /tmp/kaggle-pull/<slug> -m` で metadata を取得し、`machine_shape` が `NvidiaTeslaT4` になっていることを確認する。UI 表示も併せて見るとよい。
+- GPU、internet、machine shapeの正は、共通値を`project.yml`の`runtime.kaggle`、実験全体の上書きを`experiments/<exp>/config.yaml`の`runtime.kaggle`、notebook別の上書きを`runtime.kaggle.<kind>`へ記録する。この順で後の設定を優先し、生成済み`kernel-metadata.json`は手編集しない。prepare後とpush直前の検証は、現在の正のNotebook・設定と生成package、bootstrap ZIPのmanifest・内容を比較し、同じ有効値から計算した`enable_gpu`、`enable_internet`、`machine_shape`との不一致も拒否する。
+- 別のacceleratorが必要なnotebookは、実験契約と利用条件を確認したうえで、正の`config.yaml`の`runtime.kaggle.<kind>.machine_shape`へ指定し、packageを再生成する。利用不可や取得失敗を理由に無断でGPUの種類を変更しない。
+- Kaggle側への反映は、push後に`uv run kaggle kernels pull <kernel> -p /tmp/kaggle-pull/<slug> -m`でmetadataを取得し、`machine_shape`、GPU/internet設定、接続コンペが今回の有効設定と一致することを確認する。特定のGPU名へ固定せず、L4を要求した場合は`NvidiaL4`と照合する。pullで項目が返らない場合は未確認とし、Notebookの実機情報も確認する。
 - Kaggle CLI の metadata key は snake_case の `machine_shape` を優先する。古いメモや外部投稿に `machineShape` と書かれていても、このリポジトリの notebook 生成では `machine_shape` を正とする。
 - `prepare-kaggle-notebooks` は `competition_sources` を metadata に入れるため、通常は Kaggle UI の Input 追加は不要。
 - 入力sourceは実験`config.yaml`のNotebook別設定、従来の`<kind>_kernel_sources`等、共通設定の順で解決し、push前に生成metadataとの一致を検証する。`--competition-slug`を明示した場合はpackage内の`prepare-options.json`へoverrideを保存し、validatorもその値を参照する。overrideがない場合は同梱`project.yml`のcompetition slugを使う。生成metadataだけを手編集してsourceを変更せず、設定を直してprepareを再実行する。

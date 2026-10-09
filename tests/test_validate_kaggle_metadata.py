@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 
 import pytest
+import yaml
 
 import scripts.validate_kaggle_metadata as metadata_validator
 from scripts.prepare_kaggle_notebooks import ensure_notebook_kernel_metadata, make_support_cell
@@ -120,6 +121,54 @@ def test_validate_package_uses_packaged_notebook_runtime_override(tmp_path) -> N
     metadata = validate_package(package)
 
     assert metadata["machine_shape"] == "NvidiaTeslaT4"
+
+
+@pytest.mark.parametrize(
+    ("override", "competition", "expected_error"),
+    [
+        ({}, "gemma-4-developer-agent", None),
+        ({"enable_internet": True}, "gemma-4-developer-agent", "requires enable_internet=false"),
+        ({"enable_gpu": False}, "gemma-4-developer-agent", "requires enable_gpu=true"),
+        ({}, "other-competition", "requires gemma-4-developer-agent in competition_sources"),
+    ],
+)
+def test_validate_package_enforces_l4_conditions_even_when_metadata_matches_config(
+    tmp_path, override, competition, expected_error
+) -> None:
+    package = tmp_path / "inference"
+    package.mkdir()
+    runtime = {"enable_gpu": True, "enable_internet": False, "machine_shape": "NvidiaL4"}
+    runtime.update(override)
+    (package / "project.yml").write_text(
+        yaml.safe_dump({"competition": {"slug": competition}, "runtime": {"kaggle": runtime}})
+    )
+    _write_generated_notebook(package)
+    _write_metadata(package, competition_sources=[competition], **runtime)
+
+    if expected_error is not None:
+        with pytest.raises(ValueError, match=expected_error):
+            validate_package(package)
+    else:
+        assert validate_package(package)["machine_shape"] == "NvidiaL4"
+
+
+def test_validate_package_rejects_l4_competition_override(tmp_path) -> None:
+    package = tmp_path / "inference"
+    package.mkdir()
+    runtime = {"enable_gpu": True, "enable_internet": False, "machine_shape": "NvidiaL4"}
+    (package / "project.yml").write_text(
+        yaml.safe_dump(
+            {"competition": {"slug": "gemma-4-developer-agent"}, "runtime": {"kaggle": runtime}}
+        )
+    )
+    (package / "prepare-options.json").write_text(
+        json.dumps({"competition_slug_override": "other-competition"})
+    )
+    _write_generated_notebook(package)
+    _write_metadata(package, competition_sources=["other-competition"], **runtime)
+
+    with pytest.raises(ValueError, match="requires gemma-4-developer-agent in competition_sources"):
+        validate_package(package)
 
 
 @pytest.mark.parametrize(

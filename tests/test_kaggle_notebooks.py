@@ -7,7 +7,11 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import prepare_kaggle_notebooks as notebook_prep  # noqa: E402
-from config_utils import effective_kaggle_runtime, kaggle_runtime_errors  # noqa: E402
+from config_utils import (  # noqa: E402
+    effective_kaggle_runtime,
+    kaggle_runtime_errors,
+    load_project_config,
+)
 from prepare_kaggle_notebooks import (  # noqa: E402
     build_metadata,
     build_support_bundle,
@@ -169,6 +173,60 @@ def test_effective_runtime_rejects_string_boolean() -> None:
     }
 
     assert "runtime.kaggle.enable_gpu must be true or false" in kaggle_runtime_errors(settings)
+
+
+def test_project_gpu_defaults_generate_l4_metadata_with_competition_attached() -> None:
+    project = load_project_config()
+    settings = effective_kaggle_runtime(project)
+    metadata = build_metadata(
+        experiment="exp123_test",
+        kind="inference",
+        notebook_name="exp123_test_inference.ipynb",
+        kernel_id="owner/exp123-test-inference",
+        title_prefix=None,
+        title=None,
+        competition_slug=project["competition"]["slug"],
+        competition_name=project["competition"]["name"],
+        enable_gpu=settings["enable_gpu"],
+        enable_internet=settings["enable_internet"],
+        machine_shape=settings["machine_shape"],
+    )
+
+    assert metadata["machine_shape"] == "NvidiaL4"
+    assert metadata["enable_gpu"] is True
+    assert metadata["enable_internet"] is False
+    assert metadata["competition_sources"] == ["gemma-4-developer-agent"]
+    assert metadata_validation_errors(metadata) == []
+
+
+def test_cpu_notebook_can_clear_inherited_l4_without_changing_gpu_defaults() -> None:
+    project = load_project_config()
+    experiment = {"runtime": {"kaggle": {"package": {"enable_gpu": False, "machine_shape": None}}}}
+    settings = effective_kaggle_runtime(project, experiment, "package")
+
+    assert settings["enable_gpu"] is False
+    assert settings["machine_shape"] is None
+    assert kaggle_runtime_errors(settings) == []
+    assert effective_kaggle_runtime(project, experiment, "inference")["machine_shape"] == "NvidiaL4"
+
+
+@pytest.mark.parametrize(
+    ("override", "sources", "expected_error"),
+    [
+        ({"enable_gpu": False}, ["gemma-4-developer-agent"], "requires enable_gpu=true"),
+        ({"enable_internet": True}, ["gemma-4-developer-agent"], "requires enable_internet=false"),
+        ({}, ["other-competition"], "requires gemma-4-developer-agent in competition_sources"),
+        ({}, [], "requires gemma-4-developer-agent in competition_sources"),
+    ],
+)
+def test_l4_rejects_invalid_runtime_conditions(override, sources, expected_error) -> None:
+    settings = {"enable_gpu": True, "enable_internet": False, "machine_shape": "NvidiaL4"}
+    settings.update(override)
+
+    assert any(
+        expected_error in error
+        for error in kaggle_runtime_errors(settings, competition_sources=sources)
+    )
 
 
 def test_support_cell_uses_zip_bootstrap_not_inline_file_json() -> None:

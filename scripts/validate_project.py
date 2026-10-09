@@ -4,7 +4,14 @@ import argparse
 import math
 from pathlib import Path
 
-from config_utils import ROOT, get_nested, is_todo, load_project_config
+from config_utils import (
+    ROOT,
+    effective_kaggle_runtime,
+    get_nested,
+    is_todo,
+    kaggle_runtime_errors,
+    load_project_config,
+)
 from document_scope import archived_document_paths
 from validate_experiment import (
     NEW_REQUIREMENTS_HEADINGS,
@@ -103,6 +110,13 @@ def main() -> None:
         )
 
     errors: list[str] = []
+    errors.extend(
+        kaggle_runtime_errors(
+            effective_kaggle_runtime(config),
+            require_core_fields=False,
+            competition_sources=[get_nested(config, "competition.slug")],
+        )
+    )
     if submission_format not in ("csv", "agent_zip"):
         errors.append(f"unsupported submission.format: {submission_format}")
     try:
@@ -174,13 +188,6 @@ def main() -> None:
                 or value <= 0
             ):
                 errors.append(f"{key} must be a positive number")
-
-        enable_tpu = get_nested(config, "runtime.kaggle.enable_tpu")
-        if enable_tpu is not None:
-            if not isinstance(enable_tpu, bool):
-                errors.append("runtime.kaggle.enable_tpu must be true or false")
-            elif enable_tpu:
-                errors.append("runtime.kaggle.enable_tpu=true is unsupported by this repository")
 
         target_columns = get_nested(config, "submission.target_columns")
         if submission_format == "agent_zip":

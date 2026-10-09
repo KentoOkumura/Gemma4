@@ -172,7 +172,11 @@ def metadata_validation_errors(
     expected_enable_internet: bool | object = _UNSET,
     expected_machine_shape: str | None | object = _UNSET,
 ) -> list[str]:
-    errors: list[str] = []
+    errors = kaggle_runtime_errors(
+        metadata,
+        require_core_fields=False,
+        competition_sources=metadata.get("competition_sources", []),
+    )
     if metadata.get("enable_tpu") is not False:
         errors.append("enable_tpu is unsupported by this repository and must be explicitly false")
     if expected_enable_gpu is not _UNSET and metadata.get("enable_gpu") is not expected_enable_gpu:
@@ -562,7 +566,10 @@ def main() -> None:
     prepared: list[tuple[Path, list[str]]] = []
     for kind in notebook_kinds:
         runtime_settings = effective_kaggle_runtime(config, experiment_config, kind)
-        runtime_errors = kaggle_runtime_errors(runtime_settings)
+        runtime_errors = kaggle_runtime_errors(
+            runtime_settings,
+            competition_sources=[competition_slug],
+        )
         if runtime_errors:
             raise ValueError("; ".join(runtime_errors))
         kind_bootstrap_files = get_nested(
