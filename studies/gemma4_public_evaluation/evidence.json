@@ -1,0 +1,82 @@
+{
+  "as_of": "2026-10-09",
+  "description": "Published observations; no agent runs were performed for this guide.",
+  "sources": [
+    {
+      "path": "docs/discussions/gemma-4-developer-agent/gemma-4-developer-agent-746250-gemma-4-agent-experiments-sampling-thinking-time-limits-and-tool-ablations.md",
+      "sha256": "fb6794eca3bb34cf82c142f367cdbcc960aa891e98838f73bba9f8bc10521643"
+    },
+    {
+      "path": "docs/discussions/gemma-4-developer-agent/gemma-4-developer-agent-747168-stronger-models-barely-beat-gemma-4-31b-in-this-harness-teacher-comparison-on-12.md",
+      "sha256": "89ea2594254448329fcf23799fa349a89075c301d4025bb3c41371aa7bb65864"
+    },
+    {
+      "path": "docs/discussions/gemma-4-developer-agent/gemma-4-developer-agent-747696-time-budget-and-thinking-gemma-4-coding-agent-experiments.md",
+      "sha256": "2833c7c7042b15a861e0023bee863b17ab92575091a3acb27c469d8868af1b06"
+    },
+    {
+      "path": "docs/notebooks/gemma-4-developer-agent/ryanholbrook__getting-started-gemma-4-developer-agent/getting-started-gemma-4-developer-agent.ipynb",
+      "sha256": "0c54c3bac3269e422b1d48ac8087ff26b49fe764231b7983c90ef842382f9a87"
+    },
+    {
+      "path": "docs/notebooks/gemma-4-developer-agent/verracodeguacas__gemma-4-agent-budget-fit-single-agent/gemma-4-agent-budget-fit-single-agent.ipynb",
+      "sha256": "9f17d9f4ecd6c267a37bf0321f62d5762f0b598d8205b0efc63eb1dda709deee"
+    },
+    {
+      "path": "docs/notebooks/gemma-4-developer-agent/yiyu0716__g4-v19-complete-harness-source/g4-v19-complete-harness-source.ipynb",
+      "sha256": "384837a20a4e7d8f9742d5cbbeafd780a98f1215ddd80eabaec6eeb4033e697e"
+    },
+    {
+      "path": "docs/03_validation.md",
+      "sha256": "7a36ef4521d9d0ee00141c87ef85d98fb803014a6fd30f7f9f4a8e784f6ed316"
+    },
+    {
+      "path": "docs/official/evaluation.md",
+      "sha256": "0efa1b8eccfd3833f8c4e2ed71fd4e6719aa350eede3f57e826daabd1eeeeceb"
+    }
+  ],
+  "repeated_runs": [
+    {
+      "author": "Ayush Thakur",
+      "topic": 746250,
+      "labels": [
+        "E30",
+        "E34（同じ設定）"
+      ],
+      "resolved": [
+        55,
+        48
+      ],
+      "denominator": 129,
+      "minutes_per_task": 15
+    },
+    {
+      "author": "yiyu0716",
+      "topic": 747696,
+      "labels": [
+        "v19 1回目",
+        "v19 2回目"
+      ],
+      "resolved": [
+        44,
+        49
+      ],
+      "denominator": 129,
+      "minutes_per_task": 15,
+      "subset_resolved": [
+        14,
+        18
+      ],
+      "subset_denominator": 31
+    }
+  ],
+  "sets": {
+    "public": 129,
+    "official_example": 2,
+    "ruijie_scorable": 124,
+    "ruijie_excluded": 5,
+    "yiyu_first_phase": 31,
+    "yiyu_remaining_phase": 98,
+    "hidden_approximate": 120
+  }
+}

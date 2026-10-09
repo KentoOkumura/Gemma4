@@ -8,6 +8,8 @@ Kaggleディスカッションの本文とコメントを、出典URL・取得�
 
 [調査結果](../surveys/gemma4-validation-submission_20261009.md)に用途と解釈を記録。原文は下記に保存。
 
+Ayush Thakur、Ruijie Zhu、yiyu0716の比較方法と結果の読み方は[公開NotebookとDiscussionの解説](../surveys/gemma4-public-evaluation-guide_20261009.md)を参照。
+
 - [gemma-4-developer-agent-743663-how-much-of-the-submission-runtime-is-excluded-as-patch-validation](gemma-4-developer-agent/gemma-4-developer-agent-743663-how-much-of-the-submission-runtime-is-excluded-as-patch-validation.md)（同名JSONに未整形本文・コメント）
 - [gemma-4-developer-agent-744370-fastapi-tasks-fail-even-with-the-gold-patch-typing-inspection-seems-to-be-missin](gemma-4-developer-agent/gemma-4-developer-agent-744370-fastapi-tasks-fail-even-with-the-gold-patch-typing-inspection-seems-to-be-missin.md)（同名JSONに未整形本文・コメント）
 - [gemma-4-developer-agent-746008-60-tasks-or-120-tasks](gemma-4-developer-agent/gemma-4-developer-agent-746008-60-tasks-or-120-tasks.md)（同名JSONに未整形本文・コメント）

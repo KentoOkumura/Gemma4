@@ -40,6 +40,7 @@ task validate-surveys
 | 日付 | レポート | 種類 | 上位仮説 | 実験 | トピック | 状態 | 後継 | 一行要約 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 2026-10-09 | [Gemma 4 公開課題の検証方針と提出仕様](gemma4-validation-submission_20261009.md) | `survey` | - | - | `validation`, `submission` | `final` | - | 公開129課題を開発評価に使い、環境確認を別記録する。公式規約を取得し、agent ZIPの静的検証・履歴記録に対応した。 |
+| 2026-10-09 | [Gemma 4 公開NotebookとDiscussionの評価方法](gemma4-public-evaluation-guide_20261009.md) | `survey` | - | - | `validation`, `public-notebooks`, `agent-evaluation` | `final` | - | 公式の2課題確認、Budget-Fitの設定、129課題の比較、環境修復後の124課題、v19の31課題内訳を解説し、現行の検証方針との関係を示す。 |
 
 ## 上位仮説別
 
@@ -57,12 +58,14 @@ task validate-surveys
 
 | キー | レポート |
 | --- | --- |
-| `survey` | [Gemma 4 公開課題の検証方針と提出仕様](gemma4-validation-submission_20261009.md) |
+| `survey` | [Gemma 4 公開課題の検証方針と提出仕様](gemma4-validation-submission_20261009.md)<br>[Gemma 4 公開NotebookとDiscussionの評価方法](gemma4-public-evaluation-guide_20261009.md) |
 
 ## トピック別
 
 | キー | レポート |
 | --- | --- |
+| `agent-evaluation` | [Gemma 4 公開NotebookとDiscussionの評価方法](gemma4-public-evaluation-guide_20261009.md) |
+| `public-notebooks` | [Gemma 4 公開NotebookとDiscussionの評価方法](gemma4-public-evaluation-guide_20261009.md) |
 | `submission` | [Gemma 4 公開課題の検証方針と提出仕様](gemma4-validation-submission_20261009.md) |
-| `validation` | [Gemma 4 公開課題の検証方針と提出仕様](gemma4-validation-submission_20261009.md) |
+| `validation` | [Gemma 4 公開課題の検証方針と提出仕様](gemma4-validation-submission_20261009.md)<br>[Gemma 4 公開NotebookとDiscussionの評価方法](gemma4-public-evaluation-guide_20261009.md) |
 <!-- END AUTO SURVEY INDEX -->
