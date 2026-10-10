@@ -1,0 +1,39 @@
+{
+  "files": [
+    {
+      "path": "data/raw/tasks.jsonl",
+      "sha256": "e4b3fd60f69dbc2b9213e54eeb9636db78aefe92c1d06269d73d9f5f8f3c8ad6",
+      "size_bytes": 1984455
+    },
+    {
+      "path": "data/raw/HARNESS_README.md",
+      "sha256": "3d6e57a13234cb4e783ba24eaab486459af76e0923ea4c6607cd41cc8961bbbb",
+      "size_bytes": 49356
+    },
+    {
+      "path": "data/external/wheelhouse/swegemma-0.2.10-py3-none-any.whl",
+      "sha256": "13261f9d5581840f7600d0d66aea10d6a3e4b53661409e072e55f253436c1252",
+      "size_bytes": 122775
+    },
+    {
+      "path": "docs/official/archive/host-data-20261010/pages.json",
+      "sha256": "38092cd98edcbb9b05d833db23b235ca3b609885c5545381263599d63cb26765",
+      "size_bytes": 10987
+    },
+    {
+      "path": "docs/official/archive/host-data-20261010/files.json",
+      "sha256": "7b4c98a8a45fe0b2dac238dd3f5459987e605367a9e3504450820754ee897140",
+      "size_bytes": 55536
+    }
+  ],
+  "inspected_wheel_sources": [
+    "swegemma/graph/embedding_utils.py",
+    "swegemma/tools/graph.py"
+  ],
+  "length_measure": "Python len(str); Unicode character count, not tokenizer tokens",
+  "percentile_method": "numpy.percentile default linear interpolation",
+  "wheel_source_sha256": {
+    "swegemma/graph/embedding_utils.py": "c0970058b7e069bd4493bd86beb68d29047eb0e51d38814a1a146c428e243bf0",
+    "swegemma/tools/graph.py": "74b74d151925f99ffa37fd68513c234e25b74136369c3a3b072519d36af577cd"
+  }
+}

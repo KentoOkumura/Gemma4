@@ -1,0 +1,77 @@
+[
+  {
+    "name": "graphs/requests_1b40fdd004bfc8ba5301bcf8a6908264e9b6b877.json",
+    "size_bytes": 793126,
+    "sha256": "5873805965aacd3eed20f47635890f6f0568c22f8d78eb85f3921895c8618826"
+  },
+  {
+    "name": "embeddings/requests_1b40fdd004bfc8ba5301bcf8a6908264e9b6b877.npz",
+    "size_bytes": 912884,
+    "sha256": "7e36a8f82cc292c3135f8f5af87cc9b9f71ad7ed39e4c827b06e5030da6e2be1"
+  },
+  {
+    "name": "docker/Dockerfile.public",
+    "size_bytes": 988,
+    "sha256": "c92dfd9cd9ce019c4910a5334d6ecac606b612ec736a933b4af36da9c6fdf06c"
+  },
+  {
+    "name": "docker/Dockerfile.sandbox",
+    "size_bytes": 773,
+    "sha256": "2fef37c9275522eea4dc3371c60b54d9ba3cfa7871f89f1749aa92f34beff70a"
+  },
+  {
+    "name": "docker/imp.py",
+    "size_bytes": 834,
+    "sha256": "9fdd84ba6d52327a3f1a291b90b4babfa1393a693a8f14f589a5ee81ed59afdf"
+  },
+  {
+    "name": "docker/telnetlib.py",
+    "size_bytes": 23336,
+    "sha256": "579731aca27a0ddd7b39a8c63f97941b3329ce892142cbd7748c6a09904daedb"
+  },
+  {
+    "name": "sample_submission/adapters/main_lora/adapter_config.json",
+    "size_bytes": 664,
+    "sha256": "75a46da2db7f3c70442e5c728f64059aff52cf64174cee7aeb3a4ec37f6e78fb"
+  },
+  {
+    "name": "sample_submission/adapters/tool_lora/adapter_config.json",
+    "size_bytes": 664,
+    "sha256": "75a46da2db7f3c70442e5c728f64059aff52cf64174cee7aeb3a4ec37f6e78fb"
+  },
+  {
+    "name": "sample_submission/agent.yaml",
+    "size_bytes": 438,
+    "sha256": "c7fbbbbdc44778419be8e9f53a85800eeb17d0cf151e0846c46e107401b72034"
+  },
+  {
+    "name": "sample_submission/configs/sampling.yaml",
+    "size_bytes": 120,
+    "sha256": "3dab0b2506dae34ce92fef7b380d6073729104b23fe2cf66d44ac1d2f213aa6a"
+  },
+  {
+    "name": "sample_submission/eval_config.yaml",
+    "size_bytes": 232,
+    "sha256": "adb486b67535fa59b427b79d44dafc131176f1f1964d184e16046ed520ede02d"
+  },
+  {
+    "name": "sample_submission/prompts/analyzer.md",
+    "size_bytes": 527,
+    "sha256": "c762b062032cc8463015e589ad8b4f0e17296062e1b0ff1e78712eef9f5e2d43"
+  },
+  {
+    "name": "sample_submission/prompts/system.md",
+    "size_bytes": 3888,
+    "sha256": "f1cbf7943ee9687382321b1dfd9cd88581d608c1c8b8e6ea61a763bd1a3234af"
+  },
+  {
+    "name": "sample_submission/sub_agents/code_analyzer.yaml",
+    "size_bytes": 361,
+    "sha256": "7a764798e36cc68aa38900256245e4aed969b5439b992c7da4105b6ebcb7e62b"
+  },
+  {
+    "name": "sandbox/setup.py",
+    "size_bytes": 13883,
+    "sha256": "0263995ade90f83c8efa0ab5c7c9b7629696f39bc75274d58fc27ab774568409"
+  }
+]

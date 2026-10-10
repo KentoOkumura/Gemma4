@@ -1,0 +1,2102 @@
+{
+  "retrieved_at": "2026-10-10T07:27:12.151594+00:00",
+  "competition": "gemma-4-developer-agent",
+  "files": [
+    {
+      "name": "HARNESS_README.md",
+      "size_bytes": 49356
+    },
+    {
+      "name": "docker/Dockerfile.public",
+      "size_bytes": 988
+    },
+    {
+      "name": "docker/Dockerfile.sandbox",
+      "size_bytes": 773
+    },
+    {
+      "name": "docker/imp.py",
+      "size_bytes": 834
+    },
+    {
+      "name": "docker/telnetlib.py",
+      "size_bytes": 23336
+    },
+    {
+      "name": "embeddings/fastapi_016ab760faba1813ba235d5582a014a58bd2f417.npz",
+      "size_bytes": 5556876
+    },
+    {
+      "name": "embeddings/fastapi_08924400c2c75533685148b029defcf6913f1def.npz",
+      "size_bytes": 5605067
+    },
+    {
+      "name": "embeddings/fastapi_08b09e5236e315b6f10265ed229f130d4befb4ea.npz",
+      "size_bytes": 4902251
+    },
+    {
+      "name": "embeddings/fastapi_0bdc3ca3732e3742e094bea2b320e9774659ac38.npz",
+      "size_bytes": 4151965
+    },
+    {
+      "name": "embeddings/fastapi_0dd42b746e17d33a74ea267a62eace9ccdccf345.npz",
+      "size_bytes": 5634862
+    },
+    {
+      "name": "embeddings/fastapi_16d75d90eb96976a57b94cc24e4018859cd54c4d.npz",
+      "size_bytes": 4136978
+    },
+    {
+      "name": "embeddings/fastapi_1b3bea8b6be2220cc1544653ea785d2134fcb35b.npz",
+      "size_bytes": 5943801
+    },
+    {
+      "name": "embeddings/fastapi_1e78a36b7310003f0ff634627d8a7bc53c6ccdee.npz",
+      "size_bytes": 5324217
+    },
+    {
+      "name": "embeddings/fastapi_1fcec88ad2df4541b6a81c4786c4d039dc745e1e.npz",
+      "size_bytes": 5764174
+    },
+    {
+      "name": "embeddings/fastapi_202b2d2f5f331db9102b5dbcef071a9e09bed10e.npz",
+      "size_bytes": 5677823
+    },
+    {
+      "name": "embeddings/fastapi_22b02e26f9e8c7e32bd8266e2b0ebe8bb3a0db2b.npz",
+      "size_bytes": 5520986
+    },
+    {
+      "name": "embeddings/fastapi_27c0f7e75fc0ce26ca75295d455eb36f0ca033d3.npz",
+      "size_bytes": 4233984
+    },
+    {
+      "name": "embeddings/fastapi_2b212ddd7604891d42e2ffbafe764c334230bdb7.npz",
+      "size_bytes": 5505596
+    },
+    {
+      "name": "embeddings/fastapi_2cf04ee30db9df2db04a5b1e0d2c625dfbf1a211.npz",
+      "size_bytes": 4632223
+    },
+    {
+      "name": "embeddings/fastapi_2f9c914d440e99fe8b62646b51e4d24c5bcd858b.npz",
+      "size_bytes": 5383400
+    },
+    {
+      "name": "embeddings/fastapi_3b4b5ab8c819dce27fbaf0aa0a9c74b7f3255ec0.npz",
+      "size_bytes": 4780937
+    },
+    {
+      "name": "embeddings/fastapi_3c54a8f07b70cdd40e3d81ea319e9fcccd2481d2.npz",
+      "size_bytes": 4798947
+    },
+    {
+      "name": "embeddings/fastapi_3fe6522aaed4d36d6a38175a4a8137ee0fc62451.npz",
+      "size_bytes": 5774482
+    },
+    {
+      "name": "embeddings/fastapi_425a4c5bb1d1a8e00007e82e5188fc4d30585767.npz",
+      "size_bytes": 4636165
+    },
+    {
+      "name": "embeddings/fastapi_464c359bb03f7ba72330198cc9f44df36194837d.npz",
+      "size_bytes": 5615524
+    },
+    {
+      "name": "embeddings/fastapi_48d58ae3b6ef4ded5a4794618c00345667256d98.npz",
+      "size_bytes": 5438653
+    },
+    {
+      "name": "embeddings/fastapi_4976568fc7cb7501729d8f84d946cde1e91299cd.npz",
+      "size_bytes": 4813443
+    },
+    {
+      "name": "embeddings/fastapi_4a98a66778987648d2195155c9cbe0824d67b02a.npz",
+      "size_bytes": 5039660
+    },
+    {
+      "name": "embeddings/fastapi_5126e099bdda51f261fd5a101b5f914991d31897.npz",
+      "size_bytes": 4813238
+    },
+    {
+      "name": "embeddings/fastapi_516169428d2fa189d34318ebc469a082c49c1189.npz",
+      "size_bytes": 4902366
+    },
+    {
+      "name": "embeddings/fastapi_5265c4f5cb4d8fb4fb5015bccf1a6de8f3fc6044.npz",
+      "size_bytes": 4722236
+    },
+    {
+      "name": "embeddings/fastapi_54f8aeeb9a15e4d5a12401ec5549840966df0087.npz",
+      "size_bytes": 5636069
+    },
+    {
+      "name": "embeddings/fastapi_566e3157a5517784c741dbf36e39687af326fe90.npz",
+      "size_bytes": 4711131
+    },
+    {
+      "name": "embeddings/fastapi_5c1f87c56387a96dbdddb2b1c4ec9ba48dcebc4e.npz",
+      "size_bytes": 4137038
+    },
+    {
+      "name": "embeddings/fastapi_603df6e36f59cc4a3e189f506b8f36d1e816c3ac.npz",
+      "size_bytes": 4882416
+    },
+    {
+      "name": "embeddings/fastapi_60699f306b67dc1f4918ebea17f04d7a48cda645.npz",
+      "size_bytes": 5033312
+    },
+    {
+      "name": "embeddings/fastapi_63d7a2b9978258d13dfc22664e60fc2110d30e20.npz",
+      "size_bytes": 4747689
+    },
+    {
+      "name": "embeddings/fastapi_6513d4daa16a536d17743de6a292f49bd06388a4.npz",
+      "size_bytes": 5498524
+    },
+    {
+      "name": "embeddings/fastapi_6b53786f626db95a42fd0f66afd360bab161f4b1.npz",
+      "size_bytes": 5944975
+    },
+    {
+      "name": "embeddings/fastapi_6cf40df24d1d199fd25d034fc87fcae284fc23a2.npz",
+      "size_bytes": 4789751
+    },
+    {
+      "name": "embeddings/fastapi_6e49dc029541aaa896fa63c47647ccd3f066df67.npz",
+      "size_bytes": 4599208
+    },
+    {
+      "name": "embeddings/fastapi_6ee87478d821171139264cd9cd17cbd2232934ce.npz",
+      "size_bytes": 5507276
+    },
+    {
+      "name": "embeddings/fastapi_7132a690461c2367f22556eb87c2b5eb7d9cfb45.npz",
+      "size_bytes": 4621730
+    },
+    {
+      "name": "embeddings/fastapi_71a17b5932e38bcf798fcd05c5bb384e6d4db5bf.npz",
+      "size_bytes": 5023494
+    },
+    {
+      "name": "embeddings/fastapi_740ec2787b25e59f7aa9e3df1db09d4489c22718.npz",
+      "size_bytes": 4783377
+    },
+    {
+      "name": "embeddings/fastapi_811fa898752e7f5697733a2958ff79ad8dfb5276.npz",
+      "size_bytes": 4877106
+    },
+    {
+      "name": "embeddings/fastapi_861b22c40897a03d2d7e5926923d962121ed5e2e.npz",
+      "size_bytes": 4168617
+    },
+    {
+      "name": "embeddings/fastapi_8e50c55fd90c4433ddc9096ff439da9498a8314a.npz",
+      "size_bytes": 5647236
+    },
+    {
+      "name": "embeddings/fastapi_930b27e5fa32ce150ddcea61f0c913435ae71c83.npz",
+      "size_bytes": 4822061
+    },
+    {
+      "name": "embeddings/fastapi_94a1ee749e63591e6e275b726a66e07a25f6c407.npz",
+      "size_bytes": 5352567
+    },
+    {
+      "name": "embeddings/fastapi_972a967d5d3fa24d450637c36c6b7ad1f1d8c1b6.npz",
+      "size_bytes": 4695858
+    },
+    {
+      "name": "embeddings/fastapi_9a9c4ad5d06f5fe8ee6775a5aeaa2f83c854f263.npz",
+      "size_bytes": 5673752
+    },
+    {
+      "name": "embeddings/fastapi_a456e92a21d5b94a67d6d0fd070218df09444443.npz",
+      "size_bytes": 5605121
+    },
+    {
+      "name": "embeddings/fastapi_a7f2dbe976bf72703376f0cd04487bfc4a849f83.npz",
+      "size_bytes": 4158644
+    },
+    {
+      "name": "embeddings/fastapi_aee8e78078e8a7f2736d3cab7a1cb7197356951c.npz",
+      "size_bytes": 4828543
+    },
+    {
+      "name": "embeddings/fastapi_bc06e4296d588f39f38c7ac2fc96d3913c565962.npz",
+      "size_bytes": 5335920
+    },
+    {
+      "name": "embeddings/fastapi_c0836dc1b7f4ba91e9563c8c4ccd0ebe655bc914.npz",
+      "size_bytes": 5437394
+    },
+    {
+      "name": "embeddings/fastapi_c57ac7bdf3613798c94caceff562a41fa16d4a2d.npz",
+      "size_bytes": 4843839
+    },
+    {
+      "name": "embeddings/fastapi_c6487ed632056e450d844846a1b63be551a3cbc6.npz",
+      "size_bytes": 4745010
+    },
+    {
+      "name": "embeddings/fastapi_cb83b83dcf78eab4ea17d504db5abcda705fbdc4.npz",
+      "size_bytes": 5517153
+    },
+    {
+      "name": "embeddings/fastapi_cd31576d5704b6aef1bdadc43770238cd88aad2b.npz",
+      "size_bytes": 5647403
+    },
+    {
+      "name": "embeddings/fastapi_cff2236dacb7aedcaf2d2de0873cfbc9bb2b897a.npz",
+      "size_bytes": 4820869
+    },
+    {
+      "name": "embeddings/fastapi_d2c17b603d2f986d5f3800d3bf24acba8e1f485b.npz",
+      "size_bytes": 5308669
+    },
+    {
+      "name": "embeddings/fastapi_e2354a0a063f2fcb890ec568f1a98e136a39fd25.npz",
+      "size_bytes": 4722407
+    },
+    {
+      "name": "embeddings/fastapi_e94028ab60d18080810910352bc9129e8046c92d.npz",
+      "size_bytes": 5648696
+    },
+    {
+      "name": "embeddings/fastapi_eacbce24c9d299c6a28110d9fc8ac50f53cddb08.npz",
+      "size_bytes": 5605060
+    },
+    {
+      "name": "embeddings/fastapi_eaf611f9ee56de4f16c837d4f487a4b9fca507c4.npz",
+      "size_bytes": 4706085
+    },
+    {
+      "name": "embeddings/fastapi_eb1d50479ba0ac873e4ffa08a824b1d822ca3a17.npz",
+      "size_bytes": 4887682
+    },
+    {
+      "name": "embeddings/fastapi_ee22a4b8ca46dcce26c8c183afc4992a888d8be2.npz",
+      "size_bytes": 5526374
+    },
+    {
+      "name": "embeddings/fastapi_eead41bf4cf8587b4d86091dd3eabbb85796e717.npz",
+      "size_bytes": 4804220
+    },
+    {
+      "name": "embeddings/fastapi_f1d750fddad90e2faad6c3cc5c85c7687b787e89.npz",
+      "size_bytes": 5704586
+    },
+    {
+      "name": "embeddings/fastapi_f2687dc1bb01f4cb62eee90e656b61c38c2aaf6a.npz",
+      "size_bytes": 5533418
+    },
+    {
+      "name": "embeddings/httpx_4acf5c2c37714cc63b5cf71b3e284fca83c90311.npz",
+      "size_bytes": 900710
+    },
+    {
+      "name": "embeddings/requests_0b401c76b6e80a4eecf3c690085b2553f6e261ca.npz",
+      "size_bytes": 939693
+    },
+    {
+      "name": "embeddings/requests_0b4d494192de489701d3a2e32acef8fb5d3f042e.npz",
+      "size_bytes": 885713
+    },
+    {
+      "name": "embeddings/requests_0e322af87745eff34caffe4df68456ebc20d9068.npz",
+      "size_bytes": 910058
+    },
+    {
+      "name": "embeddings/requests_1b40fdd004bfc8ba5301bcf8a6908264e9b6b877.npz",
+      "size_bytes": 912884
+    },
+    {
+      "name": "embeddings/requests_382fc2c0c6c0ef0874bc65bc1175f97c073e5086.npz",
+      "size_bytes": 889584
+    },
+    {
+      "name": "embeddings/requests_6360477c52303c9445b45fa8744b02d05a2f0905.npz",
+      "size_bytes": 914222
+    },
+    {
+      "name": "embeddings/requests_661970d171d9c3e12e4c789c4768db647d8c4da0.npz",
+      "size_bytes": 944710
+    },
+    {
+      "name": "embeddings/requests_6f205ff422bccd5e4c4fc0b64c5f3e7df5181db6.npz",
+      "size_bytes": 945985
+    },
+    {
+      "name": "embeddings/requests_7407309c8a8a73aa2f4337184025d440bbedab7a.npz",
+      "size_bytes": 914151
+    },
+    {
+      "name": "embeddings/requests_7a13c041dbef42f9f3feb14110f02626f6892e9a.npz",
+      "size_bytes": 886984
+    },
+    {
+      "name": "embeddings/requests_b684dcb9bbf3aa557d1238e72062c4a29737dd1c.npz",
+      "size_bytes": 938543
+    },
+    {
+      "name": "embeddings/requests_cbce031327be4f1b4b5fd041ff4dcaa8efa2ce53.npz",
+      "size_bytes": 914234
+    },
+    {
+      "name": "embeddings/rich_01b85ac116c4635b6ddb8b488be8254be6df2a84.npz",
+      "size_bytes": 2365562
+    },
+    {
+      "name": "embeddings/rich_05ff970926cbd0b5d0acb6fc18cdbd1fc971e582.npz",
+      "size_bytes": 2465207
+    },
+    {
+      "name": "embeddings/rich_0ba607dc080c9f102b5ae5346bcdb70d6e9c969d.npz",
+      "size_bytes": 2406501
+    },
+    {
+      "name": "embeddings/rich_0c8bb032ad3b54a32fdb8a43f5ab457c8cd6dcb1.npz",
+      "size_bytes": 2366723
+    },
+    {
+      "name": "embeddings/rich_0f2f51b872d14588de3a65968f5cdde6fb5694a3.npz",
+      "size_bytes": 2421010
+    },
+    {
+      "name": "embeddings/rich_19c67b9a3479841e9133bea94607c89ee931d3fc.npz",
+      "size_bytes": 2483792
+    },
+    {
+      "name": "embeddings/rich_1ad6f73a4d1d3b40ac3f879feccfaad66412bd1d.npz",
+      "size_bytes": 2375068
+    },
+    {
+      "name": "embeddings/rich_1d402e0c59f8765e420a5a4440eb2fca7465d1ae.npz",
+      "size_bytes": 2472802
+    },
+    {
+      "name": "embeddings/rich_1fc7cb210ae52eb099df39818ddb9569e5b14c7b.npz",
+      "size_bytes": 2476239
+    },
+    {
+      "name": "embeddings/rich_27701029082052c6541031b6f139097230253900.npz",
+      "size_bytes": 2475317
+    },
+    {
+      "name": "embeddings/rich_2809954800af15b4027364cebf82390fe23dc194.npz",
+      "size_bytes": 2431034
+    },
+    {
+      "name": "embeddings/rich_2b5d648b2c62960deb6439f4204ed8fa6eb3cf7b.npz",
+      "size_bytes": 2421189
+    },
+    {
+      "name": "embeddings/rich_368e8ad77c95a6bef8f9d332039091d1417296bc.npz",
+      "size_bytes": 2364221
+    },
+    {
+      "name": "embeddings/rich_36fe3f7ca9becca4777861d5e6e625f5a4a37545.npz",
+      "size_bytes": 2471549
+    },
+    {
+      "name": "embeddings/rich_3b70db5a2997de191f7db3e422dbe4da35ca1c95.npz",
+      "size_bytes": 2433518
+    },
+    {
+      "name": "embeddings/rich_4101991898ee7a09fe1706daca24af5e1e054862.npz",
+      "size_bytes": 2414133
+    },
+    {
+      "name": "embeddings/rich_49117ced6648a432d85951f72dce777038f6ce09.npz",
+      "size_bytes": 2432379
+    },
+    {
+      "name": "embeddings/rich_4c5d305bb902ce97011666ada19e48d0b27b49e1.npz",
+      "size_bytes": 2398817
+    },
+    {
+      "name": "embeddings/rich_4d6d631a3d2deddf8405522d4b8c976a6d35726c.npz",
+      "size_bytes": 2440903
+    },
+    {
+      "name": "embeddings/rich_53757bc234cf18977cade41a5b64f3abaccb0b85.npz",
+      "size_bytes": 2441057
+    },
+    {
+      "name": "embeddings/rich_577def22dd83b999c5937cb2bf2ed49600943325.npz",
+      "size_bytes": 2388887
+    },
+    {
+      "name": "embeddings/rich_58ac15120fe254886c10d6253667733c83604cb4.npz",
+      "size_bytes": 2478788
+    },
+    {
+      "name": "embeddings/rich_5ba9cb56e68dcdf2db50c214d8f1412c8a50761b.npz",
+      "size_bytes": 2419956
+    },
+    {
+      "name": "embeddings/rich_610fd75c433c3dfcd9c296e8b91363979127b9fa.npz",
+      "size_bytes": 2394962
+    },
+    {
+      "name": "embeddings/rich_66074922edabeac684434b4d87ee994fb97b0627.npz",
+      "size_bytes": 2421421
+    },
+    {
+      "name": "embeddings/rich_6764b24739b580c0c32ff5ef0b971ed4cfcf4f75.npz",
+      "size_bytes": 2455282
+    },
+    {
+      "name": "embeddings/rich_720800e6930d85ad027b1e9bd0cbb96b5e994ce3.npz",
+      "size_bytes": 2375310
+    },
+    {
+      "name": "embeddings/rich_7a168a27c5097805b3bafa495f35e3955004ff4a.npz",
+      "size_bytes": 2378926
+    },
+    {
+      "name": "embeddings/rich_7d36119f8378b36129502c3281a7faffef837e02.npz",
+      "size_bytes": 2438357
+    },
+    {
+      "name": "embeddings/rich_8a616de8e25db3c93abaaa220c493d80878de69d.npz",
+      "size_bytes": 2366606
+    },
+    {
+      "name": "embeddings/rich_96dd4b60e3a7c647c43a85ad375afa690b3bb85b.npz",
+      "size_bytes": 2457774
+    },
+    {
+      "name": "embeddings/rich_9cb198944f8184df92217efc8b20d3fffa4b4fa0.npz",
+      "size_bytes": 2477407
+    },
+    {
+      "name": "embeddings/rich_9ec419154102acce7363e3958bec6c261864d7fb.npz",
+      "size_bytes": 2409971
+    },
+    {
+      "name": "embeddings/rich_9f620dc50c0008c35e9f8493f198e6e593574a70.npz",
+      "size_bytes": 2378908
+    },
+    {
+      "name": "embeddings/rich_aca9467ec6a482b3bed1ba7d2e3de72271c5f817.npz",
+      "size_bytes": 2359068
+    },
+    {
+      "name": "embeddings/rich_ae15db600976a7999d21653002f338d0761b180c.npz",
+      "size_bytes": 2401617
+    },
+    {
+      "name": "embeddings/rich_b6f2f7aa5b27f612f391cd28212aff51ad0d42d1.npz",
+      "size_bytes": 2407541
+    },
+    {
+      "name": "embeddings/rich_c478588f3c228a4e86741a057c42b452d7bc6bce.npz",
+      "size_bytes": 2405293
+    },
+    {
+      "name": "embeddings/rich_c595fa95068dd2c5095d25446b2f0571bc0b3995.npz",
+      "size_bytes": 2470157
+    },
+    {
+      "name": "embeddings/rich_d0de442c08df8793c5ff36d9ad322ca5c47fc38c.npz",
+      "size_bytes": 2411369
+    },
+    {
+      "name": "embeddings/rich_e1e6d745f670ff3df6b8f47377c0a4006cb74066.npz",
+      "size_bytes": 2400238
+    },
+    {
+      "name": "embeddings/rich_e2a982d5ea747f0deb7f78e8eaa5b4be7d9194cf.npz",
+      "size_bytes": 2406467
+    },
+    {
+      "name": "embeddings/rich_e76f3c3ea78481342e21a7b3328075462ab69c2b.npz",
+      "size_bytes": 2379075
+    },
+    {
+      "name": "embeddings/rich_edc6b0a39b6df1c0e26d409bb5c5eda7149b2de6.npz",
+      "size_bytes": 2422339
+    },
+    {
+      "name": "embeddings/rich_fc41075a3206d2a5fd846c6f41c4d2becab814fa.npz",
+      "size_bytes": 2476322
+    },
+    {
+      "name": "embeddings/rich_fde5d6eee3b0437eaecdcbf6f8b11aeab3a5d503.npz",
+      "size_bytes": 2400077
+    },
+    {
+      "name": "embeddings/rich_fe55a131c2780fa856464ad04d7d6dc8a1079b72.npz",
+      "size_bytes": 2459344
+    },
+    {
+      "name": "graphs/fastapi_016ab760faba1813ba235d5582a014a58bd2f417.json",
+      "size_bytes": 4989713
+    },
+    {
+      "name": "graphs/fastapi_08924400c2c75533685148b029defcf6913f1def.json",
+      "size_bytes": 4666874
+    },
+    {
+      "name": "graphs/fastapi_08b09e5236e315b6f10265ed229f130d4befb4ea.json",
+      "size_bytes": 4419006
+    },
+    {
+      "name": "graphs/fastapi_0bdc3ca3732e3742e094bea2b320e9774659ac38.json",
+      "size_bytes": 3784903
+    },
+    {
+      "name": "graphs/fastapi_0dd42b746e17d33a74ea267a62eace9ccdccf345.json",
+      "size_bytes": 4726946
+    },
+    {
+      "name": "graphs/fastapi_16d75d90eb96976a57b94cc24e4018859cd54c4d.json",
+      "size_bytes": 3776619
+    },
+    {
+      "name": "graphs/fastapi_1b3bea8b6be2220cc1544653ea785d2134fcb35b.json",
+      "size_bytes": 5168721
+    },
+    {
+      "name": "graphs/fastapi_1e78a36b7310003f0ff634627d8a7bc53c6ccdee.json",
+      "size_bytes": 4807863
+    },
+    {
+      "name": "graphs/fastapi_1fcec88ad2df4541b6a81c4786c4d039dc745e1e.json",
+      "size_bytes": 4854586
+    },
+    {
+      "name": "graphs/fastapi_202b2d2f5f331db9102b5dbcef071a9e09bed10e.json",
+      "size_bytes": 5101182
+    },
+    {
+      "name": "graphs/fastapi_22b02e26f9e8c7e32bd8266e2b0ebe8bb3a0db2b.json",
+      "size_bytes": 4957460
+    },
+    {
+      "name": "graphs/fastapi_27c0f7e75fc0ce26ca75295d455eb36f0ca033d3.json",
+      "size_bytes": 3822801
+    },
+    {
+      "name": "graphs/fastapi_2b212ddd7604891d42e2ffbafe764c334230bdb7.json",
+      "size_bytes": 4750556
+    },
+    {
+      "name": "graphs/fastapi_2cf04ee30db9df2db04a5b1e0d2c625dfbf1a211.json",
+      "size_bytes": 4275565
+    },
+    {
+      "name": "graphs/fastapi_2f9c914d440e99fe8b62646b51e4d24c5bcd858b.json",
+      "size_bytes": 4842674
+    },
+    {
+      "name": "graphs/fastapi_3b4b5ab8c819dce27fbaf0aa0a9c74b7f3255ec0.json",
+      "size_bytes": 4353280
+    },
+    {
+      "name": "graphs/fastapi_3c54a8f07b70cdd40e3d81ea319e9fcccd2481d2.json",
+      "size_bytes": 4359700
+    },
+    {
+      "name": "graphs/fastapi_3fe6522aaed4d36d6a38175a4a8137ee0fc62451.json",
+      "size_bytes": 4865822
+    },
+    {
+      "name": "graphs/fastapi_425a4c5bb1d1a8e00007e82e5188fc4d30585767.json",
+      "size_bytes": 4277439
+    },
+    {
+      "name": "graphs/fastapi_464c359bb03f7ba72330198cc9f44df36194837d.json",
+      "size_bytes": 4715159
+    },
+    {
+      "name": "graphs/fastapi_48d58ae3b6ef4ded5a4794618c00345667256d98.json",
+      "size_bytes": 4886755
+    },
+    {
+      "name": "graphs/fastapi_4976568fc7cb7501729d8f84d946cde1e91299cd.json",
+      "size_bytes": 4367941
+    },
+    {
+      "name": "graphs/fastapi_4a98a66778987648d2195155c9cbe0824d67b02a.json",
+      "size_bytes": 4503528
+    },
+    {
+      "name": "graphs/fastapi_5126e099bdda51f261fd5a101b5f914991d31897.json",
+      "size_bytes": 4367465
+    },
+    {
+      "name": "graphs/fastapi_516169428d2fa189d34318ebc469a082c49c1189.json",
+      "size_bytes": 4418832
+    },
+    {
+      "name": "graphs/fastapi_5265c4f5cb4d8fb4fb5015bccf1a6de8f3fc6044.json",
+      "size_bytes": 4320639
+    },
+    {
+      "name": "graphs/fastapi_54f8aeeb9a15e4d5a12401ec5549840966df0087.json",
+      "size_bytes": 4727949
+    },
+    {
+      "name": "graphs/fastapi_566e3157a5517784c741dbf36e39687af326fe90.json",
+      "size_bytes": 4313697
+    },
+    {
+      "name": "graphs/fastapi_5c1f87c56387a96dbdddb2b1c4ec9ba48dcebc4e.json",
+      "size_bytes": 3776559
+    },
+    {
+      "name": "graphs/fastapi_603df6e36f59cc4a3e189f506b8f36d1e816c3ac.json",
+      "size_bytes": 4396130
+    },
+    {
+      "name": "graphs/fastapi_60699f306b67dc1f4918ebea17f04d7a48cda645.json",
+      "size_bytes": 4499620
+    },
+    {
+      "name": "graphs/fastapi_63d7a2b9978258d13dfc22664e60fc2110d30e20.json",
+      "size_bytes": 4337018
+    },
+    {
+      "name": "graphs/fastapi_6513d4daa16a536d17743de6a292f49bd06388a4.json",
+      "size_bytes": 4740600
+    },
+    {
+      "name": "graphs/fastapi_6b53786f626db95a42fd0f66afd360bab161f4b1.json",
+      "size_bytes": 5176175
+    },
+    {
+      "name": "graphs/fastapi_6cf40df24d1d199fd25d034fc87fcae284fc23a2.json",
+      "size_bytes": 4355704
+    },
+    {
+      "name": "graphs/fastapi_6e49dc029541aaa896fa63c47647ccd3f066df67.json",
+      "size_bytes": 4259866
+    },
+    {
+      "name": "graphs/fastapi_6ee87478d821171139264cd9cd17cbd2232934ce.json",
+      "size_bytes": 4952123
+    },
+    {
+      "name": "graphs/fastapi_7132a690461c2367f22556eb87c2b5eb7d9cfb45.json",
+      "size_bytes": 4266237
+    },
+    {
+      "name": "graphs/fastapi_71a17b5932e38bcf798fcd05c5bb384e6d4db5bf.json",
+      "size_bytes": 4491732
+    },
+    {
+      "name": "graphs/fastapi_740ec2787b25e59f7aa9e3df1db09d4489c22718.json",
+      "size_bytes": 4354003
+    },
+    {
+      "name": "graphs/fastapi_811fa898752e7f5697733a2958ff79ad8dfb5276.json",
+      "size_bytes": 4393596
+    },
+    {
+      "name": "graphs/fastapi_861b22c40897a03d2d7e5926923d962121ed5e2e.json",
+      "size_bytes": 3790752
+    },
+    {
+      "name": "graphs/fastapi_8e50c55fd90c4433ddc9096ff439da9498a8314a.json",
+      "size_bytes": 4731426
+    },
+    {
+      "name": "graphs/fastapi_930b27e5fa32ce150ddcea61f0c913435ae71c83.json",
+      "size_bytes": 4371605
+    },
+    {
+      "name": "graphs/fastapi_94a1ee749e63591e6e275b726a66e07a25f6c407.json",
+      "size_bytes": 4827245
+    },
+    {
+      "name": "graphs/fastapi_972a967d5d3fa24d450637c36c6b7ad1f1d8c1b6.json",
+      "size_bytes": 4306296
+    },
+    {
+      "name": "graphs/fastapi_9a9c4ad5d06f5fe8ee6775a5aeaa2f83c854f263.json",
+      "size_bytes": 5093134
+    },
+    {
+      "name": "graphs/fastapi_a456e92a21d5b94a67d6d0fd070218df09444443.json",
+      "size_bytes": 4666874
+    },
+    {
+      "name": "graphs/fastapi_a7f2dbe976bf72703376f0cd04487bfc4a849f83.json",
+      "size_bytes": 3787549
+    },
+    {
+      "name": "graphs/fastapi_aee8e78078e8a7f2736d3cab7a1cb7197356951c.json",
+      "size_bytes": 4374512
+    },
+    {
+      "name": "graphs/fastapi_bc06e4296d588f39f38c7ac2fc96d3913c565962.json",
+      "size_bytes": 4815103
+    },
+    {
+      "name": "graphs/fastapi_c0836dc1b7f4ba91e9563c8c4ccd0ebe655bc914.json",
+      "size_bytes": 4885251
+    },
+    {
+      "name": "graphs/fastapi_c57ac7bdf3613798c94caceff562a41fa16d4a2d.json",
+      "size_bytes": 4379401
+    },
+    {
+      "name": "graphs/fastapi_c6487ed632056e450d844846a1b63be551a3cbc6.json",
+      "size_bytes": 4336199
+    },
+    {
+      "name": "graphs/fastapi_cb83b83dcf78eab4ea17d504db5abcda705fbdc4.json",
+      "size_bytes": 4955411
+    },
+    {
+      "name": "graphs/fastapi_cd31576d5704b6aef1bdadc43770238cd88aad2b.json",
+      "size_bytes": 4884844
+    },
+    {
+      "name": "graphs/fastapi_cff2236dacb7aedcaf2d2de0873cfbc9bb2b897a.json",
+      "size_bytes": 4370047
+    },
+    {
+      "name": "graphs/fastapi_d2c17b603d2f986d5f3800d3bf24acba8e1f485b.json",
+      "size_bytes": 4792664
+    },
+    {
+      "name": "graphs/fastapi_e2354a0a063f2fcb890ec568f1a98e136a39fd25.json",
+      "size_bytes": 4320639
+    },
+    {
+      "name": "graphs/fastapi_e94028ab60d18080810910352bc9129e8046c92d.json",
+      "size_bytes": 4887384
+    },
+    {
+      "name": "graphs/fastapi_eacbce24c9d299c6a28110d9fc8ac50f53cddb08.json",
+      "size_bytes": 4666769
+    },
+    {
+      "name": "graphs/fastapi_eaf611f9ee56de4f16c837d4f487a4b9fca507c4.json",
+      "size_bytes": 4310615
+    },
+    {
+      "name": "graphs/fastapi_eb1d50479ba0ac873e4ffa08a824b1d822ca3a17.json",
+      "size_bytes": 4401197
+    },
+    {
+      "name": "graphs/fastapi_ee22a4b8ca46dcce26c8c183afc4992a888d8be2.json",
+      "size_bytes": 4960351
+    },
+    {
+      "name": "graphs/fastapi_eead41bf4cf8587b4d86091dd3eabbb85796e717.json",
+      "size_bytes": 4363789
+    },
+    {
+      "name": "graphs/fastapi_f1d750fddad90e2faad6c3cc5c85c7687b787e89.json",
+      "size_bytes": 5118738
+    },
+    {
+      "name": "graphs/fastapi_f2687dc1bb01f4cb62eee90e656b61c38c2aaf6a.json",
+      "size_bytes": 4603932
+    },
+    {
+      "name": "graphs/httpx_4acf5c2c37714cc63b5cf71b3e284fca83c90311.json",
+      "size_bytes": 591348
+    },
+    {
+      "name": "graphs/requests_0b401c76b6e80a4eecf3c690085b2553f6e261ca.json",
+      "size_bytes": 831049
+    },
+    {
+      "name": "graphs/requests_0b4d494192de489701d3a2e32acef8fb5d3f042e.json",
+      "size_bytes": 752260
+    },
+    {
+      "name": "graphs/requests_0e322af87745eff34caffe4df68456ebc20d9068.json",
+      "size_bytes": 788479
+    },
+    {
+      "name": "graphs/requests_1b40fdd004bfc8ba5301bcf8a6908264e9b6b877.json",
+      "size_bytes": 793126
+    },
+    {
+      "name": "graphs/requests_382fc2c0c6c0ef0874bc65bc1175f97c073e5086.json",
+      "size_bytes": 755380
+    },
+    {
+      "name": "graphs/requests_6360477c52303c9445b45fa8744b02d05a2f0905.json",
+      "size_bytes": 794350
+    },
+    {
+      "name": "graphs/requests_661970d171d9c3e12e4c789c4768db647d8c4da0.json",
+      "size_bytes": 833151
+    },
+    {
+      "name": "graphs/requests_6f205ff422bccd5e4c4fc0b64c5f3e7df5181db6.json",
+      "size_bytes": 833906
+    },
+    {
+      "name": "graphs/requests_7407309c8a8a73aa2f4337184025d440bbedab7a.json",
+      "size_bytes": 794300
+    },
+    {
+      "name": "graphs/requests_7a13c041dbef42f9f3feb14110f02626f6892e9a.json",
+      "size_bytes": 753363
+    },
+    {
+      "name": "graphs/requests_b684dcb9bbf3aa557d1238e72062c4a29737dd1c.json",
+      "size_bytes": 829720
+    },
+    {
+      "name": "graphs/requests_cbce031327be4f1b4b5fd041ff4dcaa8efa2ce53.json",
+      "size_bytes": 794350
+    },
+    {
+      "name": "graphs/rich_01b85ac116c4635b6ddb8b488be8254be6df2a84.json",
+      "size_bytes": 2220510
+    },
+    {
+      "name": "graphs/rich_05ff970926cbd0b5d0acb6fc18cdbd1fc971e582.json",
+      "size_bytes": 2343118
+    },
+    {
+      "name": "graphs/rich_0ba607dc080c9f102b5ae5346bcdb70d6e9c969d.json",
+      "size_bytes": 2267169
+    },
+    {
+      "name": "graphs/rich_0c8bb032ad3b54a32fdb8a43f5ab457c8cd6dcb1.json",
+      "size_bytes": 2221729
+    },
+    {
+      "name": "graphs/rich_0f2f51b872d14588de3a65968f5cdde6fb5694a3.json",
+      "size_bytes": 2286933
+    },
+    {
+      "name": "graphs/rich_19c67b9a3479841e9133bea94607c89ee931d3fc.json",
+      "size_bytes": 2357663
+    },
+    {
+      "name": "graphs/rich_1ad6f73a4d1d3b40ac3f879feccfaad66412bd1d.json",
+      "size_bytes": 2226461
+    },
+    {
+      "name": "graphs/rich_1d402e0c59f8765e420a5a4440eb2fca7465d1ae.json",
+      "size_bytes": 2346299
+    },
+    {
+      "name": "graphs/rich_1fc7cb210ae52eb099df39818ddb9569e5b14c7b.json",
+      "size_bytes": 2352777
+    },
+    {
+      "name": "graphs/rich_27701029082052c6541031b6f139097230253900.json",
+      "size_bytes": 2347771
+    },
+    {
+      "name": "graphs/rich_2809954800af15b4027364cebf82390fe23dc194.json",
+      "size_bytes": 2303228
+    },
+    {
+      "name": "graphs/rich_2b5d648b2c62960deb6439f4204ed8fa6eb3cf7b.json",
+      "size_bytes": 2287445
+    },
+    {
+      "name": "graphs/rich_368e8ad77c95a6bef8f9d332039091d1417296bc.json",
+      "size_bytes": 2218917
+    },
+    {
+      "name": "graphs/rich_36fe3f7ca9becca4777861d5e6e625f5a4a37545.json",
+      "size_bytes": 2345687
+    },
+    {
+      "name": "graphs/rich_3b70db5a2997de191f7db3e422dbe4da35ca1c95.json",
+      "size_bytes": 2307355
+    },
+    {
+      "name": "graphs/rich_4101991898ee7a09fe1706daca24af5e1e054862.json",
+      "size_bytes": 2275659
+    },
+    {
+      "name": "graphs/rich_49117ced6648a432d85951f72dce777038f6ce09.json",
+      "size_bytes": 2305624
+    },
+    {
+      "name": "graphs/rich_4c5d305bb902ce97011666ada19e48d0b27b49e1.json",
+      "size_bytes": 2258809
+    },
+    {
+      "name": "graphs/rich_4d6d631a3d2deddf8405522d4b8c976a6d35726c.json",
+      "size_bytes": 2315763
+    },
+    {
+      "name": "graphs/rich_53757bc234cf18977cade41a5b64f3abaccb0b85.json",
+      "size_bytes": 2315763
+    },
+    {
+      "name": "graphs/rich_577def22dd83b999c5937cb2bf2ed49600943325.json",
+      "size_bytes": 2244567
+    },
+    {
+      "name": "graphs/rich_58ac15120fe254886c10d6253667733c83604cb4.json",
+      "size_bytes": 2355072
+    },
+    {
+      "name": "graphs/rich_5ba9cb56e68dcdf2db50c214d8f1412c8a50761b.json",
+      "size_bytes": 2285212
+    },
+    {
+      "name": "graphs/rich_610fd75c433c3dfcd9c296e8b91363979127b9fa.json",
+      "size_bytes": 2253855
+    },
+    {
+      "name": "graphs/rich_66074922edabeac684434b4d87ee994fb97b0627.json",
+      "size_bytes": 2286862
+    },
+    {
+      "name": "graphs/rich_6764b24739b580c0c32ff5ef0b971ed4cfcf4f75.json",
+      "size_bytes": 2331267
+    },
+    {
+      "name": "graphs/rich_720800e6930d85ad027b1e9bd0cbb96b5e994ce3.json",
+      "size_bytes": 2226482
+    },
+    {
+      "name": "graphs/rich_7a168a27c5097805b3bafa495f35e3955004ff4a.json",
+      "size_bytes": 2234134
+    },
+    {
+      "name": "graphs/rich_7d36119f8378b36129502c3281a7faffef837e02.json",
+      "size_bytes": 2310559
+    },
+    {
+      "name": "graphs/rich_8a616de8e25db3c93abaaa220c493d80878de69d.json",
+      "size_bytes": 2221729
+    },
+    {
+      "name": "graphs/rich_96dd4b60e3a7c647c43a85ad375afa690b3bb85b.json",
+      "size_bytes": 2336058
+    },
+    {
+      "name": "graphs/rich_9cb198944f8184df92217efc8b20d3fffa4b4fa0.json",
+      "size_bytes": 2353568
+    },
+    {
+      "name": "graphs/rich_9ec419154102acce7363e3958bec6c261864d7fb.json",
+      "size_bytes": 2270863
+    },
+    {
+      "name": "graphs/rich_9f620dc50c0008c35e9f8493f198e6e593574a70.json",
+      "size_bytes": 2234046
+    },
+    {
+      "name": "graphs/rich_aca9467ec6a482b3bed1ba7d2e3de72271c5f817.json",
+      "size_bytes": 2214352
+    },
+    {
+      "name": "graphs/rich_ae15db600976a7999d21653002f338d0761b180c.json",
+      "size_bytes": 2262808
+    },
+    {
+      "name": "graphs/rich_b6f2f7aa5b27f612f391cd28212aff51ad0d42d1.json",
+      "size_bytes": 2269212
+    },
+    {
+      "name": "graphs/rich_c478588f3c228a4e86741a057c42b452d7bc6bce.json",
+      "size_bytes": 2265654
+    },
+    {
+      "name": "graphs/rich_c595fa95068dd2c5095d25446b2f0571bc0b3995.json",
+      "size_bytes": 2348444
+    },
+    {
+      "name": "graphs/rich_d0de442c08df8793c5ff36d9ad322ca5c47fc38c.json",
+      "size_bytes": 2271828
+    },
+    {
+      "name": "graphs/rich_e1e6d745f670ff3df6b8f47377c0a4006cb74066.json",
+      "size_bytes": 2261410
+    },
+    {
+      "name": "graphs/rich_e2a982d5ea747f0deb7f78e8eaa5b4be7d9194cf.json",
+      "size_bytes": 2267543
+    },
+    {
+      "name": "graphs/rich_e76f3c3ea78481342e21a7b3328075462ab69c2b.json",
+      "size_bytes": 2234134
+    },
+    {
+      "name": "graphs/rich_edc6b0a39b6df1c0e26d409bb5c5eda7149b2de6.json",
+      "size_bytes": 2288451
+    },
+    {
+      "name": "graphs/rich_fc41075a3206d2a5fd846c6f41c4d2becab814fa.json",
+      "size_bytes": 2349928
+    },
+    {
+      "name": "graphs/rich_fde5d6eee3b0437eaecdcbf6f8b11aeab3a5d503.json",
+      "size_bytes": 2260044
+    },
+    {
+      "name": "graphs/rich_fe55a131c2780fa856464ad04d7d6dc8a1079b72.json",
+      "size_bytes": 2337800
+    },
+    {
+      "name": "sample_submission/adapters/main_lora/adapter_config.json",
+      "size_bytes": 664
+    },
+    {
+      "name": "sample_submission/adapters/main_lora/adapter_model.safetensors",
+      "size_bytes": 217672
+    },
+    {
+      "name": "sample_submission/adapters/tool_lora/adapter_config.json",
+      "size_bytes": 664
+    },
+    {
+      "name": "sample_submission/adapters/tool_lora/adapter_model.safetensors",
+      "size_bytes": 217672
+    },
+    {
+      "name": "sample_submission/agent.yaml",
+      "size_bytes": 438
+    },
+    {
+      "name": "sample_submission/configs/sampling.yaml",
+      "size_bytes": 120
+    },
+    {
+      "name": "sample_submission/eval_config.yaml",
+      "size_bytes": 232
+    },
+    {
+      "name": "sample_submission/prompts/analyzer.md",
+      "size_bytes": 527
+    },
+    {
+      "name": "sample_submission/prompts/system.md",
+      "size_bytes": 3888
+    },
+    {
+      "name": "sample_submission/sub_agents/code_analyzer.yaml",
+      "size_bytes": 361
+    },
+    {
+      "name": "sandbox/setup.py",
+      "size_bytes": 13883
+    },
+    {
+      "name": "snapshots/fastapi_11194.tgz",
+      "size_bytes": 214241984
+    },
+    {
+      "name": "snapshots/fastapi_11355.tgz",
+      "size_bytes": 229097851
+    },
+    {
+      "name": "snapshots/fastapi_12942.tgz",
+      "size_bytes": 218214164
+    },
+    {
+      "name": "snapshots/fastapi_13207.tgz",
+      "size_bytes": 227913371
+    },
+    {
+      "name": "snapshots/fastapi_13537.tgz",
+      "size_bytes": 226662828
+    },
+    {
+      "name": "snapshots/fastapi_13713.tgz",
+      "size_bytes": 211447276
+    },
+    {
+      "name": "snapshots/fastapi_13786.tgz",
+      "size_bytes": 225016644
+    },
+    {
+      "name": "snapshots/fastapi_13920.tgz",
+      "size_bytes": 254969544
+    },
+    {
+      "name": "snapshots/fastapi_14077.tgz",
+      "size_bytes": 211008588
+    },
+    {
+      "name": "snapshots/fastapi_14099.tgz",
+      "size_bytes": 215392126
+    },
+    {
+      "name": "snapshots/fastapi_14186.tgz",
+      "size_bytes": 219855457
+    },
+    {
+      "name": "snapshots/fastapi_14246.tgz",
+      "size_bytes": 220889275
+    },
+    {
+      "name": "snapshots/fastapi_14258.tgz",
+      "size_bytes": 259958390
+    },
+    {
+      "name": "snapshots/fastapi_14262.tgz",
+      "size_bytes": 222274864
+    },
+    {
+      "name": "snapshots/fastapi_14266.tgz",
+      "size_bytes": 221646802
+    },
+    {
+      "name": "snapshots/fastapi_14297.tgz",
+      "size_bytes": 227517412
+    },
+    {
+      "name": "snapshots/fastapi_14301.tgz",
+      "size_bytes": 222669293
+    },
+    {
+      "name": "snapshots/fastapi_14303.tgz",
+      "size_bytes": 226787652
+    },
+    {
+      "name": "snapshots/fastapi_14306.tgz",
+      "size_bytes": 229743707
+    },
+    {
+      "name": "snapshots/fastapi_14349.tgz",
+      "size_bytes": 223856841
+    },
+    {
+      "name": "snapshots/fastapi_14356.tgz",
+      "size_bytes": 226792257
+    },
+    {
+      "name": "snapshots/fastapi_14360.tgz",
+      "size_bytes": 227632117
+    },
+    {
+      "name": "snapshots/fastapi_14361.tgz",
+      "size_bytes": 224901584
+    },
+    {
+      "name": "snapshots/fastapi_14371.tgz",
+      "size_bytes": 231949199
+    },
+    {
+      "name": "snapshots/fastapi_14372.tgz",
+      "size_bytes": 224505516
+    },
+    {
+      "name": "snapshots/fastapi_14419.tgz",
+      "size_bytes": 225512591
+    },
+    {
+      "name": "snapshots/fastapi_14430.tgz",
+      "size_bytes": 228424590
+    },
+    {
+      "name": "snapshots/fastapi_14448.tgz",
+      "size_bytes": 228973594
+    },
+    {
+      "name": "snapshots/fastapi_14455.tgz",
+      "size_bytes": 229232979
+    },
+    {
+      "name": "snapshots/fastapi_14458.tgz",
+      "size_bytes": 229629718
+    },
+    {
+      "name": "snapshots/fastapi_14459.tgz",
+      "size_bytes": 229365288
+    },
+    {
+      "name": "snapshots/fastapi_14463.tgz",
+      "size_bytes": 240910100
+    },
+    {
+      "name": "snapshots/fastapi_14479.tgz",
+      "size_bytes": 238286014
+    },
+    {
+      "name": "snapshots/fastapi_14482.tgz",
+      "size_bytes": 230406330
+    },
+    {
+      "name": "snapshots/fastapi_14485.tgz",
+      "size_bytes": 230519032
+    },
+    {
+      "name": "snapshots/fastapi_14487.tgz",
+      "size_bytes": 230764426
+    },
+    {
+      "name": "snapshots/fastapi_14492.tgz",
+      "size_bytes": 243895110
+    },
+    {
+      "name": "snapshots/fastapi_14512.tgz",
+      "size_bytes": 231808786
+    },
+    {
+      "name": "snapshots/fastapi_14583.tgz",
+      "size_bytes": 237596118
+    },
+    {
+      "name": "snapshots/fastapi_14605.tgz",
+      "size_bytes": 239213208
+    },
+    {
+      "name": "snapshots/fastapi_14609.tgz",
+      "size_bytes": 239496537
+    },
+    {
+      "name": "snapshots/fastapi_14616.tgz",
+      "size_bytes": 255373219
+    },
+    {
+      "name": "snapshots/fastapi_14786.tgz",
+      "size_bytes": 248914133
+    },
+    {
+      "name": "snapshots/fastapi_14791.tgz",
+      "size_bytes": 246206202
+    },
+    {
+      "name": "snapshots/fastapi_14794.tgz",
+      "size_bytes": 254845131
+    },
+    {
+      "name": "snapshots/fastapi_14851.tgz",
+      "size_bytes": 256304456
+    },
+    {
+      "name": "snapshots/fastapi_14873.tgz",
+      "size_bytes": 259451539
+    },
+    {
+      "name": "snapshots/fastapi_14953.tgz",
+      "size_bytes": 269768423
+    },
+    {
+      "name": "snapshots/fastapi_14962.tgz",
+      "size_bytes": 270901588
+    },
+    {
+      "name": "snapshots/fastapi_14964.tgz",
+      "size_bytes": 271065089
+    },
+    {
+      "name": "snapshots/fastapi_14978.tgz",
+      "size_bytes": 272975619
+    },
+    {
+      "name": "snapshots/fastapi_14986.tgz",
+      "size_bytes": 273518890
+    },
+    {
+      "name": "snapshots/fastapi_15023.tgz",
+      "size_bytes": 275792435
+    },
+    {
+      "name": "snapshots/fastapi_15030.tgz",
+      "size_bytes": 276171027
+    },
+    {
+      "name": "snapshots/fastapi_15280.tgz",
+      "size_bytes": 294245445
+    },
+    {
+      "name": "snapshots/fastapi_15588.tgz",
+      "size_bytes": 316036548
+    },
+    {
+      "name": "snapshots/fastapi_15589.tgz",
+      "size_bytes": 316167392
+    },
+    {
+      "name": "snapshots/fastapi_15661.tgz",
+      "size_bytes": 319678174
+    },
+    {
+      "name": "snapshots/fastapi_15745.tgz",
+      "size_bytes": 326518082
+    },
+    {
+      "name": "snapshots/fastapi_15763.tgz",
+      "size_bytes": 326855675
+    },
+    {
+      "name": "snapshots/fastapi_15785.tgz",
+      "size_bytes": 333340626
+    },
+    {
+      "name": "snapshots/fastapi_15800.tgz",
+      "size_bytes": 334879209
+    },
+    {
+      "name": "snapshots/fastapi_5077.tgz",
+      "size_bytes": 228535317
+    },
+    {
+      "name": "snapshots/fastapi_5624.tgz",
+      "size_bytes": 225380859
+    },
+    {
+      "name": "snapshots/fastapi_9425.tgz",
+      "size_bytes": 214010987
+    },
+    {
+      "name": "snapshots/fastapi_9555.tgz",
+      "size_bytes": 228029286
+    },
+    {
+      "name": "snapshots/fastapi_9753.tgz",
+      "size_bytes": 228854936
+    },
+    {
+      "name": "snapshots/httpx_3672.tgz",
+      "size_bytes": 1576322
+    },
+    {
+      "name": "snapshots/requests_6589.tgz",
+      "size_bytes": 36361445
+    },
+    {
+      "name": "snapshots/requests_6592.tgz",
+      "size_bytes": 36265394
+    },
+    {
+      "name": "snapshots/requests_6629.tgz",
+      "size_bytes": 36361445
+    },
+    {
+      "name": "snapshots/requests_6644.tgz",
+      "size_bytes": 36385820
+    },
+    {
+      "name": "snapshots/requests_6757.tgz",
+      "size_bytes": 36843122
+    },
+    {
+      "name": "snapshots/requests_7205.tgz",
+      "size_bytes": 37402474
+    },
+    {
+      "name": "snapshots/requests_7309.tgz",
+      "size_bytes": 37530773
+    },
+    {
+      "name": "snapshots/requests_7315.tgz",
+      "size_bytes": 37602543
+    },
+    {
+      "name": "snapshots/requests_7328.tgz",
+      "size_bytes": 37608316
+    },
+    {
+      "name": "snapshots/requests_7427.tgz",
+      "size_bytes": 37176965
+    },
+    {
+      "name": "snapshots/requests_7433.tgz",
+      "size_bytes": 37233814
+    },
+    {
+      "name": "snapshots/requests_7502.tgz",
+      "size_bytes": 37463957
+    },
+    {
+      "name": "snapshots/requests_7505.tgz",
+      "size_bytes": 37499757
+    },
+    {
+      "name": "snapshots/rich_2725.tgz",
+      "size_bytes": 91680984
+    },
+    {
+      "name": "snapshots/rich_2943.tgz",
+      "size_bytes": 92032925
+    },
+    {
+      "name": "snapshots/rich_3006.tgz",
+      "size_bytes": 90866513
+    },
+    {
+      "name": "snapshots/rich_3043.tgz",
+      "size_bytes": 90818810
+    },
+    {
+      "name": "snapshots/rich_3052.tgz",
+      "size_bytes": 91355224
+    },
+    {
+      "name": "snapshots/rich_3061.tgz",
+      "size_bytes": 90568092
+    },
+    {
+      "name": "snapshots/rich_3063.tgz",
+      "size_bytes": 90756400
+    },
+    {
+      "name": "snapshots/rich_3064.tgz",
+      "size_bytes": 90783135
+    },
+    {
+      "name": "snapshots/rich_3067.tgz",
+      "size_bytes": 90917632
+    },
+    {
+      "name": "snapshots/rich_3105.tgz",
+      "size_bytes": 91309571
+    },
+    {
+      "name": "snapshots/rich_3130.tgz",
+      "size_bytes": 90997385
+    },
+    {
+      "name": "snapshots/rich_3180.tgz",
+      "size_bytes": 91337117
+    },
+    {
+      "name": "snapshots/rich_3278.tgz",
+      "size_bytes": 92497686
+    },
+    {
+      "name": "snapshots/rich_3296.tgz",
+      "size_bytes": 92558409
+    },
+    {
+      "name": "snapshots/rich_3454.tgz",
+      "size_bytes": 92751017
+    },
+    {
+      "name": "snapshots/rich_3468.tgz",
+      "size_bytes": 92821190
+    },
+    {
+      "name": "snapshots/rich_3469.tgz",
+      "size_bytes": 92897559
+    },
+    {
+      "name": "snapshots/rich_3470.tgz",
+      "size_bytes": 92924508
+    },
+    {
+      "name": "snapshots/rich_3471.tgz",
+      "size_bytes": 92976607
+    },
+    {
+      "name": "snapshots/rich_3472.tgz",
+      "size_bytes": 93097751
+    },
+    {
+      "name": "snapshots/rich_3480.tgz",
+      "size_bytes": 93133075
+    },
+    {
+      "name": "snapshots/rich_3486.tgz",
+      "size_bytes": 93287898
+    },
+    {
+      "name": "snapshots/rich_3506.tgz",
+      "size_bytes": 93416675
+    },
+    {
+      "name": "snapshots/rich_3518.tgz",
+      "size_bytes": 94172517
+    },
+    {
+      "name": "snapshots/rich_3521.tgz",
+      "size_bytes": 94207629
+    },
+    {
+      "name": "snapshots/rich_3535.tgz",
+      "size_bytes": 94267814
+    },
+    {
+      "name": "snapshots/rich_3675.tgz",
+      "size_bytes": 94441088
+    },
+    {
+      "name": "snapshots/rich_3676.tgz",
+      "size_bytes": 94371134
+    },
+    {
+      "name": "snapshots/rich_3718.tgz",
+      "size_bytes": 95464718
+    },
+    {
+      "name": "snapshots/rich_3772.tgz",
+      "size_bytes": 95103715
+    },
+    {
+      "name": "snapshots/rich_3777.tgz",
+      "size_bytes": 95182145
+    },
+    {
+      "name": "snapshots/rich_3782.tgz",
+      "size_bytes": 95297176
+    },
+    {
+      "name": "snapshots/rich_3882.tgz",
+      "size_bytes": 95693148
+    },
+    {
+      "name": "snapshots/rich_3894.tgz",
+      "size_bytes": 95693148
+    },
+    {
+      "name": "snapshots/rich_3905.tgz",
+      "size_bytes": 96035198
+    },
+    {
+      "name": "snapshots/rich_3930.tgz",
+      "size_bytes": 95699504
+    },
+    {
+      "name": "snapshots/rich_3934.tgz",
+      "size_bytes": 95882565
+    },
+    {
+      "name": "snapshots/rich_3935.tgz",
+      "size_bytes": 96117313
+    },
+    {
+      "name": "snapshots/rich_3938.tgz",
+      "size_bytes": 96312539
+    },
+    {
+      "name": "snapshots/rich_3942.tgz",
+      "size_bytes": 96416233
+    },
+    {
+      "name": "snapshots/rich_3944.tgz",
+      "size_bytes": 96523552
+    },
+    {
+      "name": "snapshots/rich_3953.tgz",
+      "size_bytes": 96570158
+    },
+    {
+      "name": "snapshots/rich_4006.tgz",
+      "size_bytes": 96611558
+    },
+    {
+      "name": "snapshots/rich_4070.tgz",
+      "size_bytes": 96686753
+    },
+    {
+      "name": "snapshots/rich_4075.tgz",
+      "size_bytes": 96979228
+    },
+    {
+      "name": "snapshots/rich_4076.tgz",
+      "size_bytes": 97039154
+    },
+    {
+      "name": "snapshots/rich_4077.tgz",
+      "size_bytes": 97076310
+    },
+    {
+      "name": "snapshots/rich_4079.tgz",
+      "size_bytes": 97102322
+    },
+    {
+      "name": "tasks.jsonl",
+      "size_bytes": 1984455
+    },
+    {
+      "name": "wheels/Flask-2.2.5-py3-none-any.whl",
+      "size_bytes": 101817
+    },
+    {
+      "name": "wheels/annotated_types-0.7.0-py3-none-any.whl",
+      "size_bytes": 13643
+    },
+    {
+      "name": "wheels/annotated_types-0.8.0-py3-none-any.whl",
+      "size_bytes": 13427
+    },
+    {
+      "name": "wheels/anyio-4.14.1-py3-none-any.whl",
+      "size_bytes": 124875
+    },
+    {
+      "name": "wheels/anyio-4.14.2-py3-none-any.whl",
+      "size_bytes": 125813
+    },
+    {
+      "name": "wheels/certifi-2026.6.17-py3-none-any.whl",
+      "size_bytes": 133289
+    },
+    {
+      "name": "wheels/certifi-2026.7.22-py3-none-any.whl",
+      "size_bytes": 136983
+    },
+    {
+      "name": "wheels/charset_normalizer-3.4.7-py3-none-any.whl",
+      "size_bytes": 61958
+    },
+    {
+      "name": "wheels/charset_normalizer-3.4.9-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "size_bytes": 223149
+    },
+    {
+      "name": "wheels/charset_normalizer-3.5.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "size_bytes": 248801
+    },
+    {
+      "name": "wheels/click-8.2.1-py3-none-any.whl",
+      "size_bytes": 102215
+    },
+    {
+      "name": "wheels/click-8.4.2-py3-none-any.whl",
+      "size_bytes": 119243
+    },
+    {
+      "name": "wheels/colorama-0.4.6-py2.py3-none-any.whl",
+      "size_bytes": 25335
+    },
+    {
+      "name": "wheels/editables-0.6-py3-none-any.whl",
+      "size_bytes": 5438
+    },
+    {
+      "name": "wheels/fastapi-0.141.1-py3-none-any.whl",
+      "size_bytes": 131954
+    },
+    {
+      "name": "wheels/flask-2.3.3-py3-none-any.whl",
+      "size_bytes": 96112
+    },
+    {
+      "name": "wheels/flask-3.1.3-py3-none-any.whl",
+      "size_bytes": 103424
+    },
+    {
+      "name": "wheels/flit_core-3.12.0-py3-none-any.whl",
+      "size_bytes": 45594
+    },
+    {
+      "name": "wheels/hatchling-1.30.1-py3-none-any.whl",
+      "size_bytes": 77489
+    },
+    {
+      "name": "wheels/httpcore-1.0.9-py3-none-any.whl",
+      "size_bytes": 78784
+    },
+    {
+      "name": "wheels/httpx-0.28.1-py3-none-any.whl",
+      "size_bytes": 73517
+    },
+    {
+      "name": "wheels/idna-3.18-py3-none-any.whl",
+      "size_bytes": 65455
+    },
+    {
+      "name": "wheels/idna-3.19-py3-none-any.whl",
+      "size_bytes": 68550
+    },
+    {
+      "name": "wheels/iniconfig-2.3.0-py3-none-any.whl",
+      "size_bytes": 7484
+    },
+    {
+      "name": "wheels/itsdangerous-2.2.0-py3-none-any.whl",
+      "size_bytes": 16234
+    },
+    {
+      "name": "wheels/jinja2-3.1.6-py3-none-any.whl",
+      "size_bytes": 134899
+    },
+    {
+      "name": "wheels/markdown_it_py-4.2.0-py3-none-any.whl",
+      "size_bytes": 91687
+    },
+    {
+      "name": "wheels/markupsafe-3.0.3-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "size_bytes": 22947
+    },
+    {
+      "name": "wheels/markupsafe-3.0.3-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "size_bytes": 22980
+    },
+    {
+      "name": "wheels/mdurl-0.1.2-py3-none-any.whl",
+      "size_bytes": 9979
+    },
+    {
+      "name": "wheels/packaging-26.2-py3-none-any.whl",
+      "size_bytes": 100195
+    },
+    {
+      "name": "wheels/packaging-26.3-py3-none-any.whl",
+      "size_bytes": 129956
+    },
+    {
+      "name": "wheels/pdm_backend-2.4.9-py3-none-any.whl",
+      "size_bytes": 115770
+    },
+    {
+      "name": "wheels/pluggy-1.6.0-py3-none-any.whl",
+      "size_bytes": 20538
+    },
+    {
+      "name": "wheels/poetry_core-2.4.1-py3-none-any.whl",
+      "size_bytes": 374834
+    },
+    {
+      "name": "wheels/pydantic-1.10.15-py3-none-any.whl",
+      "size_bytes": 159931
+    },
+    {
+      "name": "wheels/pydantic-2.13.4-py3-none-any.whl",
+      "size_bytes": 472262
+    },
+    {
+      "name": "wheels/pydantic_core-2.46.4-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "size_bytes": 2094516
+    },
+    {
+      "name": "wheels/pydantic_core-2.46.4-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "size_bytes": 2094467
+    },
+    {
+      "name": "wheels/pygments-2.20.0-py3-none-any.whl",
+      "size_bytes": 1231151
+    },
+    {
+      "name": "wheels/pygments-2.21.0-py3-none-any.whl",
+      "size_bytes": 1250147
+    },
+    {
+      "name": "wheels/pytest-6.2.5-py3-none-any.whl",
+      "size_bytes": 280654
+    },
+    {
+      "name": "wheels/pytest-8.3.4-py3-none-any.whl",
+      "size_bytes": 343083
+    },
+    {
+      "name": "wheels/pytest-9.1.1-py3-none-any.whl",
+      "size_bytes": 386536
+    },
+    {
+      "name": "wheels/requests-2.33.0-py3-none-any.whl",
+      "size_bytes": 65017
+    },
+    {
+      "name": "wheels/requests-2.34.2-py3-none-any.whl",
+      "size_bytes": 73075
+    },
+    {
+      "name": "wheels/rich-15.0.0-py3-none-any.whl",
+      "size_bytes": 310654
+    },
+    {
+      "name": "wheels/setuptools-82.0.1-py3-none-any.whl",
+      "size_bytes": 1006223
+    },
+    {
+      "name": "wheels/setuptools-83.0.0-py3-none-any.whl",
+      "size_bytes": 1008090
+    },
+    {
+      "name": "wheels/sniffio-1.3.1-py3-none-any.whl",
+      "size_bytes": 10235
+    },
+    {
+      "name": "wheels/sqlalchemy-2.0.51-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "size_bytes": 3302756
+    },
+    {
+      "name": "wheels/sqlalchemy-2.0.51-py3-none-any.whl",
+      "size_bytes": 1944334
+    },
+    {
+      "name": "wheels/sqlalchemy-2.0.52-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "size_bytes": 3398577
+    },
+    {
+      "name": "wheels/sqlmodel-0.0.24-py3-none-any.whl",
+      "size_bytes": 28622
+    },
+    {
+      "name": "wheels/sqlmodel-0.0.25-py3-none-any.whl",
+      "size_bytes": 28893
+    },
+    {
+      "name": "wheels/sqlmodel-0.0.27-py3-none-any.whl",
+      "size_bytes": 29131
+    },
+    {
+      "name": "wheels/sqlmodel-0.0.31-py3-none-any.whl",
+      "size_bytes": 27093
+    },
+    {
+      "name": "wheels/sqlmodel-0.0.39-py3-none-any.whl",
+      "size_bytes": 29680
+    },
+    {
+      "name": "wheels/starlette-0.19.0-py3-none-any.whl",
+      "size_bytes": 60781
+    },
+    {
+      "name": "wheels/starlette-0.20.0-py3-none-any.whl",
+      "size_bytes": 61857
+    },
+    {
+      "name": "wheels/starlette-0.21.0-py3-none-any.whl",
+      "size_bytes": 64044
+    },
+    {
+      "name": "wheels/starlette-0.22.0-py3-none-any.whl",
+      "size_bytes": 64327
+    },
+    {
+      "name": "wheels/starlette-0.23.0-py3-none-any.whl",
+      "size_bytes": 64540
+    },
+    {
+      "name": "wheels/starlette-0.24.0-py3-none-any.whl",
+      "size_bytes": 65780
+    },
+    {
+      "name": "wheels/starlette-0.25.0-py3-none-any.whl",
+      "size_bytes": 66410
+    },
+    {
+      "name": "wheels/starlette-0.26.0-py3-none-any.whl",
+      "size_bytes": 66843
+    },
+    {
+      "name": "wheels/starlette-0.27.0-py3-none-any.whl",
+      "size_bytes": 66978
+    },
+    {
+      "name": "wheels/starlette-0.28.0-py3-none-any.whl",
+      "size_bytes": 68948
+    },
+    {
+      "name": "wheels/starlette-0.30.0-py3-none-any.whl",
+      "size_bytes": 68824
+    },
+    {
+      "name": "wheels/starlette-0.31.0-py3-none-any.whl",
+      "size_bytes": 69834
+    },
+    {
+      "name": "wheels/starlette-0.32.0-py3-none-any.whl",
+      "size_bytes": 69953
+    },
+    {
+      "name": "wheels/starlette-0.35.0-py3-none-any.whl",
+      "size_bytes": 71012
+    },
+    {
+      "name": "wheels/starlette-0.36.0-py3-none-any.whl",
+      "size_bytes": 71421
+    },
+    {
+      "name": "wheels/starlette-0.37.0-py3-none-any.whl",
+      "size_bytes": 71969
+    },
+    {
+      "name": "wheels/starlette-0.38.0-py3-none-any.whl",
+      "size_bytes": 72053
+    },
+    {
+      "name": "wheels/starlette-0.38.1-py3-none-any.whl",
+      "size_bytes": 72004
+    },
+    {
+      "name": "wheels/starlette-0.38.2-py3-none-any.whl",
+      "size_bytes": 72020
+    },
+    {
+      "name": "wheels/starlette-0.38.3-py3-none-any.whl",
+      "size_bytes": 72130
+    },
+    {
+      "name": "wheels/starlette-0.38.4-py3-none-any.whl",
+      "size_bytes": 71427
+    },
+    {
+      "name": "wheels/starlette-0.38.5-py3-none-any.whl",
+      "size_bytes": 71447
+    },
+    {
+      "name": "wheels/starlette-0.38.6-py3-none-any.whl",
+      "size_bytes": 71451
+    },
+    {
+      "name": "wheels/starlette-0.39.0-py3-none-any.whl",
+      "size_bytes": 73034
+    },
+    {
+      "name": "wheels/starlette-0.39.1-py3-none-any.whl",
+      "size_bytes": 73125
+    },
+    {
+      "name": "wheels/starlette-0.39.2-py3-none-any.whl",
+      "size_bytes": 73219
+    },
+    {
+      "name": "wheels/starlette-0.40.0-py3-none-any.whl",
+      "size_bytes": 73303
+    },
+    {
+      "name": "wheels/starlette-0.41.0-py3-none-any.whl",
+      "size_bytes": 73216
+    },
+    {
+      "name": "wheels/starlette-0.41.1-py3-none-any.whl",
+      "size_bytes": 73229
+    },
+    {
+      "name": "wheels/starlette-0.41.2-py3-none-any.whl",
+      "size_bytes": 73259
+    },
+    {
+      "name": "wheels/starlette-0.41.3-py3-none-any.whl",
+      "size_bytes": 73225
+    },
+    {
+      "name": "wheels/starlette-0.42.0-py3-none-any.whl",
+      "size_bytes": 73356
+    },
+    {
+      "name": "wheels/starlette-0.43.0-py3-none-any.whl",
+      "size_bytes": 73291
+    },
+    {
+      "name": "wheels/starlette-0.44.0-py3-none-any.whl",
+      "size_bytes": 73412
+    },
+    {
+      "name": "wheels/starlette-0.45.0-py3-none-any.whl",
+      "size_bytes": 71795
+    },
+    {
+      "name": "wheels/starlette-0.45.1-py3-none-any.whl",
+      "size_bytes": 71488
+    },
+    {
+      "name": "wheels/starlette-0.45.2-py3-none-any.whl",
+      "size_bytes": 71505
+    },
+    {
+      "name": "wheels/starlette-0.45.3-py3-none-any.whl",
+      "size_bytes": 71507
+    },
+    {
+      "name": "wheels/starlette-0.46.0-py3-none-any.whl",
+      "size_bytes": 71991
+    },
+    {
+      "name": "wheels/starlette-0.46.1-py3-none-any.whl",
+      "size_bytes": 71995
+    },
+    {
+      "name": "wheels/starlette-0.46.2-py3-none-any.whl",
+      "size_bytes": 72037
+    },
+    {
+      "name": "wheels/starlette-0.47.0-py3-none-any.whl",
+      "size_bytes": 72796
+    },
+    {
+      "name": "wheels/starlette-0.47.1-py3-none-any.whl",
+      "size_bytes": 72747
+    },
+    {
+      "name": "wheels/starlette-0.47.2-py3-none-any.whl",
+      "size_bytes": 72984
+    },
+    {
+      "name": "wheels/starlette-0.47.3-py3-none-any.whl",
+      "size_bytes": 72991
+    },
+    {
+      "name": "wheels/starlette-0.48.0-py3-none-any.whl",
+      "size_bytes": 73736
+    },
+    {
+      "name": "wheels/starlette-0.49.0-py3-none-any.whl",
+      "size_bytes": 74057
+    },
+    {
+      "name": "wheels/starlette-0.49.1-py3-none-any.whl",
+      "size_bytes": 74175
+    },
+    {
+      "name": "wheels/starlette-0.49.2-py3-none-any.whl",
+      "size_bytes": 74208
+    },
+    {
+      "name": "wheels/starlette-0.49.3-py3-none-any.whl",
+      "size_bytes": 74340
+    },
+    {
+      "name": "wheels/starlette-0.50.0-py3-none-any.whl",
+      "size_bytes": 74033
+    },
+    {
+      "name": "wheels/starlette-0.51.0-py3-none-any.whl",
+      "size_bytes": 74133
+    },
+    {
+      "name": "wheels/starlette-0.52.0-py3-none-any.whl",
+      "size_bytes": 74238
+    },
+    {
+      "name": "wheels/starlette-0.52.1-py3-none-any.whl",
+      "size_bytes": 74272
+    },
+    {
+      "name": "wheels/starlette-1.3.1-py3-none-any.whl",
+      "size_bytes": 73632
+    },
+    {
+      "name": "wheels/starlette-1.6.0-py3-none-any.whl",
+      "size_bytes": 75969
+    },
+    {
+      "name": "wheels/tqdm-4.70.0-py3-none-any.whl",
+      "size_bytes": 80184
+    },
+    {
+      "name": "wheels/typer-0.16.0-py3-none-any.whl",
+      "size_bytes": 46317
+    },
+    {
+      "name": "wheels/typer-0.21.1-py3-none-any.whl",
+      "size_bytes": 47381
+    },
+    {
+      "name": "wheels/typer-0.26.7-py3-none-any.whl",
+      "size_bytes": 122456
+    },
+    {
+      "name": "wheels/typing_extensions-4.15.0-py3-none-any.whl",
+      "size_bytes": 44614
+    },
+    {
+      "name": "wheels/typing_extensions-4.16.0-py3-none-any.whl",
+      "size_bytes": 45571
+    },
+    {
+      "name": "wheels/urllib3-2.7.0-py3-none-any.whl",
+      "size_bytes": 131087
+    },
+    {
+      "name": "wheels/werkzeug-2.3.8-py3-none-any.whl",
+      "size_bytes": 242332
+    },
+    {
+      "name": "wheels/werkzeug-3.1.8-py3-none-any.whl",
+      "size_bytes": 226459
+    },
+    {
+      "name": "wheels/wheel-0.47.0-py3-none-any.whl",
+      "size_bytes": 32218
+    }
+  ]
+}

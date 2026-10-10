@@ -1,52 +1,35 @@
 # データ
 
-確認日: 2026-10-09。公式データは `data/raw/` に置き、Gitへ保存しない。設定は[`project.yml`](../project.yml)、取得内容は[初期セットアップ記録](official/setup.md)を参照。
+確認日: 2026-10-10。ホスト提供データの内容と使い方は、[図付き解説](surveys/gemma4-host-data-guide_20261010.md)を参照。公開課題の8項目、修正前コード、コードグラフ、検索用ベクトル、実行環境、提出例を具体例と実測図3点で説明している。
 
-## 取得・確認済みファイル
+データのパスと評価対象は[`project.yml`](../project.yml)、全ファイル一覧は[公式APIの取得記録](official/archive/host-data-20261010/files.json)、実ファイルの集計は[summary.json](../studies/gemma4_host_data/summary.json)を参照する。公式データ本体は`data/raw/`に置き、Gitへ保存しない。
 
-| ローカルパス | 内容 | 状態 |
-| --- | --- | --- |
-| `data/raw/tasks.jsonl` | 公開開発課題129件、8項目 | 実ファイルの件数・キー・ID重複を確認 |
-| `data/raw/HARNESS_README.md` | 公式評価環境・提出仕様 | 初期設定に必要な章を確認 |
-| `data/raw/sample_submission/agent.yaml` | 公式サンプルのroot設定 | 参照用に単体取得。関連ファイルは未取得 |
+## 公開データの基本構造
 
-`agent.yaml` は `prompts/`、`configs/`、`sub_agents/`、adapterを参照している。現時点のローカルコピーだけでは実行・提出できない。
+- `tasks.jsonl`: 1行1課題。問題文、修正前commit、参照解`patch`、検証テスト`test_patch`などを含む。
+- `snapshots/`: 課題ごとの修正前コード。課題IDで対応付ける。
+- `graphs/`、`embeddings/`: コード探索を助ける関係情報とベクトル。現在のAPI一覧ではリポジトリの末尾名と`base_commit`で対応付ける。
+- `wheels/`、`docker/`、`sandbox/`: オフラインで課題を実行するための依存パッケージと環境設定。
+- `sample_submission/`、`HARNESS_README.md`: エージェントの提出例と評価器の技術説明。
 
-## 公開課題のスキーマ
+公開課題は129件、4リポジトリ、修正前のリポジトリとcommitの組は127種類。公開課題と非公開採点の違い、graph／embeddingの公式説明とAPI一覧のファイル数差は[図付き解説](surveys/gemma4-host-data-guide_20261010.md)に記録した。
 
-| 項目 | 用途 |
+## このドキュメント作成時に確認したローカルデータ
+
+| 対象 | 確認範囲 |
 | --- | --- |
-| `instance_id` | 課題ID。129件内の重複0件 |
-| `repo` | 元のGitHubリポジトリ |
-| `base_commit` | 修正前のcommit |
-| `problem_statement` | エージェントへ与える問題文 |
-| `hints_text` | 補助的な文脈。利用条件は実験時に確認 |
-| `patch` | 公開課題の参照解 |
-| `test_patch` | 検証用テストの差分 |
-| `created_at` | 元のissue等の作成日時 |
+| `data/raw/tasks.jsonl` | 全129件のキー、欠損、ID重複、件数、文字数を集計 |
+| `data/raw/HARNESS_README.md` | 入力、ツール、環境準備、パッチ検証の説明を確認 |
+| `data/raw/graphs/`、`embeddings/` | `requests_7205`に対応する各1ファイルを取得・確認 |
+| `data/raw/docker/`、`sandbox/setup.py` | 公式テキストを取得・確認。実行していない |
+| `data/raw/sample_submission/` | 設定・プロンプト・adapter設定JSONを取得。adapter重みは未取得 |
 
-以下は取得した `tasks.jsonl` の実測集計。
+全snapshotと全graph／embeddingの一括取得は、この解説のためには行っていない。実験用に別途取得したファイルの状況は各実験の記録を参照する。[今回取得したファイルとSHA-256](../studies/gemma4_host_data/downloads.json)
 
-| リポジトリ | 課題数 |
-| --- | ---: |
-| fastapi/fastapi | 67 |
-| Textualize/rich | 48 |
-| psf/requests | 13 |
-| encode/httpx | 1 |
-| 合計 | 129 |
+## 開発評価と推論入力
 
-## 未取得の関連データ
+現在は公開129課題を開発評価に使う。非公開テストは採点時に提供され、ローカルにある公開課題とは別の集合。追加学習前の分割方針は[検証方針](03_validation.md)を参照する。
 
-公式データ説明には `snapshots/`（修正前コード）、`graphs/`（コードの関係）、`embeddings/`（検索用ベクトル）、`wheels/`（オフライン依存）、`docker/`、`sandbox/`、`sample_submission/` が案内されている。これらの一括取得やモデル重みの取得はまだ行っていない。[公式スターターのInput説明](https://www.kaggle.com/code/ryanholbrook/getting-started-gemma-4-developer-agent/input)
+推論では問題文、修正前コード、提供されるヒント、対応するgraph／embeddingを利用する。その評価対象の参照解や追加検証テストを推論へ混ぜない。参照解を使った環境確認と、エージェントの生成パッチの性能評価を区別する。[用途別の説明](surveys/gemma4-host-data-guide_20261010.md#8-開発学習推論評価で使う情報を分ける)
 
-## 分割
-
-公開課題は開発用。hidden testは採点時に差し替えられ、ローカルでは未取得。公式説明では約120課題でpublic/privateに分割されるが、これは概数であり提出ファイルの固定行数として設定しない。[公式スターターのInput説明](https://www.kaggle.com/code/ryanholbrook/getting-started-gemma-4-developer-agent/input)
-
-## 推論入力の制約
-
-問題文と対応する修正前コードを入力とし、公式が許可した補助情報だけを使用する。参照解と検証用テストは学習・評価の用途を分け、評価対象の推論へ混ぜない。出力は課題ごとの修正パッチで、評価器が `id`・`prediction` のParquetを生成する。[公式Harness説明書](https://www.kaggle.com/competitions/gemma-4-developer-agent/data?select=HARNESS_README.md)
-
-## 未実施の確認
-
-コードsnapshot・graph・embeddingの整合性、issue間の類似性、欠損・重複commitの詳細分析、hidden testとの分布差は未検証。件数とキーの確認だけで探索的データ分析が完了したとは扱わない。
+提出する`submission.zip`と、評価器が生成する`submission.parquet`も別物である。[公式評価メモ](official/evaluation.md)

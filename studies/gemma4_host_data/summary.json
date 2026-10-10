@@ -1,0 +1,105 @@
+{
+  "tasks_sha256": "e4b3fd60f69dbc2b9213e54eeb9636db78aefe92c1d06269d73d9f5f8f3c8ad6",
+  "task_count": 129,
+  "fields": [
+    "base_commit",
+    "created_at",
+    "hints_text",
+    "instance_id",
+    "patch",
+    "problem_statement",
+    "repo",
+    "test_patch"
+  ],
+  "duplicate_instance_ids": 0,
+  "unique_repo_base_commits": 127,
+  "repo_counts": {
+    "fastapi/fastapi": 67,
+    "Textualize/rich": 48,
+    "psf/requests": 13,
+    "encode/httpx": 1
+  },
+  "character_counts": {
+    "problem_statement": {
+      "min": 42,
+      "median": 418.0,
+      "p90": 1801.4000000000003,
+      "max": 10095,
+      "empty": 0
+    },
+    "hints_text": {
+      "min": 0,
+      "median": 0.0,
+      "p90": 0.0,
+      "max": 0,
+      "empty": 129
+    },
+    "patch": {
+      "min": 176,
+      "median": 1159.0,
+      "p90": 7909.000000000001,
+      "max": 308489,
+      "empty": 0
+    },
+    "test_patch": {
+      "min": 344,
+      "median": 1671.0,
+      "p90": 11712.2,
+      "max": 133966,
+      "empty": 0
+    }
+  },
+  "created_at_min": "2023-07-29T07:06:41Z",
+  "created_at_max": "2026-06-20T00:20:49Z",
+  "missing_fields": {
+    "instance_id": 0,
+    "repo": 0,
+    "base_commit": 0,
+    "patch": 0,
+    "test_patch": 0,
+    "problem_statement": 0,
+    "hints_text": 0,
+    "created_at": 0
+  },
+  "file_groups": {
+    "HARNESS_README.md": {
+      "count": 1,
+      "size_bytes": 49356
+    },
+    "docker": {
+      "count": 4,
+      "size_bytes": 25931
+    },
+    "embeddings": {
+      "count": 127,
+      "size_bytes": 467546088
+    },
+    "graphs": {
+      "count": 127,
+      "size_bytes": 422050109
+    },
+    "sample_submission": {
+      "count": 10,
+      "size_bytes": 442238
+    },
+    "sandbox": {
+      "count": 1,
+      "size_bytes": 13883
+    },
+    "snapshots": {
+      "count": 129,
+      "size_bytes": 21496844379
+    },
+    "tasks.jsonl": {
+      "count": 1,
+      "size_bytes": 1984455
+    },
+    "wheels": {
+      "count": 124,
+      "size_bytes": 27810465
+    }
+  },
+  "total_files": 524,
+  "total_bytes": 22416766904,
+  "retrieved_at": "2026-10-10T07:27:12.151594+00:00"
+}

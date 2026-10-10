@@ -1,0 +1,158 @@
+{
+  "stem": "requests_1b40fdd004bfc8ba5301bcf8a6908264e9b6b877",
+  "task": "requests_7205",
+  "query": "requests.utils.get_netrc_auth",
+  "directed": true,
+  "multigraph": true,
+  "node_count": 732,
+  "edge_count": 1826,
+  "edge_types": {
+    "calls": 1826
+  },
+  "embedding_count": 732,
+  "embedding_shapes": {
+    "(256,)": 732
+  },
+  "embedding_dtypes": {
+    "float32": 732
+  },
+  "nodes_without_embeddings": 0,
+  "embeddings_without_nodes": 0,
+  "nonfinite_vectors": 0,
+  "zero_norm_vectors": 0,
+  "adjacent_edges": [
+    {
+      "type": "calls",
+      "source": "tests.test_utils.TestGetNetrcAuth.test_works",
+      "target": "requests.utils.get_netrc_auth",
+      "key": 0
+    },
+    {
+      "type": "calls",
+      "source": "tests.test_utils.TestGetNetrcAuth.test_not_vulnerable_to_bad_url_parsing",
+      "target": "requests.utils.get_netrc_auth",
+      "key": 0
+    },
+    {
+      "type": "calls",
+      "source": "requests.sessions.SessionRedirectMixin.rebuild_auth",
+      "target": "requests.utils.get_netrc_auth",
+      "key": 0
+    },
+    {
+      "type": "calls",
+      "source": "requests.sessions.Session.prepare_request",
+      "target": "requests.utils.get_netrc_auth",
+      "key": 0
+    },
+    {
+      "type": "calls",
+      "source": "requests.utils.get_netrc_auth",
+      "target": "tests.test_utils.TestGetNetrcAuth.test_works",
+      "key": 0
+    },
+    {
+      "type": "calls",
+      "source": "requests.utils.get_netrc_auth",
+      "target": "tests.test_utils.TestGetNetrcAuth.test_not_vulnerable_to_bad_url_parsing",
+      "key": 0
+    },
+    {
+      "type": "calls",
+      "source": "requests.utils.get_netrc_auth",
+      "target": "requests.sessions.SessionRedirectMixin.rebuild_auth",
+      "key": 0
+    },
+    {
+      "type": "calls",
+      "source": "requests.utils.get_netrc_auth",
+      "target": "requests.sessions.Session.prepare_request",
+      "key": 0
+    }
+  ],
+  "induced_edges": [
+    {
+      "type": "calls",
+      "source": "tests.test_utils.TestGetNetrcAuth.test_works",
+      "target": "requests.utils.get_netrc_auth",
+      "key": 0
+    },
+    {
+      "type": "calls",
+      "source": "tests.test_utils.TestGetNetrcAuth.test_not_vulnerable_to_bad_url_parsing",
+      "target": "requests.utils.get_netrc_auth",
+      "key": 0
+    },
+    {
+      "type": "calls",
+      "source": "requests.sessions.SessionRedirectMixin.rebuild_auth",
+      "target": "requests.utils.get_netrc_auth",
+      "key": 0
+    },
+    {
+      "type": "calls",
+      "source": "requests.sessions.Session.prepare_request",
+      "target": "requests.utils.get_netrc_auth",
+      "key": 0
+    },
+    {
+      "type": "calls",
+      "source": "requests.utils.get_netrc_auth",
+      "target": "tests.test_utils.TestGetNetrcAuth.test_works",
+      "key": 0
+    },
+    {
+      "type": "calls",
+      "source": "requests.utils.get_netrc_auth",
+      "target": "tests.test_utils.TestGetNetrcAuth.test_not_vulnerable_to_bad_url_parsing",
+      "key": 0
+    },
+    {
+      "type": "calls",
+      "source": "requests.utils.get_netrc_auth",
+      "target": "requests.sessions.SessionRedirectMixin.rebuild_auth",
+      "key": 0
+    },
+    {
+      "type": "calls",
+      "source": "requests.utils.get_netrc_auth",
+      "target": "requests.sessions.Session.prepare_request",
+      "key": 0
+    }
+  ],
+  "nearest_8": [
+    {
+      "node": "tests.test_utils.RegHandle",
+      "cosine_similarity": 0.9993386268615723
+    },
+    {
+      "node": "tests.test_utils.TestGetEnvironProxies",
+      "cosine_similarity": 0.9992111325263977
+    },
+    {
+      "node": "tests.test_utils.TestGetEnvironProxies.test_not_bypass",
+      "cosine_similarity": 0.9976394772529602
+    },
+    {
+      "node": "tests.test_utils.TestGetEnvironProxies.test_bypass",
+      "cosine_similarity": 0.9976381063461304
+    },
+    {
+      "node": "tests.test_utils.TestGetEnvironProxies.test_bypass_no_proxy_keyword",
+      "cosine_similarity": 0.9975929260253906
+    },
+    {
+      "node": "requests.sessions.SessionRedirectMixin.rebuild_auth",
+      "cosine_similarity": 0.9975575804710388
+    },
+    {
+      "node": "tests.test_utils.TestGetEnvironProxies.test_not_bypass_no_proxy_keyword",
+      "cosine_similarity": 0.9975274801254272
+    },
+    {
+      "node": "requests.auth.AuthBase",
+      "cosine_similarity": 0.9973112344741821
+    }
+  ],
+  "query_text": "def get_netrc_auth(url, raise_errors=False):\n    \"\"\"Returns the Requests tuple auth for a given url from netrc.\"\"\"\n\n    netrc_file = os.environ.get(\"NETRC\")\n    if netrc_file is not None:\n        netrc_locations = (netrc_file,)\n    else:\n        netrc_locations = (f\"~/{f}\" for f in NETRC_FILES)\n\n    try:\n        from netrc import NetrcParseError, netrc\n\n        netrc_path = None\n\n        for f in netrc_locations:\n            loc = os.path.expanduser(f)\n            if os.path.exists(loc):\n                netrc_path = loc\n                break\n\n        # Abort early if there isn't one.\n        if netrc_path is None:\n            return\n\n        ri = urlparse(url)\n        host = ri.hostname\n\n        try:\n            _netrc = netrc(netrc_path).authenticators(host)\n            if _netrc:\n                # Return with login / password\n                login_i = 0 if _netrc[0] else 1\n                return (_netrc[login_i], _netrc[2])\n        except (NetrcParseError, OSError):\n            # If there was a parsing error or a permissions issue reading the file,\n            # we'll just skip netrc auth unless explicitly asked to raise errors.\n            if raise_errors:\n                raise\n\n    # App Engine hackiness.\n    except (ImportError, AttributeError):\n        pass"
+}

@@ -39,6 +39,7 @@ task validate-surveys
 
 | 日付 | レポート | 種類 | 上位仮説 | 実験 | トピック | 状態 | 後継 | 一行要約 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 2026-10-10 | [Gemma 4 ホスト提供データの内容と用途](gemma4-host-data-guide_20261010.md) | `survey` | - | - | `official-data`, `data-structure` | `final` | - | 公開129課題と修正前コード、グラフ、埋め込み、実行環境、提出例の用途を実測図3点で解説。推論入力と参照解・検証テストを区別し、公式説明とAPI一覧のファイル数差も記録。 |
 | 2026-10-09 | [Gemma 4 公開課題の検証方針と提出仕様](gemma4-validation-submission_20261009.md) | `survey` | - | - | `validation`, `submission` | `final` | - | 公開129課題を開発評価に使い、環境確認を別記録する。公式規約を取得し、agent ZIPの静的検証・履歴記録に対応した。 |
 | 2026-10-09 | [Gemma 4 公開NotebookとDiscussionの評価方法](gemma4-public-evaluation-guide_20261009.md) | `survey` | - | - | `validation`, `public-notebooks`, `agent-evaluation` | `final` | - | 公式の2課題確認、Budget-Fitの設定、129課題の比較、環境修復後の124課題、v19の31課題内訳を解説し、現行の検証方針との関係を示す。 |
 
@@ -58,13 +59,15 @@ task validate-surveys
 
 | キー | レポート |
 | --- | --- |
-| `survey` | [Gemma 4 公開課題の検証方針と提出仕様](gemma4-validation-submission_20261009.md)<br>[Gemma 4 公開NotebookとDiscussionの評価方法](gemma4-public-evaluation-guide_20261009.md) |
+| `survey` | [Gemma 4 ホスト提供データの内容と用途](gemma4-host-data-guide_20261010.md)<br>[Gemma 4 公開課題の検証方針と提出仕様](gemma4-validation-submission_20261009.md)<br>[Gemma 4 公開NotebookとDiscussionの評価方法](gemma4-public-evaluation-guide_20261009.md) |
 
 ## トピック別
 
 | キー | レポート |
 | --- | --- |
 | `agent-evaluation` | [Gemma 4 公開NotebookとDiscussionの評価方法](gemma4-public-evaluation-guide_20261009.md) |
+| `data-structure` | [Gemma 4 ホスト提供データの内容と用途](gemma4-host-data-guide_20261010.md) |
+| `official-data` | [Gemma 4 ホスト提供データの内容と用途](gemma4-host-data-guide_20261010.md) |
 | `public-notebooks` | [Gemma 4 公開NotebookとDiscussionの評価方法](gemma4-public-evaluation-guide_20261009.md) |
 | `submission` | [Gemma 4 公開課題の検証方針と提出仕様](gemma4-validation-submission_20261009.md) |
 | `validation` | [Gemma 4 公開課題の検証方針と提出仕様](gemma4-validation-submission_20261009.md)<br>[Gemma 4 公開NotebookとDiscussionの評価方法](gemma4-public-evaluation-guide_20261009.md) |
