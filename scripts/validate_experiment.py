@@ -17,6 +17,7 @@ from config_utils import (
     is_todo,
     load_project_config,
     project_experiment_defaults,
+    validate_notebook_kind,
 )
 
 REQUIRED_FILES = [
@@ -333,6 +334,45 @@ def validate_metrics_record(
         errors.append(f"metrics.json has invalid status {status!r}; expected one of {allowed}")
 
 
+def validate_notebook_files(
+    experiment_dir: Path,
+    experiment_name: str,
+    config: dict[str, Any],
+    errors: list[str],
+) -> None:
+    """Require only declared notebook kinds; preserve the legacy pair by default."""
+    experiment_config = config.get("experiment", {})
+    kinds = (
+        experiment_config.get("notebooks", ["train", "inference"])
+        if isinstance(experiment_config, dict)
+        else ["train", "inference"]
+    )
+    if not isinstance(kinds, list) or not kinds or any(not isinstance(k, str) for k in kinds):
+        errors.append("experiment.notebooks must be a nonempty list of notebook kinds")
+        return
+    if len(kinds) != len(set(kinds)):
+        errors.append("experiment.notebooks must not contain duplicate kinds")
+        return
+    for kind in kinds:
+        try:
+            validate_notebook_kind(kind)
+        except ValueError as exc:
+            errors.append(f"invalid experiment.notebooks entry: {exc}")
+            continue
+        filename = f"{experiment_name}_{kind}.ipynb"
+        notebook_path = experiment_dir / filename
+        if not notebook_path.exists():
+            errors.append(f"missing required notebook: {filename}")
+            continue
+        try:
+            notebook = json.loads(notebook_path.read_text())
+        except json.JSONDecodeError as exc:
+            errors.append(f"notebook is invalid JSON: {filename}: {exc}")
+        else:
+            if not isinstance(notebook, dict):
+                errors.append(f"notebook must contain a JSON object: {filename}")
+
+
 def main() -> None:
     args = parse_args()
     experiments_dir = configured_project_path("paths.experiments_dir", "experiments")
@@ -346,21 +386,9 @@ def main() -> None:
         if not (experiment_dir / filename).exists():
             errors.append(f"missing required file: {filename}")
 
-    for filename in (
-        f"{args.experiment}_train.ipynb",
-        f"{args.experiment}_inference.ipynb",
-    ):
-        notebook_path = experiment_dir / filename
-        if not notebook_path.exists():
-            errors.append(f"missing required notebook: {filename}")
-            continue
-        try:
-            notebook = json.loads(notebook_path.read_text())
-        except json.JSONDecodeError as exc:
-            errors.append(f"notebook is invalid JSON: {filename}: {exc}")
-        else:
-            if not isinstance(notebook, dict):
-                errors.append(f"notebook must contain a JSON object: {filename}")
+    config_path = experiment_dir / "config.yaml"
+    notebook_config = read_yaml(config_path) if config_path.exists() else {}
+    validate_notebook_files(experiment_dir, args.experiment, notebook_config, errors)
 
     readme_path = experiment_dir / "README.md"
     new_layout = False

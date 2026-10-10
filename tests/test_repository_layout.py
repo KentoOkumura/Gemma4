@@ -5,10 +5,17 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def test_template_has_no_sample_experiment_or_submission_directory() -> None:
-    experiments = ROOT / "experiments"
+def test_repository_supports_initialized_experiments_without_legacy_submissions() -> None:
+    project = yaml.safe_load((ROOT / "project.yml").read_text())
+    experiments = ROOT / project["paths"]["experiments_dir"]
 
-    assert {path.name for path in experiments.iterdir()} == {"README.md"}
+    assert (experiments / "README.md").is_file()
+    for path in experiments.iterdir():
+        if path.name == "README.md":
+            continue
+        assert path.is_dir()
+        config = yaml.safe_load((path / "config.yaml").read_text())
+        assert config["experiment"]["name"] == path.name
     assert not (ROOT / "submissions").exists()
     assert (ROOT / "SUBMISSIONS.md").is_file()
 

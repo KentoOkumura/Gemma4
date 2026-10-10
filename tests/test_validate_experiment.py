@@ -36,6 +36,45 @@ def test_current_experiment_requires_generated_directories(tmp_path: Path) -> No
     assert errors == ["missing required directory: artifacts"]
 
 
+def test_declared_inference_only_does_not_require_train(tmp_path: Path) -> None:
+    validator = load_validator()
+    (tmp_path / "exp001_example_inference.ipynb").write_text('{"cells": []}')
+    errors: list[str] = []
+    validator.validate_notebook_files(
+        tmp_path, "exp001_example", {"experiment": {"notebooks": ["inference"]}}, errors
+    )
+    assert errors == []
+
+
+def test_notebook_defaults_still_require_train_and_inference(tmp_path: Path) -> None:
+    validator = load_validator()
+    errors: list[str] = []
+    validator.validate_notebook_files(tmp_path, "exp001_example", {}, errors)
+    assert errors == [
+        "missing required notebook: exp001_example_train.ipynb",
+        "missing required notebook: exp001_example_inference.ipynb",
+    ]
+
+
+def test_notebook_declarations_reject_empty_invalid_or_duplicate_kinds(tmp_path: Path) -> None:
+    validator = load_validator()
+    for kinds in ([], "inference", [1], ["inference", "inference"], ["../escape"]):
+        errors: list[str] = []
+        validator.validate_notebook_files(
+            tmp_path, "exp001_example", {"experiment": {"notebooks": kinds}}, errors
+        )
+        assert errors
+
+
+def test_declared_diagnostic_notebook_is_required(tmp_path: Path) -> None:
+    validator = load_validator()
+    errors: list[str] = []
+    validator.validate_notebook_files(
+        tmp_path, "exp001_example", {"experiment": {"notebooks": ["audit"]}}, errors
+    )
+    assert errors == ["missing required notebook: exp001_example_audit.ipynb"]
+
+
 def test_current_result_template_matches_validator_contract() -> None:
     validator = load_validator()
     result_template = (ROOT / "templates" / "experiment" / "result.md").read_text()

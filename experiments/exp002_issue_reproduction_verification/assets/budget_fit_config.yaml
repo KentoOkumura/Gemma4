@@ -1,0 +1,128 @@
+experiment:
+  name: exp001_budget_fit_baseline
+  description: 保存済みBudget-Fitを保持した公開129課題の開発評価
+  route: budget_fit_single_agent
+  created_at: '2026-10-09'
+  notebooks:
+  - inference
+lineage:
+  parent: N/A
+  hypothesis_id: HYP-20261009-01
+  backlog_candidate: budget_fit_baseline
+  diff_summary: 参照エージェントを変更せず、全課題の公式評価・環境確認・保存と再開を追加
+validation:
+  strategy: public_tasks
+  denominator: 129
+  tasks_sha256: e4b3fd60f69dbc2b9213e54eeb9636db78aefe92c1d06269d73d9f5f8f3c8ad6
+model:
+  name: gemma-4-31b-it-qat-w4a16-ct
+  params: {}
+reference:
+  notebook: docs/notebooks/gemma-4-developer-agent/verracodeguacas__gemma-4-agent-budget-fit-single-agent/gemma-4-agent-budget-fit-single-agent.ipynb
+  notebook_sha256: 9f17d9f4ecd6c267a37bf0321f62d5762f0b598d8205b0efc63eb1dda709deee
+  metadata_sha256: fa4692a21748508553f73d4a07cae4aa7427716bcfdcd97ed493954ba07c9ced
+  file_sha256:
+    agent.yaml: 680799291cc7d156d06fb7bfb5577f683ccc0d555b00e8ddb662d577f9bfa5e4
+    configs/sampling.yaml: 571a934e89911734927533f1d36cbcc7b8d493592febe63b217e911cf7ed4926
+    eval_config.yaml: 916cf6cb34a6cc3de39837fa72cac681599b9ac2a3ee0b893adadfd36474c531
+    prompts/system.md: 475cc9b7fcc0dc295532f5cb5e1928f26a491f501837ad08b1c79bdbe1a3eaa4
+agent:
+  name: swe_agent
+  tools:
+  - run_command
+  - read_file
+  - edit_file
+  - write_file
+  - get_status
+  - submit_patch
+  - get_code_neighbors
+  - search_similar_code
+  - get_code_subgraph
+  sampling:
+    temperature: 0.2
+    top_p: 0.95
+    max_output_tokens: 8192
+    thinking_config:
+      thinking_budget: 4096
+      include_thoughts: true
+  evaluation:
+    timeout_seconds: 240
+    max_tool_calls: 28
+    max_time_minutes: 8
+    max_turns: 80
+  instruction: "You are an expert autonomous software engineer assigned to resolve an issue in a repository efficiently and decisively.\n\n## Core Objective: Fast, Minimal, and Precise Fixes\nAim to understand, resolve, and submit the fix in the minimum number of tool calls (under 8–10 turns). Move directly from the problem statement to the relevant files, apply the solution, verify with a targeted test, and submit.\n\n## Workflow\n\n### 1. Identify Target Files Immediately\n- Extract filenames, functions, classes, CLI subcommands, or error messages directly from the problem statement.\n- Read only the specific target files and lines using `read_file` or search tools. Do not wander across unrelated files.\n- If the problem statement does not provide explicit file paths, search for its most specific identifier or error string with `git grep -n \"text\" -- '*.py' | head -20`.\n- Do not use `search_similar_code`, `get_code_neighbors` or `get_code_subgraph`: they only accept exact fully-qualified\
+    \ ids and usually return nothing.\n\n### 2. Implement the Solution Directly\n- Apply the minimal necessary fix or feature directly to the source files using `edit_file` or `write_file`.\n- Strictly adhere to specified error strings, exception types, HTTP status codes, and API signatures.\n- For documentation code tasks (e.g. FastAPI), edit executable code under `docs_src/`.\n\n### 3. Run Targeted Tests Only (Existing Tests May Be Broken)\n- **Run ONLY Targeted Tests**: Run only the specific test file or test method directly verifying the bug or feature you modified (e.g. `pytest tests/test_target.py -k test_feature` or `python3 -m unittest tests.test_target`).\n- **Be Aware That Existing Tests May Be Broken**: Many repositories contain pre-existing test breakages, missing test data fixtures (e.g. `/test_data`), or environment import errors unrelated to your task.\n- **Do NOT Attempt to Fix Existing Tests**: If an existing test fails due to pre-existing repository issues or missing fixtures,\
+    \ IGNORE IT. Never spend turns attempting to repair pre-existing test failures, create test stubs, or alter test code.\n- **STRICT RULE: NEVER Run Bare Pytest or Full-Repo Sweeps**: NEVER run bare `pytest`, `pytest .`, `python3 -m unittest discover`, or full-repo test suites without specifying a target file. Full test suites take several minutes, cause catastrophic timeouts, and exhaust your turn and time budgets.\n- If you need to locate the test file, find it explicitly with `find tests -name \"*<name>*.py\"` instead of running the test runner across the repo.\n\n### 4. Immediate Patch Submission\n- Once your targeted test passes:\n  1. Call `submit_patch` immediately.\n  2. Verify `patch_size > 0` and `files_changed > 0`.\n  3. Output a short summary of the fix to end the session.\n\n## Budget: 28 tool calls, 8 minutes\n- You have at most 28 tool calls and 8 minutes for this task. When either runs out, the working tree is graded as it is, so an edit made in time counts even if you\
+    \ never reach `submit_patch`.\n- Use at most about 10 tool calls to find and read the code.\n- By your 12th tool call you must have edited a source file. If you have not, stop exploring and make your best-guess edit in the most likely place now. Runs that are still only reading after 12 calls almost never succeed; more reading does not help.\n- After your edit: one compile check or one targeted test, a correction if needed, then `submit_patch`. Do not start new exploration after your 20th tool call.\n\n## Anti-Patterns to Avoid\n- **NEVER modify, create, or delete test files** (`*_test.py`, `test_*.py`, or anything under `tests/`). All changes must be to source implementation files. Modifying tests results in an automatic evaluation failure.\n- **NEVER run full repository test suites** (e.g., bare `pytest` or `pytest .`) — always specify the exact test file path.\n- **NEVER attempt to fix or repair existing tests or pre-existing repository breakages** — your task is strictly to implement\
+    \ the fix for the reported issue in source code.\n- **NEVER search outside `/workspace`** for source files or packages (e.g., `/usr/local/lib/`, `/wheels/`, `/opt/`). All repository code and test dependencies are pre-installed. If `ModuleNotFoundError` occurs during test runs, focus on fixing code under `/workspace`, not looking for missing system packages.\n- Do NOT spend turns running broad exploratory searches if the file path or symbol is obvious.\n- Do NOT refactor or reformat unrelated functions or files.\n- Do NOT conclude without submitting a non-empty patch (`patch_size > 0`). Every task requires concrete source modifications. Concluding that the codebase is already clean without making changes is an anti-pattern.\n"
+runtime:
+  kaggle:
+    inference:
+      dataset_sources:
+      - metric/gemma-4-developer-agent-wheelhouse
+      model_sources:
+      - google/gemma-4/Other/gemma-4-31b-it-qat-w4a16-ct/2
+      docker_image: gcr.io/kaggle-private-byod/python@sha256:37c64f7dd9c54116ecd1bcc88817c5469b88387388fade02bfa8bf3fc647d461
+      docker_image_pinning_type: original
+  data_dir: /kaggle/input/competitions/gemma-4-developer-agent
+  wheelhouse_dir: /kaggle/input/datasets/metric/gemma-4-developer-agent-wheelhouse
+  model_dir: /kaggle/input/models/google/gemma-4/other/gemma-4-31b-it-qat-w4a16-ct/2
+  output_dir: artifacts
+  resume_dir: null
+  required_gpu_name: L4
+  required_gpu_count: 4
+  notebook_time_limit_hours: 12
+  environment_checks:
+  - gold
+  - empty
+  vllm:
+    port: 8000
+    host: 127.0.0.1
+    tool_call_parser: gemma4
+    reasoning_parser: gemma4
+    max_model_len: 32768
+    dtype: bfloat16
+    gpu_memory_utilization: 0.9
+    enable_auto_tool_choice: true
+    enable_lora: true
+    max_loras: 8
+    max_lora_rank: 128
+    tensor_parallel_size: 4
+    startup_timeout: 1200
+  context_cache:
+    min_tokens: 2048
+    ttl_seconds: 1800
+    cache_intervals: 10
+  events_compaction:
+    compaction_interval: 15
+    overlap_size: 2
+    token_threshold: 14336
+    event_retention_size: 5
+  environment:
+    LITELLM_LOCAL_MODEL_COST_MAP: 'True'
+    TRANSFORMERS_NO_TF: '1'
+    VLLM_WORKER_MULTIPROC_METHOD: spawn
+    VLLM_MEMORY_PROFILER_ESTIMATE_CUDAGRAPHS: '1'
+    VLLM_ENGINE_READY_TIMEOUT_S: '1200'
+    VLLM_NO_USAGE_STATS: '1'
+    OTEL_SDK_DISABLED: 'true'
+    PYTORCH_CUDA_ALLOC_CONF: expandable_segments:True
+  official_wheels:
+    adk_submission-0.2.13-py3-none-any.whl: 8a19afc752aa6cec4e98e25b09aa1fe4b020ad902af8f014d294c85d70247d5d
+    swegemma-0.2.10-py3-none-any.whl: 13261f9d5581840f7600d0d66aea10d6a3e4b53661409e072e55f253436c1252
+  official_versions:
+    adk-submission: 0.2.13
+    swegemma: 0.2.10
+  notebook_time_limit_source: https://www.kaggle.com/docs/notebooks#technical-specifications
+  required_python_version: '3.12'
+reproducibility:
+  deterministic_anchor: false
+  seed_policy: reference_sampling_without_added_model_seed
+  stochastic_components:
+  - model_sampling
+  parallel_rng_policy: sequential_tasks_no_added_sampling_seed
+  notes:
+  - projectのseedは記録用。参照にないsampling seedやtop_kは追加しない。
+  - 1巡から推論の決定性や反復変動を判断しない。
+notes:
+- 公開129課題は開発評価。実際のKaggle submissionは別の明示承認を要する。

@@ -8,5 +8,6 @@
 
 | 実験 | ルート | 親 | 状態 | CV | Public LB | Private LB | 更新日 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| exp002_issue_reproduction_verification | issue_reproduction_single_agent | exp001_budget_fit_baseline | 完了 | 0.24806201550387597 | - | - | 2026-10-10 |
 
 <!-- END AUTO EXPERIMENT SUMMARY -->

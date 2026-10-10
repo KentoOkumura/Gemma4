@@ -15,6 +15,8 @@ KAGGLE_RUNTIME_METADATA_KEYS = (
     "enable_internet",
     "enable_tpu",
     "machine_shape",
+    "docker_image",
+    "docker_image_pinning_type",
 )
 AUTOMATED_EXPERIMENT_STATUSES = frozenset(
     {
@@ -141,6 +143,15 @@ def kaggle_runtime_errors(
         errors.append("runtime.kaggle.enable_tpu=true is unsupported by this repository")
 
     machine_shape = settings.get("machine_shape")
+    docker_image = settings.get("docker_image")
+    pinning_type = settings.get("docker_image_pinning_type")
+    if docker_image is not None:
+        if not isinstance(docker_image, str) or is_todo(docker_image):
+            errors.append("runtime.kaggle.docker_image must be a non-empty image reference")
+        if pinning_type != "original":
+            errors.append("an explicit docker_image requires docker_image_pinning_type=original")
+    if pinning_type is not None and pinning_type not in ("original", "latest"):
+        errors.append("runtime.kaggle.docker_image_pinning_type must be original or latest")
     if machine_shape is not None and (
         not isinstance(machine_shape, str) or not machine_shape.strip()
     ):

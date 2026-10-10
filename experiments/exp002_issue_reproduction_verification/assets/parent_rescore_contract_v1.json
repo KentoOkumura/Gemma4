@@ -1,0 +1,204 @@
+{
+  "parent_source_sha256": "0c604b1db78089c2e5800e8bdf5366bf0ab78bedaebc1a8eaf61603898f50938",
+  "parent_config_sha256": "fd5f9667fc145de9810e85d4df4d52cffb38a2ed9a54dc7afb4bec93d0246b50",
+  "parent_manifest_sha256": "0fd64e682e3bfd3eaf559a92e384d981e259b5ac798035b7e4689b788ed86c15",
+  "parent_summary_sha256": "2414cbb7d807ef6eda317892295046069b6aed275418419cccdd28a0b5a84e47",
+  "parent_checkpoint_sha256": "984ba7b500759f21de0130fafa99283b9cd8bef31afa935113551e80905fec0c",
+  "parent_resolved": 54,
+  "shared_function_sha256": {
+    "install_offline_wheels": "13738b640c173ba58958720cd3ccbe049caf9573860aab267a32349ed1598cff",
+    "dependency_profile_settings": "559e418a38d4544077f10d10f0abe721cf0a2a27db7c82086e4c57829247d64a",
+    "task_dependency_profile": "46b7286852055360b5e4aa43782c265b0cf51d0f72a8ad57752d545f6490a860",
+    "merge_pydantic_junit": "243d59dd3567f7f232b14c2b1ce22399f84f5396a034037ea6a4e0a56b4b68da",
+    "repair_sandbox_certificate": "6f2fb21782dae1314e59cac842084a5ba5a7e4a37484f1e65ecca6ba34be9e79",
+    "prepare_test_environment": "73a36db470fda8d8c0746016d047a1b3433e944d6ca85b031c98253f98264b45",
+    "conditional_skip_validation": "1fe7ccb54caa6e11b1e7674ed9b52ca6faf03bc750cd9591ab628c6667f19e3f",
+    "install_conditional_skip_validation": "8fb310cad877f7a1ad18b2287b8b9dc4c895363fc4a4e726229b2feb0f81c19e",
+    "make_eval_config": "891ebd842746cfada1cd88ed94464379b9ec933682c2dd4a1b01c513eeb596bd",
+    "make_recording_evaluator": "8bbc8d206452f68b248830040708b4a108d0508e11d40834dca18ee81539e849",
+    "check_environment_one": "59c91ece506a8bc822b8d49ad98a0dd3bb92929187eb32e4464c6d693756eee3"
+  },
+  "repair_source_sha256": "826e8da66656e6e1cd67e8c66528ffd83dbd159ffd34d89d902fcc55cd849403",
+  "runtime_overrides": {
+    "evaluation_environment": {
+      "revision": "repaired_v3",
+      "wheelhouse_dir": "/kaggle/input/datasets/kentookumura/gemma4-exp001-evaluation-wheels",
+      "wheel_manifest_sha256": "611a28057389e35ecae5cd45a1ee1e4e26bcf2ef09553917f5508dc7c39a7bc3",
+      "audit_dir": "/kaggle/input/datasets/kentookumura/gemma4-exp001-environment-audit",
+      "audit_sha256": "7f97b054fdb005f888f10d59e7b9ca97a58de473bf3bbdf6bf2bd55e4daaa40c",
+      "requirements": [
+        "pytest==8.4.2",
+        "requests==2.32.4",
+        "pytest-timeout==2.4.0",
+        "inline-snapshot==0.21.1",
+        "dirty-equals==0.9.0",
+        "Pygments==2.13.0",
+        "markdown-it-py==4.0.0",
+        "attrs==25.3.0",
+        "starlette==0.52.1",
+        "pydantic==2.12.3",
+        "annotated-doc==0.0.4",
+        "httpx==0.28.1",
+        "anyio[trio]==4.13.0",
+        "python-multipart==0.0.26",
+        "email-validator==2.3.0",
+        "PyYAML==6.0.3",
+        "typer==0.24.2",
+        "sqlmodel==0.0.31",
+        "a2wsgi==1.10.10",
+        "jinja2==3.1.6",
+        "itsdangerous==2.2.0",
+        "pytest-mock==3.15.1",
+        "ujson==5.10.0",
+        "orjson==3.11.3"
+      ],
+      "plugins": [
+        "anyio.pytest_plugin",
+        "inline_snapshot.pytest_plugin",
+        "pytest_mock"
+      ],
+      "conditional_skip": {
+        "test_patch_sha256": "ec56c0e601315ea5cd7c8f1302cb92216060bc3791262aa8550eaa64c95a7ec3",
+        "node": "tests/test_traceback.py::test_traceback_finely_grained_missing",
+        "reason": "Not applicable after Python 3.11",
+        "minimum_python": "3.11"
+      },
+      "dependency_profiles": {
+        "default": {},
+        "requests": {
+          "add_requirements": [
+            "pytest-httpbin==2.1.0",
+            "httpbin==0.10.2",
+            "trustme==1.2.1",
+            "PySocks==1.7.1",
+            "flask==2.2.5",
+            "werkzeug==2.3.8",
+            "flasgger==0.9.7.1"
+          ],
+          "add_plugins": [
+            "pytest_httpbin.plugin"
+          ]
+        },
+        "rich_modern": {
+          "replace_requirements": {
+            "pygments": "Pygments==2.20.0"
+          }
+        },
+        "pydantic_v1": {
+          "replace_requirements": {
+            "pydantic": "pydantic==1.10.24"
+          },
+          "exclude_requirements": [
+            "sqlmodel"
+          ]
+        },
+        "rich_218": {
+          "replace_requirements": {
+            "pygments": "Pygments==2.18.0"
+          }
+        }
+      },
+      "repository_dependency_profiles": {
+        "psf/requests": "requests"
+      },
+      "task_dependency_profiles": {
+        "rich_4070": "rich_modern",
+        "rich_4079": "rich_modern",
+        "rich_3942": "rich_modern",
+        "rich_3782": "rich_modern",
+        "rich_3296": "rich_218",
+        "rich_3469": "rich_218",
+        "fastapi_14186": "pydantic_v1"
+      },
+      "certificate_repair": {
+        "task_ids": [
+          "requests_6757"
+        ],
+        "target": "tests/certs/mtls/client/client.pem",
+        "source_file": "requests_client_certificate.pem",
+        "original_sha256": "2e0bf05552ca5d2c1b5acaefa835ba5337cb1a2285f1cb232b423f8c4133ab7d",
+        "replacement_sha256": "7f2ba370c5a09c4b1a49662570fd2f1c14769694c85f5a3ef0b1bd9ccef66e63",
+        "valid_from": "2026-10-09T00:00:00+00:00",
+        "valid_until": "2028-10-10T00:00:00+00:00"
+      },
+      "pydantic_matrix_tasks": {
+        "fastapi_14186": {
+          "profiles": [
+            "pydantic_v1",
+            "default"
+          ],
+          "test_patch_sha256": "96bf760d1b55f721b380d2dcb5ea66fd08d5aaba50d3ab7414a626d79673bcb2",
+          "conditional_skips": {
+            "tests/test_get_model_definitions_formfeed_escape.py::test_model_description_escaped_with_formfeed[True]": "requires Pydantic v1",
+            "tests/test_get_model_definitions_formfeed_escape.py::test_model_description_escaped_with_formfeed[False]": "requires Pydantic v1",
+            "tests/test_response_model_as_return_annotation.py::test_invalid_response_model_field_pv1": "requires Pydantic v1",
+            "tests/test_compat.py::test_model_field_default_required": "requires Pydantic v2",
+            "tests/test_compat.py::test_get_model_config": "requires Pydantic v2",
+            "tests/test_compat.py::test_propagates_pydantic2_model_config": "requires Pydantic v2"
+          }
+        }
+      }
+    },
+    "original_wheel_sha256": {
+      "adk_eval_core-0.1.0-py3-none-any.whl": "f22cdc3fecb3a340f2aa0dde99024ecc9a82128fe91fb10d3e252564b188b289",
+      "adk_submission-0.2.13-py3-none-any.whl": "8a19afc752aa6cec4e98e25b09aa1fe4b020ad902af8f014d294c85d70247d5d",
+      "anthropic-1.4.0-py3-none-any.whl": "590e85bff75b713a123b03f586d68f02266b5fdc49f70dd75f721ced93a4716c",
+      "apache_tvm_ffi-0.1.13.post3-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl": "edaca70656f87831c3b4989169b1d85fe563ccd6d2e2cadc1f4f5880e1295f7a",
+      "astor-0.8.1-py2.py3-none-any.whl": "070a54e890cefb5b3739d19f30f5a5ec840ffc9c50ffa7d23cc9fc1a38ebbfc5",
+      "bitsandbytes-0.46.1-py3-none-manylinux_2_24_x86_64.whl": "b0ee4a204fb926d4eae02bc2f5468ae3c11c011cfa849a4c771d4c6b201f57ae",
+      "cbor2-6.1.4-cp312-cp312-manylinux_2_28_x86_64.whl": "310f3dfb296ba48fe9b63c5cf26e691e3548a1eae6901d2f0c18e941d151f220",
+      "compressed_tensors-0.15.0.1-py3-none-any.whl": "e1b1f322e82e475715e242bad46925a304ea8e5c98b5055a15b8eb22fb6bfea9",
+      "depyf-0.20.0-py3-none-any.whl": "d31effad4261cebecb58955d832e448ace88f432328f95f82fd99c30fd9308d4",
+      "diskcache-5.6.3-py3-none-any.whl": "5e31b2d5fbad117cc363ebaf6b689474db18a1f6438bc82358b024abd4c2ca19",
+      "flashinfer_cubin-0.6.6-py3-none-any.whl": "36508dfc792eb5ecfb15d2c140a7702812e1fa1ab0fb03929b2ed55e3e8191f3",
+      "flashinfer_python-0.6.6-py3-none-any.whl": "078f158636969eec1a0d3dea19c3ca90b426b66df89bbf7b7b8276ce2ec08148",
+      "gguf-0.19.0-py3-none-any.whl": "70bcd10edfe697fb2dad6e40af2234b9d8ece9a41a99761405121ebda1c3c1cd",
+      "google_adk-1.36.1-py3-none-any.whl": "1a2f6868c509e3151fb0de3575a7d18b45c338be86f420924dad74e7193631a0",
+      "google_genai-2.11.0-py3-none-any.whl": "5bc8186100e1d34d691fbe0cba392b7e04e98d286ca952323a6672d054accf95",
+      "ijson-3.5.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl": "e4fcebfe1685bb7ba06a8255a5d428ea6b4b895d7acf979cb637d8bbc9db2f47",
+      "interegular-0.3.3-py37-none-any.whl": "b0c07007d48c89d6d19f7204972d369b2a77222722e126b6aa63aa721dc3b19c",
+      "llguidance-1.3.0-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl": "bc17e9dd602c3879bf91664a64bf72f54c74dbfbeb24ccfab6a5fe435b12f7aa",
+      "lm_format_enforcer-0.11.3-py3-none-any.whl": "cf586350875def1ae7a8fba84fcbbfc8371424b6c9d05c1fcba70aa233fbf06f",
+      "loguru-0.7.3-py3-none-any.whl": "31a33c10c8e1e10422bfd431aeb5d351c7cf7fa671e3c4df004162264b28220c",
+      "mistral_common-1.11.7-py3-none-any.whl": "a9511b88eacacbe7dacddd9d3498c1739f56847b7fdddbd5a22e7844fd9def95",
+      "model_hosting_container_standards-0.1.16-py3-none-any.whl": "47f4f65713120bc3a69feb022981a38db9e557aedf88dbd72077f20588caa12b",
+      "msgspec-0.21.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl": "21995e74b5c598c2e004110ad66ec7f1b8c20bf2bcf3b2de8fd9a3094422d3ff",
+      "nvidia_cudnn_frontend-1.18.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl": "6c023539ca6de99234cf5102c3ec0d6af817f5396fc93028a22ba5b834a35b8a",
+      "openai_harmony-0.0.8-cp38-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl": "c007d277218a50db8839e599ed78e0fffe5130f614c3f6d93ae257f282071a29",
+      "opentelemetry_exporter_otlp-1.44.0-py3-none-any.whl": "4a498fa8d8fd8be9e8e2d175fe5524a3fe581ccffadd8509db86526a5fb97051",
+      "opentelemetry_semantic_conventions_ai-0.5.1-py3-none-any.whl": "25aeb22bd261543b4898a73824026d96770e5351209c7d07a0b1314762b1f6e4",
+      "outlines_core-0.2.11-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl": "86df9740368866295077346440d911df4972da2b3f1f54b8125e6f329e8a8891",
+      "partial_json_parser-0.2.1.1.post7-py3-none-any.whl": "145119e5eabcf80cbb13844a6b50a85c68bf99d376f8ed771e2a3c3b03e653ae",
+      "prometheus_fastapi_instrumentator-8.1.0-py3-none-any.whl": "b9f40b2cff3f7891ca0610b3ae4fc6ec723fd326b04bb659819aaeb821a0fc7d",
+      "pybase64-1.5.0-cp312-cp312-manylinux1_x86_64.manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_5_x86_64.whl": "1a2b9cf39b4d30f600df8c56cccbc03adfc6e1ae8c04cd6b181105a432d4a515",
+      "pycountry-26.2.16-py3-none-any.whl": "115c4baf7cceaa30f59a4694d79483c9167dbce7a9de4d3d571c5f3ea77c305a",
+      "pydantic_extra_types-2.11.2-py3-none-any.whl": "683b8943252543e49760f89733b1519bc62f31d1a287ebbdc5a7b7959fb4acfd",
+      "quack_kernels-0.6.4-py3-none-any.whl": "e77c5d1f1299b0b38487fe8737df6c6975daa16bca7f7eb883bd1a74d09e7e78",
+      "safetensors-0.8.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl": "f216afd4ba743e744c86cbd08e7185efa8749e4c905f14e4e977d65576466cb0",
+      "setproctitle-1.3.7-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl": "2906b6c7959cdb75f46159bf0acd8cc9906cf1361c9e1ded0d065fe8f9039629",
+      "swegemma-0.2.10-py3-none-any.whl": "13261f9d5581840f7600d0d66aea10d6a3e4b53661409e072e55f253436c1252",
+      "tokenizers-0.22.2-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl": "369cc9fc8cc10cb24143873a0d95438bb8ee257bb80c71989e3ee290e8d72c67",
+      "transformers-5.13.1-py3-none-any.whl": "53f0ea8aa397e29244c2377ba981bcaf0c87adcf44fbdd447ef6306522afcacd",
+      "vllm-0.19.1-cp38-abi3-manylinux_2_31_x86_64.whl": "6b29fdc200966eda4d0cc4d10b8c338ec32620bb069ad3629d8a78e3b35fd3fa",
+      "xgrammar-0.2.5.post1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl": "8df76e57eabf0576023826bd179dd2dddb56c1663dab74fd64086452487b795b"
+    },
+    "official_override_wheels": {
+      "adk_eval_core-0.1.0-py3-none-any.whl": "f22cdc3fecb3a340f2aa0dde99024ecc9a82128fe91fb10d3e252564b188b289",
+      "adk_submission-0.2.13-py3-none-any.whl": "8a19afc752aa6cec4e98e25b09aa1fe4b020ad902af8f014d294c85d70247d5d",
+      "swegemma-0.2.10-py3-none-any.whl": "13261f9d5581840f7600d0d66aea10d6a3e4b53661409e072e55f253436c1252",
+      "google_adk-1.36.1-py3-none-any.whl": "1a2f6868c509e3151fb0de3575a7d18b45c338be86f420924dad74e7193631a0"
+    }
+  },
+  "parent_evaluation_limits": {
+    "timeout_seconds": 240,
+    "max_tool_calls": 28,
+    "max_time_minutes": 8,
+    "max_turns": 80
+  },
+  "parent_agent_file_sha256": {
+    "agent.yaml": "680799291cc7d156d06fb7bfb5577f683ccc0d555b00e8ddb662d577f9bfa5e4",
+    "configs/sampling.yaml": "571a934e89911734927533f1d36cbcc7b8d493592febe63b217e911cf7ed4926",
+    "eval_config.yaml": "916cf6cb34a6cc3de39837fa72cac681599b9ac2a3ee0b893adadfd36474c531",
+    "prompts/system.md": "475cc9b7fcc0dc295532f5cb5e1928f26a491f501837ad08b1c79bdbe1a3eaa4"
+  }
+}

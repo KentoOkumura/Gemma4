@@ -55,6 +55,57 @@ def test_build_notebook_metadata_uses_kaggle_notebook_fields() -> None:
     assert metadata_validation_errors(metadata) == []
 
 
+def test_notebook_image_pin_overrides_project_and_reaches_metadata() -> None:
+    image = "gcr.io/kaggle-private-byod/python@sha256:official-image"
+    project = {"runtime": {"kaggle": {"enable_gpu": True, "enable_internet": False}}}
+    experiment = {
+        "runtime": {
+            "kaggle": {
+                "inference": {"docker_image": image, "docker_image_pinning_type": "original"}
+            }
+        }
+    }
+    settings = effective_kaggle_runtime(project, experiment, "inference")
+    metadata = build_metadata(
+        experiment="exp123_test",
+        kind="inference",
+        notebook_name="notebook.ipynb",
+        kernel_id="owner/exp123-test-inference",
+        title_prefix=None,
+        title=None,
+        competition_slug="competition",
+        competition_name=None,
+        enable_gpu=True,
+        enable_internet=False,
+        machine_shape=None,
+        docker_image=settings["docker_image"],
+        docker_image_pinning_type=settings["docker_image_pinning_type"],
+    )
+    assert metadata["docker_image"] == image
+    assert metadata["docker_image_pinning_type"] == "original"
+    assert (
+        metadata_validation_errors(
+            metadata, expected_docker_image=image, expected_docker_image_pinning_type="original"
+        )
+        == []
+    )
+    assert "docker_image" not in effective_kaggle_runtime(project, experiment, "train")
+
+
+def test_explicit_image_cannot_silently_follow_latest() -> None:
+    assert any(
+        "requires" in error
+        for error in kaggle_runtime_errors(
+            {
+                "enable_gpu": True,
+                "enable_internet": False,
+                "docker_image": "fixed-image",
+                "docker_image_pinning_type": "latest",
+            }
+        )
+    )
+
+
 def test_build_notebook_metadata_can_default_matching_id_and_title(monkeypatch) -> None:
     monkeypatch.delenv("KAGGLE_USERNAME", raising=False)
 

@@ -1,0 +1,732 @@
+{
+  "experiment": "exp002_issue_reproduction_verification",
+  "status": "completed",
+  "cv": 0.24806201550387597,
+  "public_lb": null,
+  "private_lb": null,
+  "metric": "resolution_rate",
+  "evidence": {
+    "kaggle": {
+      "kernel_id": "kentookumura/exp002-issue-reproduction-verification-inference",
+      "kernel_version": 4,
+      "url": "https://www.kaggle.com/code/kentookumura/exp002-issue-reproduction-verification-inference",
+      "kernel_source_ids": [],
+      "resource": "NvidiaL4",
+      "notebook_runtime_seconds": 40456.749502601,
+      "internet_enabled": false,
+      "metadata_verified": true,
+      "worker_status": "COMPLETE",
+      "startup_confirmed": true,
+      "docker_image": "gcr.io/kaggle-private-byod/python@sha256:37c64f7dd9c54116ecd1bcc88817c5469b88387388fade02bfa8bf3fc647d461",
+      "remote_dataset_version_verified": true,
+      "python_version": "3.12.13",
+      "gpus": [
+        {
+          "name": "NVIDIA L4",
+          "memory_total_mib": 23034
+        },
+        {
+          "name": "NVIDIA L4",
+          "memory_total_mib": 23034
+        },
+        {
+          "name": "NVIDIA L4",
+          "memory_total_mib": 23034
+        },
+        {
+          "name": "NVIDIA L4",
+          "memory_total_mib": 23034
+        }
+      ],
+      "actual_wheelhouse_path": "/kaggle/input/exp002-gemma4-wheelhouse-v29",
+      "docker_image_verified": true,
+      "last_observed_at": "2026-10-10T04:59:27.224120+00:00"
+    },
+    "artifacts": {
+      "input_file_sha": "e4b3fd60f69dbc2b9213e54eeb9636db78aefe92c1d06269d73d9f5f8f3c8ad6",
+      "cache_file_sha": null,
+      "feature_schema_sha": null,
+      "feature_content_sha": null,
+      "row_count": 129,
+      "group_count": 4,
+      "feature_count": null,
+      "raw_gzip_sha": null,
+      "decompressed_content_sha": null,
+      "model_manifest_sha": "ddf052a56caed0607fbe66633e7cca0840637b9f32f92ac959b0561abf2278a8",
+      "model_count": 1,
+      "model_shas": {
+        "README.md": "b68c4f66b6bbe75f72f54a5aed65ed08a7faf6ca056bdf11beefedf8591adad3",
+        "chat_template.jinja": "94899c0f917d93f6fe81c95744d1e8ddab2d21d39228d2e4aec1fb2a25bff413",
+        "config.json": "b100d85e571c25b688e82919d819253063a1defb0e6cee3b9b1c1fbad99bd0c2",
+        "generation_config.json": "70110aa886fa7ee25ce47346d102dd29ca5f967500490b4362fc72068e1db70a",
+        "model.safetensors": "1b9b1d622a93f02c0d33f98e502f233b5d707443af6ddc464ed0bf5498506c20",
+        "processor_config.json": "32bdf45d2ad4cc29a0822ddd157a182de76644f0419a6228d151495256e9813c",
+        "tokenizer.json": "cc8d3a0ce36466ccc1278bf987df5f71db1719b9ca6b4118264f45cb627bfe0f",
+        "tokenizer_config.json": "a284d1243b62be31faa9c13e1c28cece940c4abaa7bd9ad87b94f61b40687200"
+      },
+      "selected_mode": null,
+      "selected_model": "gemma-4-31b-it-qat-w4a16-ct",
+      "oof_prediction_sha": null,
+      "test_prediction_content_sha": "988561c1eb126514ef92de58a9c714d37bf491a7a7d55fcbb3e5f30a8904ed15",
+      "submission_sha": "0db27e612dbfe649a1bac15741bf598376903ced71956b21b2abc0b472f14c44"
+    },
+    "submission_validation": {
+      "passed": true,
+      "submission": "/home/kento/work/kaggle/Gemma4/experiments/exp002_issue_reproduction_verification/artifacts/kaggle_v4/artifacts/submission.zip",
+      "submission_sha256": "0db27e612dbfe649a1bac15741bf598376903ced71956b21b2abc0b472f14c44",
+      "submission_format": "agent_zip",
+      "validation_scope": "static",
+      "official_compile_checked": false,
+      "file_count": 4,
+      "unpacked_bytes": 6760,
+      "root_config": "agent.yaml",
+      "agent_count": 1,
+      "models": [
+        "gemma-4-31b-it-qat-w4a16-ct"
+      ],
+      "adapters": [],
+      "errors": [],
+      "warnings": [
+        "Static checks only: official ADK compilation, adapter tensor compatibility, skill execution, model execution and scoring are not checked."
+      ],
+      "validator_versions": {
+        "adk_submission": "0.2.13",
+        "swegemma": "0.2.10"
+      },
+      "checked_at": "2026-10-10T04:55:04.084833+00:00"
+    },
+    "cpu_gpu_comparison": {
+      "cv_delta": null,
+      "prediction_diff_abs_mean": null,
+      "prediction_diff_abs_max": null,
+      "prediction_diff_mean": null
+    },
+    "reruns": [],
+    "implementation": {
+      "test_count": 29,
+      "test_result": "passed",
+      "check_exp": "passed",
+      "jupytext_roundtrip": "passed",
+      "validate_exp": "passed",
+      "strategy_docs": "passed",
+      "local_links": "passed",
+      "zip_static_validation": "passed",
+      "kaggle_package_validation": "passed",
+      "official_compile_checked": true,
+      "model_evaluation_run": true,
+      "notebook_kinds": [
+        "inference",
+        "input_check"
+      ],
+      "changed_agent_files": [
+        "prompts/system.md"
+      ],
+      "non_prompt_reference_match": true,
+      "parent_config_sha256": "0c9d04dab68a5258e2c6d100f48327d61e765e04bb5a3379c17a394487d00e2c",
+      "parent_source_sha256": "e5d0e2e949cedfcb41240d1db2438d7f1d0d9cad6bdf3882da25f713d6ae002e",
+      "source_sha256": "4a64f7afb1d141650b395e4e3b479b6dcd3f5405a17976db1cee3ad26cecd315",
+      "notebook_sha256": "179d6d99c3c69adfdfb036c6472b0f2ad157cb6ba88ec38e55aae1775f244c21",
+      "config_sha256": "63abeaab5e6c0dd557593d2ac34240aec6860b015cb760f0a8bb7912658ddaff",
+      "agent_file_sha256": {
+        "agent.yaml": "680799291cc7d156d06fb7bfb5577f683ccc0d555b00e8ddb662d577f9bfa5e4",
+        "configs/sampling.yaml": "571a934e89911734927533f1d36cbcc7b8d493592febe63b217e911cf7ed4926",
+        "eval_config.yaml": "916cf6cb34a6cc3de39837fa72cac681599b9ac2a3ee0b893adadfd36474c531",
+        "prompts/system.md": "21b23849b8fe90228ef40e88e8a1ff446be7568b73cc2b417d029efb313eb053"
+      },
+      "notebook_structure": {
+        "parent_markdown_sections": 10,
+        "current_markdown_sections": 10,
+        "parent_source_lines": 1013,
+        "current_source_lines": 1044,
+        "same_experiment_helper_imports": false
+      }
+    },
+    "run_preflight": {
+      "checked_at": "2026-10-09T15:41:05.755311+00:00",
+      "resource": "NvidiaL4",
+      "gpu_quota_used_hours": 2.42,
+      "gpu_quota_remaining_hours": 42.58,
+      "gpu_quota_total_hours": 45.0,
+      "quota_refresh_at_api": "2026-10-10T00:00:00",
+      "quota_multiplier": 2,
+      "quota_multiplier_source": "https://www.kaggle.com/competitions/gemma-4-developer-agent/overview/upgraded-accelerators",
+      "active_session_count": null,
+      "active_session_count_note": "Not available in CLI 2.2.4; no pre-push gate."
+    },
+    "runs": {
+      "1": {
+        "kernel_version": 1,
+        "execution_state": "failed",
+        "failure_stage": "offline_wheel_sha_check",
+        "failure_reason": "Official wheel content changed: adk_submission-0.2.13-py3-none-any.whl",
+        "tasks_attempted": 0,
+        "development_denominator": 129,
+        "official_compile_checked": false,
+        "model_evaluation_started": false,
+        "python_version": "3.12.13",
+        "gpus": [
+          {
+            "name": "NVIDIA L4",
+            "memory_total_mib": 23034
+          },
+          {
+            "name": "NVIDIA L4",
+            "memory_total_mib": 23034
+          },
+          {
+            "name": "NVIDIA L4",
+            "memory_total_mib": 23034
+          },
+          {
+            "name": "NVIDIA L4",
+            "memory_total_mib": 23034
+          }
+        ],
+        "source_sha256": "752657ac06d588bfc195f054f2d487e6d136b89ca6bd34eb2cc9aa8178352eed",
+        "error_file": "artifacts/kaggle_v1/artifacts/sessions/2026-10-09T15-41-46.212870+00-00/setup_error.json",
+        "error_file_sha256": "d62e1be791f28aa96bdd9e2be13ee9984f4e3923440deda08234e50c77dd9081",
+        "log_file": "artifacts/kaggle_v1/exp002-issue-reproduction-verification-inference.log",
+        "log_sha256": "98e7b088e285459fc4daa5faae56bf4cb6e4422b7da6d24c13ed098284b78f8d",
+        "wheelhouse_latest_version_at_investigation": 30
+      },
+      "2": {
+        "kernel_version": 2,
+        "execution_state": "failed",
+        "official_compile_checked": false,
+        "model_evaluation_started": false,
+        "preflight": {
+          "checked_at": "2026-10-09T15:50:31.472811+00:00",
+          "gpu_quota_remaining_hours": 42.24,
+          "gpu_quota_used_hours": 2.76,
+          "quota_refresh_at_api": "2026-10-10T00:00:00",
+          "resource": "NvidiaL4",
+          "wheelhouse_version": 29
+        },
+        "pushed_at": "2026-10-09T15:51:54.435169+00:00",
+        "wheelhouse_dataset_version": 29,
+        "source_sha256": "752657ac06d588bfc195f054f2d487e6d136b89ca6bd34eb2cc9aa8178352eed",
+        "pushed_notebook_sha256": "e09d0de4d05b8a15b83d5cec8aa57943de1db821f55fd78c9544d365e23eb970",
+        "metadata_verified": true,
+        "remote_dataset_version_verified": false,
+        "failure_stage": "offline_wheel_sha_check",
+        "failure_reason": "Official wheel content changed: adk_submission-0.2.13-py3-none-any.whl",
+        "tasks_attempted": 0,
+        "development_denominator": 129,
+        "error_file": "artifacts/kaggle_v2/artifacts/sessions/2026-10-09T15-52-04.964664+00-00/setup_error.json",
+        "error_file_sha256": "d62e1be791f28aa96bdd9e2be13ee9984f4e3923440deda08234e50c77dd9081",
+        "log_file": "artifacts/kaggle_v2/exp002-issue-reproduction-verification-inference.log",
+        "log_sha256": "8c7a20037bbbe411ea162d747d282429a9a373af957984a8a06fd0d71806088a"
+      },
+      "3": {
+        "kernel_version": 3,
+        "execution_state": "failed",
+        "official_compile_checked": false,
+        "model_evaluation_started": false,
+        "preflight": {
+          "checked_at": "2026-10-09T16:12:10.564164+00:00",
+          "gpu_quota_remaining_hours": 41.5,
+          "gpu_quota_used_hours": 3.5,
+          "quota_refresh_at_api": "2026-10-10T00:00:00",
+          "resource": "NvidiaL4",
+          "private_wheelhouse_dataset": "kentookumura/exp002-gemma4-wheelhouse-v29",
+          "private_wheelhouse_dataset_version": 1
+        },
+        "failure_stage": "wheelhouse_mount_path",
+        "failure_reason": "[Errno 2] No such file or directory: '/kaggle/input/datasets/kentookumura/exp002-gemma4-wheelhouse-v29/adk_submission-0.2.13-py3-none-any.whl'",
+        "tasks_attempted": 0,
+        "development_denominator": 129,
+        "error_file": "artifacts/kaggle_v3/artifacts/sessions/2026-10-09T16-12-49.201338+00-00/setup_error.json",
+        "error_file_sha256": "33a0c76e7baa3415b9edaf70b4da99f14bf699f33be18a77de1fdd802d834eab",
+        "log_file": "artifacts/kaggle_v3/exp002-issue-reproduction-verification-inference.log",
+        "log_sha256": "c1a1c2462969ebe54e685506b5e38527fad7eea879dfa8e3bf1196342b8650f7",
+        "source_sha256": "752657ac06d588bfc195f054f2d487e6d136b89ca6bd34eb2cc9aa8178352eed",
+        "root_cause_assessment": "Mount layout difference confirmed by v4: CPU used /kaggle/input/datasets/kentookumura/exp002-gemma4-wheelhouse-v29; GPU used /kaggle/input/exp002-gemma4-wheelhouse-v29. The resolver located the GPU input and the fixed wheel SHA checks passed."
+      },
+      "4": {
+        "kernel_version": 4,
+        "execution_state": "finished",
+        "official_compile_checked": true,
+        "model_evaluation_started": true,
+        "source_sha256": "4a64f7afb1d141650b395e4e3b479b6dcd3f5405a17976db1cee3ad26cecd315",
+        "preflight": {
+          "checked_at": "2026-10-09T16:28:45.080342+00:00",
+          "gpu_quota_remaining_hours": 40.97,
+          "gpu_quota_used_hours": 4.03,
+          "quota_refresh_at_api": "2026-10-10T00:00:00",
+          "resource": "NvidiaL4",
+          "private_wheelhouse_dataset_status": "ready",
+          "input_check_passed": true
+        },
+        "python_version": "3.12.13",
+        "gpus": [
+          {
+            "name": "NVIDIA L4",
+            "memory_total_mib": 23034
+          },
+          {
+            "name": "NVIDIA L4",
+            "memory_total_mib": 23034
+          },
+          {
+            "name": "NVIDIA L4",
+            "memory_total_mib": 23034
+          },
+          {
+            "name": "NVIDIA L4",
+            "memory_total_mib": 23034
+          }
+        ],
+        "metadata_verified": true,
+        "wheel_sha_check_passed": true,
+        "offline_wheel_install_passed": true,
+        "official_versions": {
+          "adk-submission": "0.2.13",
+          "swegemma": "0.2.10"
+        },
+        "actual_wheelhouse_path": "/kaggle/input/exp002-gemma4-wheelhouse-v29",
+        "pushed_notebook_sha256": "31685a20d6968752e618c6e37d61317fb1901ea3be9ff9500c2fba77c72671d7",
+        "public_task_input_check_passed": true,
+        "last_observed_at": "2026-10-10T04:59:27.224120+00:00",
+        "worker_status": "COMPLETE",
+        "failure_stage": null,
+        "tasks_attempted": 129,
+        "first_attempts_finished": 129,
+        "environment_attempts_finished": 258,
+        "notebook_runtime_seconds": 40456.749502601,
+        "finished_at": "2026-10-10T03:43:50.208410+00:00",
+        "session": "2026-10-09T16-29-32.994015+00-00",
+        "output_dir": "artifacts/kaggle_v4",
+        "audit_file": "artifacts/result_audit_v4.json",
+        "audit_sha256": "a34b1da2ce8772bf0048b5119efa6a222d880d7593e1fa867a75b31b1f19d90a",
+        "log_file": "artifacts/kaggle_v4/exp002-issue-reproduction-verification-inference.log",
+        "log_sha256": "389f4b3fb3e3b4e44cc60f51656b62e4a148d314fc103df0a4efac765cef609e"
+      }
+    },
+    "wheelhouse_pin": {
+      "dataset": "metric/gemma-4-developer-agent-wheelhouse",
+      "dataset_version": 29,
+      "verified_file_sha256": {
+        "adk_submission-0.2.13-py3-none-any.whl": "8a19afc752aa6cec4e98e25b09aa1fe4b020ad902af8f014d294c85d70247d5d",
+        "swegemma-0.2.10-py3-none-any.whl": "13261f9d5581840f7600d0d66aea10d6a3e4b53661409e072e55f253436c1252"
+      },
+      "upstream_latest_version": 30,
+      "unpacked_adk_latest_payload_matches": true,
+      "private_copy_dataset": "kentookumura/exp002-gemma4-wheelhouse-v29",
+      "private_copy_manifest": "artifacts/private_wheelhouse_manifest.json",
+      "private_copy_manifest_sha256": "e5b84c3be604fa83cebacf0583ef029c7dc465bf30a972d91531b57e79d995cd",
+      "file_count": 42,
+      "total_bytes": 880845509,
+      "private_copy_ready": true,
+      "private_copy_is_private": true,
+      "private_copy_dataset_version": 1,
+      "readback_file_sha256": {
+        "adk_submission-0.2.13-py3-none-any.whl": "8a19afc752aa6cec4e98e25b09aa1fe4b020ad902af8f014d294c85d70247d5d",
+        "swegemma-0.2.10-py3-none-any.whl": "13261f9d5581840f7600d0d66aea10d6a3e4b53661409e072e55f253436c1252"
+      },
+      "remote_audit": "artifacts/private_wheelhouse_remote_audit.json",
+      "remote_audit_sha256": "7eff1d36587ba65fc6582c00439415807a5762052d92a419e3149dd1d0d9033f"
+    },
+    "input_check": {
+      "kernel_id": "kentookumura/exp002-issue-reproduction-verification-input-check",
+      "kernel_version": 1,
+      "url": "https://www.kaggle.com/code/kentookumura/exp002-issue-reproduction-verification-input-check",
+      "execution_state": "finished",
+      "worker_status": "COMPLETE",
+      "enable_gpu": false,
+      "metadata_verified": true,
+      "passed": true,
+      "wheelhouse_path": "/kaggle/input/datasets/kentookumura/exp002-gemma4-wheelhouse-v29",
+      "file_sha256": {
+        "adk_submission-0.2.13-py3-none-any.whl": "8a19afc752aa6cec4e98e25b09aa1fe4b020ad902af8f014d294c85d70247d5d",
+        "swegemma-0.2.10-py3-none-any.whl": "13261f9d5581840f7600d0d66aea10d6a3e4b53661409e072e55f253436c1252"
+      },
+      "evidence_file": "artifacts/kaggle_input_check_v1/input_check.json",
+      "evidence_file_sha256": "09c69de9c14a99b56568b3d857695690ce826d93c2029e31815605d46b31e8f6"
+    },
+    "development_evaluation": {
+      "evaluation_kind": "public_development_tasks",
+      "updated_at": "2026-10-10T03:43:49.751655+00:00",
+      "manifest": "artifacts/kaggle_v4/artifacts/manifest.json",
+      "task_results": "artifacts/kaggle_v4/artifacts/task_results.json",
+      "error": null,
+      "summary": {
+        "denominator": 129,
+        "resolved": 32,
+        "resolution_rate": 0.24806201550387597,
+        "primary_attempt": 1,
+        "states": {
+          "finished": 129
+        },
+        "outcomes": {
+          "timeout": 14,
+          "unresolved": 67,
+          "resolved": 32,
+          "empty_patch": 15,
+          "budget_exhausted": 1
+        },
+        "by_repo": {
+          "Textualize/rich": {
+            "denominator": 48,
+            "resolved": 16,
+            "states": {
+              "finished": 48
+            }
+          },
+          "encode/httpx": {
+            "denominator": 1,
+            "resolved": 0,
+            "states": {
+              "finished": 1
+            }
+          },
+          "fastapi/fastapi": {
+            "denominator": 67,
+            "resolved": 15,
+            "states": {
+              "finished": 67
+            }
+          },
+          "psf/requests": {
+            "denominator": 13,
+            "resolved": 1,
+            "states": {
+              "finished": 13
+            }
+          }
+        },
+        "environment_checks": {
+          "gold": {
+            "resolved": 74,
+            "unresolved": 55
+          },
+          "empty": {
+            "empty_patch": 126,
+            "resolved": 3
+          }
+        }
+      },
+      "primary_attempt": 1,
+      "execution_finished": true,
+      "all_first_attempts_finished": true,
+      "summary_file": "artifacts/kaggle_v4/artifacts/summary.json",
+      "audit_file": "artifacts/result_audit_v4.json",
+      "audit_sha256": "a34b1da2ce8772bf0048b5119efa6a222d880d7593e1fa867a75b31b1f19d90a",
+      "output_file_sha256": {
+        "summary.json": "52441568b9e12ddbc334e73038ce5ace2d40ccd073e59f9024a4f45b0ea28e3e",
+        "task_results.json": "a5578c6e6e6a3178e61b06f31d205c917f71934341bd39995f1a5db81d1192c8",
+        "manifest.json": "ddf052a56caed0607fbe66633e7cca0840637b9f32f92ac959b0561abf2278a8",
+        "checkpoint_sha256.json": "bb6a026801ff8f7b75203ca1ddcf085138b2a7488afd4ceac7065caf5bb5aa16",
+        "official_compile.json": "6815b6b557cd8e64afb254f71bbde9bafcb24a92d08f0fd1f55ff51b42b0abd6",
+        "metrics.json": "ee5a1276361ff34688df90bdbb585af5b21fc37a5194137417e553a9edee66e0",
+        "development_predictions.parquet": "555e58bf8f9c1e4322c0c7a33eaecedc48670330b000bdfa85dbbe8b964c1211",
+        "submission.zip": "0db27e612dbfe649a1bac15741bf598376903ced71956b21b2abc0b472f14c44"
+      },
+      "checkpoint_files_verified": 2314,
+      "attempts_verified": 387,
+      "gold_pass_empty_fail_diagnostic": {
+        "denominator": 71,
+        "resolved": 29,
+        "resolution_rate": 0.4084507042253521
+      },
+      "empty_patch_pass_ids": [
+        "fastapi_14851",
+        "fastapi_14077",
+        "requests_6644"
+      ],
+      "agent_pass_gold_fail_ids": [],
+      "agent_seconds": {
+        "sum": 35258.347009028985,
+        "median": 258.7963023930006,
+        "max": 480.214679091001,
+        "over_480_count": 15
+      },
+      "tool_calls_at_limit_28": 55,
+      "timeout_count": 14,
+      "timeout_reason": "Per-task 8-minute agent budget; all 129 first attempts finished.",
+      "raw_metrics_metadata_stale": true,
+      "raw_metrics_metadata_note": "Bootstrap kernel/worker metadata predates version 4. Use verified source/config, push/pull version evidence, COMPLETE worker status and finished session marker."
+    },
+    "parent_comparison": {
+      "evaluation_kind": "public_development_tasks",
+      "denominator": 129,
+      "primary_attempt": 1,
+      "comparison_complete": true,
+      "parent_resolved": 31,
+      "current_resolved": 32,
+      "paired_counts": {
+        "neither_resolved": 92,
+        "lost": 5,
+        "both_resolved": 26,
+        "gained": 6
+      },
+      "by_repo": {
+        "Textualize/rich": {
+          "neither_resolved": 30,
+          "both_resolved": 10,
+          "gained": 6,
+          "lost": 2
+        },
+        "encode/httpx": {
+          "neither_resolved": 1
+        },
+        "fastapi/fastapi": {
+          "neither_resolved": 49,
+          "lost": 3,
+          "both_resolved": 15
+        },
+        "psf/requests": {
+          "neither_resolved": 12,
+          "both_resolved": 1
+        }
+      },
+      "requirement_verification": "Review commands/outputs and expectation sources in official traces; not inferred from prompt or grading.",
+      "environment_review_required": true,
+      "evidence_sha256": {
+        "parent_manifest": "c10255c5363edc5d301b31918fceef8be24e5a7ca2490351b5fccf888e115a78",
+        "current_manifest": "ddf052a56caed0607fbe66633e7cca0840637b9f32f92ac959b0561abf2278a8",
+        "parent_checkpoint": "e977c30d5a152c9ff75989823b4257584a928b69f3648ce8eb49c621b4fddb80",
+        "current_checkpoint": "bb6a026801ff8f7b75203ca1ddcf085138b2a7488afd4ceac7065caf5bb5aa16"
+      },
+      "file": "artifacts/parent_comparison_v4.json",
+      "file_sha256": "d4d0270f5330fc52e3a6c704e2594c268c279e010b31c45a7e3733bf0e29f19d",
+      "parent_kernel_version": 2,
+      "current_kernel_version": 4,
+      "shared_manifest_fields_matched": true,
+      "resolution_rate_delta": 0.007751937984496124,
+      "environment_resolved_flags_matched": true
+    },
+    "saved_patch_rescoring": {
+      "runs": {
+        "rescore_v1": {
+          "source_sha256": "933e8caf6f092e063a0ff6ce04609d3eb18b6aec0ad4a862b86e9c2bf3076057",
+          "config_sha256": "585af34105676f8198f5ac6e68914aad772a7ea87337811480316670d2a117f8",
+          "kernel_id": "kentookumura/exp002-issue-reproduction-verification-rescore",
+          "kernel_version": 1,
+          "worker_status": "COMPLETE",
+          "observed_at": "2026-10-10T12:58:19.408584+00:00",
+          "resource": "CPU",
+          "internet_enabled": false,
+          "model_generation_run": false,
+          "original_generation_kernel_version": 4,
+          "patch_input_sha256": "ad1d00942dad5cf72c3856cc2da5819d48a34276114600926cc13cf0b8c097b9",
+          "audit_cache_sha256": "7f97b054fdb005f888f10d59e7b9ca97a58de473bf3bbdf6bf2bd55e4daaa40c",
+          "parent_kernel_version": 1,
+          "execution_state": "finished",
+          "metadata_verified": true,
+          "is_private": true,
+          "enable_gpu": false,
+          "enable_tpu": false,
+          "model_input_count": 0,
+          "output_dir": "artifacts/kaggle_rescore_v1",
+          "summary": {
+            "evaluation_kind": "saved_patches_rescored_on_public_tasks",
+            "denominator": 129,
+            "resolved": 53,
+            "resolution_rate": 0.4108527131782946,
+            "original_resolved": 32,
+            "original_resolution_rate": 0.24806201550387597,
+            "by_repo": {
+              "fastapi/fastapi": {
+                "denominator": 67,
+                "resolved": 25,
+                "resolution_rate": 0.373134328358209
+              },
+              "psf/requests": {
+                "denominator": 13,
+                "resolved": 9,
+                "resolution_rate": 0.6923076923076923
+              },
+              "Textualize/rich": {
+                "denominator": 48,
+                "resolved": 18,
+                "resolution_rate": 0.375
+              },
+              "encode/httpx": {
+                "denominator": 1,
+                "resolved": 1,
+                "resolution_rate": 1.0
+              }
+            },
+            "outcomes": {
+              "unresolved": 58,
+              "resolved": 53,
+              "empty_patch": 18
+            },
+            "states": {
+              "finished": 129
+            },
+            "transitions": {
+              "fail_to_pass": [
+                "requests_7502",
+                "requests_7315",
+                "requests_7328",
+                "requests_7309",
+                "requests_7205",
+                "fastapi_14349",
+                "fastapi_14485",
+                "fastapi_14459",
+                "fastapi_14361",
+                "fastapi_13207",
+                "fastapi_14360",
+                "fastapi_14356",
+                "httpx_3672",
+                "fastapi_14791",
+                "fastapi_14297",
+                "fastapi_14303",
+                "requests_6629",
+                "requests_6589",
+                "requests_6592",
+                "rich_3296",
+                "rich_3130"
+              ],
+              "pass_to_fail": []
+            },
+            "gold_pass_empty_fail": {
+              "denominator": 127,
+              "resolved": 51
+            },
+            "notebook_runtime_seconds": 2460.857932014,
+            "execution_finished": true,
+            "model_generation_run": false
+          },
+          "summary_sha256": "024934de9c3df8b05ff0f21dc49b30b2c3d6bd2472909407e725e4dee8500b5d",
+          "notebook_runtime_seconds": 2460.857932014,
+          "audit_report": {
+            "kernel_version": 1,
+            "verified_checkpoint_files": 1559,
+            "missing_or_changed_files": [],
+            "source_sha256": "933e8caf6f092e063a0ff6ce04609d3eb18b6aec0ad4a862b86e9c2bf3076057",
+            "config_sha256": "585af34105676f8198f5ac6e68914aad772a7ea87337811480316670d2a117f8",
+            "checkpoint_sha256": "f142f15655cd396230be66d344a52378bd4470020f5f527d0e323b237c93f2b8",
+            "summary_sha256": "024934de9c3df8b05ff0f21dc49b30b2c3d6bd2472909407e725e4dee8500b5d",
+            "manifest_sha256": "05e854fe51344c39ca4e541aa6d13681f868d6a209c27859ed001b743138be28",
+            "patch_input_sha256": "ad1d00942dad5cf72c3856cc2da5819d48a34276114600926cc13cf0b8c097b9",
+            "original_patch_bytes_verified": 129,
+            "passed_junit_verified": 53,
+            "workspace_imports_verified": 53,
+            "test_exit_codes": {
+              "2": 14,
+              "1": 57,
+              "4": 1,
+              "0": 53,
+              "124": 3,
+              "3": 1
+            },
+            "summary_recomputed": true,
+            "gpu_regeneration_required_for_saved_patch_evaluation": false,
+            "fresh_generation_performance_measured": false,
+            "file": "artifacts/rescoring_analysis_v1.json",
+            "file_sha256": "b69039b48cc4116c867df07f788e2b20131164ca5cd96fd0bc094a64f8a153de"
+          },
+          "output_download": {
+            "kernel_version": 1,
+            "kernel": "kentookumura/exp002-issue-reproduction-verification-rescore",
+            "file_count": 1572,
+            "downloaded": 1571,
+            "verified_or_existing": 1,
+            "file": "artifacts/download_rescore_v1_audit.json",
+            "file_sha256": "ddf002fbd8bf374d01a435acbffc9cc16f97f88ef9999184c7c663a9123f0883"
+          },
+          "grading_diagnostics": {
+            "test_timeout_seconds": 240,
+            "timed_out_tasks": [
+              "rich_4006",
+              "rich_3772",
+              "rich_3480"
+            ],
+            "requests_7505": "SyntaxError in the saved patch: literal escaped quotes in src/requests/_types.py",
+            "rich_3777": "AttributeError in the saved patch: Console.is_interactive property has no setter",
+            "all_tasks_in_denominator": true
+          }
+        }
+      },
+      "current_run": "rescore_v1",
+      "fresh_generation_performance_measured": false,
+      "implementation": {
+        "test_count": 45,
+        "check_exp": true,
+        "validate_exp": true,
+        "jupytext_roundtrip": true,
+        "package_validation": true,
+        "shared_function_count": 11
+      },
+      "parent_comparison": {
+        "evaluation_kind": "saved_patches_rescored_on_public_tasks",
+        "denominator": 129,
+        "primary_attempt": 1,
+        "comparison_complete": true,
+        "parent_resolved": 54,
+        "current_resolved": 53,
+        "paired_counts": {
+          "neither_resolved": 67,
+          "lost": 9,
+          "both_resolved": 45,
+          "gained": 8
+        },
+        "by_repo": {
+          "Textualize/rich": {
+            "neither_resolved": 28,
+            "both_resolved": 12,
+            "gained": 6,
+            "lost": 2
+          },
+          "encode/httpx": {
+            "both_resolved": 1
+          },
+          "fastapi/fastapi": {
+            "neither_resolved": 37,
+            "lost": 5,
+            "both_resolved": 24,
+            "gained": 1
+          },
+          "psf/requests": {
+            "lost": 2,
+            "both_resolved": 8,
+            "neither_resolved": 2,
+            "gained": 1
+          }
+        },
+        "shared_evaluation_conditions_matched": true,
+        "fresh_generation_performance_measured": false,
+        "parent_checkpoint_files_verified": 1561,
+        "current_checkpoint_files_verified": 1559,
+        "evidence_sha256": {
+          "parent_manifest": "0fd64e682e3bfd3eaf559a92e384d981e259b5ac798035b7e4689b788ed86c15",
+          "current_manifest": "05e854fe51344c39ca4e541aa6d13681f868d6a209c27859ed001b743138be28"
+        },
+        "file": "artifacts/rescored_parent_comparison_v1.json",
+        "file_sha256": "35cea0b04a4f37f9083e9cc69f3872803bbd8748f893dfd963e8e97c6e7ae798",
+        "resolution_rate_delta": -0.007751937984496124,
+        "gained": [
+          "rich_4075",
+          "fastapi_13207",
+          "rich_3882",
+          "requests_6629",
+          "rich_3676",
+          "rich_3521",
+          "rich_2943",
+          "rich_3067"
+        ],
+        "lost": [
+          "fastapi_15589",
+          "requests_7505",
+          "requests_7433",
+          "fastapi_14463",
+          "fastapi_12942",
+          "fastapi_14301",
+          "fastapi_14605",
+          "rich_3470",
+          "rich_3278"
+        ]
+      }
+    },
+    "user_decision": {
+      "comparison_experiment_completed": true,
+      "instruction_change_adoption": "held",
+      "decided_on": "2026-10-10"
+    }
+  },
+  "notes": "比較実験完了・指示変更の採用は保留（ユーザー判断）。CPU再採点53/129、親54/129。初回32/129を保持。",
+  "submissions": {},
+  "updated_at": "2026-10-10T13:36:44.215150+00:00"
+}

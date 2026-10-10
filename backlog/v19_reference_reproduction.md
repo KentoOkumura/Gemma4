@@ -17,9 +17,9 @@
 
 - 実測済みの事実: 保存済みNotebook内のZIPを、Notebookコードを実行せずメモリ上で復号・静的確認した。ZIPのSHA-256と11ファイルのハッシュはNotebookの宣言値と一致した。rootから共有セッションの解析担当へ移り、実行経路を追跡し、専用スクリプトで編集する設定を確認した。自分の環境での公式compile・モデル推論・解決数は未確認。
 - 根拠ファイル / 一次資料: [公開全ソースNotebook](https://www.kaggle.com/code/yiyu0716/g4-v19-complete-harness-source)、[保存済みNotebook](../docs/notebooks/gemma-4-developer-agent/yiyu0716__g4-v19-complete-harness-source/g4-v19-complete-harness-source.ipynb)、[metadata](../docs/notebooks/gemma-4-developer-agent/yiyu0716__g4-v19-complete-harness-source/kernel-metadata.json)、[作者のDiscussion保存版](../docs/discussions/gemma-4-developer-agent/gemma-4-developer-agent-747696-time-budget-and-thinking-gemma-4-coding-agent-experiments.md)、[既存調査](../docs/surveys/gemma4-public-evaluation-guide_20261009.md)、親の`experiments/exp001_budget_fit_baseline/requirements.md`、`experiments/exp001_budget_fit_baseline/config.yaml`、`experiments/exp001_budget_fit_baseline/result.md`、`experiments/exp001_budget_fit_baseline/metrics.json`。
-- 利用する保存済み生成物とSHA: 下表のNotebookと埋め込みZIPを固定する。11ファイルの個別SHAは同Notebookの`EXPECTED_FILES`を正とし、実験化時にも再照合する。親の評価コードは[並行候補の固定参照](issue_reproduction_verification.md#観測事実と根拠)と同じ時点を参照する。
+- 利用する保存済み生成物とSHA: 下表のNotebookと埋め込みZIPを固定する。11ファイルの個別SHAは同Notebookの`EXPECTED_FILES`を正とし、実験化時にも再照合する。親の評価コードは[確認手順を比較する実験の固定参照](../experiments/exp002_issue_reproduction_verification/requirements.md#観測事実と根拠)と同じ時点を参照する。
 - 調査・実行時に確認する事項: 公式compilerとskill実行の互換性、解析担当への移行・復帰と共有された計画、追跡・編集スクリプトの実行、thinking設定の実際の扱い、解決数、失敗理由、実測時間・呼び出し回数、生成パッチと環境確認。ZIPの静的確認だけで動作を確認済みとはしない。
-- 先行条件 / 依存: 保存済み参照ソース、公式入力・指定モデル・wheelhouse・実行資源。exp001とP1候補の完了・採否・スコア・生成パッチは設計、実装、単独評価の条件ではない。Budget-Fitとの共通条件での比較時だけexp001の課題別生成パッチと実行証拠を受け取る。
+- 先行条件 / 依存: 保存済み参照ソース、公式入力・指定モデル・wheelhouse・実行資源。exp001とexp002の完了・採否・スコア・生成パッチは設計、実装、単独評価の条件ではない。Budget-Fitとの共通条件での比較時だけexp001の課題別生成パッチと実行証拠を受け取る。
 - 仮定: Assumption: 解析担当・実行経路の追跡・専用編集を組み合わせた構成は、追加の処理を含めてもBudget-Fitが解けない課題を解ける可能性がある。公開比較だけでこの環境の改善や個別処理の効果は保証されない。
 
 | 固定する参照 | SHA-256 |
@@ -31,7 +31,7 @@
 
 参照は2026-10-09取得版に固定する。全ソースNotebookの実行はZIP作成であり、モデル評価ではない。作者の元の採点版は[Version 1](https://www.kaggle.com/code/yiyu0716/g4-pack-yiyu-v19-fixed-trace-t7p5?scriptVersionId=356344238)。公開スコアや8分・15分の開発評価を、本候補の7.5分設定による実測値へ転記しない。
 
-exp001の参照パスは、バックログ保存時点ではローカル作業ツリーの未commit変更を指す。別checkoutで評価コードを再利用する場合は、[親コードの共有と照合](issue_reproduction_verification.md#観測事実と根拠)に従う。公開v19の参照NotebookはすでにGitで追跡されており、exp001の評価結果なしで参照できる。
+exp001の参照パスは、バックログ保存時点ではローカル作業ツリーの未commit変更を指す。別checkoutで評価コードを再利用する場合は、[親コードの共有と照合](../experiments/exp002_issue_reproduction_verification/requirements.md#観測事実と根拠)に従う。公開v19の参照NotebookはすでにGitで追跡されており、exp001の評価結果なしで参照できる。
 
 ## この候補が直接検証する仮説と範囲
 
@@ -74,7 +74,7 @@ exp001の参照パスは、バックログ保存時点ではローカル作業�
 - 検証方法: 11ファイルの一致・ZIP静的検査・公式compileを確認し、Kaggleで129課題を1巡する。解析・追跡・編集から最終採点まで通し、gold・空パッチの環境確認を別に行う。ZIP生成や数課題の起動確認を性能評価にしない。
 - variant / config / fold / booster数: v19の元設定1構成、129課題1巡。foldとboosterは該当なし。7.5分・8分・15分の総当たりや別のthinking設定を追加しない。
 - control再学習: なし。exp001の生成パッチを比較に使う。採点条件を揃える処理は下記のとおりで、モデル推論の再実行や成功attemptの選び直しは行わない。
-- 実行資源と依存関係: 親と同じKaggle L4×4、internet無効、逐次処理。別Notebookとして並行実行できるが、起動時にquotaと同時実行枠を確認する。exp001・P1候補の終了は待たない。公式compile・skill互換性の不成立時は、その箇所を修復する前に参照構成への影響を確認する。
+- 実行資源と依存関係: 親と同じKaggle L4×4、internet無効、逐次処理。別Notebookとして並行実行できるが、起動時にquotaと同時実行枠を確認する。exp001・exp002の終了は待たない。公式compile・skill互換性の不成立時は、その箇所を修復する前に参照構成への影響を確認する。
 
 ### 採点条件を揃えた比較
 
@@ -96,7 +96,7 @@ exp001の参照パスは、バックログ保存時点ではローカル作業�
 ## 実行しないこと
 
 - 禁止する代替実装、proxy、同一OOF上の救済探索: analyzer・共有セッション・追跡・専用editorの省略、標準edit_fileへの置換、sampling・制限の独断変更、別版への追従、公開正解の推論利用、複数パッチの採点後選択、失敗課題の除外、追加学習は禁止する。
-- 壁打ちで採らなかった案と理由: Budget-Fitへ追跡だけを足す案と複数修正候補を選ぶ案は、今回の公開構成の再現とは別の比較なので含めない。P1の検証指示も混ぜない。v19の制限を先にBudget-Fitへ揃える案は、元の構成を再現する目的を変えるため別候補とする。
+- 壁打ちで採らなかった案と理由: Budget-Fitへ追跡だけを足す案と複数修正候補を選ぶ案は、今回の公開構成の再現とは別の比較なので含めない。exp002の検証指示も混ぜない。v19の制限を先にBudget-Fitへ揃える案は、元の構成を再現する目的を変えるため別候補とする。
 
 ## リスク
 

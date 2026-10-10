@@ -171,6 +171,8 @@ def metadata_validation_errors(
     expected_enable_gpu: bool | object = _UNSET,
     expected_enable_internet: bool | object = _UNSET,
     expected_machine_shape: str | None | object = _UNSET,
+    expected_docker_image: str | None | object = _UNSET,
+    expected_docker_image_pinning_type: str | None | object = _UNSET,
 ) -> list[str]:
     errors = kaggle_runtime_errors(
         metadata,
@@ -201,6 +203,15 @@ def metadata_validation_errors(
             "machine_shape does not match effective runtime config: "
             f"expected {expected_machine_shape!r}, got {metadata.get('machine_shape')!r}"
         )
+    for key, expected in (
+        ("docker_image", expected_docker_image),
+        ("docker_image_pinning_type", expected_docker_image_pinning_type),
+    ):
+        if expected is not _UNSET and metadata.get(key) != expected:
+            errors.append(
+                f"{key} does not match effective runtime config: "
+                f"expected {expected!r}, got {metadata.get(key)!r}"
+            )
     for key in ("id", "title"):
         value = metadata.get(key)
         if is_todo(value) or str(value).startswith("TODO") or str(value).startswith("INSERT_"):
@@ -408,6 +419,8 @@ def build_metadata(
     kernel_sources: list[str] | None = None,
     dataset_sources: list[str] | None = None,
     model_sources: list[str] | None = None,
+    docker_image: str | None = None,
+    docker_image_pinning_type: str | None = None,
 ) -> dict[str, Any]:
     del competition_name
     default_title = (
@@ -452,6 +465,10 @@ def build_metadata(
         metadata["competition_sources"] = [competition_slug]
     if machine_shape and not is_todo(machine_shape):
         metadata["machine_shape"] = machine_shape
+    if docker_image is not None:
+        metadata["docker_image"] = docker_image
+    if docker_image_pinning_type is not None:
+        metadata["docker_image_pinning_type"] = docker_image_pinning_type
     return metadata
 
 
@@ -478,6 +495,8 @@ def prepare_one(
     dataset_sources: list[str] | None,
     model_sources: list[str] | None,
     competition_slug_override: str | None = None,
+    docker_image: str | None = None,
+    docker_image_pinning_type: str | None = None,
 ) -> tuple[Path, list[str]]:
     notebook_name = f"{experiment}_{kind}.ipynb"
     source_notebook = experiment_dir / notebook_name
@@ -519,6 +538,8 @@ def prepare_one(
         kernel_sources=kernel_sources,
         dataset_sources=dataset_sources,
         model_sources=model_sources,
+        docker_image=docker_image,
+        docker_image_pinning_type=docker_image_pinning_type,
     )
     write_json(destination_dir / "kernel-metadata.json", metadata)
     if competition_slug_override is not None:
@@ -637,6 +658,8 @@ def main() -> None:
                 kernel_sources=sources["kernel_sources"],
                 dataset_sources=sources["dataset_sources"],
                 model_sources=sources["model_sources"],
+                docker_image=runtime_settings.get("docker_image"),
+                docker_image_pinning_type=runtime_settings.get("docker_image_pinning_type"),
                 competition_slug_override=args.competition_slug,
             )
         )

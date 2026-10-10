@@ -61,6 +61,39 @@ def test_validate_package_accepts_push_ready_metadata(tmp_path) -> None:
     assert metadata["id"] == "owner/canonical-notebook"
 
 
+@pytest.mark.parametrize("mutation", ["image", "pinning"])
+def test_validate_package_rejects_changed_runtime_image_pin(tmp_path, mutation) -> None:
+    package = tmp_path / "inference"
+    package.mkdir()
+    image = "gcr.io/kaggle-private-byod/python@sha256:official-image"
+    (package / "config.yaml").write_text(
+        yaml.safe_dump(
+            {
+                "runtime": {
+                    "kaggle": {
+                        "inference": {
+                            "docker_image": image,
+                            "docker_image_pinning_type": "original",
+                        }
+                    }
+                }
+            }
+        )
+    )
+    _write_generated_notebook(package)
+    _write_metadata(package, docker_image=image, docker_image_pinning_type="original")
+    assert validate_package(package)["docker_image"] == image
+    metadata_path = package / "kernel-metadata.json"
+    metadata = json.loads(metadata_path.read_text())
+    if mutation == "image":
+        metadata["docker_image"] = "different-image"
+    else:
+        del metadata["docker_image_pinning_type"]
+    metadata_path.write_text(json.dumps(metadata))
+    with pytest.raises(ValueError, match="docker_image"):
+        validate_package(package)
+
+
 def test_validate_package_rejects_missing_notebook(tmp_path) -> None:
     package = tmp_path / "package"
     package.mkdir()

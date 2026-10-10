@@ -321,6 +321,8 @@ def validate_package(package_dir: Path) -> dict[str, Any]:
         expected_enable_gpu=runtime_settings["enable_gpu"],
         expected_enable_internet=runtime_settings["enable_internet"],
         expected_machine_shape=runtime_settings.get("machine_shape"),
+        expected_docker_image=runtime_settings.get("docker_image"),
+        expected_docker_image_pinning_type=runtime_settings.get("docker_image_pinning_type"),
     )
     sources = effective_kaggle_sources(experiment_config, package_dir.name)
     for key, expected in sources.items():
