@@ -1,0 +1,86 @@
+{
+  "source": "data/raw/tasks.jsonl",
+  "source_sha256": "e4b3fd60f69dbc2b9213e54eeb9636db78aefe92c1d06269d73d9f5f8f3c8ad6",
+  "task_count": 129,
+  "fields": [
+    "base_commit",
+    "created_at",
+    "hints_text",
+    "instance_id",
+    "patch",
+    "problem_statement",
+    "repo",
+    "test_patch"
+  ],
+  "repo_counts": {
+    "Textualize/rich": 48,
+    "encode/httpx": 1,
+    "fastapi/fastapi": 67,
+    "psf/requests": 13
+  },
+  "reference_counts_before_duplicate_filter": {
+    "Textualize/rich": 81,
+    "encode/httpx": 128,
+    "fastapi/fastapi": 62,
+    "psf/requests": 116
+  },
+  "character_counts": {
+    "problem_statement": {
+      "min": 42,
+      "median": 418,
+      "p90": 1779,
+      "max": 10095,
+      "total": 103661
+    },
+    "hints_text": {
+      "min": 0,
+      "median": 0,
+      "p90": 0,
+      "max": 0,
+      "total": 0
+    },
+    "patch": {
+      "min": 176,
+      "median": 1159,
+      "p90": 7864,
+      "max": 308489,
+      "total": 869593
+    },
+    "test_patch": {
+      "min": 344,
+      "median": 1671,
+      "p90": 11683,
+      "max": 133966,
+      "total": 826779
+    },
+    "old_code_hunks": {
+      "min": 0,
+      "median": 595,
+      "p90": 3999,
+      "max": 86427,
+      "total": 297393
+    }
+  },
+  "empty_counts": {
+    "problem_statement": 0,
+    "hints_text": 129,
+    "patch": 0,
+    "test_patch": 0,
+    "old_code_hunks": 1
+  },
+  "cross_repo_normalized_duplicates": {
+    "problem_statement": [],
+    "patch": [],
+    "test_patch": []
+  },
+  "cross_repo_near_duplicates": [],
+  "near_duplicate_rule": "5-word shingles, >=20 words, Jaccard >=0.8",
+  "case_text_chars_excluding_hints_and_headers": {
+    "min": 894,
+    "median": 4768,
+    "p90": 31092,
+    "max": 331517,
+    "total": 2097426
+  },
+  "scope": "Input lengths and text duplicate checks; no retrieval or agent evaluation."
+}
