@@ -1,0 +1,44 @@
+{
+  "python": "3.14.5 (main, May 10 2026, 19:28:16) [Clang 22.1.3 ]",
+  "rich_3772": {
+    "source": "saved read_file calls; exact Traceback.extract, no frame traversal for this minimal input",
+    "source_sha256": "43f112bb8857d5085cb32ab9877a11506928593263a0f99bd4419438ce6e24ef",
+    "agent_self_cause": {
+      "returned": false,
+      "stopped_by_guard": true,
+      "source_line_events": 2001
+    },
+    "self_cause_with_reference_guard": {
+      "returned": true,
+      "value_type": "SimpleNamespace",
+      "source_line_events": 30
+    },
+    "ordinary_exception_control": {
+      "returned": true,
+      "value_type": "SimpleNamespace",
+      "source_line_events": 30
+    }
+  },
+  "rich_3480": {
+    "source": "saved read_file plus original lines of reference hunk; exact append_text with minimal Text state",
+    "source_sha256": "f0fa773a24a650772b2d17b7a3480eb4a1f78f3e9771772a67946084d246b719",
+    "agent_self_append": {
+      "returned": false,
+      "stopped_by_guard": true,
+      "source_line_events": 2001
+    },
+    "self_append_with_reference_copy": {
+      "returned": true,
+      "value_type": "TextState",
+      "source_line_events": 14
+    },
+    "distinct_object_control": {
+      "returned": true,
+      "value_type": "TextState",
+      "source_line_events": 12
+    },
+    "agent_spans_at_guard": 996,
+    "fixed_plain": "twotwo"
+  },
+  "scope": "Bounded local mechanism reproduction. Original full-test timeouts remain exit 124; no scores changed."
+}

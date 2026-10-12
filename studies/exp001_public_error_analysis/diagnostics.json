@@ -1,0 +1,192 @@
+{
+  "tables": [
+    {
+      "feature": "title_and_references_only",
+      "value": false,
+      "n": 110,
+      "resolved": 50
+    },
+    {
+      "feature": "contains_url",
+      "value": true,
+      "n": 82,
+      "resolved": 32
+    },
+    {
+      "feature": "code_fence_in_problem",
+      "value": false,
+      "n": 111,
+      "resolved": 41
+    },
+    {
+      "feature": "edit_rejected_due_to_budget",
+      "value": false,
+      "n": 111,
+      "resolved": 51
+    },
+    {
+      "feature": "contains_url",
+      "value": false,
+      "n": 47,
+      "resolved": 22
+    },
+    {
+      "feature": "edit_rejected_due_to_budget",
+      "value": true,
+      "n": 18,
+      "resolved": 3
+    },
+    {
+      "feature": "title_and_references_only",
+      "value": true,
+      "n": 19,
+      "resolved": 4
+    },
+    {
+      "feature": "code_fence_in_problem",
+      "value": true,
+      "n": 18,
+      "resolved": 13
+    },
+    {
+      "repo": "Textualize/rich",
+      "feature": "problem<=200",
+      "value": false,
+      "n": 21,
+      "resolved": 11
+    },
+    {
+      "repo": "Textualize/rich",
+      "feature": "problem<=200",
+      "value": true,
+      "n": 27,
+      "resolved": 3
+    },
+    {
+      "repo": "Textualize/rich",
+      "feature": "gold_lines<=20",
+      "value": false,
+      "n": 15,
+      "resolved": 0
+    },
+    {
+      "repo": "Textualize/rich",
+      "feature": "gold_lines<=20",
+      "value": true,
+      "n": 33,
+      "resolved": 14
+    },
+    {
+      "repo": "encode/httpx",
+      "feature": "problem<=200",
+      "value": false,
+      "n": 1,
+      "resolved": 1
+    },
+    {
+      "repo": "encode/httpx",
+      "feature": "problem<=200",
+      "value": true,
+      "n": 0,
+      "resolved": 0
+    },
+    {
+      "repo": "encode/httpx",
+      "feature": "gold_lines<=20",
+      "value": false,
+      "n": 1,
+      "resolved": 1
+    },
+    {
+      "repo": "encode/httpx",
+      "feature": "gold_lines<=20",
+      "value": true,
+      "n": 0,
+      "resolved": 0
+    },
+    {
+      "repo": "fastapi/fastapi",
+      "feature": "problem<=200",
+      "value": false,
+      "n": 57,
+      "resolved": 25
+    },
+    {
+      "repo": "fastapi/fastapi",
+      "feature": "problem<=200",
+      "value": true,
+      "n": 10,
+      "resolved": 4
+    },
+    {
+      "repo": "fastapi/fastapi",
+      "feature": "gold_lines<=20",
+      "value": false,
+      "n": 32,
+      "resolved": 5
+    },
+    {
+      "repo": "fastapi/fastapi",
+      "feature": "gold_lines<=20",
+      "value": true,
+      "n": 35,
+      "resolved": 24
+    },
+    {
+      "repo": "psf/requests",
+      "feature": "problem<=200",
+      "value": false,
+      "n": 12,
+      "resolved": 9
+    },
+    {
+      "repo": "psf/requests",
+      "feature": "problem<=200",
+      "value": true,
+      "n": 1,
+      "resolved": 1
+    },
+    {
+      "repo": "psf/requests",
+      "feature": "gold_lines<=20",
+      "value": false,
+      "n": 0,
+      "resolved": 0
+    },
+    {
+      "repo": "psf/requests",
+      "feature": "gold_lines<=20",
+      "value": true,
+      "n": 13,
+      "resolved": 10
+    }
+  ],
+  "empty_failed_ids": [
+    "fastapi_15280",
+    "fastapi_14430",
+    "fastapi_14266",
+    "fastapi_15800",
+    "fastapi_15785",
+    "rich_3676",
+    "rich_3472",
+    "rich_2943",
+    "rich_3105"
+  ],
+  "repro_or_dummy_only_failed_ids": [
+    "fastapi_13207",
+    "fastapi_14258",
+    "fastapi_14873",
+    "requests_6629",
+    "requests_6757",
+    "rich_3469",
+    "rich_3882",
+    "rich_4075"
+  ],
+  "failure_exit_counts": {
+    "2": 12,
+    "1": 60,
+    "3": 1,
+    "124": 2
+  },
+  "all_75_have_reviewed_cause": true
+}

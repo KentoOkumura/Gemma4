@@ -1,0 +1,405 @@
+{
+  "n": 129,
+  "resolved_original": 31,
+  "resolved": 54,
+  "by_repo": [
+    {
+      "group": "fastapi/fastapi",
+      "n": 67,
+      "resolved": 29,
+      "failed": 38,
+      "resolution_rate": 0.43283582089552236
+    },
+    {
+      "group": "psf/requests",
+      "n": 13,
+      "resolved": 10,
+      "failed": 3,
+      "resolution_rate": 0.7692307692307693
+    },
+    {
+      "group": "Textualize/rich",
+      "n": 48,
+      "resolved": 14,
+      "failed": 34,
+      "resolution_rate": 0.2916666666666667
+    },
+    {
+      "group": "encode/httpx",
+      "n": 1,
+      "resolved": 1,
+      "failed": 0,
+      "resolution_rate": 1.0
+    }
+  ],
+  "gold_all_pass": true,
+  "empty_pass_ids": [
+    "fastapi_14851",
+    "fastapi_14077"
+  ],
+  "by_problem_length": [
+    {
+      "group": "501-1500",
+      "n": 43,
+      "resolved": 26,
+      "failed": 17,
+      "resolution_rate": 0.6046511627906976
+    },
+    {
+      "group": ">1500",
+      "n": 17,
+      "resolved": 9,
+      "failed": 8,
+      "resolution_rate": 0.5294117647058824
+    },
+    {
+      "group": "<=200",
+      "n": 38,
+      "resolved": 8,
+      "failed": 30,
+      "resolution_rate": 0.21052631578947367
+    },
+    {
+      "group": "201-500",
+      "n": 31,
+      "resolved": 11,
+      "failed": 20,
+      "resolution_rate": 0.3548387096774194
+    }
+  ],
+  "by_source_files": [
+    {
+      "group": "1",
+      "n": 91,
+      "resolved": 47,
+      "failed": 44,
+      "resolution_rate": 0.5164835164835165
+    },
+    {
+      "group": "4",
+      "n": 14,
+      "resolved": 2,
+      "failed": 12,
+      "resolution_rate": 0.14285714285714285
+    },
+    {
+      "group": "3",
+      "n": 5,
+      "resolved": 2,
+      "failed": 3,
+      "resolution_rate": 0.4
+    },
+    {
+      "group": "2",
+      "n": 19,
+      "resolved": 3,
+      "failed": 16,
+      "resolution_rate": 0.15789473684210525
+    }
+  ],
+  "by_gold_lines": [
+    {
+      "group": "101-500",
+      "n": 11,
+      "resolved": 1,
+      "failed": 10,
+      "resolution_rate": 0.09090909090909091
+    },
+    {
+      "group": "21-100",
+      "n": 32,
+      "resolved": 5,
+      "failed": 27,
+      "resolution_rate": 0.15625
+    },
+    {
+      "group": "<=20",
+      "n": 81,
+      "resolved": 48,
+      "failed": 33,
+      "resolution_rate": 0.5925925925925926
+    },
+    {
+      "group": ">500",
+      "n": 5,
+      "resolved": 0,
+      "failed": 5,
+      "resolution_rate": 0.0
+    }
+  ],
+  "by_overlap": [
+    {
+      "group": "zero",
+      "n": 19,
+      "resolved": 1,
+      "failed": 18,
+      "resolution_rate": 0.05263157894736842
+    },
+    {
+      "group": "all",
+      "n": 73,
+      "resolved": 48,
+      "failed": 25,
+      "resolution_rate": 0.6575342465753424
+    },
+    {
+      "group": "partial",
+      "n": 27,
+      "resolved": 4,
+      "failed": 23,
+      "resolution_rate": 0.14814814814814814
+    },
+    {
+      "group": "empty",
+      "n": 10,
+      "resolved": 1,
+      "failed": 9,
+      "resolution_rate": 0.1
+    }
+  ],
+  "by_tool_limit": [
+    {
+      "group": false,
+      "n": 88,
+      "resolved": 45,
+      "failed": 43,
+      "resolution_rate": 0.5113636363636364
+    },
+    {
+      "group": true,
+      "n": 41,
+      "resolved": 9,
+      "failed": 32,
+      "resolution_rate": 0.21951219512195122
+    }
+  ],
+  "by_generation_outcome": [
+    {
+      "group": "unresolved",
+      "n": 76,
+      "resolved": 23,
+      "failed": 53,
+      "resolution_rate": 0.3026315789473684
+    },
+    {
+      "group": "resolved",
+      "n": 31,
+      "resolved": 31,
+      "failed": 0,
+      "resolution_rate": 1.0
+    },
+    {
+      "group": "timeout",
+      "n": 15,
+      "resolved": 0,
+      "failed": 15,
+      "resolution_rate": 0.0
+    },
+    {
+      "group": "empty_patch",
+      "n": 7,
+      "resolved": 0,
+      "failed": 7,
+      "resolution_rate": 0.0
+    }
+  ],
+  "by_generation_import_error": [
+    {
+      "group": false,
+      "n": 83,
+      "resolved": 35,
+      "failed": 48,
+      "resolution_rate": 0.42168674698795183
+    },
+    {
+      "group": true,
+      "n": 46,
+      "resolved": 19,
+      "failed": 27,
+      "resolution_rate": 0.41304347826086957
+    }
+  ],
+  "by_test_command": [
+    {
+      "group": false,
+      "n": 106,
+      "resolved": 45,
+      "failed": 61,
+      "resolution_rate": 0.42452830188679247
+    },
+    {
+      "group": true,
+      "n": 23,
+      "resolved": 9,
+      "failed": 14,
+      "resolution_rate": 0.391304347826087
+    }
+  ],
+  "by_test_exit": [
+    {
+      "group": 2,
+      "n": 12,
+      "resolved": 0,
+      "failed": 12,
+      "resolution_rate": 0.0
+    },
+    {
+      "group": 1,
+      "n": 60,
+      "resolved": 0,
+      "failed": 60,
+      "resolution_rate": 0.0
+    },
+    {
+      "group": 0,
+      "n": 54,
+      "resolved": 54,
+      "failed": 0,
+      "resolution_rate": 1.0
+    },
+    {
+      "group": 3,
+      "n": 1,
+      "resolved": 0,
+      "failed": 1,
+      "resolution_rate": 0.0
+    },
+    {
+      "group": 124,
+      "n": 2,
+      "resolved": 0,
+      "failed": 2,
+      "resolution_rate": 0.0
+    }
+  ],
+  "by_changed_test_files": [
+    {
+      "group": false,
+      "n": 129,
+      "resolved": 54,
+      "failed": 75,
+      "resolution_rate": 0.4186046511627907
+    }
+  ],
+  "by_submit": [
+    {
+      "group": true,
+      "n": 112,
+      "resolved": 52,
+      "failed": 60,
+      "resolution_rate": 0.4642857142857143
+    },
+    {
+      "group": false,
+      "n": 17,
+      "resolved": 2,
+      "failed": 15,
+      "resolution_rate": 0.11764705882352941
+    }
+  ],
+  "missing_fields": {
+    "instance_id": 0,
+    "repo": 0,
+    "base_commit": 0,
+    "patch": 0,
+    "test_patch": 0,
+    "problem_statement": 0,
+    "hints_text": 0,
+    "created_at": 0
+  },
+  "empty_fields": {
+    "instance_id": 0,
+    "repo": 0,
+    "base_commit": 0,
+    "patch": 0,
+    "test_patch": 0,
+    "problem_statement": 0,
+    "hints_text": 129,
+    "created_at": 0
+  },
+  "duplicate_problems": {},
+  "duplicate_base_commits": [
+    {
+      "repo": "Textualize/rich",
+      "base_commit": "4d6d631a3d2deddf8405522d4b8c976a6d35726c",
+      "ids": [
+        "rich_3882",
+        "rich_3894"
+      ]
+    },
+    {
+      "repo": "psf/requests",
+      "base_commit": "7a13c041dbef42f9f3feb14110f02626f6892e9a",
+      "ids": [
+        "requests_6629",
+        "requests_6589"
+      ]
+    }
+  ],
+  "date_range": [
+    "2023-07-29T07:06:41Z",
+    "2026-06-20T00:20:49Z"
+  ],
+  "quantiles": {
+    "problem_chars": {
+      "min": 42.0,
+      "median": 418.0,
+      "p90": 1801.4000000000003,
+      "max": 10095.0
+    },
+    "gold_files": {
+      "min": 1.0,
+      "median": 1.0,
+      "p90": 4.0,
+      "max": 26.0
+    },
+    "gold_source_files": {
+      "min": 1.0,
+      "median": 1.0,
+      "p90": 4.0,
+      "max": 26.0
+    },
+    "gold_changed_lines": {
+      "min": 1.0,
+      "median": 12.0,
+      "p90": 127.2,
+      "max": 12714.0
+    },
+    "agent_files": {
+      "min": 0.0,
+      "median": 1.0,
+      "p90": 2.0,
+      "max": 10.0
+    },
+    "agent_changed_lines": {
+      "min": 0.0,
+      "median": 11.0,
+      "p90": 63.2,
+      "max": 142.0
+    },
+    "agent_seconds": {
+      "min": 31.72704191900084,
+      "median": 237.86002608499984,
+      "p90": 480.00552003640104,
+      "max": 787.4922087630002
+    },
+    "tool_calls": {
+      "min": 6.0,
+      "median": 24.0,
+      "p90": 28.0,
+      "max": 28.0
+    }
+  },
+  "source_sha256": {
+    "data/raw/tasks.jsonl": "e4b3fd60f69dbc2b9213e54eeb9636db78aefe92c1d06269d73d9f5f8f3c8ad6",
+    "experiments/exp001_budget_fit_baseline/artifacts/kaggle_v2/artifacts/task_results.json": "5106d8c24ee04af498c63addbf42c3dc7a31366b126fc400e0ad342bb1cf4b0d",
+    "experiments/exp001_budget_fit_baseline/artifacts/kaggle_rescore_v1/artifacts/rescoring_task_results.json": "8093a43423ad76ce7640bb82227de01652df959b48f993e965144f0690fbff9b",
+    "experiments/exp001_budget_fit_baseline/artifacts/kaggle_audit_v7/artifacts/environment_results.json": "0ffa7f7c6d63851fbe9e450e584939875940ceef5c81fb5702d809d5602dcede",
+    "experiments/exp001_budget_fit_baseline/artifacts/kaggle_v2/artifacts/checkpoint_sha256.json": "e977c30d5a152c9ff75989823b4257584a928b69f3648ce8eb49c621b4fddb80",
+    "experiments/exp001_budget_fit_baseline/artifacts/kaggle_rescore_v1/artifacts/checkpoint_sha256.json": "984ba7b500759f21de0130fafa99283b9cd8bef31afa935113551e80905fec0c"
+  },
+  "verified_checkpoint_files": {
+    "experiments/exp001_budget_fit_baseline/artifacts/kaggle_v2/artifacts": 2315,
+    "experiments/exp001_budget_fit_baseline/artifacts/kaggle_rescore_v1/artifacts": 1561
+  }
+}

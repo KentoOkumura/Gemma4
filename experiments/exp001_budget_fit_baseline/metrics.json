@@ -1,0 +1,1263 @@
+{
+  "experiment": "exp001_budget_fit_baseline",
+  "status": "completed",
+  "cv": 0.24031007751937986,
+  "public_lb": 0.15,
+  "private_lb": null,
+  "metric": "resolution_rate",
+  "evidence": {
+    "kaggle": {
+      "kernel_id": "kentookumura/exp001-budget-fit-baseline-inference",
+      "kernel_version": 2,
+      "url": "https://www.kaggle.com/code/kentookumura/exp001-budget-fit-baseline-inference",
+      "kernel_source_ids": [],
+      "resource": "NvidiaL4",
+      "notebook_runtime_seconds": 39644.541561526996,
+      "internet_enabled": false,
+      "metadata_verified": true,
+      "worker_status": "COMPLETE",
+      "log_stream_available": true,
+      "startup_confirmed": true,
+      "python_version": "3.12.13",
+      "gpus": [
+        {
+          "name": "NVIDIA L4",
+          "memory_total_mib": 23034
+        },
+        {
+          "name": "NVIDIA L4",
+          "memory_total_mib": 23034
+        },
+        {
+          "name": "NVIDIA L4",
+          "memory_total_mib": 23034
+        },
+        {
+          "name": "NVIDIA L4",
+          "memory_total_mib": 23034
+        }
+      ],
+      "docker_image": "gcr.io/kaggle-private-byod/python@sha256:37c64f7dd9c54116ecd1bcc88817c5469b88387388fade02bfa8bf3fc647d461",
+      "docker_image_verified": true
+    },
+    "artifacts": {
+      "input_file_sha": "e4b3fd60f69dbc2b9213e54eeb9636db78aefe92c1d06269d73d9f5f8f3c8ad6",
+      "cache_file_sha": null,
+      "feature_schema_sha": null,
+      "feature_content_sha": null,
+      "row_count": 129,
+      "group_count": 4,
+      "feature_count": null,
+      "raw_gzip_sha": null,
+      "decompressed_content_sha": null,
+      "model_manifest_sha": "c10255c5363edc5d301b31918fceef8be24e5a7ca2490351b5fccf888e115a78",
+      "model_count": 1,
+      "model_shas": {
+        "README.md": "b68c4f66b6bbe75f72f54a5aed65ed08a7faf6ca056bdf11beefedf8591adad3",
+        "chat_template.jinja": "94899c0f917d93f6fe81c95744d1e8ddab2d21d39228d2e4aec1fb2a25bff413",
+        "config.json": "b100d85e571c25b688e82919d819253063a1defb0e6cee3b9b1c1fbad99bd0c2",
+        "generation_config.json": "70110aa886fa7ee25ce47346d102dd29ca5f967500490b4362fc72068e1db70a",
+        "model.safetensors": "1b9b1d622a93f02c0d33f98e502f233b5d707443af6ddc464ed0bf5498506c20",
+        "processor_config.json": "32bdf45d2ad4cc29a0822ddd157a182de76644f0419a6228d151495256e9813c",
+        "tokenizer.json": "cc8d3a0ce36466ccc1278bf987df5f71db1719b9ca6b4118264f45cb627bfe0f",
+        "tokenizer_config.json": "a284d1243b62be31faa9c13e1c28cece940c4abaa7bd9ad87b94f61b40687200"
+      },
+      "selected_mode": null,
+      "selected_model": "gemma-4-31b-it-qat-w4a16-ct",
+      "oof_prediction_sha": null,
+      "test_prediction_content_sha": "75e9ab4c0e90c057608bc09fb40ae6854d70b62a8dc8b43a562170036c68511c",
+      "submission_sha": "d17138dea5d12bc3d650bbe4e1eba4f9c36d6e83229bdb72c04ba8d47f53c9c1"
+    },
+    "submission_validation": {
+      "passed": true,
+      "submission": "/home/kento/work/kaggle/Gemma4/experiments/exp001_budget_fit_baseline/artifacts/kaggle_submission_v1/submission.zip",
+      "submission_sha256": "d17138dea5d12bc3d650bbe4e1eba4f9c36d6e83229bdb72c04ba8d47f53c9c1",
+      "submission_format": "agent_zip",
+      "validation_scope": "static",
+      "official_compile_checked": false,
+      "file_count": 4,
+      "unpacked_bytes": 5210,
+      "root_config": "agent.yaml",
+      "agent_count": 1,
+      "models": [
+        "gemma-4-31b-it-qat-w4a16-ct"
+      ],
+      "adapters": [],
+      "errors": [],
+      "warnings": [
+        "Static checks only: official ADK compilation, adapter tensor compatibility, skill execution, model execution and scoring are not checked."
+      ],
+      "validator_versions": {
+        "adk_submission": "0.2.13",
+        "swegemma": "0.2.10"
+      },
+      "checked_at": "2026-10-10T11:55:27.590750+00:00"
+    },
+    "cpu_gpu_comparison": {
+      "cv_delta": null,
+      "prediction_diff_abs_mean": null,
+      "prediction_diff_abs_max": null,
+      "prediction_diff_mean": null
+    },
+    "reruns": [],
+    "implementation": {
+      "reference_file_content_match": true,
+      "test_count": 16,
+      "test_result": "passed",
+      "official_compile_checked": true,
+      "model_evaluation_run": true,
+      "notebook_kinds": [
+        "inference"
+      ],
+      "root_validator_test_count": 22,
+      "check_exp": "passed",
+      "validate_exp": "passed",
+      "strategy_docs": "passed",
+      "local_links": "passed",
+      "zip_static_validation": "passed",
+      "source_sha256": "e5d0e2e949cedfcb41240d1db2438d7f1d0d9cad6bdf3882da25f713d6ae002e",
+      "notebook_sha256": "fca26a0c0d379a7417bf558510b56c4857e4d093a477e1175e8287469c0f204d",
+      "runtime_package_test_count": 79,
+      "runtime_image_pin_verified_in_package": true,
+      "test_common_count": 656,
+      "test_common_result": "passed"
+    },
+    "runs": {
+      "1": {
+        "kernel_version": 1,
+        "execution_state": "failed",
+        "failure_stage": "offline_wheel_install",
+        "python_version": "3.13",
+        "required_wheel_python": "3.12",
+        "official_compile_checked": false,
+        "model_evaluation_started": false,
+        "tasks_attempted": 0,
+        "development_denominator": 129,
+        "error_file": "artifacts/kaggle_v1/artifacts/sessions/2026-10-09T14-21-24.232855+00-00/setup_error.json",
+        "error_file_sha256": "0ca2e93b485b2a7bddd46708e981a03534bc81570a4467347a8b5ec9c240f214",
+        "log_file": "artifacts/kaggle_v1/exp001-budget-fit-baseline-inference.log",
+        "log_sha256": "622037695bf42a83ad9eab18082d8d4f25426aace239d519d24172fc14b4bebb",
+        "failure_reason": "Default Python 3.13 image cannot install pinned cp312 wheels; official starter image not carried into metadata.",
+        "source_sha256": "bb1ccc10139d7442b8447d2d8918e5308f2b31e1327aea1d419db7d0f2e80457",
+        "gpus": [
+          {
+            "name": "NVIDIA L4",
+            "memory_total_mib": 23034
+          },
+          {
+            "name": "NVIDIA L4",
+            "memory_total_mib": 23034
+          },
+          {
+            "name": "NVIDIA L4",
+            "memory_total_mib": 23034
+          },
+          {
+            "name": "NVIDIA L4",
+            "memory_total_mib": 23034
+          }
+        ]
+      },
+      "2": {
+        "kernel_version": 2,
+        "execution_state": "finished",
+        "failure_stage": null,
+        "python_version": "3.12.13",
+        "gpus": [
+          {
+            "name": "NVIDIA L4",
+            "memory_total_mib": 23034
+          },
+          {
+            "name": "NVIDIA L4",
+            "memory_total_mib": 23034
+          },
+          {
+            "name": "NVIDIA L4",
+            "memory_total_mib": 23034
+          },
+          {
+            "name": "NVIDIA L4",
+            "memory_total_mib": 23034
+          }
+        ],
+        "docker_image": "gcr.io/kaggle-private-byod/python@sha256:37c64f7dd9c54116ecd1bcc88817c5469b88387388fade02bfa8bf3fc647d461",
+        "official_compile_checked": true,
+        "model_evaluation_started": true,
+        "development_denominator": 129,
+        "source_sha256": "e5d0e2e949cedfcb41240d1db2438d7f1d0d9cad6bdf3882da25f713d6ae002e",
+        "offline_wheel_install_passed": true,
+        "official_versions": {
+          "adk-submission": "0.2.13",
+          "swegemma": "0.2.10"
+        },
+        "worker_status": "COMPLETE",
+        "tasks_attempted": 129,
+        "first_attempts_finished": 129,
+        "environment_attempts_finished": 258,
+        "notebook_runtime_seconds": 39644.541561526996,
+        "finished_at": "2026-10-10T01:28:41.867669+00:00",
+        "session": "2026-10-09T14-27-56.858859+00-00",
+        "output_dir": "artifacts/kaggle_v2",
+        "audit_file": "artifacts/result_audit_v2.json",
+        "audit_sha256": "4da8669284f554661eb1cbf254951acb5e5ea4eb7b89052e1715e7c1735f2fd4",
+        "log_file": "artifacts/kaggle_v2/exp001-budget-fit-baseline-inference.log",
+        "log_sha256": "d6c25e110bcae270d992516d784225c943e6e22a983d305d1b57a4cec9f5fd33"
+      }
+    },
+    "development_evaluation": {
+      "evaluation_kind": "public_development_tasks",
+      "updated_at": "2026-10-10T01:28:41.409108+00:00",
+      "manifest": "artifacts/kaggle_v2/artifacts/manifest.json",
+      "task_results": "artifacts/kaggle_v2/artifacts/task_results.json",
+      "error": null,
+      "summary": {
+        "denominator": 129,
+        "resolved": 31,
+        "resolution_rate": 0.24031007751937986,
+        "primary_attempt": 1,
+        "states": {
+          "finished": 129
+        },
+        "outcomes": {
+          "unresolved": 76,
+          "resolved": 31,
+          "timeout": 15,
+          "empty_patch": 7
+        },
+        "by_repo": {
+          "Textualize/rich": {
+            "denominator": 48,
+            "resolved": 12,
+            "states": {
+              "finished": 48
+            }
+          },
+          "encode/httpx": {
+            "denominator": 1,
+            "resolved": 0,
+            "states": {
+              "finished": 1
+            }
+          },
+          "fastapi/fastapi": {
+            "denominator": 67,
+            "resolved": 18,
+            "states": {
+              "finished": 67
+            }
+          },
+          "psf/requests": {
+            "denominator": 13,
+            "resolved": 1,
+            "states": {
+              "finished": 13
+            }
+          }
+        },
+        "environment_checks": {
+          "gold": {
+            "resolved": 74,
+            "unresolved": 55
+          },
+          "empty": {
+            "empty_patch": 126,
+            "resolved": 3
+          }
+        }
+      },
+      "primary_attempt": 1,
+      "execution_finished": true,
+      "all_first_attempts_finished": true,
+      "summary_file": "artifacts/kaggle_v2/artifacts/summary.json",
+      "audit_file": "artifacts/result_audit_v2.json",
+      "audit_sha256": "4da8669284f554661eb1cbf254951acb5e5ea4eb7b89052e1715e7c1735f2fd4",
+      "output_file_sha256": {
+        "summary.json": "fc983ebf5c022504e1f158e3e4ea241bf6dc8574b73f2c4225b6398ce594867b",
+        "task_results.json": "5106d8c24ee04af498c63addbf42c3dc7a31366b126fc400e0ad342bb1cf4b0d",
+        "manifest.json": "c10255c5363edc5d301b31918fceef8be24e5a7ca2490351b5fccf888e115a78",
+        "checkpoint_sha256.json": "e977c30d5a152c9ff75989823b4257584a928b69f3648ce8eb49c621b4fddb80",
+        "official_compile.json": "0b55b95d13a21b83e66d9d3f3c24deb0c57899a9d7e52a7611b6bb28f495d305",
+        "metrics.json": "e38641774d1879b6d5c1c061cbe356622284b676fccddce53424d11c7fb207f3",
+        "development_predictions.parquet": "5bfb1828f62083425929b871b1cf72d007a147a9ebeaf2475cc3f650d37e216a",
+        "submission.zip": "d17138dea5d12bc3d650bbe4e1eba4f9c36d6e83229bdb72c04ba8d47f53c9c1"
+      },
+      "checkpoint_files_verified": 2315,
+      "attempts_verified": 387,
+      "gold_pass_empty_fail_diagnostic": {
+        "denominator": 71,
+        "resolved": 28,
+        "resolution_rate": 0.39436619718309857
+      },
+      "empty_patch_pass_ids": [
+        "fastapi_14851",
+        "fastapi_14077",
+        "requests_6644"
+      ],
+      "gold_failure_reasons": {
+        "test_collection_error": 35,
+        "test_exit_nonzero": 19,
+        "required_test_not_passed": 1
+      },
+      "agent_seconds": {
+        "sum": 33802.60364855502,
+        "median": 237.86002608499984,
+        "max": 787.4922087630002,
+        "over_480_count": 17
+      },
+      "tool_calls_at_limit_28": 41,
+      "raw_metrics_metadata_stale": true,
+      "raw_metrics_metadata_note": "Inherited kernel_version=1/worker_status=ERROR is stale bootstrap metadata. Version 2 identified by recorded push/pull, source/config SHA, Python 3.12 runtime, and COMPLETE status.",
+      "gold_failure_analysis": {
+        "report": "docs/surveys/budget-fit-gold-failures_20261010.md",
+        "cause_file": "artifacts/gold_failure_causes_v2.json",
+        "cause_file_sha256": "9a3cebde1594516b504128afa393be5d0d68eb591c67d22836301e1d8e03f4f1",
+        "failure_count": 55,
+        "cause_counts": {
+          "async_pytest_plugin_disabled": 2,
+          "httpx_api_mismatch": 1,
+          "missing_dirty_equals": 7,
+          "missing_httpbin_fixture_provider": 8,
+          "missing_inline_snapshot": 27,
+          "pygments_style_or_lexer_mismatch": 5,
+          "requests_src_import_mismatch": 4,
+          "required_test_skipped_for_python_version": 1
+        },
+        "all_gold_patch_contents_matched_public_tasks": true,
+        "dependency_reproduction": {
+          "python": "3.14.5",
+          "requests_version": "2.32.4",
+          "pygments_version": "2.20.0",
+          "ipython_version": "7.34.0",
+          "ipython_pygments_lexers_version": "1.1.1",
+          "scope": "Isolated dependency behavior only; not a full task or repaired official evaluation.",
+          "netrc_empty_default": {
+            "actual": [
+              "",
+              ""
+            ],
+            "test_expected": null,
+            "matches_saved_failure": true
+          },
+          "content_type_no_equals": {
+            "actual": [
+              "multipart/form-data",
+              {
+                "boundary": "something",
+                "no_equals": true
+              }
+            ],
+            "test_expected": [
+              "multipart/form-data",
+              {
+                "boundary": "something"
+              }
+            ],
+            "matches_saved_failure": true
+          },
+          "leading_slashes": {
+            "actual": "/v:h",
+            "test_expected": "//v:h",
+            "matches_saved_failure": true
+          },
+          "proxy_domain_boundary": {
+            "actual": true,
+            "test_expected": false,
+            "matches_saved_failure": true
+          },
+          "emacs_whitespace_color": {
+            "actual": "bbbbbb",
+            "test_expected": "000000",
+            "matches_saved_failure": true
+          },
+          "monokai_keyword_color": {
+            "actual": "ff4689",
+            "saved_test_expected": "f92672",
+            "matches_saved_failure": true
+          },
+          "python_lexer_guess": {
+            "actual": "IPython",
+            "alias": "ipython",
+            "test_expected": "Python",
+            "matches_saved_failure": true
+          }
+        },
+        "environment_repaired": false,
+        "repaired_task_evaluation_run": false,
+        "performance_baseline_provisional": true
+      }
+    },
+    "official_compile": {
+      "passed": true,
+      "checked_at": "2026-10-09T14:44:13.393061+00:00",
+      "official_versions": {
+        "adk-submission": "0.2.13",
+        "swegemma": "0.2.10"
+      },
+      "declared_model": "gemma-4-31b-it-qat-w4a16-ct",
+      "generate_content_config": {
+        "temperature": 0.2,
+        "top_p": 0.95,
+        "max_output_tokens": 8192,
+        "thinking_config": {
+          "include_thoughts": true,
+          "thinking_budget": 4096
+        }
+      },
+      "reference_sampling": {
+        "temperature": 0.2,
+        "top_p": 0.95,
+        "max_output_tokens": 8192,
+        "thinking_config": {
+          "thinking_budget": 4096,
+          "include_thoughts": true
+        }
+      },
+      "thinking_support": "Pinned ADK forwards enable_thinking and thinking_token_budget=4096; traces contain thinking messages. Effective 4096-token enforcement is not measured.",
+      "file": "artifacts/kaggle_v2/artifacts/official_compile.json",
+      "file_sha256": "0b55b95d13a21b83e66d9d3f3c24deb0c57899a9d7e52a7611b6bb28f495d305",
+      "trace_count": 129,
+      "trace_steps_with_thinking_message": 3212
+    },
+    "evaluation_environment_repair": {
+      "runs": {
+        "audit_v1": {
+          "kind": "audit",
+          "kernel_version": 1,
+          "kernel": "kentookumura/exp001-budget-fit-baseline-audit",
+          "worker_status": "ERROR",
+          "updated_at": "2026-10-10T05:05:39.102916+00:00",
+          "source_sha256": "041eb06bec86024800754124ec2f805f66260aff1af89517abfb895ee6532cf0",
+          "config_sha256": "888186aef3c0676e3ab05b1caf1eda8661feefac9e54928e9facbfb6ac0e78b6",
+          "gpu_enabled": false,
+          "error": "Latest official wheelhouse changed same-name wheel SHA; no tasks evaluated",
+          "output_dir": "artifacts/kaggle_audit_v1"
+        },
+        "audit_v2": {
+          "kind": "audit",
+          "kernel_version": 2,
+          "kernel": "kentookumura/exp001-budget-fit-baseline-audit",
+          "worker_status": "ERROR",
+          "updated_at": "2026-10-10T05:08:51.903557+00:00",
+          "source_sha256": "041eb06bec86024800754124ec2f805f66260aff1af89517abfb895ee6532cf0",
+          "config_sha256": "760f4b81993d83450870835eee5553677c929781eac9d0144597ab5ac8a31cbb",
+          "gpu_enabled": false,
+          "error": "Kaggle kernel dataset_sources /29 still attached updated wheel bytes; add content-verified private overrides",
+          "output_dir": "artifacts/kaggle_audit_v2"
+        },
+        "audit_v3": {
+          "kind": "audit",
+          "kernel_version": 3,
+          "kernel": "kentookumura/exp001-budget-fit-baseline-audit",
+          "worker_status": "ERROR",
+          "updated_at": "2026-10-10T05:14:22.363101+00:00",
+          "source_sha256": "330e012f68893ad5e298b82018f01afa6ec4d3332f862a46e1a928e6e6edd5e0",
+          "config_sha256": "5c38815b02a63c9217b6125072a0a6cb631034a53cadbedf508ceae49048ccbe",
+          "gpu_enabled": false,
+          "error": "Pinned original wheels installed; isolated venv creation failed because ensurepip is unavailable",
+          "output_dir": "artifacts/kaggle_audit_v3"
+        },
+        "audit_v4": {
+          "kind": "audit",
+          "kernel_version": 4,
+          "kernel": "kentookumura/exp001-budget-fit-baseline-audit",
+          "worker_status": "COMPLETE",
+          "updated_at": "2026-10-10T05:33:08.356535+00:00",
+          "source_sha256": "deab7eb5505c78985923592b56339e939254719679cdff72231c0b3856c7cc9a",
+          "config_sha256": "5c38815b02a63c9217b6125072a0a6cb631034a53cadbedf508ceae49048ccbe",
+          "gpu_enabled": false,
+          "error": "All pytest invocations failed: flasgger 0.9.5 imports removed stdlib imp; invalid environment audit",
+          "output_dir": "artifacts/kaggle_audit_v4"
+        },
+        "audit_v5": {
+          "kind": "audit",
+          "kernel_version": 5,
+          "kernel": "kentookumura/exp001-budget-fit-baseline-audit",
+          "worker_status": "COMPLETE",
+          "updated_at": "2026-10-10T07:02:42.546834+00:00",
+          "source_sha256": "a36d68c80749550a68e7f1da517e79e7cd47d7dfa4cfb3c668a150d3e47a88a3",
+          "config_sha256": "d9d3c6efd5ffb35ab4d1001a4f70ef323b8301dce4c60b88bb5a7cc696add1d4",
+          "gpu_enabled": false,
+          "output_dir": "artifacts/kaggle_audit_v5",
+          "summary": {
+            "denominator": 129,
+            "gold_pass": 117,
+            "empty_pass": 2,
+            "gold_fail_ids": [
+              "fastapi_14962",
+              "fastapi_14964",
+              "rich_4070",
+              "rich_4079",
+              "fastapi_14356",
+              "fastapi_14186",
+              "rich_3942",
+              "requests_6757",
+              "rich_3486",
+              "rich_3782",
+              "rich_3296",
+              "rich_3469"
+            ],
+            "empty_pass_ids": [
+              "fastapi_14851",
+              "fastapi_14077"
+            ],
+            "discriminating_ids": [
+              "fastapi_15661",
+              "fastapi_15588",
+              "fastapi_15589",
+              "fastapi_15030",
+              "fastapi_15280",
+              "fastapi_15023",
+              "fastapi_14986",
+              "fastapi_14978",
+              "requests_7505",
+              "requests_7502",
+              "requests_7433",
+              "requests_7427",
+              "requests_7315",
+              "requests_7328",
+              "requests_7309",
+              "requests_7205",
+              "rich_4077",
+              "rich_4076",
+              "rich_4075",
+              "rich_4006",
+              "fastapi_14258",
+              "fastapi_14873",
+              "fastapi_13920",
+              "fastapi_14794",
+              "fastapi_14786",
+              "fastapi_14492",
+              "fastapi_14479",
+              "fastapi_14463",
+              "fastapi_12942",
+              "fastapi_14099",
+              "fastapi_14609",
+              "fastapi_14372",
+              "fastapi_14349",
+              "fastapi_14512",
+              "fastapi_14487",
+              "fastapi_11355",
+              "fastapi_14485",
+              "fastapi_14482",
+              "fastapi_14306",
+              "fastapi_14458",
+              "fastapi_14459",
+              "fastapi_14448",
+              "fastapi_14455",
+              "fastapi_9753",
+              "fastapi_14430",
+              "fastapi_5077",
+              "fastapi_9555",
+              "fastapi_14361",
+              "fastapi_13207",
+              "fastapi_14360",
+              "fastapi_5624",
+              "fastapi_14419",
+              "fastapi_14301",
+              "fastapi_14262",
+              "fastapi_14266",
+              "fastapi_14246",
+              "fastapi_9425",
+              "fastapi_13713",
+              "rich_3718",
+              "rich_3934",
+              "rich_3953",
+              "rich_3944",
+              "rich_3938",
+              "rich_3882",
+              "rich_3894",
+              "rich_3935",
+              "rich_3905",
+              "rich_3930",
+              "httpx_3672",
+              "fastapi_14791",
+              "fastapi_15800",
+              "fastapi_15785",
+              "fastapi_14371",
+              "fastapi_14605",
+              "fastapi_15763",
+              "fastapi_14583",
+              "fastapi_15745",
+              "fastapi_14297",
+              "fastapi_14303",
+              "fastapi_13537",
+              "fastapi_14953",
+              "fastapi_13786",
+              "fastapi_14616",
+              "fastapi_11194",
+              "requests_6629",
+              "requests_6644",
+              "requests_6589",
+              "requests_6592",
+              "rich_3180",
+              "rich_3777",
+              "rich_3468",
+              "rich_3772",
+              "rich_3675",
+              "rich_3676",
+              "rich_3518",
+              "rich_3535",
+              "rich_3521",
+              "rich_3506",
+              "rich_3480",
+              "rich_3472",
+              "rich_3454",
+              "rich_3471",
+              "rich_3470",
+              "rich_3052",
+              "rich_3278",
+              "rich_2943",
+              "rich_2725",
+              "rich_3105",
+              "rich_3130",
+              "rich_3043",
+              "rich_3067",
+              "rich_3006",
+              "rich_3064",
+              "rich_3063",
+              "rich_3061"
+            ],
+            "states": {
+              "gold": {
+                "finished": 129
+              },
+              "empty": {
+                "finished": 129
+              }
+            },
+            "notebook_runtime_seconds": 4700.671522684001,
+            "execution_finished": true
+          },
+          "summary_sha256": "95b81327f4099b8311dabb958617dd12fc2617ef3d69251337f3f3c380f9be1c"
+        },
+        "audit_v6": {
+          "kind": "audit",
+          "kernel_version": 6,
+          "kernel": "kentookumura/exp001-budget-fit-baseline-audit",
+          "worker_status": "COMPLETE",
+          "updated_at": "2026-10-10T09:00:05.117845+00:00",
+          "gpu_enabled": false,
+          "source_sha256": "19895c3f33c82d4a3999a9371b397c5b77dfd27ac227ec58d0d2457f9b7416d2",
+          "config_sha256": "82e969943094329ffd5c585cdeffaa09fa2e0fd4416ab49d369bf6efd07fb905",
+          "output_dir": "artifacts/kaggle_audit_v6",
+          "summary": {
+            "denominator": 129,
+            "gold_pass": 126,
+            "empty_pass": 2,
+            "gold_fail_ids": [
+              "fastapi_14186",
+              "rich_3296",
+              "rich_3469"
+            ],
+            "empty_pass_ids": [
+              "fastapi_14851",
+              "fastapi_14077"
+            ],
+            "discriminating_ids": [
+              "fastapi_15661",
+              "fastapi_15588",
+              "fastapi_15589",
+              "fastapi_15030",
+              "fastapi_14962",
+              "fastapi_15280",
+              "fastapi_14964",
+              "fastapi_15023",
+              "fastapi_14986",
+              "fastapi_14978",
+              "requests_7505",
+              "requests_7502",
+              "requests_7433",
+              "requests_7427",
+              "requests_7315",
+              "requests_7328",
+              "requests_7309",
+              "requests_7205",
+              "rich_4070",
+              "rich_4077",
+              "rich_4079",
+              "rich_4076",
+              "rich_4075",
+              "rich_4006",
+              "fastapi_14258",
+              "fastapi_14873",
+              "fastapi_13920",
+              "fastapi_14794",
+              "fastapi_14786",
+              "fastapi_14492",
+              "fastapi_14479",
+              "fastapi_14463",
+              "fastapi_12942",
+              "fastapi_14099",
+              "fastapi_14609",
+              "fastapi_14372",
+              "fastapi_14349",
+              "fastapi_14512",
+              "fastapi_14487",
+              "fastapi_11355",
+              "fastapi_14485",
+              "fastapi_14482",
+              "fastapi_14306",
+              "fastapi_14458",
+              "fastapi_14459",
+              "fastapi_14448",
+              "fastapi_14455",
+              "fastapi_9753",
+              "fastapi_14430",
+              "fastapi_5077",
+              "fastapi_9555",
+              "fastapi_14361",
+              "fastapi_13207",
+              "fastapi_14360",
+              "fastapi_14356",
+              "fastapi_5624",
+              "fastapi_14419",
+              "fastapi_14301",
+              "fastapi_14262",
+              "fastapi_14266",
+              "fastapi_14246",
+              "fastapi_9425",
+              "fastapi_13713",
+              "rich_3718",
+              "rich_3934",
+              "rich_3953",
+              "rich_3944",
+              "rich_3942",
+              "rich_3938",
+              "rich_3882",
+              "rich_3894",
+              "rich_3935",
+              "rich_3905",
+              "rich_3930",
+              "httpx_3672",
+              "fastapi_14791",
+              "fastapi_15800",
+              "fastapi_15785",
+              "fastapi_14371",
+              "fastapi_14605",
+              "fastapi_15763",
+              "fastapi_14583",
+              "fastapi_15745",
+              "fastapi_14297",
+              "fastapi_14303",
+              "fastapi_13537",
+              "fastapi_14953",
+              "fastapi_13786",
+              "fastapi_14616",
+              "fastapi_11194",
+              "requests_6757",
+              "requests_6629",
+              "requests_6644",
+              "requests_6589",
+              "requests_6592",
+              "rich_3180",
+              "rich_3486",
+              "rich_3777",
+              "rich_3468",
+              "rich_3782",
+              "rich_3772",
+              "rich_3675",
+              "rich_3676",
+              "rich_3518",
+              "rich_3535",
+              "rich_3521",
+              "rich_3506",
+              "rich_3480",
+              "rich_3472",
+              "rich_3454",
+              "rich_3471",
+              "rich_3470",
+              "rich_3052",
+              "rich_3278",
+              "rich_2943",
+              "rich_2725",
+              "rich_3105",
+              "rich_3130",
+              "rich_3043",
+              "rich_3067",
+              "rich_3006",
+              "rich_3064",
+              "rich_3063",
+              "rich_3061"
+            ],
+            "states": {
+              "gold": {
+                "finished": 129
+              },
+              "empty": {
+                "finished": 129
+              }
+            },
+            "notebook_runtime_seconds": 3985.7689698309996,
+            "execution_finished": true
+          },
+          "summary_sha256": "b9f796457cdefe1447bcf6cc5baa16dc2437b42088fd1662abbe797355770e21",
+          "result_audit": {
+            "path": "artifacts/remaining_failure_analysis_v6/analysis.json",
+            "sha256": "ab3085f8ba6270150fc9af25480777612df2ab46a4d45dd7c7a6520aa4f8a01b",
+            "verified_checkpoint_files": 1557,
+            "verified_task_count": 129,
+            "unfinished_count": 0
+          }
+        },
+        "audit_v7": {
+          "kind": "audit",
+          "kernel_version": 7,
+          "kernel": "kentookumura/exp001-budget-fit-baseline-audit",
+          "worker_status": "COMPLETE",
+          "updated_at": "2026-10-10T10:32:17.017579+00:00",
+          "gpu_enabled": false,
+          "source_sha256": "dd589d4ef54fdb471c7945856d7b28259a0720da198dd99e05aff003178d1207",
+          "config_sha256": "8329a4fc8b28f7f459a3e7e91afb96cabc7a5fb96b6a29bae0b6fb24a948814e",
+          "output_dir": "artifacts/kaggle_audit_v7",
+          "summary": {
+            "denominator": 129,
+            "gold_pass": 129,
+            "empty_pass": 2,
+            "gold_fail_ids": [],
+            "empty_pass_ids": [
+              "fastapi_14851",
+              "fastapi_14077"
+            ],
+            "discriminating_ids": [
+              "fastapi_15661",
+              "fastapi_15588",
+              "fastapi_15589",
+              "fastapi_15030",
+              "fastapi_14962",
+              "fastapi_15280",
+              "fastapi_14964",
+              "fastapi_15023",
+              "fastapi_14986",
+              "fastapi_14978",
+              "requests_7505",
+              "requests_7502",
+              "requests_7433",
+              "requests_7427",
+              "requests_7315",
+              "requests_7328",
+              "requests_7309",
+              "requests_7205",
+              "rich_4070",
+              "rich_4077",
+              "rich_4079",
+              "rich_4076",
+              "rich_4075",
+              "rich_4006",
+              "fastapi_14258",
+              "fastapi_14873",
+              "fastapi_13920",
+              "fastapi_14794",
+              "fastapi_14786",
+              "fastapi_14492",
+              "fastapi_14479",
+              "fastapi_14463",
+              "fastapi_12942",
+              "fastapi_14099",
+              "fastapi_14609",
+              "fastapi_14372",
+              "fastapi_14349",
+              "fastapi_14512",
+              "fastapi_14487",
+              "fastapi_11355",
+              "fastapi_14485",
+              "fastapi_14482",
+              "fastapi_14306",
+              "fastapi_14458",
+              "fastapi_14459",
+              "fastapi_14448",
+              "fastapi_14455",
+              "fastapi_9753",
+              "fastapi_14430",
+              "fastapi_5077",
+              "fastapi_9555",
+              "fastapi_14361",
+              "fastapi_13207",
+              "fastapi_14360",
+              "fastapi_14356",
+              "fastapi_5624",
+              "fastapi_14419",
+              "fastapi_14301",
+              "fastapi_14262",
+              "fastapi_14266",
+              "fastapi_14246",
+              "fastapi_14186",
+              "fastapi_9425",
+              "fastapi_13713",
+              "rich_3718",
+              "rich_3934",
+              "rich_3953",
+              "rich_3944",
+              "rich_3942",
+              "rich_3938",
+              "rich_3882",
+              "rich_3894",
+              "rich_3935",
+              "rich_3905",
+              "rich_3930",
+              "httpx_3672",
+              "fastapi_14791",
+              "fastapi_15800",
+              "fastapi_15785",
+              "fastapi_14371",
+              "fastapi_14605",
+              "fastapi_15763",
+              "fastapi_14583",
+              "fastapi_15745",
+              "fastapi_14297",
+              "fastapi_14303",
+              "fastapi_13537",
+              "fastapi_14953",
+              "fastapi_13786",
+              "fastapi_14616",
+              "fastapi_11194",
+              "requests_6757",
+              "requests_6629",
+              "requests_6644",
+              "requests_6589",
+              "requests_6592",
+              "rich_3180",
+              "rich_3486",
+              "rich_3777",
+              "rich_3468",
+              "rich_3782",
+              "rich_3772",
+              "rich_3296",
+              "rich_3675",
+              "rich_3676",
+              "rich_3518",
+              "rich_3535",
+              "rich_3521",
+              "rich_3506",
+              "rich_3480",
+              "rich_3472",
+              "rich_3454",
+              "rich_3471",
+              "rich_3470",
+              "rich_3469",
+              "rich_3052",
+              "rich_3278",
+              "rich_2943",
+              "rich_2725",
+              "rich_3105",
+              "rich_3130",
+              "rich_3043",
+              "rich_3067",
+              "rich_3006",
+              "rich_3064",
+              "rich_3063",
+              "rich_3061"
+            ],
+            "states": {
+              "gold": {
+                "finished": 129
+              },
+              "empty": {
+                "finished": 129
+              }
+            },
+            "notebook_runtime_seconds": 3901.1779145309997,
+            "execution_finished": true
+          },
+          "summary_sha256": "00827ef4627b22ef6e92360c6421f54822620ef9c42835b265deadd6cd1b5fae",
+          "result_audit": {
+            "path": "artifacts/remaining_failure_analysis_v7/analysis.json",
+            "sha256": "90745f5ddb640b713f63f1b8356fcafb5c9f394602eb668905d0576975cd80c0",
+            "kernel_version": 7,
+            "remaining_gold_failures": 0,
+            "verified_checkpoint_files": 1823,
+            "regressed_gold_ids": [],
+            "pydantic_matrix_raw_evidence_verified": true
+          }
+        },
+        "rescore_v1": {
+          "kind": "rescore",
+          "kernel_version": 1,
+          "kernel": "kentookumura/exp001-budget-fit-baseline-rescore",
+          "worker_status": "COMPLETE",
+          "updated_at": "2026-10-10T11:37:22.112194+00:00",
+          "gpu_enabled": false,
+          "source_sha256": "0c604b1db78089c2e5800e8bdf5366bf0ab78bedaebc1a8eaf61603898f50938",
+          "config_sha256": "fd5f9667fc145de9810e85d4df4d52cffb38a2ed9a54dc7afb4bec93d0246b50",
+          "source_generation_kernel": "kentookumura/exp001-budget-fit-baseline-inference",
+          "source_generation_kernel_version": 2,
+          "patch_input_sha256": "9968d44ff7f4d5244ccaa432a63ad856e67cb04e6450d0ee2a91fb1103609d67",
+          "audit_cache_sha256": "7f97b054fdb005f888f10d59e7b9ca97a58de473bf3bbdf6bf2bd55e4daaa40c",
+          "reference_audit_kernel_version": 7,
+          "model_generation_run": false,
+          "output_dir": "artifacts/kaggle_rescore_v1",
+          "summary": {
+            "evaluation_kind": "saved_patches_rescored_on_public_tasks",
+            "denominator": 129,
+            "resolved": 54,
+            "resolution_rate": 0.4186046511627907,
+            "original_resolved": 31,
+            "original_resolution_rate": 0.24031007751937986,
+            "by_repo": {
+              "fastapi/fastapi": {
+                "denominator": 67,
+                "resolved": 29,
+                "resolution_rate": 0.43283582089552236
+              },
+              "psf/requests": {
+                "denominator": 13,
+                "resolved": 10,
+                "resolution_rate": 0.7692307692307693
+              },
+              "Textualize/rich": {
+                "denominator": 48,
+                "resolved": 14,
+                "resolution_rate": 0.2916666666666667
+              },
+              "encode/httpx": {
+                "denominator": 1,
+                "resolved": 1,
+                "resolution_rate": 1.0
+              }
+            },
+            "outcomes": {
+              "unresolved": 66,
+              "resolved": 54,
+              "empty_patch": 9
+            },
+            "states": {
+              "finished": 129
+            },
+            "transitions": {
+              "fail_to_pass": [
+                "requests_7505",
+                "requests_7502",
+                "requests_7433",
+                "requests_7315",
+                "requests_7328",
+                "requests_7309",
+                "requests_7205",
+                "fastapi_12942",
+                "fastapi_14349",
+                "fastapi_14485",
+                "fastapi_14459",
+                "fastapi_14361",
+                "fastapi_14360",
+                "fastapi_14356",
+                "httpx_3672",
+                "fastapi_14791",
+                "fastapi_14605",
+                "fastapi_14297",
+                "fastapi_14303",
+                "requests_6589",
+                "requests_6592",
+                "rich_3296",
+                "rich_3130"
+              ],
+              "pass_to_fail": []
+            },
+            "gold_pass_empty_fail": {
+              "denominator": 127,
+              "resolved": 52
+            },
+            "notebook_runtime_seconds": 2180.600527705,
+            "execution_finished": true,
+            "model_generation_run": false
+          },
+          "summary_sha256": "2414cbb7d807ef6eda317892295046069b6aed275418419cccdd28a0b5a84e47",
+          "execution_verification": {
+            "path": "artifacts/rescoring_analysis_v1.json",
+            "sha256": "2d588e02bc2a9e01b9136b9ecedd0299efd6427341e51371e045c08d40ad1d53",
+            "verified_checkpoint_files": 1561,
+            "original_patch_bytes_verified": 129,
+            "passed_junit_verified": 54,
+            "workspace_imports_verified": 54,
+            "missing_or_changed_files": []
+          },
+          "abnormal_pytest_exits": {
+            "path": "artifacts/rescoring_abnormal_exits_v1.json",
+            "sha256": "e98b70913bca88c6d602cbf72d4d3fa3ce76637725c5323d3ea17af6128f58d7",
+            "collection_error_ids": [
+              "fastapi_15661",
+              "fastapi_15030",
+              "fastapi_14978",
+              "fastapi_14099",
+              "fastapi_14609",
+              "fastapi_14306",
+              "fastapi_14262",
+              "fastapi_14186",
+              "rich_3930",
+              "fastapi_15785",
+              "fastapi_15745",
+              "requests_6757"
+            ],
+            "internal_error_ids": [
+              "rich_3777"
+            ],
+            "test_timeout_ids": [
+              "rich_3772",
+              "rich_3480"
+            ],
+            "all_test_processes_exited_successfully": false,
+            "collection_and_internal_error_observation": "Task implementation names are missing or patched code has syntax/name/signature/property errors; these differ from the original missing third-party dependencies.",
+            "timeout_cause_confirmed": false
+          }
+        }
+      },
+      "current_run": "rescore_v1",
+      "gpu_regeneration_started": false,
+      "environment_ready": true,
+      "regeneration_assessment": {
+        "path": "artifacts/regeneration_assessment_after_rescore_v1.json",
+        "sha256": "7a54febac85aff45a833ca929fe3c84db0878248d873d11e9fc9492a2a124492",
+        "source_generation_kernel_version": 2,
+        "reference_audit_kernel_version": 7,
+        "rescoring_kernel_version": 1,
+        "gpu_regeneration_required_now": false,
+        "reason": "Saved patch evaluation and reference-environment validation are complete using CPU.",
+        "generation_environment_effect_not_measured_by_rescoring": true,
+        "confirmed_generation_dependency_failures": [
+          {
+            "instance_id": "fastapi_14371",
+            "rescored_resolved": false,
+            "rescored_outcome": "unresolved"
+          },
+          {
+            "instance_id": "fastapi_14583",
+            "rescored_resolved": false,
+            "rescored_outcome": "unresolved"
+          }
+        ],
+        "fresh_generation_performance_measured": false,
+        "when_regeneration_is_required": "To measure fresh generation under the repaired environment or compare baseline and candidate generation using that same environment.",
+        "next_step": "Review the saved-answer result and decide baseline adoption or a fresh-generation comparison."
+      },
+      "remaining_failure_analysis": {
+        "path": "artifacts/remaining_failure_analysis_v7/analysis.json",
+        "sha256": "90745f5ddb640b713f63f1b8356fcafb5c9f394602eb668905d0576975cd80c0",
+        "kernel_version": 7,
+        "remaining_gold_failures": 0,
+        "verified_checkpoint_files": 1823,
+        "regressed_gold_ids": [],
+        "pydantic_matrix_raw_evidence_verified": true
+      },
+      "remaining_failure_analysis_history": {
+        "audit_v5": {
+          "path": "artifacts/remaining_failure_analysis_v5/analysis.json",
+          "sha256": "ff607fe22ba05c072345573dbe498e10325182a631f213c0cd2fafc35002edf6",
+          "kernel_version": 5,
+          "cause_counts": {
+            "brotli_changes_accept_encoding": 1,
+            "conditional_skip_prefix_collision": 1,
+            "expired_client_certificate": 1,
+            "missing_json_dependencies": 2,
+            "pydantic_v1_test_skipped": 1,
+            "pygments_version_and_tokenization": 6
+          },
+          "all_remaining_gold_junit_available": true,
+          "repaired_task_evaluation_performed": false
+        },
+        "audit_v6": {
+          "path": "artifacts/remaining_failure_analysis_v6/analysis.json",
+          "sha256": "ab3085f8ba6270150fc9af25480777612df2ab46a4d45dd7c7a6520aa4f8a01b",
+          "kernel_version": 6,
+          "cause_counts": {
+            "pydantic_v1_v2_required_tests": 1,
+            "pygments_whitespace_tokenization": 2
+          },
+          "all_remaining_gold_junit_available": true,
+          "repaired_task_evaluation_performed": true,
+          "verified_checkpoint_files": 1557,
+          "regressed_gold_ids": []
+        }
+      },
+      "audit_cache": {
+        "path": "artifacts/environment_audit_cache/audit_cache.json",
+        "sha256": "7f97b054fdb005f888f10d59e7b9ca97a58de473bf3bbdf6bf2bd55e4daaa40c",
+        "source_kernel_version": 7,
+        "reference_patches_included": false
+      },
+      "next_action": "Review the saved-answer result and decide baseline adoption or a fresh-generation comparison.",
+      "regeneration_assessment_history": {
+        "after_audit_v5": {
+          "path": "artifacts/regeneration_assessment.json",
+          "sha256": "05cbbf4ad92996c00eafbe0cdb5d16251cb8d3782453337a4491f611a1046e14",
+          "gpu_regeneration_required_now": false,
+          "next_step": "Resolve remaining CPU audit failures, then rescore saved 129 agent patches on CPU.",
+          "generation_environment_effect_not_measured_by_rescoring": true,
+          "confirmed_generation_dependency_failure_ids": [
+            "fastapi_14371",
+            "fastapi_14583"
+          ]
+        }
+      }
+    },
+    "submission_packaging": {
+      "runs": {
+        "1": {
+          "source_sha256": "eed02dbd0699519ef4d6ddb12c3ba3d6786c0e091ca64bd17f721ed2ff78ada0",
+          "config_sha256": "0cb321ad13fc5a48197ecd08785ae5ddfdc281064aa657860cc58840b7d86bef",
+          "kernel": "kentookumura/exp001-budget-fit-baseline-submission",
+          "kernel_version": 1,
+          "worker_status": "COMPLETE",
+          "gpu_enabled": false,
+          "updated_at": "2026-10-10T12:01:13.846432+00:00",
+          "output_dir": "artifacts/kaggle_submission_v1",
+          "manifest": {
+            "experiment": "exp001_budget_fit_baseline",
+            "finished_at": "2026-10-10T11:52:55.218916+00:00",
+            "python": "3.12.13",
+            "submission_file": "submission.zip",
+            "submission_sha256": "d17138dea5d12bc3d650bbe4e1eba4f9c36d6e83229bdb72c04ba8d47f53c9c1",
+            "file_sha256": {
+              "agent.yaml": "680799291cc7d156d06fb7bfb5577f683ccc0d555b00e8ddb662d577f9bfa5e4",
+              "configs/sampling.yaml": "571a934e89911734927533f1d36cbcc7b8d493592febe63b217e911cf7ed4926",
+              "eval_config.yaml": "916cf6cb34a6cc3de39837fa72cac681599b9ac2a3ee0b893adadfd36474c531",
+              "prompts/system.md": "475cc9b7fcc0dc295532f5cb5e1928f26a491f501837ad08b1c79bdbe1a3eaa4"
+            },
+            "source_sha256": "eed02dbd0699519ef4d6ddb12c3ba3d6786c0e091ca64bd17f721ed2ff78ada0",
+            "config_sha256": "0cb321ad13fc5a48197ecd08785ae5ddfdc281064aa657860cc58840b7d86bef",
+            "notebook_runtime_seconds": 0.07613546999999699,
+            "model_generation_run": false,
+            "task_evaluation_run": false,
+            "execution_finished": true
+          },
+          "manifest_sha256": "9c75899a0301def54b6460c79cc60f8c6572d844586451432ddd7e3cc4ca6d9b",
+          "submission_sha256": "d17138dea5d12bc3d650bbe4e1eba4f9c36d6e83229bdb72c04ba8d47f53c9c1",
+          "zip_matches_original": true,
+          "verified_agent_files": 4,
+          "packaging_elapsed_seconds": 0.07613546999999699,
+          "notebook_runtime_seconds": null,
+          "raw_manifest_timing_scope": "The raw manifest runtime starts after imports/bootstrap; it measures ZIP packaging, not the entire notebook execution."
+        }
+      },
+      "current_kernel_version": 1
+    },
+    "competition_submissions": {
+      "57041439": {
+        "kernel": "kentookumura/exp001-budget-fit-baseline-submission",
+        "kernel_version": 1,
+        "kernel_version_url": "https://www.kaggle.com/code/kentookumura/exp001-budget-fit-baseline-submission?scriptVersionId=357039686",
+        "submission_sha256": "d17138dea5d12bc3d650bbe4e1eba4f9c36d6e83229bdb72c04ba8d47f53c9c1",
+        "cv_evaluation_kind": "saved_patches_rescored_on_public_tasks",
+        "cv_source_run": "rescore_v1",
+        "original_generation_kernel_version": 2,
+        "reference_audit_kernel_version": 7,
+        "monitor_started_at": "2026-10-10T11:56:46.149107+00:00",
+        "observed_at": "2026-10-12T05:33:19.051761+00:00",
+        "packaging_elapsed_seconds": 0.07613546999999699,
+        "raw_manifest_timing_scope": "Starts after imports/bootstrap and measures ZIP packaging; full notebook runtime is not measured.",
+        "first_terminal_observed_at": "2026-10-12T05:33:19.051761+00:00",
+        "scoring_elapsed_minutes": 2496.5483775666667,
+        "scoring_elapsed_basis": "First ref-specific status check to first observed terminal status. An upper bound including queueing and monitoring gaps; the actual completion timestamp and execution duration are unavailable.",
+        "error_description": null
+      }
+    }
+  },
+  "notes": "User marked the experiment completed on 2026-10-12; official Public LB from submission 57041439; original public development CV retained.",
+  "submissions": {
+    "57041439": {
+      "cv": 0.4186046511627907,
+      "public_lb": 0.15,
+      "private_lb": null,
+      "submission_status": "complete",
+      "submitted_at": "2026-10-10T11:55:41.597000+00:00"
+    }
+  },
+  "updated_at": "2026-10-12T05:41:57.521594+00:00"
+}

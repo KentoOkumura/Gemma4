@@ -39,6 +39,8 @@ task validate-surveys
 
 | 日付 | レポート | 種類 | 上位仮説 | 実験 | トピック | 状態 | 後継 | 一行要約 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 2026-10-10 | [exp001 参照解不合格課題の原因調査](budget-fit-gold-failures_20261010.md) | `analysis` | - | `exp001_budget_fit_baseline` | `validation`, `harness` | `final` | - | CPU監査version 7の全129参照解合格と保存パッチの再採点version 1を照合。解答を変えず31件から54件が合格、退行0件。既存解答の評価にGPU再生成は不要。 |
+| 2026-10-10 | [Gemma 4 公開データEDAとexp001の成功失敗分析](gemma4-public-eda-exp001-errors_20261010.md) | `analysis` | - | `exp001_budget_fit_baseline` | `public-data`, `error-analysis` | `final` | - | 公開129課題とexp001全traceを照合。環境修正後54件合格・75件不合格。全失敗の個別原因を記録し、時間切れ2件の無限ループと問題文・採点文言の不一致1件を確認した。 |
 | 2026-10-10 | [Gemma 4 ホスト提供データの内容と用途](gemma4-host-data-guide_20261010.md) | `survey` | - | - | `official-data`, `data-structure` | `final` | - | 公開129課題と修正前コード、グラフ、埋め込み、実行環境、提出例の用途を実測図3点で解説。推論入力と参照解・検証テストを区別し、公式説明とAPI一覧のファイル数差も記録。 |
 | 2026-10-09 | [Gemma 4 公開課題の検証方針と提出仕様](gemma4-validation-submission_20261009.md) | `survey` | - | - | `validation`, `submission` | `final` | - | 公開129課題を開発評価に使い、環境確認を別記録する。公式規約を取得し、agent ZIPの静的検証・履歴記録に対応した。 |
 | 2026-10-09 | [Gemma 4 公開NotebookとDiscussionの評価方法](gemma4-public-evaluation-guide_20261009.md) | `survey` | - | - | `validation`, `public-notebooks`, `agent-evaluation` | `final` | - | 公式の2課題確認、Budget-Fitの設定、129課題の比較、環境修復後の124課題、v19の31課題内訳を解説し、現行の検証方針との関係を示す。 |
@@ -53,12 +55,13 @@ task validate-surveys
 
 | キー | レポート |
 | --- | --- |
-| - | - |
+| `exp001_budget_fit_baseline` | [exp001 参照解不合格課題の原因調査](budget-fit-gold-failures_20261010.md)<br>[Gemma 4 公開データEDAとexp001の成功失敗分析](gemma4-public-eda-exp001-errors_20261010.md) |
 
 ## 種類別
 
 | キー | レポート |
 | --- | --- |
+| `analysis` | [exp001 参照解不合格課題の原因調査](budget-fit-gold-failures_20261010.md)<br>[Gemma 4 公開データEDAとexp001の成功失敗分析](gemma4-public-eda-exp001-errors_20261010.md) |
 | `survey` | [Gemma 4 ホスト提供データの内容と用途](gemma4-host-data-guide_20261010.md)<br>[Gemma 4 公開課題の検証方針と提出仕様](gemma4-validation-submission_20261009.md)<br>[Gemma 4 公開NotebookとDiscussionの評価方法](gemma4-public-evaluation-guide_20261009.md) |
 
 ## トピック別
@@ -67,8 +70,11 @@ task validate-surveys
 | --- | --- |
 | `agent-evaluation` | [Gemma 4 公開NotebookとDiscussionの評価方法](gemma4-public-evaluation-guide_20261009.md) |
 | `data-structure` | [Gemma 4 ホスト提供データの内容と用途](gemma4-host-data-guide_20261010.md) |
+| `error-analysis` | [Gemma 4 公開データEDAとexp001の成功失敗分析](gemma4-public-eda-exp001-errors_20261010.md) |
+| `harness` | [exp001 参照解不合格課題の原因調査](budget-fit-gold-failures_20261010.md) |
 | `official-data` | [Gemma 4 ホスト提供データの内容と用途](gemma4-host-data-guide_20261010.md) |
+| `public-data` | [Gemma 4 公開データEDAとexp001の成功失敗分析](gemma4-public-eda-exp001-errors_20261010.md) |
 | `public-notebooks` | [Gemma 4 公開NotebookとDiscussionの評価方法](gemma4-public-evaluation-guide_20261009.md) |
 | `submission` | [Gemma 4 公開課題の検証方針と提出仕様](gemma4-validation-submission_20261009.md) |
-| `validation` | [Gemma 4 公開課題の検証方針と提出仕様](gemma4-validation-submission_20261009.md)<br>[Gemma 4 公開NotebookとDiscussionの評価方法](gemma4-public-evaluation-guide_20261009.md) |
+| `validation` | [exp001 参照解不合格課題の原因調査](budget-fit-gold-failures_20261010.md)<br>[Gemma 4 公開課題の検証方針と提出仕様](gemma4-validation-submission_20261009.md)<br>[Gemma 4 公開NotebookとDiscussionの評価方法](gemma4-public-evaluation-guide_20261009.md) |
 <!-- END AUTO SURVEY INDEX -->

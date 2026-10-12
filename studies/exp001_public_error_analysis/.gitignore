@@ -1,0 +1,3 @@
+# Large local copies of public data, predictions, and tool observations.
+cases.json
+review_*.txt

@@ -4,3 +4,4 @@
 
 | バージョン | 日付 | 実験 | ファイル | 行数 | 列 | SHA256 | CV | Public LB | Private LB | submission ref | メモ |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| v001 | 2026-10-10 | exp001_budget_fit_baseline | experiments/exp001_budget_fit_baseline/artifacts/kaggle_submission_v1/submission.zip | - | - | d17138dea5d12bc3d650bbe4e1eba4f9c36d6e83229bdb72c04ba8d47f53c9c1 | 0.4186046511627907 | 0.15 | - | 57041439 | submission_status=complete; cv_evaluation=saved_patches_in_repaired_public_environment; scoring_elapsed_minutes=2496.55; scoring_elapsed_basis=first_status_check_to_terminal_observation_upper_bound |
