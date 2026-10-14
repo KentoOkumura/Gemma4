@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "table": {
+    "path": "exp001_evaluated.csv",
+    "sha256": "02489646ae4447e0ba4be20a1caf5726d30af8e79ab40025348b0b76cacc2bb0"
+  },
+  "unit_column": "instance_id",
+  "group_column": "repo",
+  "metrics": {
+    "resolved": "max"
+  },
+  "evaluation_kind": "public_development_saved_patch_diagnostic",
+  "expected_unit_count": 129,
+  "fixed_conditions": {
+    "evaluation_set": "e4b3fd60f69dbc2b9213e54eeb9636db78aefe92c1d06269d73d9f5f8f3c8ad6",
+    "labels": "official public task test_patch; tasks_sha256=e4b3fd60f69dbc2b9213e54eeb9636db78aefe92c1d06269d73d9f5f8f3c8ad6",
+    "split": "all 129 public development tasks; no held-out split",
+    "evaluator": "common rescore v1; source_sha256=a4bbf180754c200ba62dbe08bdaf47a303dfb78703613b0f3a2e945f81fedf0d; execution_config_sha256=70ace4fe66ec9a6694cd85d2a591696ddaec17555c199499c644dd5788a1da20",
+    "aggregation_unit": "one instance_id; unweighted binary resolved; retain empty-patch controls",
+    "prediction_stage": "first saved patch, independently rescored with common 300s verifier",
+    "fixed_inputs": "same official tasks, base commits and repaired_v3 verification; generation conditions deliberately not asserted equal"
+  },
+  "source_result_sha256": "5077307dab8c34850f338656a4f79436fc953c77446748c2081dd83e8716c465"
+}

@@ -158,6 +158,10 @@
         "name": {
           "type": "string"
         },
+        "description": {
+          "default": "",
+          "type": "string"
+        },
         "before_agent_callbacks": {
           "anyOf": [
             {
@@ -386,6 +390,10 @@
         "name": {
           "type": "string"
         },
+        "description": {
+          "default": "",
+          "type": "string"
+        },
         "before_agent_callbacks": {
           "anyOf": [
             {
@@ -450,6 +458,10 @@
         "name": {
           "type": "string"
         },
+        "description": {
+          "default": "",
+          "type": "string"
+        },
         "before_agent_callbacks": {
           "anyOf": [
             {
@@ -500,6 +512,10 @@
       "additionalProperties": false,
       "properties": {
         "name": {
+          "type": "string"
+        },
+        "description": {
+          "default": "",
           "type": "string"
         },
         "before_agent_callbacks": {
@@ -619,7 +635,7 @@
   "x-source": {
     "dataset": "https://www.kaggle.com/datasets/metric/gemma-4-developer-agent-wheelhouse",
     "retrieved_at": "2026-10-09",
-    "generator": "SandboxedAgentConfig.model_json_schema(); descriptions/titles removed",
+    "generator": "SandboxedAgentConfig.model_json_schema(); schema description/title annotations removed, property names preserved",
     "wheels": {
       "adk_submission-0.2.13-py3-none-any.whl": "8a19afc752aa6cec4e98e25b09aa1fe4b020ad902af8f014d294c85d70247d5d",
       "swegemma-0.2.10-py3-none-any.whl": "13261f9d5581840f7600d0d66aea10d6a3e4b53661409e072e55f253436c1252"

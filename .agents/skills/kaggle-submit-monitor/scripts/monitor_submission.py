@@ -4,9 +4,7 @@
 from __future__ import annotations
 
 import argparse
-import csv
 import re
-import subprocess
 import sys
 import tempfile
 import time
@@ -52,18 +50,25 @@ def resolve_competition(explicit: str | None, project_path: Path | None = None) 
 
 
 def run_submissions(competition: str) -> list[dict[str, str]]:
-    cmd = [sys.executable, "-m", "kaggle", "competitions", "submissions"]
-    cmd.append(competition)
-    cmd.extend(["-v", "-q"])
-    proc = subprocess.run(cmd, check=True, text=True, capture_output=True)
-    lines = [line for line in proc.stdout.splitlines() if line.strip()]
-    for index, line in enumerate(lines):
-        if line.startswith("ref,"):
-            lines = lines[index:]
-            break
-    if not lines:
-        return []
-    return list(csv.DictReader(lines))
+    # CLI 2.2.4 omits errorDescription, even when COMPLETE is a failed submission.
+    # The SDK uses the same authentication and preserves this essential field.
+    from kaggle.api.kaggle_api_extended import KaggleApi
+
+    api = KaggleApi()
+    api.authenticate()
+    rows = api.competition_submissions(competition)
+    return [
+        {
+            "ref": str(row.ref),
+            "date": row.date.isoformat() if row.date else "",
+            "status": str(row.status),
+            "publicScore": row.public_score,
+            "privateScore": row.private_score,
+            "errorDescription": row.error_description,
+        }
+        for row in (rows or [])
+        if row is not None
+    ]
 
 
 def first_value(row: dict[str, str], names: list[str]) -> str:
@@ -85,7 +90,8 @@ def classify_status(row: dict[str, str]) -> str:
         public_score = first_value(row, ["publicScore", "score"])
         return "complete" if public_score else "unknown"
     if raw in COMPLETE_STATUSES:
-        return "complete"
+        score = first_value(row, ["publicScore", "score", "privateScore"])
+        return "complete" if score.strip() else "complete_without_score"
     if raw in PENDING_STATUSES:
         return raw
     return raw
@@ -205,15 +211,15 @@ def main() -> int:
     while True:
         try:
             rows = run_submissions(competition)
-        except subprocess.CalledProcessError as exc:
-            message = exc.stderr.strip() or exc.stdout.strip() or str(exc)
+        except Exception as exc:
+            message = str(exc)
             if "403" in message or "Forbidden" in message:
                 message = (
                     f"{message} | Kaggle denied access to submission history. "
                     "Confirm that the account has joined/accepted rules for this competition, "
                     "or configure the correct Kaggle credentials."
                 )
-            append_log(log_path, f"[{args.name}] kaggle CLI error: {message}")
+            append_log(log_path, f"[{args.name}] kaggle API error: {message}")
             print(message, file=sys.stderr)
             if args.once:
                 return 2

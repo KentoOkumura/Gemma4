@@ -1,0 +1,229 @@
+{
+  "scope": "129 saved public development tasks; same rescoring, unequal generation conditions",
+  "timing_definition": "Tool time: union of matched call/observation elapsed intervals clipped to agent session. Residual includes model generation, orchestration, waiting, and unmatched/cancelled work; not pure model time.",
+  "inputs": {
+    "experiments/exp003_v19_reference_reproduction/artifacts/rescore_v1/paired_results.csv": "bdf92675de9972ca0280a5c65bc1d21d4d6d23d7b9a1f1faa464eb629fb7e70e",
+    "data/raw/tasks.jsonl": "e4b3fd60f69dbc2b9213e54eeb9636db78aefe92c1d06269d73d9f5f8f3c8ad6",
+    "experiments/exp001_budget_fit_baseline/artifacts/kaggle_v2/artifacts/task_results.json": "5106d8c24ee04af498c63addbf42c3dc7a31366b126fc400e0ad342bb1cf4b0d",
+    "experiments/exp003_v19_reference_reproduction/artifacts/kaggle_v4/output/artifacts/task_results.json": "bb0fd2fe8e3692cb42a0601478c7a0e8194501a6864ceaf0c3289a0347e16b11"
+  },
+  "counts": {
+    "neither": 67,
+    "both": 41,
+    "v19_only": 8,
+    "exp001_only": 13
+  },
+  "runs": {
+    "exp001": {
+      "time_sums": {
+        "agent_seconds": 33802.60364855502,
+        "sandbox_setup_seconds": 430.594350593964,
+        "generation_pipeline_seconds": 34243.26038577999,
+        "verification_seconds": 1461.3023829400124,
+        "task_total_seconds": 35704.90467714702,
+        "observed_tool_seconds": 428.13205486135666,
+        "other_agent_seconds": 33374.47159369366
+      },
+      "tool_counts": {
+        "run_command": 1233,
+        "read_file": 1065,
+        "write_file": 202,
+        "submit_patch": 162,
+        "edit_file": 422,
+        "get_status": 17
+      },
+      "author_calls": {
+        "swe_agent": 3101
+      },
+      "tool_seconds_by_name": {
+        "run_command": 419.5319512446422,
+        "read_file": 2.5798754692077637,
+        "write_file": 1.2089061737060547,
+        "submit_patch": 2.978908061981201,
+        "edit_file": 1.8184518814086914,
+        "get_status": 0.013962030410766602
+      },
+      "operations": {
+        "pytest_or_unittest": 31,
+        "g4edit_trace": 0,
+        "g4edit_edit": 0,
+        "not_applied_observation": 0,
+        "invalid_arguments_observation": 0
+      },
+      "llm_calls": 3218,
+      "analysis_tasks": 0,
+      "outcomes": {
+        "unresolved": 76,
+        "resolved": 31,
+        "timeout": 15,
+        "empty_patch": 7
+      },
+      "session_timeout_reported": 15,
+      "inter_event_wait_seconds_by_next_author": {
+        "swe_agent": 32147.4280510393
+      },
+      "unobserved_tail_seconds": 1227.0435426543622
+    },
+    "v19": {
+      "time_sums": {
+        "agent_seconds": 42757.84158409401,
+        "sandbox_setup_seconds": 155.70345485998337,
+        "generation_pipeline_seconds": 42924.55170384596,
+        "verification_seconds": 919.1743274670193,
+        "task_total_seconds": 43844.24043359896,
+        "observed_tool_seconds": 2604.0509571820294,
+        "other_agent_seconds": 40153.79062691197
+      },
+      "tool_counts": {
+        "run_command": 2813,
+        "read_file": 638,
+        "transfer_to_agent": 67,
+        "run_skill_script": 148,
+        "submit_patch": 68,
+        "get_status": 2,
+        "get_code_neighbors": 1,
+        "search_similar_code": 2
+      },
+      "author_calls": {
+        "swe_coder": 2703,
+        "code_analyzer": 1036
+      },
+      "tool_seconds_by_name": {
+        "run_command": 2587.8073003083264,
+        "read_file": 1.515995740890503,
+        "transfer_to_agent": 0.0552067756652832,
+        "run_skill_script": 11.537930488586426,
+        "submit_patch": 1.3565871715545654,
+        "get_status": 0.001556396484375,
+        "get_code_neighbors": 1.2905771732330322,
+        "search_similar_code": 0.48580312728881836
+      },
+      "operations": {
+        "pytest_or_unittest": 119,
+        "g4edit_trace": 88,
+        "g4edit_edit": 207,
+        "not_applied_observation": 66,
+        "invalid_arguments_observation": 2,
+        "editor_install": 146
+      },
+      "llm_calls": 3963,
+      "analysis_tasks": 57,
+      "outcomes": {
+        "timeout": 57,
+        "resolved": 48,
+        "unresolved": 19,
+        "environment_or_execution_error": 5
+      },
+      "session_timeout_reported": 57,
+      "inter_event_wait_seconds_by_next_author": {
+        "swe_coder": 27918.868144970198,
+        "code_analyzer": 9727.10797986915
+      },
+      "unobserved_tail_seconds": 2507.8145020726233
+    }
+  },
+  "by_repo": {
+    "Textualize/rich": {
+      "n": 48,
+      "exp001_resolved": 14,
+      "v19_resolved": 15,
+      "exp001_agent_seconds": 13988.527131114017,
+      "v19_agent_seconds": 15486.524941562982
+    },
+    "encode/httpx": {
+      "n": 1,
+      "exp001_resolved": 1,
+      "v19_resolved": 0,
+      "exp001_agent_seconds": 255.99373393899805,
+      "v19_agent_seconds": 450.00620282100135
+    },
+    "fastapi/fastapi": {
+      "n": 67,
+      "exp001_resolved": 29,
+      "v19_resolved": 23,
+      "exp001_agent_seconds": 16949.511852325002,
+      "v19_agent_seconds": 23415.241814337005
+    },
+    "psf/requests": {
+      "n": 13,
+      "exp001_resolved": 10,
+      "v19_resolved": 11,
+      "exp001_agent_seconds": 2608.5709311770042,
+      "v19_agent_seconds": 3406.068625373008
+    }
+  },
+  "by_group": {
+    "both": {
+      "n": 41,
+      "exp001_resolved": 41,
+      "v19_resolved": 41,
+      "exp001_agent_seconds": 6503.261945287004,
+      "v19_agent_seconds": 9301.733818170005
+    },
+    "exp001_only": {
+      "n": 13,
+      "exp001_resolved": 13,
+      "v19_resolved": 0,
+      "exp001_agent_seconds": 3640.232659500005,
+      "v19_agent_seconds": 5121.427209729001
+    },
+    "neither": {
+      "n": 67,
+      "exp001_resolved": 0,
+      "v19_resolved": 0,
+      "exp001_agent_seconds": 21296.124366120006,
+      "v19_agent_seconds": 26445.580161862996
+    },
+    "v19_only": {
+      "n": 8,
+      "exp001_resolved": 0,
+      "v19_resolved": 8,
+      "exp001_agent_seconds": 2362.984677648007,
+      "v19_agent_seconds": 1889.1003943319959
+    }
+  },
+  "v19_analysis_usage": {
+    "False": {
+      "tasks": 72,
+      "resolved": 35,
+      "empty_patch": 21,
+      "timeout": 22,
+      "agent_seconds": 20031.401393808013,
+      "coder_after_analyzer": 0,
+      "analyzer_exceeds_prompt_10_calls": 0,
+      "max_analyzer_tool_calls": 0
+    },
+    "True": {
+      "tasks": 57,
+      "resolved": 14,
+      "empty_patch": 30,
+      "timeout": 35,
+      "agent_seconds": 22726.440190285983,
+      "coder_after_analyzer": 42,
+      "analyzer_exceeds_prompt_10_calls": 35,
+      "max_analyzer_tool_calls": 71
+    }
+  }
+}
+DISCORDANT CASES
+{"instance_id": "fastapi_14964", "title": "🗑️ Deprecate `ORJSONResponse` and `UJSONResponse`", "group": "v19_only", "exp001": {"seconds": 124.8, "llm": 16, "analysis": false, "error": null, "patch_files": ["fastapi/responses.py"]}, "v19": {"seconds": 231.1, "llm": 22, "analysis": false, "error": null, "patch_files": ["fastapi/responses.py"]}}
+{"instance_id": "requests_7427", "title": "Port bpo-39057 to Requests", "group": "v19_only", "exp001": {"seconds": 389.7, "llm": 30, "analysis": false, "error": null, "patch_files": ["src/requests/utils.py"]}, "v19": {"seconds": 172.5, "llm": 14, "analysis": false, "error": null, "patch_files": ["src/requests/utils.py"]}}
+{"instance_id": "requests_7328", "title": "Prevent Response self-reference in redirect history", "group": "exp001_only", "exp001": {"seconds": 421.4, "llm": 24, "analysis": false, "error": null, "patch_files": ["repro.py", "src/requests/sessions.py"]}, "v19": {"seconds": 450.0, "llm": 22, "analysis": true, "error": "Agent exceeded session timeout (7.5 min)", "patch_files": ["src/requests/sessions.py"]}}
+{"instance_id": "fastapi_14873", "title": "🐛 Fix `on_startup` and `on_shutdown` parameters of `APIRouter`", "group": "v19_only", "exp001": {"seconds": 179.1, "llm": 31, "analysis": false, "error": null, "patch_files": ["repro.py"]}, "v19": {"seconds": 365.4, "llm": 43, "analysis": false, "error": null, "patch_files": ["fastapi/routing.py"]}}
+{"instance_id": "fastapi_12942", "title": "🐛 Fix tagged discriminated union not recognized as body field", "group": "exp001_only", "exp001": {"seconds": 189.3, "llm": 25, "analysis": false, "error": null, "patch_files": ["fastapi/_compat.py", "repro.py"]}, "v19": {"seconds": 450.0, "llm": 24, "analysis": false, "error": "Agent exceeded session timeout (7.5 min)", "patch_files": []}}
+{"instance_id": "fastapi_14485", "title": "🐛 Fix support for `if TYPE_CHECKING`,  non-evaluated stringified annotations", "group": "exp001_only", "exp001": {"seconds": 231.3, "llm": 36, "analysis": false, "error": null, "patch_files": ["fastapi/dependencies/utils.py", "repro.py"]}, "v19": {"seconds": 450.0, "llm": 26, "analysis": true, "error": "Agent exceeded session timeout (7.5 min)", "patch_files": ["fastapi/dependencies/utils.py"]}}
+{"instance_id": "fastapi_14459", "title": "🐛 Fix OAuth2 scopes in OpenAPI in extra corner cases, parent dependency with scopes, sub-dependency security scheme without scopes", "group": "exp001_only", "exp001": {"seconds": 417.8, "llm": 29, "analysis": false, "error": null, "patch_files": ["fastapi/dependencies/models.py", "repro.py", "type_check.py"]}, "v19": {"seconds": 450.1, "llm": 23, "analysis": true, "error": "Agent exceeded session timeout (7.5 min)", "patch_files": []}}
+{"instance_id": "fastapi_9753", "title": "✨ Allow using dependables with `functools.partial()`", "group": "exp001_only", "exp001": {"seconds": 222.4, "llm": 31, "analysis": false, "error": null, "patch_files": ["fastapi/dependencies/models.py", "fastapi/dependencies/utils.py", "fastapi/utils.py"]}, "v19": {"seconds": 450.0, "llm": 24, "analysis": true, "error": "Agent exceeded session timeout (7.5 min)", "patch_files": []}}
+{"instance_id": "fastapi_14356", "title": "🐛 Fix parsing extra non-body parameter list", "group": "exp001_only", "exp001": {"seconds": 370.9, "llm": 34, "analysis": false, "error": null, "patch_files": ["fastapi/dependencies/utils.py", "repro_form.py", "reproduce_bug.py"]}, "v19": {"seconds": 450.0, "llm": 34, "analysis": true, "error": "Agent exceeded session timeout (7.5 min)", "patch_files": ["fastapi/dependencies/utils.py"]}}
+{"instance_id": "fastapi_14419", "title": "🐛 Cache dependencies that don't use scopes and don't have sub-dependencies with scopes", "group": "exp001_only", "exp001": {"seconds": 480.0, "llm": 26, "analysis": false, "error": null, "patch_files": ["fastapi/dependencies/models.py"]}, "v19": {"seconds": 450.0, "llm": 27, "analysis": false, "error": "Agent exceeded session timeout (7.5 min)", "patch_files": []}}
+{"instance_id": "rich_3882", "title": "Fix raw markup printed on prompt errors sometimes", "group": "v19_only", "exp001": {"seconds": 168.1, "llm": 32, "analysis": false, "error": null, "patch_files": ["reproduce_issue.py"]}, "v19": {"seconds": 88.2, "llm": 17, "analysis": false, "error": null, "patch_files": ["rich/prompt.py"]}}
+{"instance_id": "httpx_3672", "title": "Server connection handling.", "group": "exp001_only", "exp001": {"seconds": 256.0, "llm": 30, "analysis": false, "error": null, "patch_files": ["src/httpx/_network.py", "src/httpx/_parsers.py", "src/httpx/_server.py", "src/httpx/_streams.py"]}, "v19": {"seconds": 450.0, "llm": 19, "analysis": false, "error": "Agent exceeded session timeout (7.5 min)", "patch_files": []}}
+{"instance_id": "fastapi_14791", "title": "🐛 Update `ValidationError` schema to include `input` and `ctx`", "group": "exp001_only", "exp001": {"seconds": 91.2, "llm": 9, "analysis": false, "error": null, "patch_files": ["fastapi/openapi/utils.py"]}, "v19": {"seconds": 243.5, "llm": 17, "analysis": false, "error": null, "patch_files": ["fastapi/openapi/utils.py"]}}
+{"instance_id": "fastapi_14605", "title": "🔊 Add a custom `FastAPIDeprecationWarning`", "group": "exp001_only", "exp001": {"seconds": 139.7, "llm": 29, "analysis": false, "error": null, "patch_files": ["fastapi/dependencies/utils.py", "fastapi/exceptions.py", "fastapi/openapi/utils.py", "fastapi/params.py", "fastapi/routing.py", "fastapi/temp_pydantic_v1_params.py", "fastapi/utils.py"]}, "v19": {"seconds": 240.0, "llm": 34, "analysis": false, "error": null, "patch_files": ["fastapi/__init__.py", "fastapi/dependencies/utils.py", "fastapi/exceptions.py", "fastapi/temp_pydantic_v1_params.py"]}}
+{"instance_id": "requests_6629", "title": "Fix #6628 - JSONDecodeError are not deserializable", "group": "v19_only", "exp001": {"seconds": 371.2, "llm": 34, "analysis": false, "error": null, "patch_files": ["check_eq.py", "check_oserror_reduce.py", "check_reduce.py", "check_reduce_req.py", "check_sig.py", "repro_args.py", "repro_attr.py", "repro_final.py", "repro_fix.py", "repro_pickle.py"]}, "v19": {"seconds": 450.0, "llm": 81, "analysis": false, "error": null, "patch_files": ["src/requests/exceptions.py"]}}
+{"instance_id": "rich_3777", "title": "TTY_INTERACTIVE env var", "group": "v19_only", "exp001": {"seconds": 353.5, "llm": 30, "analysis": false, "error": null, "patch_files": ["rich/console.py", "rich/live.py"]}, "v19": {"seconds": 382.6, "llm": 38, "analysis": true, "error": null, "patch_files": ["rich/console.py", "rich/diagnose.py"]}}
+{"instance_id": "rich_3470", "title": "Fix record and capture", "group": "exp001_only", "exp001": {"seconds": 193.6, "llm": 30, "analysis": false, "error": null, "patch_files": ["rich/console.py"]}, "v19": {"seconds": 450.0, "llm": 60, "analysis": true, "error": "Agent exceeded session timeout (7.5 min)", "patch_files": []}}
+{"instance_id": "rich_3278", "title": "Strip problematic private escape sequences", "group": "exp001_only", "exp001": {"seconds": 270.7, "llm": 15, "analysis": false, "error": null, "patch_files": ["rich/ansi.py"]}, "v19": {"seconds": 450.0, "llm": 25, "analysis": false, "error": "Agent exceeded session timeout (7.5 min)", "patch_files": []}}
+{"instance_id": "rich_2943", "title": "Clear hashed cache when clearing meta.", "group": "v19_only", "exp001": {"seconds": 480.0, "llm": 58, "analysis": false, "error": "Agent exceeded session timeout (8 min)", "patch_files": []}, "v19": {"seconds": 79.3, "llm": 14, "analysis": false, "error": null, "patch_files": ["rich/style.py"]}}
+{"instance_id": "rich_3043", "title": "Fix the HTML export template", "group": "exp001_only", "exp001": {"seconds": 355.8, "llm": 22, "analysis": false, "error": null, "patch_files": [".pre-commit-config.yaml", "rich/_export_format.py"]}, "v19": {"seconds": 137.8, "llm": 14, "analysis": false, "error": null, "patch_files": ["rich/_export_format.py"]}}
+{"instance_id": "rich_3067", "title": "Allow tilde in URL (fixes #3057)", "group": "v19_only", "exp001": {"seconds": 296.6, "llm": 27, "analysis": false, "error": null, "patch_files": ["rich/highlighter.py"]}, "v19": {"seconds": 120.0, "llm": 18, "analysis": false, "error": null, "patch_files": ["rich/highlighter.py"]}}

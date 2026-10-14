@@ -1,0 +1,130 @@
+instance_id	task_type	ambiguous	reason
+fastapi_15661	maintenance	False	リリース準備の自動化。
+fastapi_15588	refactor	True	表題は♻️で、本文も既存実装のbugではなく入力検証の改善と明記。機能追加とも解釈できる。
+fastapi_15589	refactor	True	表題の♻️に従う。underscore headerの受理条件を変えるため、外部動作を保つ純粋な内部整理ではない。
+fastapi_15030	feature	False	Server Sent Eventsの新規サポート。
+fastapi_14962	feature	True	表題は✨。PydanticによるJSONシリアライズ経路を追加する変更で、性能改善の側面もある。
+fastapi_15280	feature	False	app.vibeのサポート追加。
+fastapi_14964	maintenance	False	Responseクラスの非推奨化と依存extrasの整理。
+fastapi_15023	documentation	False	レスポンスとyieldによるストリームの文書更新。
+fastapi_14986	refactor	True	表題がRefactorと明記。escapingやroot_pathの外部動作の変更も含む。
+fastapi_14978	feature	False	strict_content_typeという要求検査の追加。
+requests_7505	bug_fix	False	proxyのprotocol判定で取りこぼした箇所の修正。
+requests_7502	bug_fix	False	getattrベースのfile wrapper検出の修正。
+requests_7433	bug_fix	False	stream検出の回帰を直して2.33.1の動作を復元。
+requests_7427	bug_fix	False	no_proxyのdomain boundary判定の修正。
+requests_7315	bug_fix	False	先頭slashの変更でURL署名が壊れる不具合の修正。
+requests_7328	bug_fix	False	redirect historyの自己参照を防ぐ修正。
+requests_7309	bug_fix	False	不正なContent-Type parameter値の処理の修正。
+requests_7205	bug_fix	False	空のnetrc entryで空認証を送ってしまう動作の修正。
+rich_4070	performance	False	表題がperfでimport時間の短縮を主目的として説明。
+rich_4077	bug_fix	False	問題文がFixesとしてproxy isattyのissueを参照。
+rich_4079	bug_fix	False	問題文がFixesとしてMarkdown表内inline codeのissueを参照。
+rich_4076	bug_fix	False	改行保存についてFixesとissue参照を明記。
+rich_4075	bug_fix	True	本文のFixesを主目的とした。Python 3.8サポート終了も併記される。
+rich_4006	bug_fix	False	split_graphemesの無限ループ修正。
+fastapi_14258	feature	True	表題は✨でrouter自己包含時の明瞭なエラーを追加。既存の再帰問題の修正とも解釈できる。
+fastapi_14851	refactor	False	既存on_eventの互換性を維持する再実装と明記。
+fastapi_14873	bug_fix	False	on_startupとon_shutdownが上書きされる不具合の修正。
+fastapi_13920	feature	False	PEP695 TypeAliasTypeのサポート追加。
+fastapi_14794	feature	True	表題は✨でResponseを依存annotationに使える範囲を拡張。既存assertionの修正も説明。
+fastapi_14786	bug_fix	False	Authorization credentialsの空白処理を修正。
+fastapi_14492	documentation	False	ライセンス識別子の文書例を修正。
+fastapi_14479	feature	False	不正な型annotationに対する診断メッセージの改善。
+fastapi_14463	bug_fix	False	OpenAPI anyOfのref重複を修正。
+fastapi_12942	bug_fix	False	tagged unionがbodyでなくqueryと判定される誤りの修正。
+fastapi_14099	bug_fix	False	StreamingResponseより先に依存やUploadFileを閉じる問題の修正。
+fastapi_14609	maintenance	False	pydantic.v1のサポート終了。
+fastapi_14372	refactor	True	表題♻️に従う内部表現のhashable化。外部ツール向け互換性対応の側面もある。
+fastapi_14349	bug_fix	False	名前が$refの属性の誤処理を修正。
+fastapi_14512	bug_fix	False	Bodyを含むAnnotated内tagged unionの処理修正。
+fastapi_14487	documentation	False	validation errorの再送に関する文書更新。
+fastapi_11355	bug_fix	False	Python 3.10で文字列annotationの評価を修正。
+fastapi_14485	bug_fix	False	TYPE_CHECKINGと文字列annotationの評価の不具合修正。
+fastapi_14482	bug_fix	False	arbitrary_types_allowedで任意型を扱う処理の修正。
+fastapi_14306	feature	False	エラーにendpointのファイル・行・関数情報を追加。
+fastapi_14458	bug_fix	False	クラス自体をcoroutineやgeneratorと誤認する回帰の修正。
+fastapi_14459	bug_fix	False	OAuth2 scopes欠落が主目的。内部refactorも含むが表題と本文は修正を明記。
+fastapi_14448	bug_fix	False	wrapsとpartialの組み合わせでasync判定が壊れる問題の修正。
+fastapi_14455	bug_fix	False	OpenAPI security schemeとscopeの重複処理修正。
+fastapi_9753	feature	True	表題は✨でpartial対応の組み合わせを拡張。一部だけ動作する既存不具合の修正とも読める。
+fastapi_14430	bug_fix	False	Python 3.10 union構文でoptional sequence処理を修正。
+fastapi_5077	feature	True	表題は✨でwrapped functionとforward referenceのサポート追加。本文はNameErrorの修正とも説明。
+fastapi_9555	feature	True	表題は✨でwrapped dependencyの処理追加。本文は既存coroutine処理のエラー修正とも説明。
+fastapi_14361	bug_fix	False	存在しない$ref keyへのアクセスを防止。
+fastapi_13207	bug_fix	False	computed fieldがOpenAPI出力から欠ける問題の修正。
+fastapi_14360	bug_fix	False	Query・Header・Cookie modelのalias処理修正。
+fastapi_14356	bug_fix	False	余分な非body parameterのリスト値が欠落する問題の修正。
+fastapi_5624	bug_fix	False	security scopeの階層伝播の修正。
+fastapi_14419	bug_fix	False	scope未使用の依存に対するcache判定修正。
+fastapi_14301	bug_fix	False	parameterless dependencyでscopeが無視される不具合の修正。
+fastapi_14262	feature	False	依存のscope引数と終了タイミング指定を追加。
+fastapi_14266	bug_fix	False	app最上位に置いたsecurity schemeのOpenAPI処理修正。
+fastapi_14246	bug_fix	False	0.119.0で導入されたnested model schemaの回帰修正。
+fastapi_14186	bug_fix	False	Python 3.14とPydantic 2.12.1の組み合わせによる失敗修正。
+fastapi_9425	feature	True	表題は✨でbodyなしresponseのNone return annotation対応。既存制約の修正とも読める。
+fastapi_13713	feature	False	FastAPI constructorにexternal_docs引数を追加。
+fastapi_14077	maintenance	False	Starlette対応version範囲の更新と非推奨定数への対応。
+rich_3718	bug_fix	False	Panel titleから背景styleが欠ける回帰を修正。
+rich_3934	bug_fix	False	empty liveについてFixesとissue参照を明記。
+rich_3953	bug_fix	False	ZWJと境界条件の修正を明記。
+rich_3944	bug_fix	False	表題fix fontsとFixes参照があり不具合修正として分類。対象機能の詳細は本文だけでは不明瞭。
+rich_3942	unknown	True	Markdown stylingの更新としか書かれておらず、修正・追加・見た目変更の主目的を特定できない。
+rich_3938	bug_fix	False	soft wrap時のbackground styleを修正。
+rich_3882	bug_fix	False	prompt errorに生markupが表示される問題の修正。
+rich_3894	bug_fix	False	特殊なqualnameでinspectが失敗する問題の修正。
+rich_3935	bug_fix	False	padding widthの修正を明記。
+rich_3905	bug_fix	False	無効化したProgressが余分な改行を出す不具合の修正。
+rich_3930	feature	True	従来未対応の複数codepointを単一glyphとして扱う機能追加。本文末尾にはFixes参照もある。
+httpx_3672	unknown	True	keep_alive追加、API名変更、終了処理の修正が併記され主目的を一意に決められない。
+fastapi_14791	bug_fix	False	ValidationError schemaと実際のPydantic V2出力の不一致修正。
+fastapi_15800	feature	False	app.frontendとrouter.frontendを追加。
+fastapi_15785	feature	False	iter_route_contextsという公開APIの追加。
+fastapi_14371	bug_fix	False	parameter aliasに関する失敗テストの修正。
+fastapi_14605	maintenance	False	非推奨処理に専用warningクラスを導入。
+fastapi_15763	bug_fix	False	prefixなしrouterで空pathが使えない不具合の修正。
+fastapi_14583	maintenance	False	pydantic.v1使用時の非推奨warningを追加。
+fastapi_15745	refactor	False	既存routerとrouteのインスタンスを保持する内部構造への改変をRefactorと明記。
+fastapi_14297	bug_fix	False	optional sequenceでissubclassが失敗する問題の修正。
+fastapi_14303	bug_fix	False	余分なForm parameterのリスト値が欠落する問題の修正。
+fastapi_13537	bug_fix	False	空form値とNoneを扱う回帰の修正。
+fastapi_14953	bug_fix	False	表題は♻️だがFixと明記し、bytes schemaを仕様に適合させる修正。
+fastapi_13786	bug_fix	False	資格情報がない場合の403を401に直す不具合修正と明記。
+fastapi_14616	bug_fix	False	JsonのsequenceをFormで扱うvalidation error修正。
+fastapi_11194	bug_fix	False	FileとFormの宣言順で422になる不具合修正。
+requests_6757	maintenance	False	urllib3 1.26.xのテストmatrixを復元。本文は根本不具合修正とは別作業と明記。
+requests_6629	bug_fix	False	JSONDecodeErrorのpickle復元失敗を修正。
+requests_6644	bug_fix	False	先頭slashによってURLが誤解釈される問題の修正。
+requests_6589	bug_fix	False	文字列のbyte長計算について本文がissueへのfixと説明。
+requests_6592	feature	False	HTTP status 425のtoo_early aliasを追加。
+rich_3180	bug_fix	False	折り返し時に全角文字が消える問題の修正。
+rich_3486	feature	False	PEP657に従う詳細なerror location表示の追加。
+rich_3777	feature	False	TTY_INTERACTIVE環境変数による動作指定を追加。
+rich_3468	bug_fix	False	BrokenPipe例外処理を追加して既存issueを修正。
+rich_3782	bug_fix	False	Syntax paddingについてFixesとissue参照を明記。
+rich_3772	bug_fix	False	traceback recursionの不具合修正。
+rich_3296	bug_fix	False	Syntax paddingでbackground colorが反映されない不具合修正。
+rich_3675	feature	False	TTY_COMPATIBLE環境変数を新規実装。
+rich_3676	feature	False	Exception.__notes__のサポート追加。
+rich_3518	bug_fix	False	add_rowで追加されたColumnへhighlightが伝わらない不具合修正。
+rich_3535	bug_fix	False	fast path選択regexの誤りを修正。性能への影響は副次的な説明。
+rich_3521	bug_fix	False	Segment.split_cellsのfixを明記。
+rich_3506	bug_fix	False	Segment._split_cellsの既知issueを修正。
+rich_3480	bug_fix	False	appendの無限ループを修正。
+rich_3472	bug_fix	False	dataclassの欠落fieldによる問題の修正。
+rich_3454	bug_fix	False	URL内の@によるhighlightの不具合修正。
+rich_3471	bug_fix	False	append_tokensの例外修正。
+rich_3470	bug_fix	False	recordとcaptureの既知issue修正。
+rich_3469	bug_fix	False	余分な空白の不具合修正。
+rich_3052	feature	False	Prompt.askにcase_sensitive引数を追加しNew featureと明記。
+rich_3278	bug_fix	False	private escape sequenceが描画を壊す不具合修正。
+rich_2943	bug_fix	False	meta消去時にhashed cacheが残る不具合修正。
+rich_2725	bug_fix	False	tableの罫線要素の描画順序の不具合修正。
+rich_3105	bug_fix	False	表題FixとBug fixのチェックあり。具体的な内容はissue参照のみ。
+rich_3130	bug_fix	False	Markdown表のinline styleやlinkを上書きする不具合修正。
+rich_3043	bug_fix	False	HTML export templateの既知issue修正が主目的。
+rich_3067	bug_fix	False	URL内tildeが認識されない不具合修正。
+rich_3006	bug_fix	False	独自eqを持つclassのrepr失敗を修正。
+rich_3064	bug_fix	False	Markdown tableのfixを明記。
+rich_3063	bug_fix	False	末尾backslashのescape不具合修正。
+rich_3061	bug_fix	False	tabを空白へ展開する際にstyleが失われる不具合修正。

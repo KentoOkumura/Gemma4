@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "comparison": "comparable",
+  "reasons": [],
+  "inputs": {
+    "baseline": {
+      "manifest_path": "/home/kento/work/kaggle/Gemma4/studies/exp001_v19_comparison_20261014/exp001_manifest.json",
+      "manifest_sha256": "10465f897be3c05528a7e585a1dd89583129d47f32ff5b6fb7f795e8dc6ad1a2",
+      "table_path": "/home/kento/work/kaggle/Gemma4/studies/exp001_v19_comparison_20261014/exp001_evaluated.csv",
+      "table_sha256": "02489646ae4447e0ba4be20a1caf5726d30af8e79ab40025348b0b76cacc2bb0",
+      "unit_count": 129
+    },
+    "candidate": {
+      "manifest_path": "/home/kento/work/kaggle/Gemma4/studies/exp001_v19_comparison_20261014/v19_manifest.json",
+      "manifest_sha256": "beabc64b1decc0e05e8400d9ac530de17a943fc6b241194866f6109d2d55db14",
+      "table_path": "/home/kento/work/kaggle/Gemma4/studies/exp001_v19_comparison_20261014/v19_evaluated.csv",
+      "table_sha256": "34efa7ec38aec031d30c6db6e007d5cc1940f5371003cef386494beacbe7a845",
+      "unit_count": 129
+    }
+  },
+  "tolerance": 0.0,
+  "interpretation": "Paired unit diagnostics only; unit means are not the official aggregate. Matching declarations and file hashes do not establish scientific comparability, independent validation, statistical significance, or experiment acceptance.",
+  "evaluation_kind": "public_development_saved_patch_diagnostic",
+  "fixed_conditions": {
+    "evaluation_set": "e4b3fd60f69dbc2b9213e54eeb9636db78aefe92c1d06269d73d9f5f8f3c8ad6",
+    "labels": "official public task test_patch; tasks_sha256=e4b3fd60f69dbc2b9213e54eeb9636db78aefe92c1d06269d73d9f5f8f3c8ad6",
+    "split": "all 129 public development tasks; no held-out split",
+    "evaluator": "common rescore v1; source_sha256=a4bbf180754c200ba62dbe08bdaf47a303dfb78703613b0f3a2e945f81fedf0d; execution_config_sha256=70ace4fe66ec9a6694cd85d2a591696ddaec17555c199499c644dd5788a1da20",
+    "aggregation_unit": "one instance_id; unweighted binary resolved; retain empty-patch controls",
+    "prediction_stage": "first saved patch, independently rescored with common 300s verifier",
+    "fixed_inputs": "same official tasks, base commits and repaired_v3 verification; generation conditions deliberately not asserted equal"
+  },
+  "diagnostics": {
+    "resolved": {
+      "direction": "max",
+      "overall": {
+        "unit_count": 129,
+        "unit_mean_baseline": 0.41860465116279066,
+        "unit_mean_candidate": 0.3798449612403101,
+        "unit_mean_delta": -0.03875968992248062,
+        "unit_mean_oriented_delta": -0.03875968992248062,
+        "improved": 8,
+        "worsened": 13,
+        "unchanged": 108
+      },
+      "by_group": {
+        "Textualize/rich": {
+          "unit_count": 48,
+          "unit_mean_baseline": 0.29166666666666663,
+          "unit_mean_candidate": 0.3125,
+          "unit_mean_delta": 0.020833333333333332,
+          "unit_mean_oriented_delta": 0.020833333333333332,
+          "improved": 4,
+          "worsened": 3,
+          "unchanged": 41
+        },
+        "encode/httpx": {
+          "unit_count": 1,
+          "unit_mean_baseline": 1.0,
+          "unit_mean_candidate": 0.0,
+          "unit_mean_delta": -1.0,
+          "unit_mean_oriented_delta": -1.0,
+          "improved": 0,
+          "worsened": 1,
+          "unchanged": 0
+        },
+        "fastapi/fastapi": {
+          "unit_count": 67,
+          "unit_mean_baseline": 0.43283582089552236,
+          "unit_mean_candidate": 0.34328358208955223,
+          "unit_mean_delta": -0.08955223880597014,
+          "unit_mean_oriented_delta": -0.08955223880597014,
+          "improved": 2,
+          "worsened": 8,
+          "unchanged": 57
+        },
+        "psf/requests": {
+          "unit_count": 13,
+          "unit_mean_baseline": 0.7692307692307693,
+          "unit_mean_candidate": 0.8461538461538463,
+          "unit_mean_delta": 0.07692307692307693,
+          "unit_mean_oriented_delta": 0.07692307692307693,
+          "improved": 2,
+          "worsened": 1,
+          "unchanged": 10
+        }
+      }
+    }
+  }
+}

@@ -50,6 +50,8 @@ nohup uv run python .agents/skills/kaggle-submit-monitor/scripts/monitor_submiss
 
 ## 出力契約
 
+Kaggle CLI 2.2.4の通常一覧は`errorDescription`を省略するため、同じ認証を使うPython APIから取得する。APIの`COMPLETE`だけを採点成功と扱わず、エラー本文がなくPublicまたはPrivateのスコアがある場合だけ正常終了する。`COMPLETE`でもエラー本文があれば失敗、スコアもエラーもなければ`complete_without_score`として確認を継続する。API取得失敗時は未確認のまま再試行し、成功に置き換えない。
+
 スクリプトは`--submission-ref`と一致する行だけを監視する。refが見つからなくても最新行へ切り替えず、見つかるまで待つ。実験の`artifacts/`または明示した`--log-file`へ一時ログを書き込み、同じ内容をstdoutにも出す。実験を特定できない場合は`/tmp/kaggle-submission-monitor/`へ保存する。完了してスコア付きの提出が検出された場合、次の形式になる。
 
 ```text
@@ -60,8 +62,8 @@ nohup uv run python .agents/skills/kaggle-submit-monitor/scripts/monitor_submiss
 `runtime_limit_exceeded`、`cancelled` / `canceled`、または`errorDescription`を検出した場合は、
 失敗状態と取得できた理由をログへ残して終了コード3で直ちに終了する。
 `pending`などの処理中状態とref未検出では監視を続ける。`--once`で未完了の場合は1、
-`--once`でのCLIエラーとrefの曖昧さは2、timeoutは124を返す。
-通常監視中のCLIエラーはログへ記録し、timeoutまで再試行する。
+`--once`でのAPIエラーとrefの曖昧さは2、timeoutは124を返す。
+通常監視中のAPIエラーはログへ記録し、timeoutまで再試行する。
 `scoring-elapsed`はこの監視の開始からの経過時間であり、記録時の時間の扱いは`AGENTS.md`に従う。
 
 ユーザーが明示的に依頼しない限り、代理で submit しない。このスキルは監視と記録だけを行う。

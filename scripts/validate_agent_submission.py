@@ -86,6 +86,27 @@ def safe_path(name: str) -> str:
     return PurePosixPath(name).as_posix()
 
 
+def resolve_include_path(containing_yaml: str, reference: str) -> str:
+    """Match official includes: parent segments are allowed only inside the ZIP."""
+    if (
+        not reference
+        or "\\" in reference
+        or "\x00" in reference
+        or reference.startswith("/")
+        or re.match(r"^[A-Za-z]:", reference)
+    ):
+        raise ValueError(f"unsafe !include path: {reference!r}")
+    parts = list(PurePosixPath(containing_yaml).parent.parts)
+    for part in PurePosixPath(reference).parts:
+        if part == "..":
+            if not parts:
+                raise ValueError(f"!include path escapes submission directory: {reference}")
+            parts.pop()
+        else:
+            parts.append(part)
+    return safe_path("/".join(parts))
+
+
 def check_expansion(value: Any) -> None:
     """Bound YAML alias expansion before schema traversal; reject cycles/nonfinite values."""
     nodes = chars = 0
@@ -210,8 +231,7 @@ def check_archive(archive: zipfile.ZipFile, report: AgentSubmissionReport) -> No
             pass
 
         def include(loader: Loader, node: yaml.ScalarNode) -> Any:
-            relative = safe_path(loader.construct_scalar(node))
-            target = str(PurePosixPath(name).parent / relative)
+            target = resolve_include_path(name, loader.construct_scalar(node))
             suffix = PurePosixPath(target).suffix.lower()
             if suffix in YAML_EXTENSIONS:
                 return load_yaml(target, (*stack, name))
@@ -276,6 +296,8 @@ def check_archive(archive: zipfile.ZipFile, report: AgentSubmissionReport) -> No
         adapter = config.get("adapter")
         if adapter and (not model or adapter not in report.adapters):
             raise ValueError(f"missing adapter or explicit base model in {name}: {adapter}")
+        if len(config.get("description", "")) > 1_000_000:
+            raise ValueError(f"description character limit exceeded: {name}")
         instruction = config.get("instruction", "")
         instruction_chars += len(instruction)
         if len(instruction) > 1_000_000 or instruction_chars > 10_000_000:

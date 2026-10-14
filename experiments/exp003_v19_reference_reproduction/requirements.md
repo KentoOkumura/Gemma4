@@ -1,3 +1,74 @@
+# exp003_v19_reference_reproduction 要件と実装方法
+
+## 実験化の入口・引き継ぎ・承認
+
+- 2026-10-11の依頼原文: 「v19_reference_reproductionを実装してください」
+- 移行元: `backlog/v19_reference_reproduction.md`。設計可能・実験化未承認、未決事項なしの候補を実験化する。上位仮説はHYP-20261009-02。
+- 実験化・実装・ローカル検証と実行packageの準備に続き、2026-10-11の「実行してください」でKaggleでの推論・共通再採点が承認された。submission、採否・完了判断は別途ユーザー判断とする。
+- 下の移行元全文は承認前の履歴。現在の設定はconfig、進捗はSESSION_NOTESを正とする。
+- 未決事項: なし。比較入力の生成、実行時の資源・互換性・精度は測定待ちであり、比較Notebook実行前に入力内容SHAを固定する。
+
+## 手法契約
+
+### 2026-10-12 公式提出の承認と提出経路
+
+- ユーザーの「提出に進んでください」により、実測済みの原ZIPの公式submissionを承認。採否・実験完了の判断とは区別する。
+- CPU・internet無効のsubmission Notebookで原ZIPと全11ファイルのSHAを検証し、同じbyte列をKaggle working直下のsubmission.zipへ保存する。公開課題、評価cache、checkpoint、モデル入力は読まず、公式採点でZIPのagentを実行する。
+- 正のconfigのruntimeだけに提出経路を追加し、手法・生成制限は変更しない。rescore実行時のconfigはartifacts/rescore_v1/execution_config_local.yamlへ保存する。
+- 受け入れ条件: 公開入力なし・差し替え時の実Notebook入口による同一ZIP出力、改変ZIPの拒否、対象実験の検査、Kaggle出力ZIPのSHAと全member一致、kernel version・出力名・submission refを固定した記録。LBは今回のrefの実測値だけを記録する。
+
+### 元構成の保持
+
+公開v19の原ZIPをそのまま保存・検証する。入力は問題文・ヒント・修正前snapshot、目的は公式必須テストを通すソース修正、出力はパッチと公式trace、損失・追加学習なし。root→SequentialAgent→code_analyzerを同じセッションで動かし、analysis_plan、実行経路の追跡、g4editのSEARCH/REPLACEを保持する。1課題1snapshotで課題間の状態共有なし。実装区分はfaithful、変更classはmechanismとparameter（このリポジトリ内の管理用語）。省略機構はない。
+
+| 契約項目 | 実装箇所・方法 | 承認済み差分 |
+| --- | --- | --- |
+| input | inference_task / new_contextでgold、test_patch、採点nodeを除外 | 親の入力隔離を維持 |
+| target / output | 公式Evaluatorとsave_task_result、元ZIPのsubmit_patch | trace・JUnit・SHAの保存を追加 |
+| loss | 学習処理なし | なし |
+| decode | 原ZIPのagent.yaml、sub_agents、sampling、g4-editを無改変でcompile | 外側の評価・記録のみ追加 |
+| context unit | 公式Runner内の共有セッション、課題ごとに新規context | 親の逐次129課題評価を利用 |
+
+## 実装方法
+
+- 正の編集対象はconfigとJupytext percent形式のinference / rescore .py。各Notebookに入力確認、原ZIP検証、公式処理、記録を展開する。親にはcompact別名版がなく、現行の自己完結inferenceを構成参照元とする。
+- `assets/v19_reference.zip`は保存済み公開Notebookの定数のみをASTで読み取り、Notebookを実行せず取得する。原ZIP・metadata・Notebook・11ファイルのSHAを照合し、ZIP本文・パス・参照関係・sampling・制限を保持する。ハイパーパラメータはconfigに明示し、ZIP内の値と不一致なら停止する。
+- 親は候補保存後に環境修復済み。使用時点のconfigをassetsへ固定し、採用する評価ソースのSHAをconfigへ記録する。修復内容は親requirementsの2026-10-10改訂節を参照。依存隔離、fixture、限定skip、Pydantic両環境の評価を同じ本文で継承し、エージェント方針は継承しない。
+- 親の240秒監査cacheは再利用しない。inferenceは全生成後にサーバーを止め、300秒でgold/emptyを独立sandboxから評価する。rescoreも同じ環境・300秒でgold/emptyを記録し、全129件の両構成の初回パッチを各1回採点する。環境確認結果が成立しなければ比較成立としない。
+- 原設定での生成結果と、共通採点による保存パッチ比較を別ディレクトリ・別evidenceに保存する。親の代表値・結果は変更しない。親の旧生成環境とv19の修復後生成環境には差が残るため、エージェント構成だけの因果効果とは説明しない。
+- compile後のroot / analysis_stage / code_analyzerの構造・output_key・生成設定を記録・検証する。実行traceから解析担当、移行、analysis_plan、追跡、編集、skill実行を確認する。静的宣言や単独rootだけで再現成立とは数えない。
+- `prepare_comparison_inputs.py`は取得済みの両実験のcheckpointから初回attemptだけを読み、seal・manifest・課題順・パッチSHAを照合する。129 IDを保持し、未実施・中断・空パッチも入力に残す。正解・採点テスト・traceは比較入力へ含めない。再採点はモデルを起動しない。
+- GPUはL4×4、固定Python 3.12 image、internet無効、逐次1構成・129課題1巡。追加学習、fold、booster、control再生成なし。CPU再採点は2構成×129件とgold/empty×129件。資源・quotaを起動前に確認し、同時実行枠はkaggle-platformの手順に従う。
+- 課題ごとに初回attempt、パッチ、trace、JUnit、import先、実測時間とcheckpointを保存する。再開時には設定・source・入力・版の一致を必須とし、成功した再試行へ置換しない。Notebook終了が近い場合は課題境界で正常終了してoutputを取得し、同条件で残りを続ける。未完了を分母から除かない。
+
+### 再開時の入力配置確認
+
+元のinference sourceとmanifest照合を保持するため、`prepare_resume_notebook.py`で`resume_startup.py`だけをsetup直前へ挿入した自己完結resume Notebookを生成する。元の10章の本文を完全保持し、起動時にも追加ブロック以外のbyte一致と固定source SHAを検証する。checkpointは固定manifest SHAで一意に選び、sealと全file SHAを確認する。解決したresume_dirだけを実行用configへ反映し、元configと追加sourceのSHAを証拠として保存する。元の厳密なsource/config/model/package/runtime照合、初回attempt保持を緩和しない。これは入力配置の不備修正であり手法・生成・評価条件は変更しない。
+
+## 探索幅とpivot判定
+
+元のv19一式だけを比較し、別thinking設定や部品別の探索はしない。共通条件での得失と中核処理の実行証拠により採否をユーザーへ提示する。互換性不成立は手法への反証とせず、意味を変える修復は契約改訂を確認する。僅差・環境差・未完了では優劣を確定しない。詳細な成功・停止条件と残る検証は移行元全文を参照。
+
+## 再現性・リスク
+
+原ZIP、各ファイル、source、設定、wheel、image、モデル、入力tree、パッチをSHAで固定する。samplingの確率性は残り、1巡から決定性は判断しない。親の保存結果は比較入力だけに使用し、v19の生成へ渡さない。スコアは公開開発評価であり、交差検証やhidden評価ではない。skill互換性・thinkingの実効動作はKaggle実行時に確認する。
+
+## 受け入れ基準
+
+- 11ファイルと原ZIPの完全一致、参照設定とconfigの一致、公式compileに必要なroot・解析担当・skillの保持。
+- 対象check-exp / test-exp / validate-exp、Notebook同期、package整合、戦略索引・リンク検証を通す。
+- 評価はKaggleで全129課題とgold/emptyを保存し、共通300秒比較の初回パッチ不変・課題別得失・未完了を追跡できる。
+- 実装検証と実行証拠を分け、実験の採否・完了はユーザーへ判断を依頼する。
+
+## 判断履歴
+
+- 2026-10-11: 「実行してください」で上記NotebookのKaggle実行を承認。構成・評価条件は変更しない。
+- 2026-10-11: version 1が121課題で保存終了したことを確認後、再開用checkpointのprivate Datasetへの保存と、既存121件を保持した残り8件・採点環境確認のL4×4再実行について「アップロードと再開を承認する」と明示承認。元の生成条件と初回パッチは保持する。
+- 2026-10-11: 実装依頼を実験化承認として受領。候補の固定参照を照合し、親の評価環境修復を引き継ぐ。元構成の中核と11ファイルは保持する。
+- 候補時点の観測、仮定、優先順位、禁止事項、判断履歴は以下へ全文移行する。
+
+## 移行元候補の全文（承認前の履歴）
+
 # v19_reference_reproduction
 
 - 候補名: `v19_reference_reproduction`
@@ -11,13 +82,13 @@
 - 親実験 / 比較対象: 評価・記録コードの親と比較対象は`experiments/exp001_budget_fit_baseline/`。エージェントの参照実装は保存済みの公開v19。exp001を採用済みの基準とは扱わない。
 - 優先度: P2
 - 優先度の理由: 問題文に基づく確認手順の比較を先に扱う優先順位だが、その完了やexp001の結果を依存条件にはしない。公開された異なる構成を一式で再現し、単一エージェント以外の方向に比較を広げる。処理を個別に省略した案では、この構成全体の有効性を判断できないため中核をまとめて比較する。
-- `backlog/KAGGLE_DIRECTION.md` の対応箇所: [検証中の仮説・未着手バックログ](KAGGLE_DIRECTION.md#アイデアバックログ)
+- `backlog/KAGGLE_DIRECTION.md` の対応箇所: [検証中の仮説・未着手バックログ](../../backlog/KAGGLE_DIRECTION.md#アイデアバックログ)
 
 ## 観測事実と根拠
 
 - 実測済みの事実: 保存済みNotebook内のZIPを、Notebookコードを実行せずメモリ上で復号・静的確認した。ZIPのSHA-256と11ファイルのハッシュはNotebookの宣言値と一致した。rootから共有セッションの解析担当へ移り、実行経路を追跡し、専用スクリプトで編集する設定を確認した。自分の環境での公式compile・モデル推論・解決数は未確認。
-- 根拠ファイル / 一次資料: [公開全ソースNotebook](https://www.kaggle.com/code/yiyu0716/g4-v19-complete-harness-source)、[保存済みNotebook](../docs/notebooks/gemma-4-developer-agent/yiyu0716__g4-v19-complete-harness-source/g4-v19-complete-harness-source.ipynb)、[metadata](../docs/notebooks/gemma-4-developer-agent/yiyu0716__g4-v19-complete-harness-source/kernel-metadata.json)、[作者のDiscussion保存版](../docs/discussions/gemma-4-developer-agent/gemma-4-developer-agent-747696-time-budget-and-thinking-gemma-4-coding-agent-experiments.md)、[既存調査](../docs/surveys/gemma4-public-evaluation-guide_20261009.md)、親の`experiments/exp001_budget_fit_baseline/requirements.md`、`experiments/exp001_budget_fit_baseline/config.yaml`、`experiments/exp001_budget_fit_baseline/result.md`、`experiments/exp001_budget_fit_baseline/metrics.json`。
-- 利用する保存済み生成物とSHA: 下表のNotebookと埋め込みZIPを固定する。11ファイルの個別SHAは同Notebookの`EXPECTED_FILES`を正とし、実験化時にも再照合する。親の評価コードは[確認手順を比較する実験の固定参照](../experiments/exp002_issue_reproduction_verification/requirements.md#観測事実と根拠)と同じ時点を参照する。
+- 根拠ファイル / 一次資料: [公開全ソースNotebook](https://www.kaggle.com/code/yiyu0716/g4-v19-complete-harness-source)、[保存済みNotebook](../../docs/notebooks/gemma-4-developer-agent/yiyu0716__g4-v19-complete-harness-source/g4-v19-complete-harness-source.ipynb)、[metadata](../../docs/notebooks/gemma-4-developer-agent/yiyu0716__g4-v19-complete-harness-source/kernel-metadata.json)、[作者のDiscussion保存版](../../docs/discussions/gemma-4-developer-agent/gemma-4-developer-agent-747696-time-budget-and-thinking-gemma-4-coding-agent-experiments.md)、[既存調査](../../docs/surveys/gemma4-public-evaluation-guide_20261009.md)、親の`experiments/exp001_budget_fit_baseline/requirements.md`、`experiments/exp001_budget_fit_baseline/config.yaml`、`experiments/exp001_budget_fit_baseline/result.md`、`experiments/exp001_budget_fit_baseline/metrics.json`。
+- 利用する保存済み生成物とSHA: 下表のNotebookと埋め込みZIPを固定する。11ファイルの個別SHAは同Notebookの`EXPECTED_FILES`を正とし、実験化時にも再照合する。親の評価コードは[確認手順を比較する実験の固定参照](../../experiments/exp002_issue_reproduction_verification/requirements.md#観測事実と根拠)と同じ時点を参照する。
 - 調査・実行時に確認する事項: 公式compilerとskill実行の互換性、解析担当への移行・復帰と共有された計画、追跡・編集スクリプトの実行、thinking設定の実際の扱い、解決数、失敗理由、実測時間・呼び出し回数、生成パッチと環境確認。ZIPの静的確認だけで動作を確認済みとはしない。
 - 先行条件 / 依存: 保存済み参照ソース、公式入力・指定モデル・wheelhouse・実行資源。exp001とexp002の完了・採否・スコア・生成パッチは設計、実装、単独評価の条件ではない。Budget-Fitとの共通条件での比較時だけexp001の課題別生成パッチと実行証拠を受け取る。
 - 仮定: Assumption: 解析担当・実行経路の追跡・専用編集を組み合わせた構成は、追加の処理を含めてもBudget-Fitが解けない課題を解ける可能性がある。公開比較だけでこの環境の改善や個別処理の効果は保証されない。
@@ -31,7 +102,7 @@
 
 参照は2026-10-09取得版に固定する。全ソースNotebookの実行はZIP作成であり、モデル評価ではない。作者の元の採点版は[Version 1](https://www.kaggle.com/code/yiyu0716/g4-pack-yiyu-v19-fixed-trace-t7p5?scriptVersionId=356344238)。公開スコアや8分・15分の開発評価を、本候補の7.5分設定による実測値へ転記しない。
 
-exp001の参照パスは、バックログ保存時点ではローカル作業ツリーの未commit変更を指す。別checkoutで評価コードを再利用する場合は、[親コードの共有と照合](../experiments/exp002_issue_reproduction_verification/requirements.md#観測事実と根拠)に従う。公開v19の参照NotebookはすでにGitで追跡されており、exp001の評価結果なしで参照できる。
+exp001の参照パスは、バックログ保存時点ではローカル作業ツリーの未commit変更を指す。別checkoutで評価コードを再利用する場合は、[親コードの共有と照合](../../experiments/exp002_issue_reproduction_verification/requirements.md#観測事実と根拠)に従う。公開v19の参照NotebookはすでにGitで追跡されており、exp001の評価結果なしで参照できる。
 
 ## この候補が直接検証する仮説と範囲
 
@@ -100,7 +171,7 @@ exp001の参照パスは、バックログ保存時点ではローカル作業�
 
 ## リスク
 
-- leakage / validation: [検証方針](../docs/03_validation.md)を守る。生成後に公式採点結果をrootへ返して修正を続けさせない。開発評価の反復調整を独立した汎化性能と説明しない。
+- leakage / validation: [検証方針](../../docs/03_validation.md)を守る。生成後に公式採点結果をrootへ返して修正を続けさせない。開発評価の反復調整を独立した汎化性能と説明しない。
 - hidden test: 既存のテストや短い再現コードで実行経路を作れない課題がある。公開課題のID・正解をパッケージへ埋め込まない。静的検査だけではhidden評価の成功は分からない。
 - runtime / memory: 解析・追跡・編集を含む実測時間と課題未完了を記録する。7.5分の上限だけから公式の合計12時間に収まると判断しない。事前の所要時間予測を候補選別に使わない。
 - 再現性: 原ZIP・11ファイルのSHA、公式wheel・モデル・image・実行設定を保存する。参照のthinking設定をキーの名称だけで解釈せず、実行時の扱いを確認する。小差は1巡だけで確定しない。

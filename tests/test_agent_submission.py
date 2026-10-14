@@ -210,3 +210,40 @@ def test_record_zip_hash_without_fabricating_rows_and_update_same_ref(tmp_path, 
     assert rows[0][4:6] == ["-", "-"]
     assert rows[0][6] == hashlib.sha256(path.read_bytes()).hexdigest()
     assert rows[0][7:9] == ["0.1", "0.2"]
+
+
+def test_descriptions_and_parent_relative_includes_within_zip(tmp_path):
+    files = {
+        "agent.yaml": "name: root\nagent_class: SequentialAgent\ndescription: Shared analysis\n"
+        "sub_agents: [{config_path: agents/worker.yaml}]\n",
+        "agents/worker.yaml": AGENT.replace("Fix the issue.", "!include ../prompts/worker.md")
+        + "description: Read-only analyzer\n"
+        + "generate_content_config: !include ../configs/sampling.yaml\n",
+        "prompts/worker.md": "Analyze the issue.",
+        "configs/sampling.yaml": "temperature: 1.0\nmax_output_tokens: 2048\n",
+    }
+    report = validate_agent_zip(make_zip(tmp_path, files))
+    assert report.passed, report.errors
+    assert report.agent_count == 2
+    files["agents/worker.yaml"] = files["agents/worker.yaml"].replace(
+        "../prompts/worker.md", "../../outside.md"
+    )
+    report = validate_agent_zip(make_zip(tmp_path, files))
+    assert not report.passed and "escapes submission" in " ".join(report.errors)
+
+
+@pytest.mark.parametrize("description", ["true", "{}", "x" * 1_000_001])
+def test_description_type_and_official_length_bound_are_enforced(tmp_path, description):
+    report = validate_agent_zip(
+        make_zip(tmp_path, {"agent.yaml": AGENT + f"description: {description}\n"})
+    )
+    assert not report.passed
+
+
+def test_parent_relative_yaml_cycle_is_still_rejected(tmp_path):
+    files = {
+        "agent.yaml": AGENT.replace("Fix the issue.", "!include configs/a.yaml"),
+        "configs/a.yaml": "!include ../configs/a.yaml",
+    }
+    report = validate_agent_zip(make_zip(tmp_path, files))
+    assert not report.passed and "cyclic/deep !include" in " ".join(report.errors)

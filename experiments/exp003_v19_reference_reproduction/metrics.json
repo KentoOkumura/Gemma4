@@ -1,0 +1,4282 @@
+{
+  "experiment": "exp003_v19_reference_reproduction",
+  "status": "debug_completed",
+  "cv": 0.37209302325581395,
+  "public_lb": null,
+  "private_lb": null,
+  "metric": "resolution_rate",
+  "evidence": {
+    "paired_generation_comparison": {
+      "date_jst": "2026-10-14",
+      "summary_path": "studies/exp001_v19_comparison_20261014/summary.json",
+      "task_details_path": "studies/exp001_v19_comparison_20261014/task_details.json",
+      "comparison_path": "studies/exp001_v19_comparison_20261014/comparison/comparison.json",
+      "report_path": "docs/surveys/gemma4-public-eda-exp001-errors_20261010.md",
+      "coverage": 129,
+      "saved_patches_unchanged": true,
+      "generation_conditions_equal": false,
+      "new_model_execution": false,
+      "combined_agent_evaluated": false
+    },
+    "reference_timeout_comparison": {
+      "checked_date_jst": "2026-10-14",
+      "submission_ref": 57107835,
+      "report_path": "docs/surveys/v19-submission-timeout-comparison_20261014.md",
+      "source_comparison_path": "experiments/exp003_v19_reference_reproduction/artifacts/reference_timeout_check/access_and_source_comparison.json",
+      "published_mirror_zip_matches_submission": true,
+      "original_scored_version_accessible": false,
+      "original_scored_version_api_http_status": 404,
+      "original_public_lb_evidence": "author_statement_in_source_mirror",
+      "difference_in_outcome_root_cause_confirmed": false,
+      "budget_reduction_required_recommendation_withdrawn": true,
+      "official_queue_time_excluded_from_12_hours": {
+        "topic_id": 747519,
+        "comment_id": 3536449
+      },
+      "official_public_hidden_dependency_difference": {
+        "topic_id": 748428,
+        "comment_id": 3537307,
+        "proves_change_between_author_and_our_submission": false
+      },
+      "participant_success_then_timeout_same_declared_limits": {
+        "topic_id": 748618,
+        "whole_zip_equality_verified": false,
+        "same_cause_as_our_submission_verified": false
+      }
+    },
+    "kaggle": {
+      "kernel_id": "kentookumura/exp003-v19-reference-reproduction-inference",
+      "kernel_version": 4,
+      "url": "https://www.kaggle.com/code/kentookumura/exp003-v19-reference-reproduction-inference",
+      "kernel_source_ids": [],
+      "resource": "NvidiaL4",
+      "notebook_runtime_seconds": 6534.5991297519995,
+      "internet_enabled": false,
+      "execution_requested_at": "2026-10-12T01:58:44.473373+00:00",
+      "requested_machine_shape": "NvidiaL4",
+      "metadata_verified": true,
+      "kernel_id_no": 138101933,
+      "worker_status": "COMPLETE",
+      "checked_at": "2026-10-12T05:45:30.393437+00:00",
+      "live_log_error": null,
+      "log_api_diagnostic": {
+        "checked_at": "2026-10-11T01:15:32Z",
+        "http_status": 500,
+        "request_elapsed_seconds": 60.3,
+        "response_content_type": "text/html; charset=utf-8",
+        "completed_exp001_log_access_passed": true,
+        "root_cause_confirmed": false
+      },
+      "gpus": [
+        {
+          "name": "NVIDIA L4",
+          "memory_total_mib": 23034
+        },
+        {
+          "name": "NVIDIA L4",
+          "memory_total_mib": 23034
+        },
+        {
+          "name": "NVIDIA L4",
+          "memory_total_mib": 23034
+        },
+        {
+          "name": "NVIDIA L4",
+          "memory_total_mib": 23034
+        }
+      ]
+    },
+    "artifacts": {
+      "input_file_sha": "e4b3fd60f69dbc2b9213e54eeb9636db78aefe92c1d06269d73d9f5f8f3c8ad6",
+      "cache_file_sha": null,
+      "feature_schema_sha": null,
+      "feature_content_sha": null,
+      "row_count": null,
+      "group_count": null,
+      "feature_count": null,
+      "raw_gzip_sha": null,
+      "decompressed_content_sha": null,
+      "model_manifest_sha": null,
+      "model_count": null,
+      "model_shas": {
+        "README.md": "b68c4f66b6bbe75f72f54a5aed65ed08a7faf6ca056bdf11beefedf8591adad3",
+        "chat_template.jinja": "94899c0f917d93f6fe81c95744d1e8ddab2d21d39228d2e4aec1fb2a25bff413",
+        "config.json": "b100d85e571c25b688e82919d819253063a1defb0e6cee3b9b1c1fbad99bd0c2",
+        "generation_config.json": "70110aa886fa7ee25ce47346d102dd29ca5f967500490b4362fc72068e1db70a",
+        "model.safetensors": "1b9b1d622a93f02c0d33f98e502f233b5d707443af6ddc464ed0bf5498506c20",
+        "processor_config.json": "32bdf45d2ad4cc29a0822ddd157a182de76644f0419a6228d151495256e9813c",
+        "tokenizer.json": "cc8d3a0ce36466ccc1278bf987df5f71db1719b9ca6b4118264f45cb627bfe0f",
+        "tokenizer_config.json": "a284d1243b62be31faa9c13e1c28cece940c4abaa7bd9ad87b94f61b40687200"
+      },
+      "selected_mode": null,
+      "selected_model": null,
+      "oof_prediction_sha": null,
+      "test_prediction_content_sha": "618f6a36ebcb0ecdc71840ad7de6e865f7cb50f0e1461d90e75229de77357fd3",
+      "submission_sha": "7515f0d89f26218f0f88caf336fbb5ecaf9db967b3e78ec74870cadd11c54040"
+    },
+    "submission_validation": {
+      "passed": true,
+      "submission": "/home/kento/work/kaggle/Gemma4/experiments/exp003_v19_reference_reproduction/artifacts/submission_v1/output/submission.zip",
+      "submission_sha256": "7515f0d89f26218f0f88caf336fbb5ecaf9db967b3e78ec74870cadd11c54040",
+      "submission_format": "agent_zip",
+      "validation_scope": "static",
+      "official_compile_checked": false,
+      "file_count": 11,
+      "unpacked_bytes": 36448,
+      "root_config": "agent.yaml",
+      "agent_count": 3,
+      "models": [
+        "gemma-4-31b-it-qat-w4a16-ct"
+      ],
+      "adapters": [],
+      "errors": [],
+      "warnings": [
+        "Static checks only: official ADK compilation, adapter tensor compatibility, skill execution, model execution and scoring are not checked."
+      ],
+      "validator_versions": {
+        "adk_submission": "0.2.13",
+        "swegemma": "0.2.10"
+      },
+      "checked_at": "2026-10-12T12:58:54.446276+00:00"
+    },
+    "cpu_gpu_comparison": {
+      "cv_delta": null,
+      "prediction_diff_abs_mean": null,
+      "prediction_diff_abs_max": null,
+      "prediction_diff_mean": null
+    },
+    "reruns": [],
+    "implementation": {
+      "checked_at": "2026-10-11T00:58:35.592903+00:00",
+      "experiment_tests_passed": 41,
+      "agent_validator_tests_passed": 30,
+      "lint_passed": true,
+      "strict_experiment_validation_passed": true,
+      "strategy_validation_passed": true,
+      "notebook_sync_passed": true,
+      "reference_file_count": 11,
+      "original_zip_sha256": "7515f0d89f26218f0f88caf336fbb5ecaf9db967b3e78ec74870cadd11c54040",
+      "source_sha256": {
+        "prepare_comparison_inputs.py": "2d47c83cb0136c123df5d87bc27ee90adc8e226632b636722491a96ac7292bb4",
+        "exp003_v19_reference_reproduction_inference.py": "3872b4704d7e27b04c51635084edd2ddcc71b59a005ca036f4d1c7a0c480da0e",
+        "exp003_v19_reference_reproduction_rescore.py": "17416388cbef1f773e9b4b4d8c84b72c1911168a6ee671e431b7d895600f9d09",
+        "settings.py": "cf201dfadf8cf777f2d6868b2f59ff314fd3501b76281226c5bbd26f8370d4db"
+      },
+      "config_sha256": "351ce9c7954214d3a564b7b525e1f5fe5eab5bcfd29f0090d2128c01cef3113a",
+      "kaggle_execution_started": false,
+      "official_compile_checked": false,
+      "comparison_input_ready": false,
+      "notebook_kinds": [
+        "inference",
+        "rescore"
+      ]
+    },
+    "live_progress": {
+      "checked_at": "2026-10-11T06:08:37.572985+00:00",
+      "kernel_version": 1,
+      "source": "live CLI log; output artifacts not yet retrieved",
+      "log_path": "artifacts/kaggle_v1/warning_review_snapshot.log",
+      "log_sha256": "60cc511aa670317a9fa518486d8ae38eb26160bf39a82927faf6ebe26cdee081",
+      "official_compile_passed": true,
+      "tasks_finished": 48,
+      "outcomes": {
+        "timeout": 20,
+        "resolved": 18,
+        "unresolved": 9,
+        "environment_or_execution_error": 1
+      },
+      "last_progress": "[49/129] fastapi_9753 (fastapi/fastapi)",
+      "gold_empty_audit_verified": false,
+      "error_task_ids": [
+        "fastapi_11355"
+      ]
+    },
+    "inference_runs": {
+      "1": {
+        "kernel_id": "kentookumura/exp003-v19-reference-reproduction-inference",
+        "kernel_version": 1,
+        "worker_status": "COMPLETE",
+        "execution_finished": false,
+        "stop_reason": "session time boundary; eight tasks and all gold/empty checks remain",
+        "notebook_runtime_seconds": 42299.002249389,
+        "output_dir": "artifacts/kaggle_v1/output/artifacts",
+        "summary": {
+          "denominator": 129,
+          "resolved": 44,
+          "resolution_rate": 0.34108527131782945,
+          "primary_attempt": 1,
+          "states": {
+            "finished": 121,
+            "unattempted": 8
+          },
+          "outcomes": {
+            "timeout": 54,
+            "resolved": 44,
+            "unresolved": 18,
+            "environment_or_execution_error": 5,
+            "unattempted": 8
+          },
+          "by_repo": {
+            "Textualize/rich": {
+              "denominator": 48,
+              "resolved": 11,
+              "states": {
+                "finished": 40,
+                "unattempted": 8
+              }
+            },
+            "encode/httpx": {
+              "denominator": 1,
+              "resolved": 0,
+              "states": {
+                "finished": 1
+              }
+            },
+            "fastapi/fastapi": {
+              "denominator": 67,
+              "resolved": 22,
+              "states": {
+                "finished": 67
+              }
+            },
+            "psf/requests": {
+              "denominator": 13,
+              "resolved": 11,
+              "states": {
+                "finished": 13
+              }
+            }
+          },
+          "environment_checks": {
+            "gold": {
+              "unattempted": 129
+            },
+            "empty": {
+              "unattempted": 129
+            }
+          }
+        },
+        "audit_path": "artifacts/kaggle_v1/result_audit.json",
+        "audit_sha256": "f635ea66ce7ae87bbb600163b0fc8ad9b02ee283c4739b26e9e9fcfabd029ea5",
+        "trace_counts": {
+          "task_traces": 121,
+          "analyzer_steps": 54,
+          "root_steps_after_analyzer": 40,
+          "analysis_plan_text_observed": 15,
+          "state_key_value_verified": 19
+        },
+        "error_results": [
+          {
+            "instance_id": "fastapi_11355",
+            "outcome": "environment_or_execution_error",
+            "error_message": "Agent completed execution without calling submit_patch.",
+            "termination_reason": null
+          },
+          {
+            "instance_id": "fastapi_14186",
+            "outcome": "environment_or_execution_error",
+            "error_message": "Agent completed execution without calling submit_patch.",
+            "termination_reason": null
+          },
+          {
+            "instance_id": "rich_3180",
+            "outcome": "environment_or_execution_error",
+            "error_message": "Agent completed execution without calling submit_patch.",
+            "termination_reason": null
+          },
+          {
+            "instance_id": "rich_3676",
+            "outcome": "environment_or_execution_error",
+            "error_message": "Agent completed execution without calling submit_patch.",
+            "termination_reason": null
+          },
+          {
+            "instance_id": "rich_3506",
+            "outcome": "environment_or_execution_error",
+            "error_message": "Agent completed execution without calling submit_patch.",
+            "termination_reason": null
+          }
+        ],
+        "gpus": [
+          {
+            "name": "NVIDIA L4",
+            "memory_total_mib": 23034
+          },
+          {
+            "name": "NVIDIA L4",
+            "memory_total_mib": 23034
+          },
+          {
+            "name": "NVIDIA L4",
+            "memory_total_mib": 23034
+          },
+          {
+            "name": "NVIDIA L4",
+            "memory_total_mib": 23034
+          }
+        ],
+        "python_version": "3.12.13",
+        "live_log_recovered_at": "2026-10-11T06:08:37.572985+00:00"
+      },
+      "2": {
+        "kernel_id": "kentookumura/exp003-v19-reference-reproduction-inference",
+        "kernel_version": 2,
+        "worker_status": "ERROR",
+        "resume_from_version": 1,
+        "pending_generation_tasks": 8,
+        "existing_first_attempts_to_retain": 121,
+        "source_sha256": "3872b4704d7e27b04c51635084edd2ddcc71b59a005ca036f4d1c7a0c480da0e",
+        "config_sha256": "a9c739bf434e06d4abd44dd28d19b2bbac88ced480f7fdf1a945ac71b17384a1",
+        "checkpoint_readback_audit": "artifacts/resume_input_v1_readback_audit.json",
+        "gpu_runtime_verified": false,
+        "metadata_verified": true,
+        "checked_at": "2026-10-12T01:30:56.909836+00:00",
+        "failure_stage": "initialize_checkpoint",
+        "failure_reason": "Configured resume manifest.json was not found; stopped before remaining task generation",
+        "failure_log": "artifacts/kaggle_v2/status_check.log",
+        "failure_log_sha256": "b5fb7e813ef0e3baf8b8ec38c8a948e3253e0210332c3b912e2ddaf56078ac6a",
+        "new_agent_attempts": 0,
+        "missing_manifest_root_cause_confirmed": true,
+        "root_cause": "CPU used namespaced dataset mount; GPU mounted checkpoint directly under /kaggle/input/<slug>. resume_dir was not resolved.",
+        "root_cause_evidence": "artifacts/kaggle_v4/resume_input_check_from_log.json"
+      },
+      "3": {
+        "kernel_id": "kentookumura/exp003-v19-reference-reproduction-inference",
+        "kernel_version": 3,
+        "worker_status": "ERROR",
+        "checked_at": "2026-10-12T01:54:20.903649+00:00",
+        "resume_from_version": 1,
+        "existing_agent_attempts": 121,
+        "pending_agent_tasks": 8,
+        "metadata_verified": true,
+        "gpu_runtime_verified": true,
+        "gpus": [
+          {
+            "name": "NVIDIA L4",
+            "memory_total_mib": 23034
+          },
+          {
+            "name": "NVIDIA L4",
+            "memory_total_mib": 23034
+          },
+          {
+            "name": "NVIDIA L4",
+            "memory_total_mib": 23034
+          },
+          {
+            "name": "NVIDIA L4",
+            "memory_total_mib": 23034
+          }
+        ],
+        "config_contract_sha256": "95e08bef75c1297a28ce3985898b8282d24fa75d7bdde16aec7708ccd4a27cbd",
+        "source_sha256": "3872b4704d7e27b04c51635084edd2ddcc71b59a005ca036f4d1c7a0c480da0e",
+        "config_file_sha256": "b19fc17eb37107fa995b3771e5fb18c8004dd76dc676423becefd2032423aeee",
+        "resume_initialized_verified": false,
+        "initial_stage": "pinned offline dependency setup",
+        "startup_snapshot": "artifacts/kaggle_v3/startup_snapshot.log",
+        "failure_stage": "initialize_checkpoint",
+        "failure_reason": "Configured manifest.json missing on GPU; checkpoint mount not resolved",
+        "failure_log": "artifacts/kaggle_v3/completed.log",
+        "failure_log_sha256": "87a537f1a1e1d5ccebe35fbb999414af7bfd5041439efd2dd2b5ef34d5a627d7",
+        "new_agent_attempts": 0,
+        "missing_manifest_root_cause_confirmed": true,
+        "root_cause": "CPU used namespaced dataset mount; GPU mounted checkpoint directly under /kaggle/input/<slug>. resume_dir was not resolved.",
+        "root_cause_evidence": "artifacts/kaggle_v4/resume_input_check_from_log.json"
+      },
+      "4": {
+        "kernel_id": "kentookumura/exp003-v19-reference-reproduction-inference",
+        "kernel_version": 4,
+        "worker_status": "COMPLETE",
+        "checked_at": "2026-10-12T05:45:30.393437+00:00",
+        "resume_from_version": 1,
+        "existing_agent_attempts": 121,
+        "pending_agent_tasks": 8,
+        "metadata_verified": true,
+        "gpu_runtime_verified": true,
+        "resume_initialized_verified": true,
+        "source_sha256": "3872b4704d7e27b04c51635084edd2ddcc71b59a005ca036f4d1c7a0c480da0e",
+        "deployment_source_sha256": "90a583edb371be1eb44c88f627d19312b190d9a9c7ab155610b52b17028abf13",
+        "config_file_sha256": "84de45115e24c819d9855fa9068338d52ba97d563bd6bdb1d668c2b7e1bb5894",
+        "gpus": [
+          {
+            "name": "NVIDIA L4",
+            "memory_total_mib": 23034
+          },
+          {
+            "name": "NVIDIA L4",
+            "memory_total_mib": 23034
+          },
+          {
+            "name": "NVIDIA L4",
+            "memory_total_mib": 23034
+          },
+          {
+            "name": "NVIDIA L4",
+            "memory_total_mib": 23034
+          }
+        ],
+        "resume_input_check": {
+          "passed": true,
+          "configured_resume_dir": "/kaggle/input/datasets/kentookumura/exp003-v19-inference-v1-checkpoint/checkpoint",
+          "resolved_resume_dir": "/kaggle/input/exp003-v19-inference-v1-checkpoint/checkpoint",
+          "manifest_sha256": "01364167c8903f7424d793246f2d96df9e2c6b3367e41e99f362b34efd2ce5df",
+          "seal_sha256": "549c2c0f1f96cc0025e1c2bfc9b9def412eff7179b4dda434c79c5d0cecb9da3",
+          "checkpoint_files_verified": 1312,
+          "inference_source_sha256": "3872b4704d7e27b04c51635084edd2ddcc71b59a005ca036f4d1c7a0c480da0e",
+          "deployment_source_sha256": "90a583edb371be1eb44c88f627d19312b190d9a9c7ab155610b52b17028abf13",
+          "inference_cells_byte_identical": true
+        },
+        "initial_stage": "checkpoint files verified; pinned dependency setup in progress",
+        "output_audit_status": "passed",
+        "summary_from_log": {
+          "denominator": 129,
+          "resolved": 48,
+          "resolution_rate": 0.37209302325581395,
+          "primary_attempt": 1,
+          "states": {
+            "finished": 129
+          },
+          "outcomes": {
+            "timeout": 57,
+            "resolved": 48,
+            "unresolved": 19,
+            "environment_or_execution_error": 5
+          },
+          "by_repo": {
+            "Textualize/rich": {
+              "denominator": 48,
+              "resolved": 15,
+              "states": {
+                "finished": 48
+              }
+            },
+            "encode/httpx": {
+              "denominator": 1,
+              "resolved": 0,
+              "states": {
+                "finished": 1
+              }
+            },
+            "fastapi/fastapi": {
+              "denominator": 67,
+              "resolved": 22,
+              "states": {
+                "finished": 67
+              }
+            },
+            "psf/requests": {
+              "denominator": 13,
+              "resolved": 11,
+              "states": {
+                "finished": 13
+              }
+            }
+          },
+          "environment_checks": {
+            "gold": {
+              "resolved": 129
+            },
+            "empty": {
+              "empty_patch": 127,
+              "resolved": 2
+            }
+          }
+        },
+        "summary": {
+          "denominator": 129,
+          "resolved": 48,
+          "resolution_rate": 0.37209302325581395,
+          "primary_attempt": 1,
+          "states": {
+            "finished": 129
+          },
+          "outcomes": {
+            "timeout": 57,
+            "resolved": 48,
+            "unresolved": 19,
+            "environment_or_execution_error": 5
+          },
+          "by_repo": {
+            "Textualize/rich": {
+              "denominator": 48,
+              "resolved": 15,
+              "states": {
+                "finished": 48
+              }
+            },
+            "encode/httpx": {
+              "denominator": 1,
+              "resolved": 0,
+              "states": {
+                "finished": 1
+              }
+            },
+            "fastapi/fastapi": {
+              "denominator": 67,
+              "resolved": 22,
+              "states": {
+                "finished": 67
+              }
+            },
+            "psf/requests": {
+              "denominator": 13,
+              "resolved": 11,
+              "states": {
+                "finished": 13
+              }
+            }
+          },
+          "environment_checks": {
+            "gold": {
+              "resolved": 129
+            },
+            "empty": {
+              "empty_patch": 127,
+              "resolved": 2
+            }
+          }
+        },
+        "environment_summary": {
+          "denominator": 129,
+          "gold_pass": 129,
+          "empty_pass": 2,
+          "gold_fail_ids": [],
+          "discriminating_ids": [
+            "fastapi_15661",
+            "fastapi_15588",
+            "fastapi_15589",
+            "fastapi_15030",
+            "fastapi_14962",
+            "fastapi_15280",
+            "fastapi_14964",
+            "fastapi_15023",
+            "fastapi_14986",
+            "fastapi_14978",
+            "requests_7505",
+            "requests_7502",
+            "requests_7433",
+            "requests_7427",
+            "requests_7315",
+            "requests_7328",
+            "requests_7309",
+            "requests_7205",
+            "rich_4070",
+            "rich_4077",
+            "rich_4079",
+            "rich_4076",
+            "rich_4075",
+            "rich_4006",
+            "fastapi_14258",
+            "fastapi_14873",
+            "fastapi_13920",
+            "fastapi_14794",
+            "fastapi_14786",
+            "fastapi_14492",
+            "fastapi_14479",
+            "fastapi_14463",
+            "fastapi_12942",
+            "fastapi_14099",
+            "fastapi_14609",
+            "fastapi_14372",
+            "fastapi_14349",
+            "fastapi_14512",
+            "fastapi_14487",
+            "fastapi_11355",
+            "fastapi_14485",
+            "fastapi_14482",
+            "fastapi_14306",
+            "fastapi_14458",
+            "fastapi_14459",
+            "fastapi_14448",
+            "fastapi_14455",
+            "fastapi_9753",
+            "fastapi_14430",
+            "fastapi_5077",
+            "fastapi_9555",
+            "fastapi_14361",
+            "fastapi_13207",
+            "fastapi_14360",
+            "fastapi_14356",
+            "fastapi_5624",
+            "fastapi_14419",
+            "fastapi_14301",
+            "fastapi_14262",
+            "fastapi_14266",
+            "fastapi_14246",
+            "fastapi_14186",
+            "fastapi_9425",
+            "fastapi_13713",
+            "rich_3718",
+            "rich_3934",
+            "rich_3953",
+            "rich_3944",
+            "rich_3942",
+            "rich_3938",
+            "rich_3882",
+            "rich_3894",
+            "rich_3935",
+            "rich_3905",
+            "rich_3930",
+            "httpx_3672",
+            "fastapi_14791",
+            "fastapi_15800",
+            "fastapi_15785",
+            "fastapi_14371",
+            "fastapi_14605",
+            "fastapi_15763",
+            "fastapi_14583",
+            "fastapi_15745",
+            "fastapi_14297",
+            "fastapi_14303",
+            "fastapi_13537",
+            "fastapi_14953",
+            "fastapi_13786",
+            "fastapi_14616",
+            "fastapi_11194",
+            "requests_6757",
+            "requests_6629",
+            "requests_6644",
+            "requests_6589",
+            "requests_6592",
+            "rich_3180",
+            "rich_3486",
+            "rich_3777",
+            "rich_3468",
+            "rich_3782",
+            "rich_3772",
+            "rich_3296",
+            "rich_3675",
+            "rich_3676",
+            "rich_3518",
+            "rich_3535",
+            "rich_3521",
+            "rich_3506",
+            "rich_3480",
+            "rich_3472",
+            "rich_3454",
+            "rich_3471",
+            "rich_3470",
+            "rich_3469",
+            "rich_3052",
+            "rich_3278",
+            "rich_2943",
+            "rich_2725",
+            "rich_3105",
+            "rich_3130",
+            "rich_3043",
+            "rich_3067",
+            "rich_3006",
+            "rich_3064",
+            "rich_3063",
+            "rich_3061"
+          ],
+          "execution_finished": true
+        },
+        "notebook_runtime_seconds": 6534.5991297519995,
+        "audit_path": "artifacts/kaggle_v4/result_audit.json",
+        "audit_sha256": "683cdd09950386e4921b559da1d7075dbc989d2f96625f6148482e4eea83dca0",
+        "existing_first_attempts_unchanged": 121,
+        "checkpoint_files_verified": 3215,
+        "new_agent_results": [
+          {
+            "instance_id": "rich_3105",
+            "state": "finished",
+            "outcome": "timeout",
+            "resolved": false
+          },
+          {
+            "instance_id": "rich_3130",
+            "state": "finished",
+            "outcome": "resolved",
+            "resolved": true
+          },
+          {
+            "instance_id": "rich_3043",
+            "state": "finished",
+            "outcome": "unresolved",
+            "resolved": false
+          },
+          {
+            "instance_id": "rich_3067",
+            "state": "finished",
+            "outcome": "resolved",
+            "resolved": true
+          },
+          {
+            "instance_id": "rich_3006",
+            "state": "finished",
+            "outcome": "resolved",
+            "resolved": true
+          },
+          {
+            "instance_id": "rich_3064",
+            "state": "finished",
+            "outcome": "timeout",
+            "resolved": false
+          },
+          {
+            "instance_id": "rich_3063",
+            "state": "finished",
+            "outcome": "resolved",
+            "resolved": true
+          },
+          {
+            "instance_id": "rich_3061",
+            "state": "finished",
+            "outcome": "timeout",
+            "resolved": false
+          }
+        ]
+      }
+    },
+    "resume_preparation": {
+      "source_kernel_version": 1,
+      "pending_tasks": [
+        "rich_3105",
+        "rich_3130",
+        "rich_3043",
+        "rich_3067",
+        "rich_3006",
+        "rich_3064",
+        "rich_3063",
+        "rich_3061"
+      ],
+      "pending_environment_checks": 258,
+      "input_manifest": "artifacts/resume_input_v1_manifest.json",
+      "upload_completed": true,
+      "user_approval": "2026-10-11: アップロードと再開を承認する",
+      "dataset_id": "kentookumura/exp003-v19-inference-v1-checkpoint",
+      "dataset_processing_status": "ready",
+      "readback_verification": {
+        "checked_at": "2026-10-11T13:57:52.234419+00:00",
+        "unchanged_files": 1337,
+        "checkpoint_files_verified": 1312,
+        "manifest_and_seal_equal": true,
+        "dataset_transformation": "Kaggle expanded nested submission.zip into submission/; all eleven member bytes match original archive",
+        "expanded_zip_members_verified": 11,
+        "resume_inputs_unchanged": true
+      },
+      "config_generation_contract_unchanged": true
+    },
+    "input_check": {
+      "passed": true,
+      "checkpoint_dir": "/kaggle/input/datasets/kentookumura/exp003-v19-inference-v1-checkpoint/checkpoint",
+      "checkpoint_files_verified": 1312,
+      "manifest_sha256": "01364167c8903f7424d793246f2d96df9e2c6b3367e41e99f362b34efd2ce5df",
+      "seal_sha256": "549c2c0f1f96cc0025e1c2bfc9b9def412eff7179b4dda434c79c5d0cecb9da3",
+      "checked_at": "2026-10-12T01:34:24.745036+00:00",
+      "kernel_id": "kentookumura/exp003-v19-reference-reproduction-input-check",
+      "kernel_version": 1,
+      "metadata_verified": true,
+      "gpu_enabled": false,
+      "evidence_path": "artifacts/input_check_v1/output/input_check.json",
+      "evidence_sha256": "85c481c92fee0c65577df1bb1d279eaa77c189ad7b01c1b8fefe6a604585649f"
+    },
+    "resume_deployment": {
+      "checked_at": "2026-10-12T01:57:16.810750+00:00",
+      "local_audit": "artifacts/resume_startup_local_audit.json",
+      "local_audit_sha256": "a5620e5c608c1ac755a7687e2573c5c48e5b5d39f582e40e4fd48828d682b557",
+      "tests_passed": 49,
+      "lint_passed": true,
+      "inference_source_unchanged": true,
+      "generation_config_contract_unchanged": true,
+      "deployment_source_sha256": "90a583edb371be1eb44c88f627d19312b190d9a9c7ab155610b52b17028abf13",
+      "gpu_input_check_passed": true
+    },
+    "development_evaluation": {
+      "evaluation_environment_revision": "repaired_v3",
+      "source_sha256": "3872b4704d7e27b04c51635084edd2ddcc71b59a005ca036f4d1c7a0c480da0e",
+      "execution_finished": true,
+      "evaluation_kind": "public_development_tasks",
+      "updated_at": "2026-10-12T03:53:41.982201+00:00",
+      "manifest": "artifacts/manifest.json",
+      "task_results": "artifacts/task_results.json",
+      "error": null,
+      "summary": {
+        "denominator": 129,
+        "resolved": 48,
+        "resolution_rate": 0.37209302325581395,
+        "primary_attempt": 1,
+        "states": {
+          "finished": 129
+        },
+        "outcomes": {
+          "timeout": 57,
+          "resolved": 48,
+          "unresolved": 19,
+          "environment_or_execution_error": 5
+        },
+        "by_repo": {
+          "Textualize/rich": {
+            "denominator": 48,
+            "resolved": 15,
+            "states": {
+              "finished": 48
+            }
+          },
+          "encode/httpx": {
+            "denominator": 1,
+            "resolved": 0,
+            "states": {
+              "finished": 1
+            }
+          },
+          "fastapi/fastapi": {
+            "denominator": 67,
+            "resolved": 22,
+            "states": {
+              "finished": 67
+            }
+          },
+          "psf/requests": {
+            "denominator": 13,
+            "resolved": 11,
+            "states": {
+              "finished": 13
+            }
+          }
+        },
+        "environment_checks": {
+          "gold": {
+            "resolved": 129
+          },
+          "empty": {
+            "empty_patch": 127,
+            "resolved": 2
+          }
+        }
+      },
+      "primary_attempt": 1,
+      "all_first_attempts_finished": true
+    },
+    "comparison_preparation": {
+      "checked_at": "2026-10-12T05:45:30.393437+00:00",
+      "dataset_id": "kentookumura/exp003-v19-common-rescore-input",
+      "payload_path": "artifacts/comparison_input/comparison_patches.json",
+      "payload_sha256": "c249dbe6fe163fa3be93d2ec72bddb1353ddd27b60a059f94a4d94254c2121c3",
+      "payload_bytes": 532215,
+      "variants": {
+        "budget_fit": 129,
+        "v19": 129
+      },
+      "first_attempt_only": true,
+      "model_regeneration": false,
+      "gpu_enabled": false,
+      "test_timeout_seconds": 300,
+      "source_sha256": "a4bbf180754c200ba62dbe08bdaf47a303dfb78703613b0f3a2e945f81fedf0d",
+      "local_input_validation_passed": true,
+      "upload_status": "ready",
+      "cpu_execution_started": true,
+      "dataset_private": true,
+      "dataset_id_no": 12527703,
+      "upload_readback_verified": true,
+      "upload_readback_checked_at": "2026-10-12T05:50:10.965652+00:00",
+      "kernel_id": "kentookumura/exp003-v19-reference-reproduction-rescore",
+      "kernel_version": 1,
+      "experiment_tests_passed": 51,
+      "strict_validation_passed": true,
+      "lint_passed": true
+    },
+    "common_rescore_runs": {
+      "1": {
+        "kernel_id": "kentookumura/exp003-v19-reference-reproduction-rescore",
+        "kernel_id_no": 138274564,
+        "kernel_version": 1,
+        "checked_at": "2026-10-12T12:37:17.586744+00:00",
+        "worker_status": "COMPLETE",
+        "metadata_verified": true,
+        "resource": "CPU",
+        "gpu_enabled": false,
+        "internet_enabled": false,
+        "model_generation_run": false,
+        "source_sha256": "a4bbf180754c200ba62dbe08bdaf47a303dfb78703613b0f3a2e945f81fedf0d",
+        "patch_input_sha256": "c249dbe6fe163fa3be93d2ec72bddb1353ddd27b60a059f94a4d94254c2121c3",
+        "runtime_start_verified": true,
+        "all_task_input_validation_verified": true,
+        "log_path": "artifacts/rescore_v1/completed.log",
+        "stage": "finished",
+        "startup_log_path": "artifacts/rescore_v1/startup_snapshot.log",
+        "startup_log_sha256": "25f54e8b1cecfb57b5337f381e12015a5fcfcee5a9fe531f3a416b0a5db134bf",
+        "execution_finished": true,
+        "comparison_valid": true,
+        "notebook_runtime_seconds": 8143.283851023999,
+        "audit_passed": true,
+        "checkpoint_files_verified": {
+          "environment": 1813,
+          "budget_fit": 1034,
+          "v19": 1034
+        },
+        "summary_sha256": "0ac02a4a51fd164a6ffca0a82917d4683571c2f049b4be97bafb377465a0b3e4",
+        "manifest_sha256": "db7854d3c390d4e76617d6e1cbed6f72d7bc73560f8dd7389e0dc92b0a443a5d"
+      }
+    },
+    "common_rescoring": {
+      "summary": {
+        "evaluation_kind": "saved_first_attempt_patches_common_verification",
+        "timeout_seconds": 300,
+        "denominator": 129,
+        "variants": {
+          "budget_fit": {
+            "denominator": 129,
+            "resolved": 54,
+            "resolution_rate": 0.4186046511627907,
+            "by_repo": {
+              "fastapi/fastapi": {
+                "denominator": 67,
+                "resolved": 29
+              },
+              "psf/requests": {
+                "denominator": 13,
+                "resolved": 10
+              },
+              "Textualize/rich": {
+                "denominator": 48,
+                "resolved": 14
+              },
+              "encode/httpx": {
+                "denominator": 1,
+                "resolved": 1
+              }
+            },
+            "states": {
+              "finished": 129
+            },
+            "original_states": {
+              "finished": 129
+            }
+          },
+          "v19": {
+            "denominator": 129,
+            "resolved": 49,
+            "resolution_rate": 0.3798449612403101,
+            "by_repo": {
+              "fastapi/fastapi": {
+                "denominator": 67,
+                "resolved": 23
+              },
+              "psf/requests": {
+                "denominator": 13,
+                "resolved": 11
+              },
+              "Textualize/rich": {
+                "denominator": 48,
+                "resolved": 15
+              },
+              "encode/httpx": {
+                "denominator": 1,
+                "resolved": 0
+              }
+            },
+            "states": {
+              "finished": 129
+            },
+            "original_states": {
+              "finished": 129
+            }
+          }
+        },
+        "gained_ids": [
+          "fastapi_14964",
+          "requests_7427",
+          "fastapi_14873",
+          "rich_3882",
+          "requests_6629",
+          "rich_3777",
+          "rich_2943",
+          "rich_3067"
+        ],
+        "lost_ids": [
+          "requests_7328",
+          "fastapi_12942",
+          "fastapi_14485",
+          "fastapi_14459",
+          "fastapi_9753",
+          "fastapi_14356",
+          "fastapi_14419",
+          "httpx_3672",
+          "fastapi_14791",
+          "fastapi_14605",
+          "rich_3470",
+          "rich_3278",
+          "rich_3043"
+        ],
+        "resolved_delta": -5,
+        "environment": {
+          "denominator": 129,
+          "gold_pass": 129,
+          "empty_pass": 2,
+          "gold_fail_ids": [],
+          "discriminating_ids": [
+            "fastapi_15661",
+            "fastapi_15588",
+            "fastapi_15589",
+            "fastapi_15030",
+            "fastapi_14962",
+            "fastapi_15280",
+            "fastapi_14964",
+            "fastapi_15023",
+            "fastapi_14986",
+            "fastapi_14978",
+            "requests_7505",
+            "requests_7502",
+            "requests_7433",
+            "requests_7427",
+            "requests_7315",
+            "requests_7328",
+            "requests_7309",
+            "requests_7205",
+            "rich_4070",
+            "rich_4077",
+            "rich_4079",
+            "rich_4076",
+            "rich_4075",
+            "rich_4006",
+            "fastapi_14258",
+            "fastapi_14873",
+            "fastapi_13920",
+            "fastapi_14794",
+            "fastapi_14786",
+            "fastapi_14492",
+            "fastapi_14479",
+            "fastapi_14463",
+            "fastapi_12942",
+            "fastapi_14099",
+            "fastapi_14609",
+            "fastapi_14372",
+            "fastapi_14349",
+            "fastapi_14512",
+            "fastapi_14487",
+            "fastapi_11355",
+            "fastapi_14485",
+            "fastapi_14482",
+            "fastapi_14306",
+            "fastapi_14458",
+            "fastapi_14459",
+            "fastapi_14448",
+            "fastapi_14455",
+            "fastapi_9753",
+            "fastapi_14430",
+            "fastapi_5077",
+            "fastapi_9555",
+            "fastapi_14361",
+            "fastapi_13207",
+            "fastapi_14360",
+            "fastapi_14356",
+            "fastapi_5624",
+            "fastapi_14419",
+            "fastapi_14301",
+            "fastapi_14262",
+            "fastapi_14266",
+            "fastapi_14246",
+            "fastapi_14186",
+            "fastapi_9425",
+            "fastapi_13713",
+            "rich_3718",
+            "rich_3934",
+            "rich_3953",
+            "rich_3944",
+            "rich_3942",
+            "rich_3938",
+            "rich_3882",
+            "rich_3894",
+            "rich_3935",
+            "rich_3905",
+            "rich_3930",
+            "httpx_3672",
+            "fastapi_14791",
+            "fastapi_15800",
+            "fastapi_15785",
+            "fastapi_14371",
+            "fastapi_14605",
+            "fastapi_15763",
+            "fastapi_14583",
+            "fastapi_15745",
+            "fastapi_14297",
+            "fastapi_14303",
+            "fastapi_13537",
+            "fastapi_14953",
+            "fastapi_13786",
+            "fastapi_14616",
+            "fastapi_11194",
+            "requests_6757",
+            "requests_6629",
+            "requests_6644",
+            "requests_6589",
+            "requests_6592",
+            "rich_3180",
+            "rich_3486",
+            "rich_3777",
+            "rich_3468",
+            "rich_3782",
+            "rich_3772",
+            "rich_3296",
+            "rich_3675",
+            "rich_3676",
+            "rich_3518",
+            "rich_3535",
+            "rich_3521",
+            "rich_3506",
+            "rich_3480",
+            "rich_3472",
+            "rich_3454",
+            "rich_3471",
+            "rich_3470",
+            "rich_3469",
+            "rich_3052",
+            "rich_3278",
+            "rich_2943",
+            "rich_2725",
+            "rich_3105",
+            "rich_3130",
+            "rich_3043",
+            "rich_3067",
+            "rich_3006",
+            "rich_3064",
+            "rich_3063",
+            "rich_3061"
+          ],
+          "execution_finished": true
+        },
+        "execution_finished": true,
+        "comparison_valid": true,
+        "model_generation_run": false,
+        "generation_conditions_equal": false,
+        "notebook_runtime_seconds": 8143.283851023999
+      },
+      "manifest_sha256": "db7854d3c390d4e76617d6e1cbed6f72d7bc73560f8dd7389e0dc92b0a443a5d",
+      "summary_sha256": "0ac02a4a51fd164a6ffca0a82917d4683571c2f049b4be97bafb377465a0b3e4",
+      "audit_path": "artifacts/rescore_v1/result_audit.json",
+      "paired_results_path": "artifacts/rescore_v1/paired_results.csv",
+      "audit_passed": true,
+      "empty_pass_ids": [
+        "fastapi_14851",
+        "fastapi_14077"
+      ],
+      "generation_to_rescore_changes": [
+        {
+          "instance_id": "fastapi_14851",
+          "original_resolved": false,
+          "rescored_resolved": true,
+          "original_outcome": "timeout",
+          "original_error": "Agent exceeded session timeout (7.5 min)",
+          "patch_empty": true,
+          "empty_control_passed": true
+        }
+      ],
+      "paired_counts": {
+        "both_resolved": 41,
+        "v19_only": 8,
+        "budget_fit_only": 13,
+        "neither_resolved": 67
+      },
+      "generation_timing_sums": {
+        "budget_fit": {
+          "agent_seconds": 33802.60364855502,
+          "generation_pipeline_seconds": 34243.26038577999,
+          "verification_seconds": 1461.3023829400124,
+          "task_total_seconds": 35704.90467714702
+        },
+        "v19": {
+          "agent_seconds": 42757.841584094,
+          "generation_pipeline_seconds": 42924.55170384596,
+          "verification_seconds": 919.1743274670193,
+          "task_total_seconds": 43844.24043359897
+        }
+      },
+      "repeated_generation_variation_measured": false
+    },
+    "reference_public_score": {
+      "public_lb": 0.17,
+      "source": "author statement in public source notebook; original score UI not independently fetched this turn",
+      "scored_kernel": "yiyu0716/g4-pack-yiyu-v19-fixed-trace-t7p5",
+      "kernel_version": 1,
+      "script_version_id": 356344238,
+      "source_notebook": "yiyu0716/g4-v19-complete-harness-source",
+      "checked_at": "2026-10-12T12:45:02.164219+00:00",
+      "retrieved_notebook_sha256": "384837a20a4e7d8f9742d5cbbeafd780a98f1215ddd80eabaec6eeb4033e697e",
+      "original_version_url": "https://www.kaggle.com/code/yiyu0716/g4-pack-yiyu-v19-fixed-trace-t7p5?scriptVersionId=356344238",
+      "source_notebook_path": "artifacts/reference_score_check/g4-v19-complete-harness-source.ipynb",
+      "this_experiment_submission_score": false
+    },
+    "submission_packaging_runs": {
+      "1": {
+        "checked_at": "2026-10-12T12:58:48.418893+00:00",
+        "kernel_id": "kentookumura/exp003-v19-reference-reproduction-submission",
+        "kernel_id_no": 138331644,
+        "kernel_version": 1,
+        "audit_passed": true,
+        "metadata_verified": true,
+        "uploaded_notebook_and_bootstrap_verified": true,
+        "output_file": "submission.zip",
+        "submission_sha256": "7515f0d89f26218f0f88caf336fbb5ecaf9db967b3e78ec74870cadd11c54040",
+        "files_verified": 11,
+        "source_sha256": "9285be2ea56a2d671f408d2bab7f5717b4e309f5c03895eef280b4e3323d618c",
+        "config_sha256": "5b93b9ae5ba6e5903ffe409817b2a27340f512b012dbdaf5d7c7c85dcb8f7262",
+        "manifest_sha256": "c9b66afac4a6681d6907dc94ed2d75fb701067a54ba09d991c9e00b7d6d72d4c",
+        "packaging_elapsed_seconds": 0.05854866900000388,
+        "model_generation_run": false,
+        "task_evaluation_run": false,
+        "experiment_tests_passed": 55,
+        "input_replacement_entry_test_passed": true,
+        "worker_status": "COMPLETE",
+        "resource": "CPU",
+        "gpu_enabled": false,
+        "internet_enabled": false,
+        "output_path": "artifacts/submission_v1/output/submission.zip",
+        "audit_path": "artifacts/submission_v1/result_audit.json",
+        "manifest_path": "artifacts/submission_v1/output/artifacts/submission_manifest.json",
+        "notebook_runtime_seconds": null
+      }
+    },
+    "submission_timeout_review": {
+      "reviewed_at": "2026-10-13T23:50:04.938442+00:00",
+      "submission_ref": "57107835",
+      "packaging_worker_status": "COMPLETE",
+      "official_scoring_runtime_exceeded": true,
+      "hidden_task_or_stage_identified": false,
+      "official_generation_budget_seconds": 43200,
+      "official_budget_source": "https://www.kaggle.com/competitions/gemma-4-developer-agent/overview",
+      "development_generation_pipeline_seconds": 42924.55170384596,
+      "monitor_regression_tests_passed": 24,
+      "monitor_live_failure_detection_verified": true,
+      "agent_configuration_changed": false,
+      "resubmitted": false
+    },
+    "public_task_runtime_distribution": {
+      "source": "experiments/exp003_v19_reference_reproduction/artifacts/kaggle_v4/output/artifacts/task_results.json",
+      "source_sha256": "bb0fd2fe8e3692cb42a0601478c7a0e8194501a6864ceaf0c3289a0347e16b11",
+      "scope": "129 saved public development tasks; inference v1 plus v4 continuation; no new execution",
+      "unit": "seconds",
+      "quantile_method": "linear",
+      "timings": {
+        "agent_seconds": {
+          "n": 129,
+          "sum": 42757.841584094,
+          "mean": 331.4561363108062,
+          "min": 46.091216778999296,
+          "p25": 213.28924476199973,
+          "median": 405.19956565399843,
+          "p75": 450.0044808390012,
+          "p90": 450.01127845360026,
+          "p95": 450.04127453999865,
+          "max": 450.577364236
+        },
+        "sandbox_setup_seconds": {
+          "n": 129,
+          "sum": 155.70345485998337,
+          "mean": 1.2070035260463827,
+          "min": 0.6609828430009657,
+          "p25": 0.9128869980002037,
+          "median": 1.2976783519989112,
+          "p75": 1.4706061120014056,
+          "p90": 1.5571864748013469,
+          "p95": 1.6274220904000685,
+          "max": 2.0842379699997764
+        },
+        "generation_pipeline_seconds": {
+          "n": 129,
+          "sum": 42924.55170384596,
+          "mean": 332.7484628205113,
+          "min": 47.59373753,
+          "p25": 214.73468000399953,
+          "median": 406.63027371800126,
+          "p75": 451.44436770800166,
+          "p90": 451.6659345221997,
+          "p95": 451.7693481864004,
+          "max": 452.2591973029994
+        },
+        "verification_seconds": {
+          "n": 129,
+          "sum": 919.1743274670193,
+          "mean": 7.125382383465266,
+          "min": 0.0019986919996881625,
+          "p25": 0.0048752390011941316,
+          "median": 2.0279984469998453,
+          "p75": 3.0386126540001897,
+          "p90": 3.7977931487999745,
+          "p95": 61.034181694797944,
+          "max": 105.5050969269987
+        },
+        "task_total_seconds": {
+          "n": 129,
+          "sum": 43844.24043359897,
+          "mean": 339.8778328185967,
+          "min": 50.31285793399911,
+          "p25": 220.7371754119995,
+          "median": 411.25438542399934,
+          "p75": 451.60164326999984,
+          "p90": 453.1500778030037,
+          "p95": 455.1835011238014,
+          "max": 556.3291367769989
+        }
+      },
+      "by_outcome": {
+        "all": {
+          "n": 129,
+          "sum": 42757.841584094,
+          "mean": 331.4561363108062,
+          "min": 46.091216778999296,
+          "p25": 213.28924476199973,
+          "median": 405.19956565399843,
+          "p75": 450.0044808390012,
+          "p90": 450.01127845360026,
+          "p95": 450.04127453999865,
+          "max": 450.577364236
+        },
+        "resolved": {
+          "n": 48,
+          "sum": 10740.831126876003,
+          "mean": 223.76731514325004,
+          "min": 46.091216778999296,
+          "p25": 116.07573290350183,
+          "median": 211.38858102299946,
+          "p75": 285.9529848564999,
+          "p90": 450.00181482649907,
+          "p95": 450.00288324919757,
+          "max": 450.577364236
+        },
+        "timeout_unresolved": {
+          "n": 57,
+          "sum": 25651.177607549984,
+          "mean": 450.0206597815787,
+          "min": 450.0016275300004,
+          "p25": 450.0032540489992,
+          "median": 450.0059178329975,
+          "p75": 450.0112210479997,
+          "p90": 450.04116586999805,
+          "p95": 450.048891764399,
+          "max": 450.54928692999965
+        },
+        "other_unresolved": {
+          "n": 24,
+          "sum": 6365.832849668013,
+          "mean": 265.24303540283387,
+          "min": 97.52189440099937,
+          "p25": 195.95296853025002,
+          "median": 258.97367160650174,
+          "p75": 344.9058514600007,
+          "p90": 385.8773120977001,
+          "p95": 389.4116587469498,
+          "max": 405.19956565399843
+        }
+      },
+      "by_repo": {
+        "Textualize/rich": {
+          "n": 48,
+          "sum": 15486.524941562982,
+          "mean": 322.6359362825621,
+          "min": 79.26178488799633,
+          "p25": 190.6865938295009,
+          "median": 418.1088768515001,
+          "p75": 450.00604522849835,
+          "p90": 450.0112555317013,
+          "p95": 450.0457651840481,
+          "max": 450.54928692999965
+        },
+        "encode/httpx": {
+          "n": 1,
+          "sum": 450.00620282100135,
+          "mean": 450.00620282100135,
+          "min": 450.00620282100135,
+          "p25": 450.00620282100135,
+          "median": 450.00620282100135,
+          "p75": 450.00620282100135,
+          "p90": 450.00620282100135,
+          "p95": 450.00620282100135,
+          "max": 450.00620282100135
+        },
+        "fastapi/fastapi": {
+          "n": 67,
+          "sum": 23415.24181433701,
+          "mean": 349.4812211095076,
+          "min": 46.091216778999296,
+          "p25": 239.44160403249953,
+          "median": 450.00166751700453,
+          "p75": 450.0047155610009,
+          "p90": 450.01480548499984,
+          "p95": 450.03923443369877,
+          "max": 450.577364236
+        },
+        "psf/requests": {
+          "n": 13,
+          "sum": 3406.068625373008,
+          "mean": 262.0052788748468,
+          "min": 61.50951044400426,
+          "p25": 157.72176905200013,
+          "median": 260.169448351,
+          "p75": 450.0014827069999,
+          "p90": 450.00391312740305,
+          "p95": 450.0051221990012,
+          "max": 450.0068986249971
+        }
+      },
+      "outcomes": {
+        "timeout": 57,
+        "resolved": 48,
+        "unresolved": 19,
+        "environment_or_execution_error": 5
+      },
+      "session_timeout_reported": 57,
+      "resolved_with_session_timeout": [],
+      "agent_at_cap_450s_within_one_second": 63,
+      "histogram": {
+        "labels": [
+          "0–1 min",
+          "1–2 min",
+          "2–3 min",
+          "3–4 min",
+          "4–5 min",
+          "5–6 min",
+          "6–7 min",
+          "7–8 min",
+          "8+ min"
+        ],
+        "counts": {
+          "all": [
+            1,
+            14,
+            10,
+            14,
+            13,
+            5,
+            9,
+            63,
+            0
+          ],
+          "resolved": [
+            1,
+            12,
+            8,
+            9,
+            7,
+            1,
+            4,
+            6,
+            0
+          ],
+          "timeout_unresolved": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            57,
+            0
+          ],
+          "other_unresolved": [
+            0,
+            2,
+            2,
+            5,
+            6,
+            4,
+            5,
+            0,
+            0
+          ]
+        }
+      },
+      "cutoffs": [
+        {
+          "minutes": 3,
+          "tasks_over": 104,
+          "resolved_over": 27
+        },
+        {
+          "minutes": 4,
+          "tasks_over": 90,
+          "resolved_over": 18
+        },
+        {
+          "minutes": 5,
+          "tasks_over": 77,
+          "resolved_over": 11
+        },
+        {
+          "minutes": 6,
+          "tasks_over": 72,
+          "resolved_over": 10
+        },
+        {
+          "minutes": 7,
+          "tasks_over": 63,
+          "resolved_over": 6
+        }
+      ],
+      "by_task_characteristics": {
+        "source_sha256": {
+          "data/raw/tasks.jsonl": "e4b3fd60f69dbc2b9213e54eeb9636db78aefe92c1d06269d73d9f5f8f3c8ad6",
+          "studies/exp001_public_error_analysis/task_features.csv": "833df1818269e4f622ebd698cd368bd856533b95fcf9c24e59db668ebe9f2c02",
+          "studies/exp001_public_error_analysis/trace_diagnostics.csv": "be3a6630d3bad031dd8b9e8a5d8e6e4d7a234787e22a2b3ecd4932d48a635bc9",
+          "studies/exp001_public_error_analysis/summary.json": "bd049f54e6050dc7610dd84062f4fef6e147b6a74af57384866775f8628425d5",
+          "studies/exp003_runtime_distribution_20261014/task_type_annotations.tsv": "9b6c663b0061ed14b0e2d604c738e923a3fd23268f8457b4d5aa5b58928b530d"
+        },
+        "coverage": {
+          "expected": 129,
+          "joined": 129,
+          "missing": 0,
+          "duplicate_ids": 0
+        },
+        "classification_method": "Reviewed task statement titles and bodies; author labels preferred for mixed feature/fix descriptions; no runtime/outcome inputs; ambiguous cases flagged; no external issue content inferred.",
+        "classification_labels": {
+          "bug_fix": "不具合修正",
+          "feature": "機能追加",
+          "refactor": "リファクタリング",
+          "maintenance": "保守",
+          "documentation": "ドキュメント",
+          "performance": "性能改善",
+          "unknown": "判定保留"
+        },
+        "ambiguous_ids": [
+          "fastapi_15588",
+          "fastapi_15589",
+          "fastapi_14962",
+          "fastapi_14986",
+          "rich_4075",
+          "fastapi_14258",
+          "fastapi_14794",
+          "fastapi_14372",
+          "fastapi_9753",
+          "fastapi_5077",
+          "fastapi_9555",
+          "fastapi_9425",
+          "rich_3942",
+          "rich_3930",
+          "httpx_3672"
+        ],
+        "tables": {
+          "task_type_label": [
+            {
+              "axis": "task_type_label",
+              "group": "不具合修正",
+              "n": 86,
+              "resolved": 37,
+              "at_cap": 42,
+              "at_cap_rate": 0.4883720930232558,
+              "timeout_unresolved": 36,
+              "timeout_unresolved_rate": 0.4186046511627907,
+              "over_6_minutes": 44,
+              "resolved_over_6_minutes": 7,
+              "ambiguous_annotations": 1,
+              "agent_time_share": 0.6457925276335503,
+              "agent": {
+                "n": 86,
+                "sum": 27612.694592747,
+                "mean": 321.07784410170933,
+                "min": 46.091216778999296,
+                "p25": 198.97387824275165,
+                "median": 375.8175634219997,
+                "p75": 450.0044704947504,
+                "p90": 450.01129527100056,
+                "p95": 450.0475593402498,
+                "max": 450.577364236
+              },
+              "generation_pipeline": {
+                "n": 86,
+                "sum": 27716.19785833096,
+                "mean": 322.28137044570883,
+                "min": 47.59373753,
+                "p25": 200.21478386324952,
+                "median": 377.1937880025007,
+                "p75": 451.183065630501,
+                "p90": 451.6127295969991,
+                "p95": 451.65650802624987,
+                "max": 452.2591973029994
+              },
+              "task_total": {
+                "n": 86,
+                "sum": 28463.29280929998,
+                "mean": 330.9685210383719,
+                "min": 50.31285793399911,
+                "p25": 204.2025416509996,
+                "median": 383.7444341404989,
+                "p75": 451.5135623977494,
+                "p90": 453.6825490334995,
+                "p95": 455.20043640625136,
+                "max": 556.3291367769989
+              },
+              "histogram_counts_1min": [
+                1,
+                11,
+                9,
+                7,
+                10,
+                4,
+                2,
+                42
+              ]
+            },
+            {
+              "axis": "task_type_label",
+              "group": "機能追加",
+              "n": 24,
+              "resolved": 6,
+              "at_cap": 12,
+              "at_cap_rate": 0.5,
+              "timeout_unresolved": 12,
+              "timeout_unresolved_rate": 0.5,
+              "over_6_minutes": 15,
+              "resolved_over_6_minutes": 2,
+              "ambiguous_annotations": 8,
+              "agent_time_share": 0.19579778699012643,
+              "agent": {
+                "n": 24,
+                "sum": 8371.890758640007,
+                "mean": 348.8287816100003,
+                "min": 61.50951044400426,
+                "p25": 245.15869449250295,
+                "median": 428.04487382500156,
+                "p75": 450.0073281149989,
+                "p90": 450.01677260450026,
+                "p95": 450.03058923400204,
+                "max": 450.0339670589965
+              },
+              "generation_pipeline": {
+                "n": 24,
+                "sum": 8406.579252905996,
+                "mean": 350.2741355377498,
+                "min": 62.4368562630043,
+                "p25": 246.27927943824943,
+                "median": 429.32384301350066,
+                "p75": 451.58470294324934,
+                "p90": 451.7648355227002,
+                "p95": 451.85708529645007,
+                "max": 451.89660320799885
+              },
+              "task_total": {
+                "n": 24,
+                "sum": 8537.83160481599,
+                "mean": 355.7429835339996,
+                "min": 118.69386830300027,
+                "p25": 246.98771375050092,
+                "median": 431.0896235629989,
+                "p75": 451.63808367224965,
+                "p90": 451.8528151033996,
+                "p95": 451.90640172734743,
+                "max": 454.84607938800036
+              },
+              "histogram_counts_1min": [
+                0,
+                2,
+                1,
+                2,
+                3,
+                1,
+                3,
+                12
+              ]
+            },
+            {
+              "axis": "task_type_label",
+              "group": "リファクタリング",
+              "n": 6,
+              "resolved": 2,
+              "at_cap": 3,
+              "at_cap_rate": 0.5,
+              "timeout_unresolved": 3,
+              "timeout_unresolved_rate": 0.5,
+              "over_6_minutes": 5,
+              "resolved_over_6_minutes": 1,
+              "ambiguous_annotations": 4,
+              "agent_time_share": 0.05426193149441129,
+              "agent": {
+                "n": 6,
+                "sum": 2320.123070884999,
+                "mean": 386.68717848083315,
+                "min": 216.29355424700043,
+                "p25": 372.8149747010003,
+                "median": 417.5449157739995,
+                "p75": 450.0038312174993,
+                "p90": 450.00765039799967,
+                "p95": 450.0094357229997,
+                "max": 450.0112210479997
+              },
+              "generation_pipeline": {
+                "n": 6,
+                "sum": 2330.4182718899992,
+                "mean": 388.4030453149999,
+                "min": 217.9798587360001,
+                "p25": 374.5143045372499,
+                "median": 419.27910692099977,
+                "p75": 451.69307197224975,
+                "p90": 451.7425395129999,
+                "p95": 451.7661540464999,
+                "max": 451.7897685799999
+              },
+              "task_total": {
+                "n": 6,
+                "sum": 2343.3341301779965,
+                "mean": 390.55568836299943,
+                "min": 220.7371754119995,
+                "p25": 377.61743205575,
+                "median": 421.00058586749856,
+                "p75": 451.7747359404989,
+                "p90": 453.60429287099987,
+                "p95": 454.50545457600015,
+                "max": 455.4066162810004
+              },
+              "histogram_counts_1min": [
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                2,
+                3
+              ]
+            },
+            {
+              "axis": "task_type_label",
+              "group": "保守",
+              "n": 7,
+              "resolved": 2,
+              "at_cap": 3,
+              "at_cap_rate": 0.42857142857142855,
+              "timeout_unresolved": 3,
+              "timeout_unresolved_rate": 0.42857142857142855,
+              "over_6_minutes": 4,
+              "resolved_over_6_minutes": 0,
+              "ambiguous_annotations": 0,
+              "agent_time_share": 0.05448585429645844,
+              "agent": {
+                "n": 7,
+                "sum": 2329.6975265819974,
+                "mean": 332.8139323688568,
+                "min": 103.44519817600303,
+                "p25": 235.5196767884995,
+                "median": 405.19956565399843,
+                "p75": 450.0032552749999,
+                "p90": 450.0048484015988,
+                "p95": 450.00587351329796,
+                "max": 450.0068986249971
+              },
+              "generation_pipeline": {
+                "n": 7,
+                "sum": 2340.478728779002,
+                "mean": 334.35410411128595,
+                "min": 104.84204516799946,
+                "p25": 237.18748589400093,
+                "median": 406.63027371800126,
+                "p75": 451.19171773499966,
+                "p90": 451.8940134739993,
+                "p95": 452.0710080544996,
+                "max": 452.2480026349999
+              },
+              "task_total": {
+                "n": 7,
+                "sum": 2359.022209074999,
+                "mean": 337.00317272499984,
+                "min": 107.5353861069998,
+                "p25": 240.78454405400043,
+                "median": 411.91199968900037,
+                "p75": 451.20058624349895,
+                "p90": 453.24304314639977,
+                "p95": 454.4238029151999,
+                "max": 455.60456268400003
+              },
+              "histogram_counts_1min": [
+                0,
+                1,
+                0,
+                2,
+                0,
+                0,
+                1,
+                3
+              ]
+            },
+            {
+              "axis": "task_type_label",
+              "group": "ドキュメント",
+              "n": 3,
+              "resolved": 1,
+              "at_cap": 1,
+              "at_cap_rate": 0.3333333333333333,
+              "timeout_unresolved": 1,
+              "timeout_unresolved_rate": 0.3333333333333333,
+              "over_6_minutes": 2,
+              "resolved_over_6_minutes": 0,
+              "ambiguous_annotations": 0,
+              "agent_time_share": 0.024112889893453775,
+              "agent": {
+                "n": 3,
+                "sum": 1031.0151261989977,
+                "mean": 343.6717087329992,
+                "min": 209.4879172839992,
+                "p25": 290.50550523249876,
+                "median": 371.52309318099833,
+                "p75": 410.76360445749924,
+                "p90": 434.3079112233998,
+                "p95": 442.15601347869995,
+                "max": 450.00411573400015
+              },
+              "generation_pipeline": {
+                "n": 3,
+                "sum": 1035.7090682039989,
+                "mean": 345.2363560679996,
+                "min": 210.9780615239997,
+                "p25": 292.0519554959992,
+                "median": 373.1258494679987,
+                "p75": 412.3655033399996,
+                "p90": 435.9092956632001,
+                "p95": 443.75722643760025,
+                "max": 451.60515721200045
+              },
+              "task_total": {
+                "n": 3,
+                "sum": 1041.982182820002,
+                "mean": 347.327394273334,
+                "min": 213.80897591600115,
+                "p25": 295.1846647015009,
+                "median": 376.5603534870006,
+                "p75": 414.0866034520004,
+                "p90": 436.6023534310003,
+                "p95": 444.1076034240003,
+                "max": 451.6128534170002
+              },
+              "histogram_counts_1min": [
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                1,
+                1
+              ]
+            },
+            {
+              "axis": "task_type_label",
+              "group": "性能改善",
+              "n": 1,
+              "resolved": 0,
+              "at_cap": 0,
+              "at_cap_rate": 0.0,
+              "timeout_unresolved": 0,
+              "timeout_unresolved_rate": 0.0,
+              "over_6_minutes": 0,
+              "resolved_over_6_minutes": 0,
+              "ambiguous_annotations": 0,
+              "agent_time_share": 0.004499842244225313,
+              "agent": {
+                "n": 1,
+                "sum": 192.40354183199997,
+                "mean": 192.40354183199997,
+                "min": 192.40354183199997,
+                "p25": 192.40354183199997,
+                "median": 192.40354183199997,
+                "p75": 192.40354183199997,
+                "p90": 192.40354183199997,
+                "p95": 192.40354183199997,
+                "max": 192.40354183199997
+              },
+              "generation_pipeline": {
+                "n": 1,
+                "sum": 193.3455650069991,
+                "mean": 193.3455650069991,
+                "min": 193.3455650069991,
+                "p25": 193.3455650069991,
+                "median": 193.3455650069991,
+                "p75": 193.3455650069991,
+                "p90": 193.3455650069991,
+                "p95": 193.3455650069991,
+                "max": 193.3455650069991
+              },
+              "task_total": {
+                "n": 1,
+                "sum": 196.93857999800093,
+                "mean": 196.93857999800093,
+                "min": 196.93857999800093,
+                "p25": 196.93857999800093,
+                "median": 196.93857999800093,
+                "p75": 196.93857999800093,
+                "p90": 196.93857999800093,
+                "p95": 196.93857999800093,
+                "max": 196.93857999800093
+              },
+              "histogram_counts_1min": [
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "axis": "task_type_label",
+              "group": "判定保留",
+              "n": 2,
+              "resolved": 0,
+              "at_cap": 2,
+              "at_cap_rate": 1.0,
+              "timeout_unresolved": 2,
+              "timeout_unresolved_rate": 1.0,
+              "over_6_minutes": 2,
+              "resolved_over_6_minutes": 0,
+              "ambiguous_annotations": 2,
+              "agent_time_share": 0.021049167447774294,
+              "agent": {
+                "n": 2,
+                "sum": 900.0169672090015,
+                "mean": 450.0084836045007,
+                "min": 450.00620282100135,
+                "p25": 450.00734321275104,
+                "median": 450.0084836045007,
+                "p75": 450.0096239962504,
+                "p90": 450.0103082313002,
+                "p95": 450.01053630965015,
+                "max": 450.0107643880001
+              },
+              "generation_pipeline": {
+                "n": 2,
+                "sum": 901.8229587290007,
+                "mean": 450.91147936450034,
+                "min": 450.72561387300084,
+                "p25": 450.8185466187506,
+                "median": 450.91147936450034,
+                "p75": 451.0044121102501,
+                "p90": 451.06017175769995,
+                "p95": 451.07875830684986,
+                "max": 451.09734485599984
+              },
+              "task_total": {
+                "n": 2,
+                "sum": 901.838917412002,
+                "mean": 450.919458706001,
+                "min": 450.73248505599986,
+                "p25": 450.82597188100044,
+                "median": 450.919458706001,
+                "p75": 451.0129455310016,
+                "p90": 451.06903762600194,
+                "p95": 451.0877349910021,
+                "max": 451.1064323560022
+              },
+              "histogram_counts_1min": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                2
+              ]
+            }
+          ],
+          "repo": [
+            {
+              "axis": "repo",
+              "group": "fastapi/fastapi",
+              "n": 67,
+              "resolved": 22,
+              "at_cap": 34,
+              "at_cap_rate": 0.5074626865671642,
+              "timeout_unresolved": 32,
+              "timeout_unresolved_rate": 0.47761194029850745,
+              "over_6_minutes": 41,
+              "resolved_over_6_minutes": 5,
+              "ambiguous_annotations": 11,
+              "agent_time_share": 0.5476245045785361,
+              "agent": {
+                "n": 67,
+                "sum": 23415.24181433701,
+                "mean": 349.4812211095076,
+                "min": 46.091216778999296,
+                "p25": 239.44160403249953,
+                "median": 450.00166751700453,
+                "p75": 450.0047155610009,
+                "p90": 450.01480548499984,
+                "p95": 450.03923443369877,
+                "max": 450.577364236
+              },
+              "generation_pipeline": {
+                "n": 67,
+                "sum": 23521.57868090298,
+                "mean": 351.06833852094,
+                "min": 47.59373753,
+                "p25": 241.05081926850107,
+                "median": 451.4258348530002,
+                "p75": 451.6258169169987,
+                "p90": 451.75907581979993,
+                "p95": 451.84765137209996,
+                "max": 452.2591973029994
+              },
+              "task_total": {
+                "n": 67,
+                "sum": 23657.290639412982,
+                "mean": 353.09389014049225,
+                "min": 50.31285793399911,
+                "p25": 244.43032535900056,
+                "median": 451.4317778000004,
+                "p75": 451.6828924024976,
+                "p90": 454.9898268715988,
+                "p95": 455.31892164660076,
+                "max": 455.82956297199416
+              },
+              "histogram_counts_1min": [
+                1,
+                4,
+                4,
+                9,
+                4,
+                4,
+                7,
+                34
+              ]
+            },
+            {
+              "axis": "repo",
+              "group": "Textualize/rich",
+              "n": 48,
+              "resolved": 15,
+              "at_cap": 24,
+              "at_cap_rate": 0.5,
+              "timeout_unresolved": 22,
+              "timeout_unresolved_rate": 0.4583333333333333,
+              "over_6_minutes": 26,
+              "resolved_over_6_minutes": 3,
+              "ambiguous_annotations": 3,
+              "agent_time_share": 0.3621914570010475,
+              "agent": {
+                "n": 48,
+                "sum": 15486.524941562982,
+                "mean": 322.6359362825621,
+                "min": 79.26178488799633,
+                "p25": 190.6865938295009,
+                "median": 418.1088768515001,
+                "p75": 450.00604522849835,
+                "p90": 450.0112555317013,
+                "p95": 450.0457651840481,
+                "max": 450.54928692999965
+              },
+              "generation_pipeline": {
+                "n": 48,
+                "sum": 15535.440809582971,
+                "mean": 323.6550168663119,
+                "min": 80.43779474299663,
+                "p25": 191.64569008549825,
+                "median": 419.04271425200045,
+                "p75": 450.98251428549884,
+                "p90": 451.1680590791977,
+                "p95": 451.1875912958523,
+                "max": 451.92844567800057
+              },
+              "task_total": {
+                "n": 48,
+                "sum": 15593.851650813001,
+                "mean": 324.87190939193755,
+                "min": 82.46429305899801,
+                "p25": 195.10910653374958,
+                "median": 420.0691553424999,
+                "p75": 451.0795402720041,
+                "p90": 452.1401385867995,
+                "p95": 452.9622832665029,
+                "max": 454.0597575639986
+              },
+              "histogram_counts_1min": [
+                0,
+                7,
+                4,
+                4,
+                6,
+                1,
+                2,
+                24
+              ]
+            },
+            {
+              "axis": "repo",
+              "group": "psf/requests",
+              "n": 13,
+              "resolved": 11,
+              "at_cap": 4,
+              "at_cap_rate": 0.3076923076923077,
+              "timeout_unresolved": 2,
+              "timeout_unresolved_rate": 0.15384615384615385,
+              "over_6_minutes": 4,
+              "resolved_over_6_minutes": 2,
+              "ambiguous_annotations": 0,
+              "agent_time_share": 0.07965950803840557,
+              "agent": {
+                "n": 13,
+                "sum": 3406.068625373008,
+                "mean": 262.0052788748468,
+                "min": 61.50951044400426,
+                "p25": 157.72176905200013,
+                "median": 260.169448351,
+                "p75": 450.0014827069999,
+                "p90": 450.00391312740305,
+                "p95": 450.0051221990012,
+                "max": 450.0068986249971
+              },
+              "generation_pipeline": {
+                "n": 13,
+                "sum": 3416.806599487005,
+                "mean": 262.83127688361577,
+                "min": 62.4368562630043,
+                "p25": 158.62463734199991,
+                "median": 261.0205011580001,
+                "p75": 450.7076302590003,
+                "p90": 450.80252133800025,
+                "p95": 450.8569724847997,
+                "max": 450.9097342419991
+              },
+              "task_total": {
+                "n": 13,
+                "sum": 4142.365658316988,
+                "mean": 318.6435121782298,
+                "min": 117.81549804699898,
+                "p25": 175.68540255900007,
+                "median": 295.85303858399857,
+                "p75": 450.7324756989983,
+                "p90": 529.5711562016006,
+                "p95": 551.8195488471999,
+                "max": 556.3291367769989
+              },
+              "histogram_counts_1min": [
+                0,
+                3,
+                2,
+                1,
+                3,
+                0,
+                0,
+                4
+              ]
+            },
+            {
+              "axis": "repo",
+              "group": "encode/httpx",
+              "n": 1,
+              "resolved": 0,
+              "at_cap": 1,
+              "at_cap_rate": 1.0,
+              "timeout_unresolved": 1,
+              "timeout_unresolved_rate": 1.0,
+              "over_6_minutes": 1,
+              "resolved_over_6_minutes": 0,
+              "ambiguous_annotations": 1,
+              "agent_time_share": 0.010524530382010783,
+              "agent": {
+                "n": 1,
+                "sum": 450.00620282100135,
+                "mean": 450.00620282100135,
+                "min": 450.00620282100135,
+                "p25": 450.00620282100135,
+                "median": 450.00620282100135,
+                "p75": 450.00620282100135,
+                "p90": 450.00620282100135,
+                "p95": 450.00620282100135,
+                "max": 450.00620282100135
+              },
+              "generation_pipeline": {
+                "n": 1,
+                "sum": 450.72561387300084,
+                "mean": 450.72561387300084,
+                "min": 450.72561387300084,
+                "p25": 450.72561387300084,
+                "median": 450.72561387300084,
+                "p75": 450.72561387300084,
+                "p90": 450.72561387300084,
+                "p95": 450.72561387300084,
+                "max": 450.72561387300084
+              },
+              "task_total": {
+                "n": 1,
+                "sum": 450.73248505599986,
+                "mean": 450.73248505599986,
+                "min": 450.73248505599986,
+                "p25": 450.73248505599986,
+                "median": 450.73248505599986,
+                "p75": 450.73248505599986,
+                "p90": 450.73248505599986,
+                "p95": 450.73248505599986,
+                "max": 450.73248505599986
+              },
+              "histogram_counts_1min": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1
+              ]
+            }
+          ],
+          "gold_lines_bucket": [
+            {
+              "axis": "gold_lines_bucket",
+              "group": "20行以下",
+              "n": 81,
+              "resolved": 45,
+              "at_cap": 31,
+              "at_cap_rate": 0.38271604938271603,
+              "timeout_unresolved": 25,
+              "timeout_unresolved_rate": 0.30864197530864196,
+              "over_6_minutes": 37,
+              "resolved_over_6_minutes": 9,
+              "ambiguous_annotations": 8,
+              "agent_time_share": 0.5609083021431046,
+              "agent": {
+                "n": 81,
+                "sum": 23983.228326238,
+                "mean": 296.08923859553084,
+                "min": 46.091216778999296,
+                "p25": 152.98490442899856,
+                "median": 283.5754112530001,
+                "p75": 450.0032540489992,
+                "p90": 450.0094487469978,
+                "p95": 450.01126724200003,
+                "max": 450.577364236
+              },
+              "generation_pipeline": {
+                "n": 81,
+                "sum": 24081.298233207977,
+                "mean": 297.2999781877528,
+                "min": 47.59373753,
+                "p25": 154.42873517900443,
+                "median": 284.407845402,
+                "p75": 450.9686078629966,
+                "p90": 451.61997263299963,
+                "p95": 451.75285109499964,
+                "max": 452.2591973029994
+              },
+              "task_total": {
+                "n": 81,
+                "sum": 24931.354948484986,
+                "mean": 307.79450553685166,
+                "min": 50.31285793399911,
+                "p25": 160.16518622699368,
+                "median": 335.55764018800255,
+                "p75": 451.204502477005,
+                "p90": 452.685608238,
+                "p95": 455.11575999400156,
+                "max": 556.3291367769989
+              },
+              "histogram_counts_1min": [
+                1,
+                14,
+                9,
+                8,
+                10,
+                2,
+                6,
+                31
+              ]
+            },
+            {
+              "axis": "gold_lines_bucket",
+              "group": "21〜100行",
+              "n": 32,
+              "resolved": 3,
+              "at_cap": 22,
+              "at_cap_rate": 0.6875,
+              "timeout_unresolved": 22,
+              "timeout_unresolved_rate": 0.6875,
+              "over_6_minutes": 25,
+              "resolved_over_6_minutes": 1,
+              "ambiguous_annotations": 6,
+              "agent_time_share": 0.2956226895433414,
+              "agent": {
+                "n": 32,
+                "sum": 12640.188128157995,
+                "mean": 395.00587900493736,
+                "min": 185.5357498220037,
+                "p25": 380.1698096092505,
+                "median": 450.00366024449795,
+                "p75": 450.01071526299984,
+                "p90": 450.030630557502,
+                "p95": 450.0495580111494,
+                "max": 450.05193018200225
+              },
+              "generation_pipeline": {
+                "n": 32,
+                "sum": 12684.217914120976,
+                "mean": 396.3818098162805,
+                "min": 186.5460653209957,
+                "p25": 381.92736942950023,
+                "median": 451.1295922269983,
+                "p75": 451.53183126375006,
+                "p90": 451.6397392101,
+                "p95": 451.7750269726499,
+                "max": 451.89660320799885
+              },
+              "task_total": {
+                "n": 32,
+                "sum": 12729.812043102998,
+                "mean": 397.8066263469687,
+                "min": 189.62068614099553,
+                "p25": 385.3968332342497,
+                "median": 451.1812323739996,
+                "p75": 451.6132262717497,
+                "p90": 453.16581285210015,
+                "p95": 454.4136023847994,
+                "max": 455.4066162810004
+              },
+              "histogram_counts_1min": [
+                0,
+                0,
+                0,
+                5,
+                2,
+                0,
+                3,
+                22
+              ]
+            },
+            {
+              "axis": "gold_lines_bucket",
+              "group": "101〜500行",
+              "n": 11,
+              "resolved": 0,
+              "at_cap": 6,
+              "at_cap_rate": 0.5454545454545454,
+              "timeout_unresolved": 6,
+              "timeout_unresolved_rate": 0.5454545454545454,
+              "over_6_minutes": 6,
+              "resolved_over_6_minutes": 0,
+              "ambiguous_annotations": 0,
+              "agent_time_share": 0.09310267246431582,
+              "agent": {
+                "n": 11,
+                "sum": 3980.8693202850063,
+                "mean": 361.8972109350006,
+                "min": 124.17988015200535,
+                "p25": 311.0868769989993,
+                "median": 450.00166751700453,
+                "p75": 450.00511330099835,
+                "p90": 450.0187397240006,
+                "p95": 450.0301158020002,
+                "max": 450.04149187999974
+              },
+              "generation_pipeline": {
+                "n": 11,
+                "sum": 3997.8779401150036,
+                "mean": 363.44344910136397,
+                "min": 125.760339819004,
+                "p25": 312.52416954900036,
+                "median": 451.4363451190002,
+                "p75": 451.5720486375003,
+                "p90": 451.7897685799999,
+                "p95": 452.0188856074999,
+                "max": 452.2480026349999
+              },
+              "task_total": {
+                "n": 11,
+                "sum": 4018.844255142992,
+                "mean": 365.349477740272,
+                "min": 130.1067185599968,
+                "p25": 314.8290335804995,
+                "median": 451.4519113290007,
+                "p75": 451.72337050399983,
+                "p90": 455.60456268400003,
+                "p95": 455.7170628279971,
+                "max": 455.82956297199416
+              },
+              "histogram_counts_1min": [
+                0,
+                0,
+                1,
+                1,
+                1,
+                2,
+                0,
+                6
+              ]
+            },
+            {
+              "axis": "gold_lines_bucket",
+              "group": "500行超",
+              "n": 5,
+              "resolved": 0,
+              "at_cap": 4,
+              "at_cap_rate": 0.8,
+              "timeout_unresolved": 4,
+              "timeout_unresolved_rate": 0.8,
+              "over_6_minutes": 4,
+              "resolved_over_6_minutes": 0,
+              "ambiguous_annotations": 1,
+              "agent_time_share": 0.050366335849238074,
+              "agent": {
+                "n": 5,
+                "sum": 2153.555809412996,
+                "mean": 430.7111618825992,
+                "min": 353.51243699199995,
+                "p25": 450.00184402800005,
+                "median": 450.0034815859999,
+                "p75": 450.00407974799964,
+                "p90": 450.02201213459773,
+                "p95": 450.0279895967971,
+                "max": 450.0339670589965
+              },
+              "generation_pipeline": {
+                "n": 5,
+                "sum": 2161.157616402002,
+                "mean": 432.23152328040044,
+                "min": 355.1545552769999,
+                "p25": 450.91861434600287,
+                "median": 451.6580206999988,
+                "p75": 451.68635655099934,
+                "p90": 451.71858433720047,
+                "p95": 451.7293269326008,
+                "max": 451.7400695280012
+              },
+              "task_total": {
+                "n": 5,
+                "sum": 2164.229186867995,
+                "mean": 432.845837373599,
+                "min": 358.19518812000024,
+                "p25": 450.92486170199845,
+                "median": 451.6686967879996,
+                "p75": 451.6930353789976,
+                "p90": 451.7256570789985,
+                "p95": 451.73653097899876,
+                "max": 451.7474048789991
+              },
+              "histogram_counts_1min": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                4
+              ]
+            }
+          ],
+          "source_files_bucket": [
+            {
+              "axis": "source_files_bucket",
+              "group": "1ファイル",
+              "n": 91,
+              "resolved": 44,
+              "at_cap": 40,
+              "at_cap_rate": 0.43956043956043955,
+              "timeout_unresolved": 34,
+              "timeout_unresolved_rate": 0.37362637362637363,
+              "over_6_minutes": 46,
+              "resolved_over_6_minutes": 9,
+              "ambiguous_annotations": 9,
+              "agent_time_share": 0.6654008799870725,
+              "agent": {
+                "n": 91,
+                "sum": 28451.10541640399,
+                "mean": 312.6495100703735,
+                "min": 46.091216778999296,
+                "p25": 197.94652196300103,
+                "median": 365.4190006709996,
+                "p75": 450.00337551899975,
+                "p90": 450.00961272399945,
+                "p95": 450.0261078859985,
+                "max": 450.577364236
+              },
+              "generation_pipeline": {
+                "n": 91,
+                "sum": 28565.726422811967,
+                "mean": 313.9090815693623,
+                "min": 47.59373753,
+                "p25": 199.2521151004985,
+                "median": 367.09390584500034,
+                "p75": 451.1508920640008,
+                "p90": 451.66082901499976,
+                "p95": 451.7691923065004,
+                "max": 452.2591973029994
+              },
+              "task_total": {
+                "n": 91,
+                "sum": 29331.765874414992,
+                "mean": 322.32709752104387,
+                "min": 50.31285793399911,
+                "p25": 201.40012775750074,
+                "median": 373.38719728900014,
+                "p75": 451.5756604089993,
+                "p90": 454.0597575639986,
+                "p95": 455.2931331410009,
+                "max": 556.3291367769989
+              },
+              "histogram_counts_1min": [
+                1,
+                13,
+                8,
+                10,
+                11,
+                2,
+                6,
+                40
+              ]
+            },
+            {
+              "axis": "source_files_bucket",
+              "group": "2ファイル以上",
+              "n": 38,
+              "resolved": 4,
+              "at_cap": 23,
+              "at_cap_rate": 0.6052631578947368,
+              "timeout_unresolved": 23,
+              "timeout_unresolved_rate": 0.6052631578947368,
+              "over_6_minutes": 26,
+              "resolved_over_6_minutes": 1,
+              "ambiguous_annotations": 6,
+              "agent_time_share": 0.3345991200129275,
+              "agent": {
+                "n": 38,
+                "sum": 14306.736167690011,
+                "mean": 376.49305704447397,
+                "min": 103.44519817600303,
+                "p25": 338.62481040150124,
+                "median": 450.00357283099856,
+                "p75": 450.010748013,
+                "p90": 450.0330663445005,
+                "p95": 450.0425219130496,
+                "max": 450.05193018200225
+              },
+              "generation_pipeline": {
+                "n": 38,
+                "sum": 14358.825281033995,
+                "mean": 377.8638231851051,
+                "min": 104.84204516799946,
+                "p25": 340.21675862399934,
+                "median": 450.9739227504979,
+                "p75": 451.5138625995005,
+                "p90": 451.66652145529895,
+                "p95": 451.759927841251,
+                "max": 451.89660320799885
+              },
+              "task_total": {
+                "n": 38,
+                "sum": 14512.474559183976,
+                "mean": 381.9072252416836,
+                "min": 107.5353861069998,
+                "p25": 343.825021135749,
+                "median": 450.9809522964988,
+                "p75": 451.59853490499995,
+                "p90": 451.78887808019925,
+                "p95": 452.3504663030975,
+                "max": 455.82956297199416
+              },
+              "histogram_counts_1min": [
+                0,
+                1,
+                2,
+                4,
+                2,
+                3,
+                3,
+                23
+              ]
+            }
+          ],
+          "problem_length_bucket": [
+            {
+              "axis": "problem_length_bucket",
+              "group": "200文字以下",
+              "n": 38,
+              "resolved": 7,
+              "at_cap": 23,
+              "at_cap_rate": 0.6052631578947368,
+              "timeout_unresolved": 22,
+              "timeout_unresolved_rate": 0.5789473684210527,
+              "over_6_minutes": 25,
+              "resolved_over_6_minutes": 1,
+              "ambiguous_annotations": 2,
+              "agent_time_share": 0.33708131233113064,
+              "agent": {
+                "n": 38,
+                "sum": 14412.869353612996,
+                "mean": 379.2860356213946,
+                "min": 116.55314647700288,
+                "p25": 300.32971572574934,
+                "median": 450.0026574445001,
+                "p75": 450.0092406352487,
+                "p90": 450.0208124202986,
+                "p95": 450.0487585150489,
+                "max": 450.54928692999965
+              },
+              "generation_pipeline": {
+                "n": 38,
+                "sum": 14457.44498343097,
+                "mean": 380.4590785113413,
+                "min": 117.95474445400032,
+                "p25": 301.27748895999684,
+                "median": 450.9520574599974,
+                "p75": 451.1510181204976,
+                "p90": 451.5887040542996,
+                "p95": 451.690186337449,
+                "max": 451.92844567800057
+              },
+              "task_total": {
+                "n": 38,
+                "sum": 14606.008312354996,
+                "mean": 384.36863979881565,
+                "min": 120.79274097999951,
+                "p25": 340.01473333750164,
+                "median": 450.98860850349956,
+                "p75": 451.4202527862517,
+                "p90": 452.1401385867995,
+                "p95": 452.77856807775004,
+                "max": 454.0597575639986
+              },
+              "histogram_counts_1min": [
+                0,
+                1,
+                0,
+                4,
+                5,
+                3,
+                2,
+                23
+              ]
+            },
+            {
+              "axis": "problem_length_bucket",
+              "group": "201〜500文字",
+              "n": 31,
+              "resolved": 10,
+              "at_cap": 15,
+              "at_cap_rate": 0.4838709677419355,
+              "timeout_unresolved": 15,
+              "timeout_unresolved_rate": 0.4838709677419355,
+              "over_6_minutes": 18,
+              "resolved_over_6_minutes": 1,
+              "ambiguous_annotations": 4,
+              "agent_time_share": 0.23655233670900713,
+              "agent": {
+                "n": 31,
+                "sum": 10114.467339350993,
+                "mean": 326.2731399790643,
+                "min": 61.50951044400426,
+                "p25": 214.91295375900108,
+                "median": 389.9755762599998,
+                "p75": 450.00346262999847,
+                "p90": 450.00620282100135,
+                "p95": 450.0082556744983,
+                "max": 450.0102157140009
+              },
+              "generation_pipeline": {
+                "n": 31,
+                "sum": 10154.509737535003,
+                "mean": 327.56483024306465,
+                "min": 62.4368562630043,
+                "p25": 216.47706980049952,
+                "median": 391.51210013299897,
+                "p75": 451.5344487599996,
+                "p90": 451.66082901499976,
+                "p95": 451.7691923065004,
+                "max": 451.7897685799999
+              },
+              "task_total": {
+                "n": 31,
+                "sum": 10492.324441989978,
+                "mean": 338.46207877387025,
+                "min": 82.46429305899801,
+                "p25": 219.77892900949973,
+                "median": 394.49791717100015,
+                "p75": 451.5420882799999,
+                "p90": 451.7762029509995,
+                "p95": 451.7910427714987,
+                "max": 455.35760440500053
+              },
+              "histogram_counts_1min": [
+                0,
+                5,
+                2,
+                3,
+                3,
+                0,
+                3,
+                15
+              ]
+            },
+            {
+              "axis": "problem_length_bucket",
+              "group": "501〜1500文字",
+              "n": 43,
+              "resolved": 22,
+              "at_cap": 19,
+              "at_cap_rate": 0.4418604651162791,
+              "timeout_unresolved": 15,
+              "timeout_unresolved_rate": 0.3488372093023256,
+              "over_6_minutes": 22,
+              "resolved_over_6_minutes": 6,
+              "ambiguous_annotations": 6,
+              "agent_time_share": 0.31953525396818777,
+              "agent": {
+                "n": 43,
+                "sum": 13662.637769705016,
+                "mean": 317.73576208616316,
+                "min": 87.89552668700344,
+                "p25": 198.38041212250027,
+                "median": 365.4190006709996,
+                "p75": 450.004188688501,
+                "p90": 450.03370971199763,
+                "p95": 450.0447941420027,
+                "max": 450.577364236
+              },
+              "generation_pipeline": {
+                "n": 43,
+                "sum": 13721.167400163988,
+                "mean": 319.09691628288346,
+                "min": 89.04192570099985,
+                "p25": 199.31750446099886,
+                "median": 367.09390584500034,
+                "p75": 451.46516791449903,
+                "p90": 451.73824125080137,
+                "p95": 451.88222799669893,
+                "max": 452.2591973029994
+              },
+              "task_total": {
+                "n": 43,
+                "sum": 14110.927516797,
+                "mean": 328.16110504179073,
+                "min": 91.09450872000161,
+                "p25": 211.61670815599973,
+                "median": 370.6629238690002,
+                "p75": 451.75407741100025,
+                "p90": 455.09904602880124,
+                "p95": 455.56697260330014,
+                "max": 556.3291367769989
+              },
+              "histogram_counts_1min": [
+                0,
+                6,
+                4,
+                5,
+                4,
+                2,
+                3,
+                19
+              ]
+            },
+            {
+              "axis": "problem_length_bucket",
+              "group": "1500文字超",
+              "n": 17,
+              "resolved": 9,
+              "at_cap": 6,
+              "at_cap_rate": 0.35294117647058826,
+              "timeout_unresolved": 5,
+              "timeout_unresolved_rate": 0.29411764705882354,
+              "over_6_minutes": 7,
+              "resolved_over_6_minutes": 2,
+              "ambiguous_annotations": 3,
+              "agent_time_share": 0.10683109699167441,
+              "agent": {
+                "n": 17,
+                "sum": 4567.867121424995,
+                "mean": 268.6980659661762,
+                "min": 46.091216778999296,
+                "p25": 124.65421270499792,
+                "median": 223.77974190799432,
+                "p75": 450.00290001699614,
+                "p90": 450.00877300479897,
+                "p95": 450.0127247831999,
+                "max": 450.0187397240006
+              },
+              "generation_pipeline": {
+                "n": 17,
+                "sum": 4591.429582715996,
+                "mean": 270.08409310094095,
+                "min": 47.59373753,
+                "p25": 125.760339819004,
+                "median": 225.20751335999375,
+                "p75": 451.4363451190002,
+                "p90": 451.58040944680033,
+                "p95": 451.6881473299994,
+                "max": 451.6953104459999
+              },
+              "task_total": {
+                "n": 17,
+                "sum": 4634.980162456995,
+                "mean": 272.645891909235,
+                "min": 50.31285793399911,
+                "p25": 130.1067185599968,
+                "median": 227.98671409099916,
+                "p75": 451.5177488900008,
+                "p90": 454.02940378920283,
+                "p95": 455.49120561919915,
+                "max": 455.82956297199416
+              },
+              "histogram_counts_1min": [
+                1,
+                2,
+                4,
+                2,
+                1,
+                0,
+                1,
+                6
+              ]
+            }
+          ],
+          "statement_form": [
+            {
+              "axis": "statement_form",
+              "group": "表題・参照先のみ",
+              "n": 19,
+              "resolved": 3,
+              "at_cap": 13,
+              "at_cap_rate": 0.6842105263157895,
+              "timeout_unresolved": 12,
+              "timeout_unresolved_rate": 0.631578947368421,
+              "over_6_minutes": 14,
+              "resolved_over_6_minutes": 1,
+              "ambiguous_annotations": 0,
+              "agent_time_share": 0.17685771183529736,
+              "agent": {
+                "n": 19,
+                "sum": 7562.054025578991,
+                "mean": 398.00284345152585,
+                "min": 203.3029515570015,
+                "p25": 359.0225760780013,
+                "median": 450.0034898539998,
+                "p75": 450.0095552024977,
+                "p90": 450.04243057739734,
+                "p95": 450.0984515832988,
+                "max": 450.54928692999965
+              },
+              "generation_pipeline": {
+                "n": 19,
+                "sum": 7581.31290730299,
+                "mean": 399.0164688054206,
+                "min": 204.23243418899983,
+                "p25": 360.03327579399956,
+                "median": 450.95210602500083,
+                "p75": 451.09003799950005,
+                "p90": 451.1845722418017,
+                "p95": 451.26379007190263,
+                "max": 451.92844567800057
+              },
+              "task_total": {
+                "n": 19,
+                "sum": 7703.989498531997,
+                "mean": 405.47313150168407,
+                "min": 206.20399866499974,
+                "p25": 377.88997825549995,
+                "median": 450.9902582089999,
+                "p75": 451.1969084175016,
+                "p90": 452.63090277720005,
+                "p95": 452.74758146450006,
+                "max": 453.3053405030005
+              },
+              "histogram_counts_1min": [
+                0,
+                0,
+                0,
+                1,
+                3,
+                1,
+                1,
+                13
+              ]
+            },
+            {
+              "axis": "statement_form",
+              "group": "説明本文あり",
+              "n": 110,
+              "resolved": 45,
+              "at_cap": 50,
+              "at_cap_rate": 0.45454545454545453,
+              "timeout_unresolved": 45,
+              "timeout_unresolved_rate": 0.4090909090909091,
+              "over_6_minutes": 58,
+              "resolved_over_6_minutes": 9,
+              "ambiguous_annotations": 15,
+              "agent_time_share": 0.8231422881647027,
+              "agent": {
+                "n": 110,
+                "sum": 35195.78755851501,
+                "mean": 319.9617050774092,
+                "min": 46.091216778999296,
+                "p25": 197.54131636300053,
+                "median": 377.05426789099783,
+                "p75": 450.0040442897507,
+                "p90": 450.0112239944999,
+                "p95": 450.0333880282491,
+                "max": 450.577364236
+              },
+              "generation_pipeline": {
+                "n": 110,
+                "sum": 35343.238796542966,
+                "mean": 321.30217087766334,
+                "min": 47.59373753,
+                "p25": 198.78712805924806,
+                "median": 378.3983717500005,
+                "p75": 451.46661990674875,
+                "p90": 451.6872519404994,
+                "p95": 451.7692702464504,
+                "max": 452.2591973029994
+              },
+              "task_total": {
+                "n": 110,
+                "sum": 36140.250935066964,
+                "mean": 328.54773577333606,
+                "min": 50.31285793399911,
+                "p25": 202.75602800324987,
+                "median": 382.39270551699883,
+                "p75": 451.6100508802501,
+                "p90": 454.1383897463988,
+                "p95": 455.29958026740087,
+                "max": 556.3291367769989
+              },
+              "histogram_counts_1min": [
+                1,
+                14,
+                10,
+                13,
+                10,
+                4,
+                8,
+                50
+              ]
+            }
+          ],
+          "code_example": [
+            {
+              "axis": "code_example",
+              "group": "コードブロックあり",
+              "n": 18,
+              "resolved": 12,
+              "at_cap": 7,
+              "at_cap_rate": 0.3888888888888889,
+              "timeout_unresolved": 4,
+              "timeout_unresolved_rate": 0.2222222222222222,
+              "over_6_minutes": 9,
+              "resolved_over_6_minutes": 5,
+              "ambiguous_annotations": 3,
+              "agent_time_share": 0.12054070106890791,
+              "agent": {
+                "n": 18,
+                "sum": 5154.060200739995,
+                "mean": 286.3366778188886,
+                "min": 46.091216778999296,
+                "p25": 143.1879419644988,
+                "median": 303.65197904149954,
+                "p75": 450.0040546007476,
+                "p90": 450.02666612480135,
+                "p95": 450.12499153640255,
+                "max": 450.577364236
+              },
+              "generation_pipeline": {
+                "n": 18,
+                "sum": 5178.486158003993,
+                "mean": 287.69367544466627,
+                "min": 47.59373753,
+                "p25": 144.67321747724873,
+                "median": 305.2367490839997,
+                "p75": 451.31997202474986,
+                "p90": 451.51601215469964,
+                "p95": 451.6398542464969,
+                "max": 452.2591973029994
+              },
+              "task_total": {
+                "n": 18,
+                "sum": 5323.679711552008,
+                "mean": 295.75998397511154,
+                "min": 50.31285793399911,
+                "p25": 152.7170460880002,
+                "median": 308.4263516110004,
+                "p75": 451.53328777324896,
+                "p90": 453.7126114878036,
+                "p95": 455.1326952764515,
+                "max": 455.2286618770013
+              },
+              "histogram_counts_1min": [
+                1,
+                2,
+                4,
+                1,
+                1,
+                0,
+                2,
+                7
+              ]
+            },
+            {
+              "axis": "code_example",
+              "group": "コードブロックなし",
+              "n": 111,
+              "resolved": 36,
+              "at_cap": 56,
+              "at_cap_rate": 0.5045045045045045,
+              "timeout_unresolved": 53,
+              "timeout_unresolved_rate": 0.4774774774774775,
+              "over_6_minutes": 63,
+              "resolved_over_6_minutes": 5,
+              "ambiguous_annotations": 12,
+              "agent_time_share": 0.8794592989310921,
+              "agent": {
+                "n": 111,
+                "sum": 37603.781383354006,
+                "mean": 338.7728052554415,
+                "min": 61.50951044400426,
+                "p25": 227.42435813149723,
+                "median": 450.0016275300004,
+                "p75": 450.0047237105009,
+                "p90": 450.01125051300187,
+                "p95": 450.03745779449673,
+                "max": 450.54928692999965
+              },
+              "generation_pipeline": {
+                "n": 111,
+                "sum": 37746.06554584197,
+                "mean": 340.05464455713485,
+                "min": 62.4368562630043,
+                "p25": 228.98978188899673,
+                "median": 450.7254147700005,
+                "p75": 451.4447786385008,
+                "p90": 451.68635655099934,
+                "p95": 451.7691923065004,
+                "max": 452.2480026349999
+              },
+              "task_total": {
+                "n": 111,
+                "sum": 38520.56072204696,
+                "mean": 347.03207857699965,
+                "min": 82.46429305899801,
+                "p25": 239.63253349599654,
+                "median": 450.7324756989983,
+                "p75": 451.60724834350003,
+                "p90": 452.685608238,
+                "p95": 455.19489728650024,
+                "max": 556.3291367769989
+              },
+              "histogram_counts_1min": [
+                0,
+                12,
+                6,
+                13,
+                12,
+                5,
+                7,
+                56
+              ]
+            }
+          ]
+        },
+        "excluding_ambiguous_content_labels": [
+          {
+            "axis": "task_type_unambiguous",
+            "group": "不具合修正",
+            "n": 85,
+            "resolved": 37,
+            "at_cap": 41,
+            "at_cap_rate": 0.4823529411764706,
+            "timeout_unresolved": 35,
+            "timeout_unresolved_rate": 0.4117647058823529,
+            "over_6_minutes": 43,
+            "resolved_over_6_minutes": 7,
+            "ambiguous_annotations": 0,
+            "agent_time_share": 0.635267972820559,
+            "agent": {
+              "n": 85,
+              "sum": 27162.687345309998,
+              "mean": 319.56102759188235,
+              "min": 46.091216778999296,
+              "p25": 198.75693316300203,
+              "median": 365.4190006709996,
+              "p75": 450.0044394619981,
+              "p90": 450.01130087680065,
+              "p95": 450.04771922559956,
+              "max": 450.577364236
+            },
+            "generation_pipeline": {
+              "n": 85,
+              "sum": 27265.201706026965,
+              "mean": 320.76707889443486,
+              "min": 47.59373753,
+              "p25": 200.18208918299933,
+              "median": 367.09390584500034,
+              "p75": 451.18323044000135,
+              "p90": 451.6141782041992,
+              "p95": 451.65737222399986,
+              "max": 452.2591973029994
+            },
+            "task_total": {
+              "n": 85,
+              "sum": 28012.285170963976,
+              "mean": 329.556296128988,
+              "min": 50.31285793399911,
+              "p25": 203.53538931299954,
+              "median": 378.162217279998,
+              "p75": 451.520693344999,
+              "p90": 453.75799073959934,
+              "p95": 455.20608150040135,
+              "max": 556.3291367769989
+            },
+            "histogram_counts_1min": [
+              1,
+              11,
+              9,
+              7,
+              10,
+              4,
+              2,
+              41
+            ]
+          },
+          {
+            "axis": "task_type_unambiguous",
+            "group": "機能追加",
+            "n": 16,
+            "resolved": 2,
+            "at_cap": 8,
+            "at_cap_rate": 0.5,
+            "timeout_unresolved": 8,
+            "timeout_unresolved_rate": 0.5,
+            "over_6_minutes": 10,
+            "resolved_over_6_minutes": 1,
+            "ambiguous_annotations": 0,
+            "agent_time_share": 0.12934110146917024,
+            "agent": {
+              "n": 16,
+              "sum": 5530.346326931009,
+              "mean": 345.64664543318804,
+              "min": 61.50951044400426,
+              "p25": 233.97148283025308,
+              "median": 419.9886018950001,
+              "p75": 450.01106983074965,
+              "p90": 450.02571002400146,
+              "p95": 450.03300200775084,
+              "max": 450.0339670589965
+            },
+            "generation_pipeline": {
+              "n": 16,
+              "sum": 5552.684907762996,
+              "mean": 347.04280673518724,
+              "min": 62.4368562630043,
+              "p25": 235.01491661199907,
+              "median": 421.33696986549785,
+              "p75": 451.52774670825056,
+              "p90": 451.8062639055006,
+              "p95": 451.8784945142497,
+              "max": 451.89660320799885
+            },
+            "task_total": {
+              "n": 16,
+              "sum": 5671.474963776991,
+              "mean": 354.46718523606194,
+              "min": 118.69386830300027,
+              "p25": 235.51627256600113,
+              "median": 422.83553378050055,
+              "p75": 451.62875857725,
+              "p90": 451.89785643849837,
+              "p95": 452.64406784249786,
+              "max": 454.84607938800036
+            },
+            "histogram_counts_1min": [
+              0,
+              2,
+              0,
+              2,
+              1,
+              1,
+              2,
+              8
+            ]
+          },
+          {
+            "axis": "task_type_unambiguous",
+            "group": "リファクタリング",
+            "n": 2,
+            "resolved": 0,
+            "at_cap": 2,
+            "at_cap_rate": 1.0,
+            "timeout_unresolved": 2,
+            "timeout_unresolved_rate": 1.0,
+            "over_6_minutes": 2,
+            "resolved_over_6_minutes": 0,
+            "ambiguous_annotations": 0,
+            "agent_time_share": 0.0210489382071335,
+            "agent": {
+              "n": 2,
+              "sum": 900.0071653739979,
+              "mean": 450.0035826869989,
+              "min": 450.0030856259982,
+              "p25": 450.00333415649857,
+              "median": 450.0035826869989,
+              "p75": 450.0038312174993,
+              "p90": 450.0039803357995,
+              "p95": 450.00403004189957,
+              "max": 450.00407974799964
+            },
+            "generation_pipeline": {
+              "n": 2,
+              "sum": 903.4761251309992,
+              "mean": 451.7380625654996,
+              "min": 451.68635655099934,
+              "p25": 451.71220955824947,
+              "median": 451.7380625654996,
+              "p75": 451.76391557274974,
+              "p90": 451.7794273770998,
+              "p95": 451.78459797854987,
+              "max": 451.7897685799999
+            },
+            "task_total": {
+              "n": 2,
+              "sum": 903.4950048399969,
+              "mean": 451.74750241999845,
+              "min": 451.6930353789976,
+              "p25": 451.720268899498,
+              "median": 451.74750241999845,
+              "p75": 451.7747359404989,
+              "p90": 451.79107605279916,
+              "p95": 451.7965227568992,
+              "max": 451.8019694609993
+            },
+            "histogram_counts_1min": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              2
+            ]
+          },
+          {
+            "axis": "task_type_unambiguous",
+            "group": "保守",
+            "n": 7,
+            "resolved": 2,
+            "at_cap": 3,
+            "at_cap_rate": 0.42857142857142855,
+            "timeout_unresolved": 3,
+            "timeout_unresolved_rate": 0.42857142857142855,
+            "over_6_minutes": 4,
+            "resolved_over_6_minutes": 0,
+            "ambiguous_annotations": 0,
+            "agent_time_share": 0.05448585429645844,
+            "agent": {
+              "n": 7,
+              "sum": 2329.6975265819974,
+              "mean": 332.8139323688568,
+              "min": 103.44519817600303,
+              "p25": 235.5196767884995,
+              "median": 405.19956565399843,
+              "p75": 450.0032552749999,
+              "p90": 450.0048484015988,
+              "p95": 450.00587351329796,
+              "max": 450.0068986249971
+            },
+            "generation_pipeline": {
+              "n": 7,
+              "sum": 2340.478728779002,
+              "mean": 334.35410411128595,
+              "min": 104.84204516799946,
+              "p25": 237.18748589400093,
+              "median": 406.63027371800126,
+              "p75": 451.19171773499966,
+              "p90": 451.8940134739993,
+              "p95": 452.0710080544996,
+              "max": 452.2480026349999
+            },
+            "task_total": {
+              "n": 7,
+              "sum": 2359.022209074999,
+              "mean": 337.00317272499984,
+              "min": 107.5353861069998,
+              "p25": 240.78454405400043,
+              "median": 411.91199968900037,
+              "p75": 451.20058624349895,
+              "p90": 453.24304314639977,
+              "p95": 454.4238029151999,
+              "max": 455.60456268400003
+            },
+            "histogram_counts_1min": [
+              0,
+              1,
+              0,
+              2,
+              0,
+              0,
+              1,
+              3
+            ]
+          },
+          {
+            "axis": "task_type_unambiguous",
+            "group": "ドキュメント",
+            "n": 3,
+            "resolved": 1,
+            "at_cap": 1,
+            "at_cap_rate": 0.3333333333333333,
+            "timeout_unresolved": 1,
+            "timeout_unresolved_rate": 0.3333333333333333,
+            "over_6_minutes": 2,
+            "resolved_over_6_minutes": 0,
+            "ambiguous_annotations": 0,
+            "agent_time_share": 0.024112889893453775,
+            "agent": {
+              "n": 3,
+              "sum": 1031.0151261989977,
+              "mean": 343.6717087329992,
+              "min": 209.4879172839992,
+              "p25": 290.50550523249876,
+              "median": 371.52309318099833,
+              "p75": 410.76360445749924,
+              "p90": 434.3079112233998,
+              "p95": 442.15601347869995,
+              "max": 450.00411573400015
+            },
+            "generation_pipeline": {
+              "n": 3,
+              "sum": 1035.7090682039989,
+              "mean": 345.2363560679996,
+              "min": 210.9780615239997,
+              "p25": 292.0519554959992,
+              "median": 373.1258494679987,
+              "p75": 412.3655033399996,
+              "p90": 435.9092956632001,
+              "p95": 443.75722643760025,
+              "max": 451.60515721200045
+            },
+            "task_total": {
+              "n": 3,
+              "sum": 1041.982182820002,
+              "mean": 347.327394273334,
+              "min": 213.80897591600115,
+              "p25": 295.1846647015009,
+              "median": 376.5603534870006,
+              "p75": 414.0866034520004,
+              "p90": 436.6023534310003,
+              "p95": 444.1076034240003,
+              "max": 451.6128534170002
+            },
+            "histogram_counts_1min": [
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              1,
+              1
+            ]
+          },
+          {
+            "axis": "task_type_unambiguous",
+            "group": "性能改善",
+            "n": 1,
+            "resolved": 0,
+            "at_cap": 0,
+            "at_cap_rate": 0.0,
+            "timeout_unresolved": 0,
+            "timeout_unresolved_rate": 0.0,
+            "over_6_minutes": 0,
+            "resolved_over_6_minutes": 0,
+            "ambiguous_annotations": 0,
+            "agent_time_share": 0.004499842244225313,
+            "agent": {
+              "n": 1,
+              "sum": 192.40354183199997,
+              "mean": 192.40354183199997,
+              "min": 192.40354183199997,
+              "p25": 192.40354183199997,
+              "median": 192.40354183199997,
+              "p75": 192.40354183199997,
+              "p90": 192.40354183199997,
+              "p95": 192.40354183199997,
+              "max": 192.40354183199997
+            },
+            "generation_pipeline": {
+              "n": 1,
+              "sum": 193.3455650069991,
+              "mean": 193.3455650069991,
+              "min": 193.3455650069991,
+              "p25": 193.3455650069991,
+              "median": 193.3455650069991,
+              "p75": 193.3455650069991,
+              "p90": 193.3455650069991,
+              "p95": 193.3455650069991,
+              "max": 193.3455650069991
+            },
+            "task_total": {
+              "n": 1,
+              "sum": 196.93857999800093,
+              "mean": 196.93857999800093,
+              "min": 196.93857999800093,
+              "p25": 196.93857999800093,
+              "median": 196.93857999800093,
+              "p75": 196.93857999800093,
+              "p90": 196.93857999800093,
+              "p95": 196.93857999800093,
+              "max": 196.93857999800093
+            },
+            "histogram_counts_1min": [
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "content_by_repo": [
+          {
+            "repo": "fastapi/fastapi",
+            "axis": "task_type_by_repo",
+            "group": "不具合修正",
+            "n": 35,
+            "resolved": 13,
+            "at_cap": 18,
+            "at_cap_rate": 0.5142857142857142,
+            "timeout_unresolved": 16,
+            "timeout_unresolved_rate": 0.45714285714285713,
+            "over_6_minutes": 19,
+            "resolved_over_6_minutes": 3,
+            "ambiguous_annotations": 0,
+            "agent_time_share": 0.27563464429912327,
+            "agent": {
+              "n": 35,
+              "sum": 11785.54245603001,
+              "mean": 336.7297844580003,
+              "min": 46.091216778999296,
+              "p25": 221.454721990498,
+              "median": 450.00166751700453,
+              "p75": 450.0047155610009,
+              "p90": 450.02942444800027,
+              "p95": 450.04719179660276,
+              "max": 450.577364236
+            },
+            "generation_pipeline": {
+              "n": 35,
+              "sum": 11839.421026281987,
+              "mean": 338.26917217948534,
+              "min": 47.59373753,
+              "p25": 222.9916778234965,
+              "median": 451.4258348530002,
+              "p75": 451.5680224869975,
+              "p90": 451.65391543299995,
+              "p95": 451.74217357150155,
+              "max": 452.2591973029994
+            },
+            "task_total": {
+              "n": 35,
+              "sum": 11911.917772934983,
+              "mean": 340.34050779814237,
+              "min": 50.31285793399911,
+              "p25": 225.82780532949982,
+              "median": 451.4317778000004,
+              "p75": 451.6491494284992,
+              "p90": 455.0823320636009,
+              "p95": 455.26734463540106,
+              "max": 455.82956297199416
+            },
+            "histogram_counts_1min": [
+              1,
+              2,
+              3,
+              5,
+              2,
+              3,
+              1,
+              18
+            ]
+          },
+          {
+            "repo": "fastapi/fastapi",
+            "axis": "task_type_by_repo",
+            "group": "機能追加",
+            "n": 17,
+            "resolved": 4,
+            "at_cap": 10,
+            "at_cap_rate": 0.5882352941176471,
+            "timeout_unresolved": 10,
+            "timeout_unresolved_rate": 0.5882352941176471,
+            "over_6_minutes": 12,
+            "resolved_over_6_minutes": 1,
+            "ambiguous_annotations": 7,
+            "agent_time_share": 0.14965373125023199,
+            "agent": {
+              "n": 17,
+              "sum": 6398.870533265997,
+              "mean": 376.4041490156469,
+              "min": 113.71663317100138,
+              "p25": 353.51243699199995,
+              "median": 450.0032267259994,
+              "p75": 450.01069888799975,
+              "p90": 450.0243159640013,
+              "p95": 450.03293767100115,
+              "max": 450.0339670589965
+            },
+            "generation_pipeline": {
+              "n": 17,
+              "sum": 6426.277000517997,
+              "mean": 378.0162941481175,
+              "min": 115.12161293999998,
+              "p25": 355.1545552769999,
+              "median": 451.46807189899846,
+              "p75": 451.7400695280012,
+              "p90": 451.8109663368003,
+              "p95": 451.8772872679998,
+              "max": 451.89660320799885
+            },
+            "task_total": {
+              "n": 17,
+              "sum": 6451.766820104,
+              "mean": 379.5156953002353,
+              "min": 118.69386830300027,
+              "p25": 358.19518812000024,
+              "median": 451.5177488900008,
+              "p75": 451.76074994300143,
+              "p90": 451.89541492739863,
+              "p95": 452.4972670727977,
+              "max": 454.84607938800036
+            },
+            "histogram_counts_1min": [
+              0,
+              1,
+              1,
+              0,
+              2,
+              1,
+              2,
+              10
+            ]
+          },
+          {
+            "repo": "fastapi/fastapi",
+            "axis": "task_type_by_repo",
+            "group": "リファクタリング",
+            "n": 6,
+            "resolved": 2,
+            "at_cap": 3,
+            "at_cap_rate": 0.5,
+            "timeout_unresolved": 3,
+            "timeout_unresolved_rate": 0.5,
+            "over_6_minutes": 5,
+            "resolved_over_6_minutes": 1,
+            "ambiguous_annotations": 4,
+            "agent_time_share": 0.05426193149441129,
+            "agent": {
+              "n": 6,
+              "sum": 2320.123070884999,
+              "mean": 386.68717848083315,
+              "min": 216.29355424700043,
+              "p25": 372.8149747010003,
+              "median": 417.5449157739995,
+              "p75": 450.0038312174993,
+              "p90": 450.00765039799967,
+              "p95": 450.0094357229997,
+              "max": 450.0112210479997
+            },
+            "generation_pipeline": {
+              "n": 6,
+              "sum": 2330.4182718899992,
+              "mean": 388.4030453149999,
+              "min": 217.9798587360001,
+              "p25": 374.5143045372499,
+              "median": 419.27910692099977,
+              "p75": 451.69307197224975,
+              "p90": 451.7425395129999,
+              "p95": 451.7661540464999,
+              "max": 451.7897685799999
+            },
+            "task_total": {
+              "n": 6,
+              "sum": 2343.3341301779965,
+              "mean": 390.55568836299943,
+              "min": 220.7371754119995,
+              "p25": 377.61743205575,
+              "median": 421.00058586749856,
+              "p75": 451.7747359404989,
+              "p90": 453.60429287099987,
+              "p95": 454.50545457600015,
+              "max": 455.4066162810004
+            },
+            "histogram_counts_1min": [
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              2,
+              3
+            ]
+          },
+          {
+            "repo": "fastapi/fastapi",
+            "axis": "task_type_by_repo",
+            "group": "保守",
+            "n": 6,
+            "resolved": 2,
+            "at_cap": 2,
+            "at_cap_rate": 0.3333333333333333,
+            "timeout_unresolved": 2,
+            "timeout_unresolved_rate": 0.3333333333333333,
+            "over_6_minutes": 3,
+            "resolved_over_6_minutes": 0,
+            "ambiguous_annotations": 0,
+            "agent_time_share": 0.04396130764131576,
+            "agent": {
+              "n": 6,
+              "sum": 1879.6906279570003,
+              "mean": 313.28177132616673,
+              "min": 103.44519817600303,
+              "p25": 233.29432557174982,
+              "median": 322.58497243799866,
+              "p75": 438.80216313649953,
+              "p90": 450.0032552749999,
+              "p95": 450.0033684304999,
+              "max": 450.0034815859999
+            },
+            "generation_pipeline": {
+              "n": 6,
+              "sum": 1889.7533140090013,
+              "mean": 314.9588856681669,
+              "min": 104.84204516799946,
+              "p25": 234.97976815600032,
+              "median": 324.1165975440017,
+              "p75": 440.4010839544994,
+              "p90": 451.95301166749937,
+              "p95": 452.10050715124964,
+              "max": 452.2480026349999
+            },
+            "task_total": {
+              "n": 6,
+              "sum": 1908.2897333760006,
+              "mean": 318.0482888960001,
+              "min": 107.5353861069998,
+              "p25": 238.40350638000018,
+              "median": 328.72930954550066,
+              "p75": 441.7295225132498,
+              "p90": 453.6366297359998,
+              "p95": 454.6205962099999,
+              "max": 455.60456268400003
+            },
+            "histogram_counts_1min": [
+              0,
+              1,
+              0,
+              2,
+              0,
+              0,
+              1,
+              2
+            ]
+          },
+          {
+            "repo": "fastapi/fastapi",
+            "axis": "task_type_by_repo",
+            "group": "ドキュメント",
+            "n": 3,
+            "resolved": 1,
+            "at_cap": 1,
+            "at_cap_rate": 0.3333333333333333,
+            "timeout_unresolved": 1,
+            "timeout_unresolved_rate": 0.3333333333333333,
+            "over_6_minutes": 2,
+            "resolved_over_6_minutes": 0,
+            "ambiguous_annotations": 0,
+            "agent_time_share": 0.024112889893453775,
+            "agent": {
+              "n": 3,
+              "sum": 1031.0151261989977,
+              "mean": 343.6717087329992,
+              "min": 209.4879172839992,
+              "p25": 290.50550523249876,
+              "median": 371.52309318099833,
+              "p75": 410.76360445749924,
+              "p90": 434.3079112233998,
+              "p95": 442.15601347869995,
+              "max": 450.00411573400015
+            },
+            "generation_pipeline": {
+              "n": 3,
+              "sum": 1035.7090682039989,
+              "mean": 345.2363560679996,
+              "min": 210.9780615239997,
+              "p25": 292.0519554959992,
+              "median": 373.1258494679987,
+              "p75": 412.3655033399996,
+              "p90": 435.9092956632001,
+              "p95": 443.75722643760025,
+              "max": 451.60515721200045
+            },
+            "task_total": {
+              "n": 3,
+              "sum": 1041.982182820002,
+              "mean": 347.327394273334,
+              "min": 213.80897591600115,
+              "p25": 295.1846647015009,
+              "median": 376.5603534870006,
+              "p75": 414.0866034520004,
+              "p90": 436.6023534310003,
+              "p95": 444.1076034240003,
+              "max": 451.6128534170002
+            },
+            "histogram_counts_1min": [
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              1,
+              1
+            ]
+          },
+          {
+            "repo": "Textualize/rich",
+            "axis": "task_type_by_repo",
+            "group": "不具合修正",
+            "n": 40,
+            "resolved": 14,
+            "at_cap": 21,
+            "at_cap_rate": 0.525,
+            "timeout_unresolved": 19,
+            "timeout_unresolved_rate": 0.475,
+            "over_6_minutes": 22,
+            "resolved_over_6_minutes": 2,
+            "ambiguous_annotations": 1,
+            "agent_time_share": 0.3024614770363883,
+            "agent": {
+              "n": 40,
+              "sum": 12932.599920412977,
+              "mean": 323.3149980103244,
+              "min": 79.26178488799633,
+              "p25": 150.57065023649903,
+              "median": 450.0021129949964,
+              "p75": 450.0066324205004,
+              "p90": 450.0142353707997,
+              "p95": 450.0484920163488,
+              "max": 450.54928692999965
+            },
+            "generation_pipeline": {
+              "n": 40,
+              "sum": 12973.132503594978,
+              "mean": 324.32831258987443,
+              "min": 80.43779474299663,
+              "p25": 151.589374174002,
+              "median": 450.793170894,
+              "p75": 450.98251428549884,
+              "p90": 451.1826371258001,
+              "p95": 451.2046903302027,
+              "max": 451.92844567800057
+            },
+            "task_total": {
+              "n": 40,
+              "sum": 13019.907039974001,
+              "mean": 325.49767599935,
+              "min": 82.46429305899801,
+              "p25": 153.93010853925273,
+              "median": 450.8780168214994,
+              "p75": 451.08473482425325,
+              "p90": 452.62406459460004,
+              "p95": 453.12096604675423,
+              "max": 454.0597575639986
+            },
+            "histogram_counts_1min": [
+              0,
+              7,
+              4,
+              1,
+              5,
+              1,
+              1,
+              21
+            ]
+          },
+          {
+            "repo": "Textualize/rich",
+            "axis": "task_type_by_repo",
+            "group": "機能追加",
+            "n": 6,
+            "resolved": 1,
+            "at_cap": 2,
+            "at_cap_rate": 0.3333333333333333,
+            "timeout_unresolved": 2,
+            "timeout_unresolved_rate": 0.3333333333333333,
+            "over_6_minutes": 3,
+            "resolved_over_6_minutes": 1,
+            "ambiguous_annotations": 1,
+            "agent_time_share": 0.044705500654670355,
+            "agent": {
+              "n": 6,
+              "sum": 1911.5107149300056,
+              "mean": 318.58511915500094,
+              "min": 185.5357498220037,
+              "p25": 209.41456811875105,
+              "median": 314.4176913935007,
+              "p75": 433.14758129774964,
+              "p90": 450.0017357790002,
+              "p95": 450.00178990350014,
+              "max": 450.00184402800005
+            },
+            "generation_pipeline": {
+              "n": 6,
+              "sum": 1917.8653961249947,
+              "mean": 319.64423268749914,
+              "min": 186.5460653209957,
+              "p25": 210.55306621599811,
+              "median": 315.4583679210009,
+              "p75": 434.1066842675027,
+              "p90": 451.0402269719998,
+              "p95": 451.10103328499827,
+              "max": 451.16183959799673
+            },
+            "task_total": {
+              "n": 6,
+              "sum": 1925.8995984849971,
+              "mean": 320.98326641416617,
+              "min": 189.62068614099553,
+              "p25": 212.04143393200138,
+              "median": 316.93844281850033,
+              "p75": 434.84944471499875,
+              "p90": 451.0490060459997,
+              "p95": 451.11107821800033,
+              "max": 451.17315039000096
+            },
+            "histogram_counts_1min": [
+              0,
+              0,
+              0,
+              2,
+              1,
+              0,
+              1,
+              2
+            ]
+          },
+          {
+            "repo": "Textualize/rich",
+            "axis": "task_type_by_repo",
+            "group": "性能改善",
+            "n": 1,
+            "resolved": 0,
+            "at_cap": 0,
+            "at_cap_rate": 0.0,
+            "timeout_unresolved": 0,
+            "timeout_unresolved_rate": 0.0,
+            "over_6_minutes": 0,
+            "resolved_over_6_minutes": 0,
+            "ambiguous_annotations": 0,
+            "agent_time_share": 0.004499842244225313,
+            "agent": {
+              "n": 1,
+              "sum": 192.40354183199997,
+              "mean": 192.40354183199997,
+              "min": 192.40354183199997,
+              "p25": 192.40354183199997,
+              "median": 192.40354183199997,
+              "p75": 192.40354183199997,
+              "p90": 192.40354183199997,
+              "p95": 192.40354183199997,
+              "max": 192.40354183199997
+            },
+            "generation_pipeline": {
+              "n": 1,
+              "sum": 193.3455650069991,
+              "mean": 193.3455650069991,
+              "min": 193.3455650069991,
+              "p25": 193.3455650069991,
+              "median": 193.3455650069991,
+              "p75": 193.3455650069991,
+              "p90": 193.3455650069991,
+              "p95": 193.3455650069991,
+              "max": 193.3455650069991
+            },
+            "task_total": {
+              "n": 1,
+              "sum": 196.93857999800093,
+              "mean": 196.93857999800093,
+              "min": 196.93857999800093,
+              "p25": 196.93857999800093,
+              "median": 196.93857999800093,
+              "p75": 196.93857999800093,
+              "p90": 196.93857999800093,
+              "p95": 196.93857999800093,
+              "max": 196.93857999800093
+            },
+            "histogram_counts_1min": [
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "repo": "Textualize/rich",
+            "axis": "task_type_by_repo",
+            "group": "判定保留",
+            "n": 1,
+            "resolved": 0,
+            "at_cap": 1,
+            "at_cap_rate": 1.0,
+            "timeout_unresolved": 1,
+            "timeout_unresolved_rate": 1.0,
+            "over_6_minutes": 1,
+            "resolved_over_6_minutes": 0,
+            "ambiguous_annotations": 1,
+            "agent_time_share": 0.01052463706576351,
+            "agent": {
+              "n": 1,
+              "sum": 450.0107643880001,
+              "mean": 450.0107643880001,
+              "min": 450.0107643880001,
+              "p25": 450.0107643880001,
+              "median": 450.0107643880001,
+              "p75": 450.0107643880001,
+              "p90": 450.0107643880001,
+              "p95": 450.0107643880001,
+              "max": 450.0107643880001
+            },
+            "generation_pipeline": {
+              "n": 1,
+              "sum": 451.09734485599984,
+              "mean": 451.09734485599984,
+              "min": 451.09734485599984,
+              "p25": 451.09734485599984,
+              "median": 451.09734485599984,
+              "p75": 451.09734485599984,
+              "p90": 451.09734485599984,
+              "p95": 451.09734485599984,
+              "max": 451.09734485599984
+            },
+            "task_total": {
+              "n": 1,
+              "sum": 451.1064323560022,
+              "mean": 451.1064323560022,
+              "min": 451.1064323560022,
+              "p25": 451.1064323560022,
+              "median": 451.1064323560022,
+              "p75": 451.1064323560022,
+              "p90": 451.1064323560022,
+              "p95": 451.1064323560022,
+              "max": 451.1064323560022
+            },
+            "histogram_counts_1min": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "repo": "psf/requests",
+            "axis": "task_type_by_repo",
+            "group": "不具合修正",
+            "n": 11,
+            "resolved": 10,
+            "at_cap": 3,
+            "at_cap_rate": 0.2727272727272727,
+            "timeout_unresolved": 1,
+            "timeout_unresolved_rate": 0.09090909090909091,
+            "over_6_minutes": 3,
+            "resolved_over_6_minutes": 2,
+            "ambiguous_annotations": 0,
+            "agent_time_share": 0.06769640629803882,
+            "agent": {
+              "n": 11,
+              "sum": 2894.552216304007,
+              "mean": 263.1411105730915,
+              "min": 67.06173458699959,
+              "p25": 165.1293447590001,
+              "median": 260.169448351,
+              "p75": 371.5435941869996,
+              "p90": 450.0038139769995,
+              "p95": 450.0038759460017,
+              "max": 450.0039379150039
+            },
+            "generation_pipeline": {
+              "n": 11,
+              "sum": 2903.644328454,
+              "mean": 263.96766622309093,
+              "min": 67.94707608499994,
+              "p25": 166.01474340749974,
+              "median": 261.0205011580001,
+              "p75": 372.32556651250025,
+              "p90": 450.82179798000016,
+              "p95": 450.86576611099963,
+              "max": 450.9097342419991
+            },
+            "task_total": {
+              "n": 11,
+              "sum": 3531.4679963909957,
+              "mean": 321.0425451264542,
+              "min": 117.81549804699898,
+              "p25": 189.09082172950002,
+              "median": 295.85303858399857,
+              "p75": 415.382685355999,
+              "p90": 548.8131568940007,
+              "p95": 552.5711468354998,
+              "max": 556.3291367769989
+            },
+            "histogram_counts_1min": [
+              0,
+              2,
+              2,
+              1,
+              3,
+              0,
+              0,
+              3
+            ]
+          },
+          {
+            "repo": "psf/requests",
+            "axis": "task_type_by_repo",
+            "group": "機能追加",
+            "n": 1,
+            "resolved": 1,
+            "at_cap": 0,
+            "at_cap_rate": 0.0,
+            "timeout_unresolved": 0,
+            "timeout_unresolved_rate": 0.0,
+            "over_6_minutes": 0,
+            "resolved_over_6_minutes": 0,
+            "ambiguous_annotations": 0,
+            "agent_time_share": 0.001438555085224085,
+            "agent": {
+              "n": 1,
+              "sum": 61.50951044400426,
+              "mean": 61.50951044400426,
+              "min": 61.50951044400426,
+              "p25": 61.50951044400426,
+              "median": 61.50951044400426,
+              "p75": 61.50951044400426,
+              "p90": 61.50951044400426,
+              "p95": 61.50951044400426,
+              "max": 61.50951044400426
+            },
+            "generation_pipeline": {
+              "n": 1,
+              "sum": 62.4368562630043,
+              "mean": 62.4368562630043,
+              "min": 62.4368562630043,
+              "p25": 62.4368562630043,
+              "median": 62.4368562630043,
+              "p75": 62.4368562630043,
+              "p90": 62.4368562630043,
+              "p95": 62.4368562630043,
+              "max": 62.4368562630043
+            },
+            "task_total": {
+              "n": 1,
+              "sum": 160.16518622699368,
+              "mean": 160.16518622699368,
+              "min": 160.16518622699368,
+              "p25": 160.16518622699368,
+              "median": 160.16518622699368,
+              "p75": 160.16518622699368,
+              "p90": 160.16518622699368,
+              "p95": 160.16518622699368,
+              "max": 160.16518622699368
+            },
+            "histogram_counts_1min": [
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "repo": "psf/requests",
+            "axis": "task_type_by_repo",
+            "group": "保守",
+            "n": 1,
+            "resolved": 0,
+            "at_cap": 1,
+            "at_cap_rate": 1.0,
+            "timeout_unresolved": 1,
+            "timeout_unresolved_rate": 1.0,
+            "over_6_minutes": 1,
+            "resolved_over_6_minutes": 0,
+            "ambiguous_annotations": 0,
+            "agent_time_share": 0.01052454665514268,
+            "agent": {
+              "n": 1,
+              "sum": 450.0068986249971,
+              "mean": 450.0068986249971,
+              "min": 450.0068986249971,
+              "p25": 450.0068986249971,
+              "median": 450.0068986249971,
+              "p75": 450.0068986249971,
+              "p90": 450.0068986249971,
+              "p95": 450.0068986249971,
+              "max": 450.0068986249971
+            },
+            "generation_pipeline": {
+              "n": 1,
+              "sum": 450.7254147700005,
+              "mean": 450.7254147700005,
+              "min": 450.7254147700005,
+              "p25": 450.7254147700005,
+              "median": 450.7254147700005,
+              "p75": 450.7254147700005,
+              "p90": 450.7254147700005,
+              "p95": 450.7254147700005,
+              "max": 450.7254147700005
+            },
+            "task_total": {
+              "n": 1,
+              "sum": 450.7324756989983,
+              "mean": 450.7324756989983,
+              "min": 450.7324756989983,
+              "p25": 450.7324756989983,
+              "median": 450.7324756989983,
+              "p75": 450.7324756989983,
+              "p90": 450.7324756989983,
+              "p95": 450.7324756989983,
+              "max": 450.7324756989983
+            },
+            "histogram_counts_1min": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "repo": "encode/httpx",
+            "axis": "task_type_by_repo",
+            "group": "判定保留",
+            "n": 1,
+            "resolved": 0,
+            "at_cap": 1,
+            "at_cap_rate": 1.0,
+            "timeout_unresolved": 1,
+            "timeout_unresolved_rate": 1.0,
+            "over_6_minutes": 1,
+            "resolved_over_6_minutes": 0,
+            "ambiguous_annotations": 1,
+            "agent_time_share": 0.010524530382010783,
+            "agent": {
+              "n": 1,
+              "sum": 450.00620282100135,
+              "mean": 450.00620282100135,
+              "min": 450.00620282100135,
+              "p25": 450.00620282100135,
+              "median": 450.00620282100135,
+              "p75": 450.00620282100135,
+              "p90": 450.00620282100135,
+              "p95": 450.00620282100135,
+              "max": 450.00620282100135
+            },
+            "generation_pipeline": {
+              "n": 1,
+              "sum": 450.72561387300084,
+              "mean": 450.72561387300084,
+              "min": 450.72561387300084,
+              "p25": 450.72561387300084,
+              "median": 450.72561387300084,
+              "p75": 450.72561387300084,
+              "p90": 450.72561387300084,
+              "p95": 450.72561387300084,
+              "max": 450.72561387300084
+            },
+            "task_total": {
+              "n": 1,
+              "sum": 450.73248505599986,
+              "mean": 450.73248505599986,
+              "min": 450.73248505599986,
+              "p25": 450.73248505599986,
+              "median": 450.73248505599986,
+              "p75": 450.73248505599986,
+              "p90": 450.73248505599986,
+              "p95": 450.73248505599986,
+              "max": 450.73248505599986
+            },
+            "histogram_counts_1min": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1
+            ]
+          }
+        ],
+        "posthoc_only_fields": [
+          "gold_changed_lines",
+          "gold_source_files"
+        ]
+      },
+      "analysis_script": "studies/exp003_runtime_distribution_20261014/analyze.py",
+      "per_task_csv": "studies/exp003_runtime_distribution_20261014/per_task_timings.csv",
+      "figure": "docs/images/exp003_public_runtime_distribution_20261014.png",
+      "report": "docs/surveys/gemma4-public-eda-exp001-errors_20261010.md"
+    }
+  },
+  "notes": "Public generation 48/129; common saved-patch verification v19 49/129 vs Budget-Fit 54/129. Submission 57107835 failed with official runtime exceeded; Public/Private LB unavailable. API COMPLETE contained an error omitted by the CLI; monitor fixed and verified. Original agent unchanged; adoption/completion judgment pending.",
+  "submissions": {
+    "57107835": {
+      "cv": 0.3798449612403101,
+      "public_lb": null,
+      "private_lb": null,
+      "submission_status": "error",
+      "submitted_at": "2026-10-12T13:00:04.143000+00:00",
+      "kernel_id": "kentookumura/exp003-v19-reference-reproduction-submission",
+      "kernel_id_no": 138331644,
+      "kernel_version": 1,
+      "submission_file": "submission.zip",
+      "submission_sha256": "7515f0d89f26218f0f88caf336fbb5ecaf9db967b3e78ec74870cadd11c54040",
+      "description": "exp003 v19 original 7.5m cpu-v1 7515f0d8",
+      "cv_evaluation": "saved_first_attempt_patches_common_verification",
+      "cv_source": "evidence.common_rescoring",
+      "cv_resolved": 49,
+      "cv_total": 129,
+      "generation_evaluation_resolved": 48,
+      "generation_evaluation_total": 129,
+      "reference_author_public_lb_is_not_this_submission": true,
+      "status_observed_at": "2026-10-13T23:50:04.938442+00:00",
+      "scoring_elapsed_minutes": 1755.5833333333333,
+      "scoring_elapsed_basis": "monitor_start_to_first_terminal_api_observation_upper_bound",
+      "notebook_runtime_seconds": null,
+      "notebook_runtime_note": "Total Kaggle Notebook runtime not obtained; packaging section time is separate.",
+      "audit_path": "artifacts/submission_v1/result_audit.json",
+      "monitor_log": "artifacts/submission-monitor-57107835.log",
+      "monitor_poll_seconds": 300,
+      "monitor_timeout_minutes": 4320,
+      "monitor_started_at": "2026-10-12T13:02:57+00:00",
+      "monitor_pid": 23327,
+      "monitor_start_verified": true,
+      "api_status": "SubmissionStatus.COMPLETE",
+      "error_description": "Your submission notebook exceeded the allowed runtime. Review the competition's Code Requirements page for the time limits. Note that the hidden dataset can be larger/smaller/different than the public dataset.",
+      "failure_reason": "runtime_limit_exceeded",
+      "failure_confirmed_at": "2026-10-13T23:50:04.938442+00:00",
+      "last_pending_observed_at": "2026-10-13T15:57:08+00:00",
+      "terminal_status_first_observed_at": "2026-10-13T18:18:32+00:00",
+      "scoring_elapsed_note": "Includes queue and gaps in local polling; not actual hidden execution time. Error details confirmed later with GetSubmission.",
+      "monitor_active": false,
+      "legacy_monitor_exit_reason": "complete_without_score_misclassified",
+      "terminal_api_evidence": "artifacts/submission_v1/terminal_api_20261014.json",
+      "corrected_monitor_log": "artifacts/submission_v1/terminal_monitor_20261014.log",
+      "corrected_monitor_exit_code": 3,
+      "submitted_script_version_id": 357668549
+    }
+  },
+  "updated_at": "2026-10-13T23:50:04.938442+00:00"
+}

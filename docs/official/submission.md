@@ -21,7 +21,7 @@ make submit-check EXP=expXXX_name SUBMISSION=/path/to/submission.zip
 - 指定Gemmaのみの宣言、hostが用意する9種類のtools、生成token数・thinking budget・loop数、YAMLの循環参照や展開量。
 - 生成物のSHA、検証した公式パッケージ版、検証範囲。
 
-`!include` は記載YAMLのディレクトリから解決する。sub-agentの `config_path` は同ディレクトリを優先し、存在しない場合はZIPルートを参照する。ZIP内のPythonコードは実行しない。
+`!include` は記載YAMLのディレクトリから解決する。`../`も解決後にZIP内へ収まる場合は許容し、ZIP外への参照は拒否する。sub-agentの `config_path` は同ディレクトリを優先し、存在しない場合はZIPルートを参照する。ZIP内のPythonコードは実行しない。
 
 静的検査のPASSは公式ADK（Agent Development Kit）でのコンパイル、LoRA重みのtensor整合性、skillの実行、モデル推論、hidden評価の完走を保証しない。レポートには `validation_scope: static`、`official_compile_checked: false` を記録する。実提出物を作った段階で、公式Getting Startedのcompile/evaluate手順とKaggle実行による確認が必要。
 
@@ -34,7 +34,7 @@ make submit-check EXP=expXXX_name SUBMISSION=/path/to/submission.zip
 | `adk_submission-0.2.13-py3-none-any.whl` | `8a19afc752aa6cec4e98e25b09aa1fe4b020ad902af8f014d294c85d70247d5d` |
 | `swegemma-0.2.10-py3-none-any.whl` | `13261f9d5581840f7600d0d66aea10d6a3e4b53661409e072e55f253436c1252` |
 
-[`gemma4-agent.json`](../../scripts/schemas/gemma4-agent.json)は公式 `SandboxedAgentConfig.model_json_schema()` の出力から説明とtitleだけを除去したもの。出典・生成方法・wheel SHAも同ファイルに保存する。上限は `swegemma/config.py:build_submission_limits`、参照解決は `adk_submission/context.py`、adapter/skill名は `adk_submission/discovery.py` を照合した。
+[`gemma4-agent.json`](../../scripts/schemas/gemma4-agent.json)は公式 `SandboxedAgentConfig.model_json_schema()` の出力からschema注釈のdescriptionとtitleだけを除去したもの。agentの実際のプロパティ名である`description`は保持する。出典・生成方法・wheel SHAも同ファイルに保存する。上限は `swegemma/config.py:build_submission_limits`、参照解決は `adk_submission/context.py`、adapter/skill名は `adk_submission/discovery.py` を照合した。
 
 旧Harness説明書はサイズを「3 GiB未満」と表現するが、取得した実装は3 GiBを超えた場合に拒否する。境界は実装に合わせた。公式パッケージが更新された場合はこのvalidatorとの差分を確認する。
 

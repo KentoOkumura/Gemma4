@@ -10,5 +10,6 @@
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | exp001_budget_fit_baseline | budget_fit_single_agent | N/A | 完了 | 0.24031007751937986 | 0.15 | - | 2026-10-12 |
 | exp002_issue_reproduction_verification | issue_reproduction_single_agent | exp001_budget_fit_baseline | 完了 | 0.24806201550387597 | - | - | 2026-10-10 |
+| exp003_v19_reference_reproduction | v19_shared_session_analysis_edit | exp001_budget_fit_baseline | デバッグ完了 | 0.37209302325581395 | - | - | 2026-10-13 |
 
 <!-- END AUTO EXPERIMENT SUMMARY -->

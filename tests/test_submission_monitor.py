@@ -1,11 +1,11 @@
 from __future__ import annotations
 
 import importlib.util
-import subprocess
 import sys
 import tempfile
 import time
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
@@ -56,19 +56,73 @@ def test_monitor_uses_configured_experiments_directory(tmp_path: Path, monkeypat
     )
 
 
-def test_submission_query_uses_kaggle_from_current_interpreter(monkeypatch) -> None:
-    observed: list[str] = []
+def test_submission_query_preserves_api_error_omitted_by_cli(monkeypatch) -> None:
+    observed = []
 
-    def fake_run(command, **kwargs):
-        observed.extend(command)
-        return subprocess.CompletedProcess(command, 0, stdout="ref,status\n1,complete\n")
+    class FakeApi:
+        def authenticate(self):
+            observed.append("authenticate")
 
-    monkeypatch.setattr(MONITOR.subprocess, "run", fake_run)
+        def competition_submissions(self, competition):
+            observed.append(competition)
+            return [
+                SimpleNamespace(
+                    ref=1,
+                    date=None,
+                    status="SubmissionStatus.COMPLETE",
+                    public_score="",
+                    private_score="",
+                    error_description="Your submission notebook exceeded the allowed runtime.",
+                )
+            ]
 
+    monkeypatch.setitem(
+        sys.modules, "kaggle.api.kaggle_api_extended", SimpleNamespace(KaggleApi=FakeApi)
+    )
     rows = MONITOR.run_submissions("example-competition")
+    assert observed == ["authenticate", "example-competition"]
+    selected = MONITOR.select_submission(rows, "1")
+    assert selected["errorDescription"] == "Your submission notebook exceeded the allowed runtime."
+    assert MONITOR.classify_status(selected) == "error"
+    complete, summary = MONITOR.row_summary("test", selected, time.time())
+    assert not complete and "exceeded the allowed runtime" in summary
 
-    assert observed[:3] == [sys.executable, "-m", "kaggle"]
-    assert rows == [{"ref": "1", "status": "complete"}]
+
+@pytest.mark.parametrize("score_key", ["publicScore", "privateScore"])
+def test_complete_requires_a_score_including_zero(score_key):
+    row = {"status": "SubmissionStatus.COMPLETE", "publicScore": "", "privateScore": ""}
+    assert MONITOR.classify_status(row) == "complete_without_score"
+    assert MONITOR.row_summary("test", row, time.time())[0] is False
+    row[score_key] = "0.0"
+    assert MONITOR.classify_status(row) == "complete"
+
+
+def test_complete_without_score_keeps_waiting_until_score_arrives(tmp_path, monkeypatch):
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        [
+            str(SCRIPT),
+            "exp123_test",
+            "--competition",
+            "test-competition",
+            "--submission-ref",
+            "111",
+            "--log-file",
+            str(tmp_path / "monitor.log"),
+        ],
+    )
+    responses = iter(
+        [
+            [{"ref": "111", "status": "complete", "publicScore": ""}],
+            [{"ref": "111", "status": "complete", "publicScore": "0.0"}],
+        ]
+    )
+    monkeypatch.setattr(MONITOR, "run_submissions", lambda competition: next(responses))
+    sleeps = []
+    monkeypatch.setattr(MONITOR.time, "sleep", sleeps.append)
+    assert MONITOR.main() == 0
+    assert sleeps == [300]
 
 
 def test_monitor_reads_default_competition_from_project_yml(tmp_path: Path) -> None:
