@@ -2,6 +2,14 @@
 
 `kaggle-notebook-fetch`で取得した公開Notebookとmetadataを、コンペslugごとのサブディレクトリに保存します。
 
+## 学習GPU比較 — 2026-10-14取得
+
+[GPU選定の調査](../surveys/gemma4-external-edit-sft-training-design_20261014.md)で参照した資料。Unslothは別のGemma 4企画のNotebookだが、本コンペの学習GPU比較に用いたため同じ調査資料フォルダへ保存。`retrieval.json`に出典・取得時刻・SHAを記録し、取得できた公開実行ログも併記した。
+
+- [danielhanchen__gemma4-31b-unsloth](gemma-4-developer-agent/danielhanchen__gemma4-31b-unsloth/)
+- [denpugovkin__can-gemma-4-fix-an-unseen-repo-31b-qlora-study](gemma-4-developer-agent/denpugovkin__can-gemma-4-fix-an-unseen-repo-31b-qlora-study/)
+- [keykavus__gemma-4-31b-qat-lora-sft-trainer](gemma-4-developer-agent/keykavus__gemma-4-31b-qat-lora-sft-trainer/)
+
 ## Gemma 4 — 2026-10-09取得
 
 [調査結果](../surveys/gemma4-validation-submission_20261009.md)に用途と解釈を記録。原文は下記に保存。

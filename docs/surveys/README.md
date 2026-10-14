@@ -40,6 +40,7 @@ task validate-surveys
 | 日付 | レポート | 種類 | 上位仮説 | 実験 | トピック | 状態 | 後継 | 一行要約 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 2026-10-14 | [公開v19の提出成功と再現提出の時間超過の比較](v19-submission-timeout-comparison_20261014.md) | `analysis` | `HYP-20261009-02` | `exp003_v19_reference_reproduction` | `submission`, `reproducibility`, `execution-time` | `final` | - | 公開ZIPとの完全一致を再確認したが、作者の採点済み実行との差は未特定。時間設定の短縮を必須とした推奨を撤回し、確認済み事実と未取得の実行証拠を整理した。 |
+| 2026-10-14 | [Gemma 4 外部データ編集SFTの学習構成とGPU選定](gemma4-external-edit-sft-training-design_20261014.md) | `survey` | `HYP-20261014-01` | `exp001_budget_fit_baseline` | `fine-tuning`, `external-data`, `gpu` | `final` | - | 利用環境をKaggleとColab Proに限定し、KaggleはL4×4、Colab ProはA100×1を選定。既定はKaggle。BF16・8,192 tokenを維持するColab案は80GB版の割当が条件。H100×2案とPro+の機能を前提から外した。 |
 | 2026-10-10 | [exp001 参照解不合格課題の原因調査](budget-fit-gold-failures_20261010.md) | `analysis` | - | `exp001_budget_fit_baseline` | `validation`, `harness` | `final` | - | CPU監査version 7の全129参照解合格と保存パッチの再採点version 1を照合。解答を変えず31件から54件が合格、退行0件。既存解答の評価にGPU再生成は不要。 |
 | 2026-10-10 | [Gemma 4 公開データEDAとexp001・exp002・exp003の分析](gemma4-public-eda-exp001-errors_20261010.md) | `analysis` | `HYP-20261009-01`, `HYP-20261009-02` | `exp001_budget_fit_baseline`, `exp002_issue_reproduction_verification`, `exp003_v19_reference_reproduction` | `public-data`, `error-analysis`, `execution-time` | `final` | - | exp001・exp002の失敗分析とv19の得失を統合。編集予算の確保と局所編集を2条件で比較する候補、および経路整理と検証の後続候補の設計を確定。固定操作・本体差分・親の選択・確認方法をバックログへ記録し、実験化は未承認。 |
 | 2026-10-10 | [Gemma 4 ホスト提供データの内容と用途](gemma4-host-data-guide_20261010.md) | `survey` | - | - | `official-data`, `data-structure` | `final` | - | 公開129課題と修正前コード、グラフ、埋め込み、実行環境、提出例の用途を実測図3点で解説。推論入力と参照解・検証テストを区別し、公式説明とAPI一覧のファイル数差も記録。 |
@@ -52,12 +53,13 @@ task validate-surveys
 | --- | --- |
 | `HYP-20261009-01` | [Gemma 4 公開データEDAとexp001・exp002・exp003の分析](gemma4-public-eda-exp001-errors_20261010.md) |
 | `HYP-20261009-02` | [公開v19の提出成功と再現提出の時間超過の比較](v19-submission-timeout-comparison_20261014.md)<br>[Gemma 4 公開データEDAとexp001・exp002・exp003の分析](gemma4-public-eda-exp001-errors_20261010.md) |
+| `HYP-20261014-01` | [Gemma 4 外部データ編集SFTの学習構成とGPU選定](gemma4-external-edit-sft-training-design_20261014.md) |
 
 ## 実験番号別
 
 | キー | レポート |
 | --- | --- |
-| `exp001_budget_fit_baseline` | [exp001 参照解不合格課題の原因調査](budget-fit-gold-failures_20261010.md)<br>[Gemma 4 公開データEDAとexp001・exp002・exp003の分析](gemma4-public-eda-exp001-errors_20261010.md) |
+| `exp001_budget_fit_baseline` | [Gemma 4 外部データ編集SFTの学習構成とGPU選定](gemma4-external-edit-sft-training-design_20261014.md)<br>[exp001 参照解不合格課題の原因調査](budget-fit-gold-failures_20261010.md)<br>[Gemma 4 公開データEDAとexp001・exp002・exp003の分析](gemma4-public-eda-exp001-errors_20261010.md) |
 | `exp002_issue_reproduction_verification` | [Gemma 4 公開データEDAとexp001・exp002・exp003の分析](gemma4-public-eda-exp001-errors_20261010.md) |
 | `exp003_v19_reference_reproduction` | [公開v19の提出成功と再現提出の時間超過の比較](v19-submission-timeout-comparison_20261014.md)<br>[Gemma 4 公開データEDAとexp001・exp002・exp003の分析](gemma4-public-eda-exp001-errors_20261010.md) |
 
@@ -66,7 +68,7 @@ task validate-surveys
 | キー | レポート |
 | --- | --- |
 | `analysis` | [公開v19の提出成功と再現提出の時間超過の比較](v19-submission-timeout-comparison_20261014.md)<br>[exp001 参照解不合格課題の原因調査](budget-fit-gold-failures_20261010.md)<br>[Gemma 4 公開データEDAとexp001・exp002・exp003の分析](gemma4-public-eda-exp001-errors_20261010.md) |
-| `survey` | [Gemma 4 ホスト提供データの内容と用途](gemma4-host-data-guide_20261010.md)<br>[Gemma 4 公開課題の検証方針と提出仕様](gemma4-validation-submission_20261009.md)<br>[Gemma 4 公開NotebookとDiscussionの評価方法](gemma4-public-evaluation-guide_20261009.md) |
+| `survey` | [Gemma 4 外部データ編集SFTの学習構成とGPU選定](gemma4-external-edit-sft-training-design_20261014.md)<br>[Gemma 4 ホスト提供データの内容と用途](gemma4-host-data-guide_20261010.md)<br>[Gemma 4 公開課題の検証方針と提出仕様](gemma4-validation-submission_20261009.md)<br>[Gemma 4 公開NotebookとDiscussionの評価方法](gemma4-public-evaluation-guide_20261009.md) |
 
 ## トピック別
 
@@ -76,6 +78,9 @@ task validate-surveys
 | `data-structure` | [Gemma 4 ホスト提供データの内容と用途](gemma4-host-data-guide_20261010.md) |
 | `error-analysis` | [Gemma 4 公開データEDAとexp001・exp002・exp003の分析](gemma4-public-eda-exp001-errors_20261010.md) |
 | `execution-time` | [公開v19の提出成功と再現提出の時間超過の比較](v19-submission-timeout-comparison_20261014.md)<br>[Gemma 4 公開データEDAとexp001・exp002・exp003の分析](gemma4-public-eda-exp001-errors_20261010.md) |
+| `external-data` | [Gemma 4 外部データ編集SFTの学習構成とGPU選定](gemma4-external-edit-sft-training-design_20261014.md) |
+| `fine-tuning` | [Gemma 4 外部データ編集SFTの学習構成とGPU選定](gemma4-external-edit-sft-training-design_20261014.md) |
+| `gpu` | [Gemma 4 外部データ編集SFTの学習構成とGPU選定](gemma4-external-edit-sft-training-design_20261014.md) |
 | `harness` | [exp001 参照解不合格課題の原因調査](budget-fit-gold-failures_20261010.md) |
 | `official-data` | [Gemma 4 ホスト提供データの内容と用途](gemma4-host-data-guide_20261010.md) |
 | `public-data` | [Gemma 4 公開データEDAとexp001・exp002・exp003の分析](gemma4-public-eda-exp001-errors_20261010.md) |

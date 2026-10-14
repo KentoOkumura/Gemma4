@@ -1,0 +1,27 @@
+{
+  "retrieved_at_utc": "2026-10-14T03:14:43.664933+00:00",
+  "kernel_ref": "danielhanchen/gemma4-31b-unsloth",
+  "source_url": "https://www.kaggle.com/code/danielhanchen/gemma4-31b-unsloth",
+  "retrieval": [
+    "kaggle kernels pull -m",
+    "kaggle kernels output (log only)"
+  ],
+  "version_scope": "Public latest at retrieval; numeric kernel version not returned by pull metadata. Source and log conditions were cross-checked.",
+  "files": [
+    {
+      "file": "gemma4-31b-unsloth.ipynb",
+      "sha256": "9f1f63dd6961043d4fe25da7a5ba37ea5a9e5090dc5d1e08c9706137704398a4",
+      "bytes": 158282
+    },
+    {
+      "file": "kernel-metadata.json",
+      "sha256": "9feb51914eec6f83fa10076875d0e324164d8dcd4683289daa8ffe5d9cbf2094",
+      "bytes": 619
+    },
+    {
+      "file": "gemma4-31b-unsloth.log.json",
+      "sha256": "a1c75e4f667a9f1260fce4fce8be47507dcbaddea1454fc45d14c8cfebb16f43",
+      "bytes": 9724
+    }
+  ]
+}

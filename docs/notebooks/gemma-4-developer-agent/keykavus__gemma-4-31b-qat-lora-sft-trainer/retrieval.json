@@ -1,0 +1,22 @@
+{
+  "retrieved_at_utc": "2026-10-14T03:14:43.671643+00:00",
+  "kernel_ref": "keykavus/gemma-4-31b-qat-lora-sft-trainer",
+  "source_url": "https://www.kaggle.com/code/keykavus/gemma-4-31b-qat-lora-sft-trainer",
+  "retrieval": [
+    "kaggle kernels pull -m",
+    "kaggle kernels output (log only)"
+  ],
+  "version_scope": "Public latest at retrieval; numeric kernel version not returned by pull metadata. Source and log conditions were cross-checked.",
+  "files": [
+    {
+      "file": "gemma-4-31b-qat-lora-sft-trainer.ipynb",
+      "sha256": "6be598b5c442e2b4ba54c3b301cd793a74f95647d7cede374794b6f33a8d71ed",
+      "bytes": 5240
+    },
+    {
+      "file": "kernel-metadata.json",
+      "sha256": "2fc9c05aa09c0b651cbbc5b281bac62722561753c1452f7a0a6fd906b4bb6292",
+      "bytes": 677
+    }
+  ]
+}

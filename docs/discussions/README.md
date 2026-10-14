@@ -4,6 +4,14 @@ Kaggleディスカッションの本文とコメントを、出典URL・取得�
 
 原文と調査上の解釈を区別し、複数資料をまとめた調査結論は[docs/surveys](../surveys/README.md)、実験候補は[バックログ](../../backlog/KAGGLE_DIRECTION.md)で管理します。
 
+## 学習GPU比較 — 2026-10-14取得
+
+本文と全コメントをMarkdown・同名JSONへ保存。[GPU選定の調査](../surveys/gemma4-external-edit-sft-training-design_20261014.md)で、提案・推測と実行実績を区別して参照した。
+
+- [Suggestions on infra for post training, SFT, and RL?](gemma-4-developer-agent/gemma-4-developer-agent-743186-suggestions-on-infra-for-post-training-sft-and-rl.md)
+- [Request to Organizers to provide GPU access to fine-tune model](gemma-4-developer-agent/gemma-4-developer-agent-744256-request-to-organizers-to-provide-gpu-access-to-fine-tune-model.md)
+- [The top of the leaderboard is dominated by those who trained LoRA's.](gemma-4-developer-agent/gemma-4-developer-agent-748051-the-top-of-the-leaderboard-is-dominated-by-those-who-trained-lora-s.md)
+
 ## Gemma 4 — 2026-10-09取得
 
 [調査結果](../surveys/gemma4-validation-submission_20261009.md)に用途と解釈を記録。原文は下記に保存。

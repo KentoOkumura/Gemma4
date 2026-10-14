@@ -1,0 +1,27 @@
+{
+  "retrieved_at_utc": "2026-10-14T03:14:43.670662+00:00",
+  "kernel_ref": "denpugovkin/can-gemma-4-fix-an-unseen-repo-31b-qlora-study",
+  "source_url": "https://www.kaggle.com/code/denpugovkin/can-gemma-4-fix-an-unseen-repo-31b-qlora-study",
+  "retrieval": [
+    "kaggle kernels pull -m",
+    "kaggle kernels output (log only)"
+  ],
+  "version_scope": "Public latest at retrieval; numeric kernel version not returned by pull metadata. Source and log conditions were cross-checked.",
+  "files": [
+    {
+      "file": "can-gemma-4-fix-an-unseen-repo-31b-qlora-study.ipynb",
+      "sha256": "ff9270595f7cbbd53dfd5e09853eb7f0a4fc10fcdd0ff6910b1173e33e84ed1a",
+      "bytes": 53569
+    },
+    {
+      "file": "kernel-metadata.json",
+      "sha256": "11cb5a2c900152cbe3150d8b57907356e6ec489ca771421ba92c265a13e2b353",
+      "bytes": 806
+    },
+    {
+      "file": "can-gemma-4-fix-an-unseen-repo-31b-qlora-study.log.json",
+      "sha256": "7e249ba2992b08347bce6e555a535af5e680656ca64e2579633c02706e90daf4",
+      "bytes": 103892
+    }
+  ]
+}

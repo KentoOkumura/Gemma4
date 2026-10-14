@@ -1,0 +1,80 @@
+[{"stream_name":"stderr","time":12.060189851,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":12.060286383,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":12.060295532,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":12.060298531,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":12.874486676,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":12.874526748,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":12.874532515,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":12.874536135,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":27.968964539,"data":"🦥 Unsloth: Will patch your computer to enable 2x faster free finetuning.\n"}
+,{"stream_name":"stdout","time":78.237289937,"data":"🦥 Unsloth Zoo will now patch everything to make training faster!\n"}
+,{"stream_name":"stdout","time":83.631268215,"data":"==((====))==  Unsloth 2026.4.4: Fast Gemma4 patching. Transformers: 5.5.0.\n"}
+,{"stream_name":"stdout","time":83.631310469,"data":"   \\\\   /|    Tesla T4. Num GPUs = 2. Max memory: 14.563 GB. Platform: Linux.\n"}
+,{"stream_name":"stdout","time":83.631317584,"data":"O^O/ \\_/ \\    Torch: 2.10.0+cu128. CUDA: 7.5. CUDA Toolkit: 12.8. Triton: 3.6.0\n"}
+,{"stream_name":"stdout","time":83.631322966,"data":"\\        /    Bfloat16 = FALSE. FA [Xformers = 0.0.35. FA2 = False]\n"}
+,{"stream_name":"stdout","time":83.631328176,"data":" \"-____-\"     Free license: http://github.com/unslothai/unsloth\n"}
+,{"stream_name":"stdout","time":83.631333941,"data":"Unsloth: Fast downloading is enabled - ignore downloading bars which are red colored!\n"}
+,{"stream_name":"stdout","time":755.172937117,"data":"The animal in the image is a sloth. Sloths have appeared in several popular films, most notably:\n"}
+,{"stream_name":"stdout","time":755.173944902,"data":"\n"}
+,{"stream_name":"stdout","time":764.943748292,"data":"*   **Zootopia (2016):** Featuring the character Flash, a slow-moving sloth who works at the Department of Mammal Vehicles.\n"}
+,{"stream_name":"stdout","time":773.532663105,"data":"*   **Ice Age (2002):** Featuring Sid, a ground sloth who is one of the main protagonists of the series.\u003cturn|\u003e\n"}
+,{"stream_name":"stdout","time":777.443568171,"data":"In the emerald heart of the canopy high,\n"}
+,{"stream_name":"stdout","time":780.309084719,"data":"Where the orchids bloom and the parrots fly,\n"}
+,{"stream_name":"stdout","time":783.432222862,"data":"Dwells a gentle soul in a velvet coat,\n"}
+,{"stream_name":"stdout","time":786.79324963,"data":"In a slow-motion world, a drifting boat.\n"}
+,{"stream_name":"stdout","time":786.79332223,"data":"\n"}
+,{"stream_name":"stdout","time":789.916510869,"data":"With curved, steady claws and a sleepy gaze,\n"}
+,{"stream_name":"stdout","time":793.619538603,"data":"He wanders through gold-dappled, humid haze.\n"}
+,{"stream_name":"stdout","time":797.301407727,"data":"No rush for the fruit, no race for the prize,\n"}
+,{"stream_name":"stdout","time":801.275863628,"data":"Just the soft, steady blink of heavy-lidded eyes.\n"}
+,{"stream_name":"stdout","time":801.275928798,"data":"\n"}
+,{"stream_name":"stdout","time":804.158341545,"data":"He is the master of the patient art,\n"}
+,{"stream_name":"stdout","time":806.933072085,"data":"With a rhythmic beat in a quiet heart.\n"}
+,{"stream_name":"stdout","time":810.266671306,"data":"While the monkeys chatter and the jaguars leap,\n"}
+,{"stream_name":"stdout","time":810.830583305,"data":"The sloth\n"}
+,{"stream_name":"stdout","time":880.134051554,"data":"GPU = Tesla T4. Max memory = 14.563 GB.\n"}
+,{"stream_name":"stdout","time":880.136749091,"data":"8.258 GB of memory reserved.\n"}
+,{"stream_name":"stderr","time":881.391814944,"data":"The tokenizer has new PAD/BOS/EOS tokens that differ from the model config and generation config. The model config and generation config were aligned accordingly, being updated with the tokenizer's values. Updated tokens: {'bos_token_id': 2}.\n"}
+,{"stream_name":"stderr","time":881.39187169,"data":"\n"}
+,{"stream_name":"stderr","time":881.391877838,"data":"The tokenizer has new PAD/BOS/EOS tokens that differ from the model config and generation config. The model config and generation config were aligned accordingly, being updated with the tokenizer's values. Updated tokens: {'bos_token_id': 2}.\n"}
+,{"stream_name":"stderr","time":882.566162529,"data":"==((====))==  Unsloth - 2x faster free finetuning | Num GPUs used = 2\n"}
+,{"stream_name":"stderr","time":882.566207049,"data":"   \\\\   /|    Num examples = 3,000 | Num Epochs = 1 | Total steps = 60\n"}
+,{"stream_name":"stderr","time":882.566214192,"data":"O^O/ \\_/ \\    Batch size per device = 1 | Gradient accumulation steps = 4\n"}
+,{"stream_name":"stderr","time":882.56621951,"data":"\\        /    Data Parallel GPUs = 1 | Total batch size (1 x 4 x 1) = 4\n"}
+,{"stream_name":"stderr","time":882.56622479,"data":" \"-____-\"     Trainable parameters = 61,214,720 of 31,334,301,232 (0.20% trained)\n"}
+,{"stream_name":"stderr","time":882.566243985,"data":"\n"}
+,{"stream_name":"stderr","time":882.566250068,"data":"==((====))==  Unsloth - 2x faster free finetuning | Num GPUs used = 2\n"}
+,{"stream_name":"stderr","time":882.566255459,"data":"   \\\\   /|    Num examples = 3,000 | Num Epochs = 1 | Total steps = 60\n"}
+,{"stream_name":"stderr","time":882.566260083,"data":"O^O/ \\_/ \\    Batch size per device = 1 | Gradient accumulation steps = 4\n"}
+,{"stream_name":"stderr","time":882.566265079,"data":"\\        /    Data Parallel GPUs = 1 | Total batch size (1 x 4 x 1) = 4\n"}
+,{"stream_name":"stderr","time":882.566289101,"data":" \"-____-\"     Trainable parameters = 61,214,720 of 31,334,301,232 (0.20% trained)\n"}
+,{"stream_name":"stdout","time":890.039665135,"data":"Unsloth: Will smartly offload gradients to save VRAM!\n"}
+,{"stream_name":"stdout","time":3554.871510198,"data":"2668.3194 seconds used for training.\n"}
+,{"stream_name":"stdout","time":3554.871563166,"data":"44.47 minutes used for training.\n"}
+,{"stream_name":"stdout","time":3554.871571032,"data":"Peak reserved memory = 10.949 GB.\n"}
+,{"stream_name":"stdout","time":3554.871576699,"data":"Peak reserved memory for training = 2.691 GB.\n"}
+,{"stream_name":"stdout","time":3554.871581974,"data":"Peak reserved memory % of max memory = 75.184 %.\n"}
+,{"stream_name":"stdout","time":3554.87158686,"data":"Peak reserved memory for training % of max memory = 18.478 %.\n"}
+,{"stream_name":"stdout","time":3696.757588968,"data":"\u003c|channel\u003ethought\n"}
+,{"stream_name":"stdout","time":3702.204202619,"data":"\u003cchannel|\u003eThe short answer is a phenomenon called **Rayleigh scattering**.\n"}
+,{"stream_name":"stdout","time":3702.204278124,"data":"\n"}
+,{"stream_name":"stdout","time":3708.046721498,"data":"Here is the step-by-step breakdown of why it happens:\n"}
+,{"stream_name":"stdout","time":3708.046799932,"data":"\n"}
+,{"stream_name":"stdout","time":3712.361256874,"data":"### 1. Sunlight is a spectrum of colors\n"}
+,{"stream_name":"stdout","time":3720.532546554,"data":"Although sunlight looks white, it is actually made up of all the colors of the rainbow (red, orange\n"}
+,{"stream_name":"stdout","time":3726.32173104,"data":"\u003c|channel\u003ethought\n"}
+,{"stream_name":"stdout","time":3735.66355856,"data":"\u003cchannel|\u003eAs of my current knowledge, **there is no official \"Gemma-4\" model released by Google.**\n"}
+,{"stream_name":"stdout","time":3735.663606941,"data":"\n"}
+,{"stream_name":"stdout","time":3744.207082641,"data":"The current state of the Gemma family (Google's open-weights model series) is as follows:\n"}
+,{"stream_name":"stdout","time":3744.207129748,"data":"\n"}
+,{"stream_name":"stdout","time":3755.004979705,"data":"1.  **Gemma (v1):** The initial release of open-weights models based on the same technology as Gemini.\n"}
+,{"stream_name":"stdout","time":3774.862870757,"data":"2.  **Gemma 2:** The second generation, which introduced a different architecture (including sliding window attention and logit soft-capping) and offered significantly improved performance, particularly in the 9B and 27B parameter sizes.\n"}
+,{"stream_name":"stderr","time":3783.252195084,"data":"/usr/local/lib/python3.12/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":3783.252258034,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":3783.703436539,"data":"/usr/local/lib/python3.12/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":3783.703473411,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":3784.56739043,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":3784.961808022,"data":"[NbConvertApp] Writing 278832 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":3787.406591668,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":3788.924665357,"data":"[NbConvertApp] Writing 521890 bytes to __results__.html\n"}
+]
