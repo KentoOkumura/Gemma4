@@ -1,0 +1,71 @@
+{
+  "exp001_kaggle_v2": {
+    "source": "experiments/exp001_budget_fit_baseline/artifacts/kaggle_v2/artifacts",
+    "trace_count": 129,
+    "tool_requests": {
+      "edit_file": 422,
+      "get_status": 17,
+      "read_file": 1065,
+      "run_command": 1233,
+      "submit_patch": 162,
+      "write_file": 202
+    },
+    "graph_tool_requests": {
+      "get_code_neighbors": 0,
+      "get_code_subgraph": 0,
+      "search_similar_code": 0
+    },
+    "task_prompts_with_graph_tools_description": 129,
+    "graph_tool_tasks": [],
+    "tool_calls_per_recorded_step": {
+      "1": 3101
+    },
+    "multi_call_examples": []
+  },
+  "exp004_control_v2": {
+    "source": "experiments/exp004_budget_control_local_edit/artifacts/kaggle_control_v2/artifacts/budget_fit",
+    "trace_count": 49,
+    "tool_requests": {
+      "edit_file": 154,
+      "get_status": 7,
+      "read_file": 364,
+      "run_command": 527,
+      "submit_patch": 61,
+      "write_file": 60
+    },
+    "graph_tool_requests": {
+      "get_code_neighbors": 0,
+      "get_code_subgraph": 0,
+      "search_similar_code": 0
+    },
+    "task_prompts_with_graph_tools_description": 49,
+    "graph_tool_tasks": [],
+    "tool_calls_per_recorded_step": {
+      "1": 1173
+    },
+    "multi_call_examples": []
+  },
+  "exp004_candidate_v2": {
+    "source": "experiments/exp004_budget_control_local_edit/artifacts/kaggle_inference_v2/artifacts/budget_control_local_edit",
+    "trace_count": 40,
+    "tool_requests": {
+      "edit_file": 1,
+      "list_skills": 34,
+      "load_skill": 52,
+      "load_skill_resource": 1,
+      "run_skill_script": 943,
+      "submit_patch": 24
+    },
+    "graph_tool_requests": {
+      "get_code_neighbors": 0,
+      "get_code_subgraph": 0,
+      "search_similar_code": 0
+    },
+    "task_prompts_with_graph_tools_description": 0,
+    "graph_tool_tasks": [],
+    "tool_calls_per_recorded_step": {
+      "1": 1055
+    },
+    "multi_call_examples": []
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "created": "2026-10-18",
+  "method": "built-in image_gen",
+  "original_prompts": "imagegen_tool_guide_20261018.json",
+  "additional_prompt_suffixes": [
+    {
+      "page": 7,
+      "text": "\nStrict output restriction: do not invent numeric sample results, gauge values, console commands, or JSON output. Use only the limits and labels explicitly supplied above."
+    },
+    {
+      "page": 8,
+      "text": "\nStrict output restriction: do not invent numeric sample results, example source code, console commands, or JSON output. Use only the limits and labels explicitly supplied above."
+    }
+  ],
+  "corrections": [
+    {
+      "page": 4,
+      "prompt": "Edit only the get_status illustration in the supplied infographic. The generated numbers \"12 / 20\", \"35分\", and \"1.2 MB\" are invented and must be removed entirely. Replace them with text labels without ANY numeric example:\n- Under or inside the gauge: \"残り操作数\" and \"上限28から計算\"\n- Beside the hourglass: \"残り時間\" and \"8分の枠内\"\n- Beside the patch icon: \"提出済みパッチ\" and \"サイズ\"\nThese are only explanatory fields, not measured example results. Preserve the get_status INPUT and OUTPUT text and its 操作枠0 badge.\nPreserve every other module, all tool and argument names, all other text, limits, colors, dimensions, and layout unchanged. Do not add any sample values anywhere."
+    },
+    {
+      "page": 6,
+      "prompt": "Make a factual correction to this infographic, preserving its layout, colors and all verified labels.\n1. REMOVE the fabricated terminal code/output in the run_skill_script OUTPUT box, especially \"remaining_budget: 1200\". Replace the terminal content with three simple descriptive labels (not JSON and no numerical values):\n\"status：操作の成功・拒否\"\n\"result：操作結果\"\n\"state：操作数・残り予算・許可op\"\nShow a clean document, not a terminal execution snippet. Keep the existing surrounding OUTPUT description and the note to inspect stdout.\n2. In submit_patch's PATCH document REMOVE the invented values 120 and 3. Show exactly:\n\"patch_size：差分の文字数\"\n\"files_changed：変更ファイル数\"\n3. Replace the flask icon beside submit_patch with a patch-document icon, because submission does not execute tests.\n4. In run_skill_script INPUT title, replace \"INPUT（ちょうど3つ）\" with \"INPUT（外側の引数は3つ）\". In the third field show \"args\" with a nested indented \"request：1つの操作オブジェクト\", so args is visibly the outer key and request is inside it. Keep skill_name and file_path fields exactly as they are.\nDo not add any numerical example, extra tool, new code, or other facts. All other text, arrows, op names, badges and verified limits remain unchanged."
+    },
+    {
+      "page": 8,
+      "prompt": "Edit only one sentence in the lower-right \"op：test\" panel of this infographic to remove an ambiguity. Replace exactly:\n\"開始時から未変更のテストのみ。任意コマンド・追加オプション・全件実行は不可。\"\nwith two readable lines:\n\"開始時から未変更のテストのみ。任意コマンド・追加オプションは不可。\"\n\"指定ファイル内のテストは実行可能。リポジトリ全体の一括実行は不可。\"\nRetain the next sentence about 240 seconds and the unedited-search-closed gate. Adjust spacing inside only this panel as needed so no text overlaps.\nEverything else must stay unchanged: all titles, tool names, input and output labels, diagrams, arrows, numeric limits, syntax-versus-test distinction, colors, size and layout. Do not add examples or code."
+    }
+  ],
+  "outputs": [
+    {
+      "page": 4,
+      "generated_file": "/mnt/c/Users/kento/.codex/generated_images/01a14a28-755c-7862-ad5e-4d8a01a8e7be/exec-7d6437d0-1207-496a-869b-7726393d1471.png",
+      "saved_file": "docs/images/agent-workflow-20261018/04-exp001-tools.png"
+    },
+    {
+      "page": 5,
+      "generated_file": "/mnt/c/Users/kento/.codex/generated_images/01a14a28-755c-7862-ad5e-4d8a01a8e7be/exec-a798707f-98d8-4592-a577-aa38447924a9.png",
+      "saved_file": "docs/images/agent-workflow-20261018/05-graph-embedding-tools.png"
+    },
+    {
+      "page": 6,
+      "generated_file": "/mnt/c/Users/kento/.codex/generated_images/01a14a28-755c-7862-ad5e-4d8a01a8e7be/exec-d5c687ba-6fa7-4b1e-bf45-ef8b4dfebd2b.png",
+      "saved_file": "docs/images/agent-workflow-20261018/06-exp004-tools.png"
+    },
+    {
+      "page": 7,
+      "generated_file": "/mnt/c/Users/kento/.codex/generated_images/01a14a28-755c-7862-ad5e-4d8a01a8e7be/exec-f206b81b-d1da-4011-91bb-cd69c8f6f595.png",
+      "saved_file": "docs/images/agent-workflow-20261018/07-exp004-search-read-status.png"
+    },
+    {
+      "page": 8,
+      "generated_file": "/mnt/c/Users/kento/.codex/generated_images/01a14a28-755c-7862-ad5e-4d8a01a8e7be/exec-c282c550-d41d-4a1b-8d29-3b37b5ddce80.png",
+      "saved_file": "docs/images/agent-workflow-20261018/08-exp004-edit-verify.png"
+    }
+  ],
+  "combined_pdf": "docs/images/agent-workflow-20261018/exp001-exp004-agent-workflow.pdf",
+  "combined_page_count": 8,
+  "verified_against": "Source files listed in imagegen_tool_guide_20261018.json. Each selected final image was inspected for exact tool names, inputs, outputs, limits, operation costs, inactive graph tool status, and the distinction between syntax and functional testing.",
+  "notes": [
+    "First three pages are preserved.",
+    "Illustrative generated numeric results were removed from pages 4 and 6.",
+    "Page 8 clarifies that all tests in a selected test file may run, while repository-wide test sweeps are forbidden."
+  ]
+}

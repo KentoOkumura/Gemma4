@@ -1,0 +1,44 @@
+{
+  "created": "2026-10-18",
+  "method": "built-in image_gen",
+  "original_prompts": "imagegen_brief_20261018.json",
+  "corrections": [
+    {
+      "page": 1,
+      "prompt": "Edit the supplied Japanese infographic with only these targeted factual clarifications, keeping its visual design, layout, all other text, numbers, labels and colors intact. Do not redesign it or invent extra facts.\n\n1. In the right-hand exp004 v3 section, REMOVE the dashed downward arrow from \"run_skill_script → scripts/control.py\" to the separate \"提出 / submit_patch\" box. submit_patch is an independent top-level tool selected directly by Gemma, NOT an operation of control.py. Preserve the separate submit_patch box and its vertical separator. Add a small but readable label above that box: \"Gemmaが直接呼ぶ\". Keep all other arrows from the script to exploration/edit/verification/status intact.\n\n2. In the shared-limits area, add a concise legible footnote (use two lines if needed, enlarge the existing bottom padding slightly only if needed): \"操作枠は全呼び出し数と別。submit_patch・exp001のget_status・exp004のskill読込等は非消費。\"\nPreserve the existing distinct note \"exp004はPython編集の保存前に構文確認。これはGemmaが選ぶ検証とは別。\"\n\nKeep the entire image at its current landscape aspect ratio and high resolution. No other changes. Ensure all text remains highly legible and no tool names or numbers are changed."
+    },
+    {
+      "page": 3,
+      "prompt": "Edit the attached page 3 infographic. Preserve the four-case layout, palette, Japanese typography, case IDs, all verified counts, and causal structure. This is a factual correction pass: remove invented illustrative code and replace it only with the exact facts below. No new examples or code.\n\nA rich_3676:\nReplace invented \"src/utils/parser.py\" and \":120-140\" with actual path \"rich/traceback.py\" and a separate attached label \"行指定がfilepathに混入\". Keep 8 failed reads, 28 consumed operations, initial edit rejected, empty patch. In middle-step explanatory text use exactly \"探索・読解で28操作を消費。\" so it does NOT imply the 8 failures alone account for all28. Keep bottom caveat that bad requests consume only part of the budget.\n\nB rich_2943:\nRemove the entire fake edit(...) snippet (app.py, file_path and old_string=??? are wrong).\nReplace with a simple argument checklist with these exact four lines:\n\"tool：edit_file\"\n\"filepath：rich/style.py\"\n\"new_string：あり\"\n\"old_string：欠落\"\nMark the final missing-key line with a red missing-piece icon. Keep33 repeats,8-minute termination,58model calls,25consumed operations.\n\nC rich_4079:\nPreserve the explanation. Remove any apparently literal sample Table(inline=True) code; replace with a table icon and exact label \"Tableにinline引数を追加\". Keep explanation of wrong target and unchanged Markdown style handling. The sample Markdown table is illustrative and can remain.\n\nD requests_6757:\nReplace every invented tests/test_feature.py with actual tests/test_api.py.\nReplace the command illustration with a clear two-part schematic labeled \"pytest：tests/test_api.py\" → \"head -n 20\". This is a schematic of the real command, not a new full-command claim.\nThe output was NOT empty. Delete ALL \"(出力なし)\" and \"出力先が空のため、正常終了0\" text.\nUse exact output labels instead:\n\"stdout：no tests ran\"\n\"stderr：file or directory not found\"\n\"コマンド全体の終了コード：0\"\nMake causation unambiguous: \"後段headの終了コードが返る\". Preserve absent target, tests not run, dummy.txt-only final patch, and other existing3tests passed.\n\nBOTTOM TIMEOUT:\nReplace invented setting time_limit=240 with \"timeout_seconds: 240\".\nRemove BOTH fake Python snippets entirely. They incorrectly suggest an empty-list iteration and ordinary function recursion.\nInstead draw two simple, factual cycle diagrams:\nrich_3480: nonempty list icon with two arrows forming a cycle, labels \"同じリストを反復\" → \"そのリストへ追加\" → back. Title unchanged.\nrich_3772: ONE exception node labeled \"例外e\" with a self-loop arrow labeled \"原因もe\". This is traversing an exception's cause chain, NOT recursive function calls. Title unchanged.\nKeep official grader enforcement at240seconds, distinction from8-minute generation and the local-mechanism-evidence caveat.\n\nDo not alter other wording, case numbers, counts, dimensions, or style. Do not invent code, filenames, or sample console output. The image must be high resolution and legible."
+    }
+  ],
+  "outputs": [
+    {
+      "page": 1,
+      "title": "全体像：Gemmaが選び、実行側が動かす",
+      "generated_file": "/mnt/c/Users/kento/.codex/generated_images/01a14a28-755c-7862-ad5e-4d8a01a8e7be/exec-05ec0bb5-6f8c-45b5-be0c-4932ea5b9cf2.png",
+      "saved_file": "docs/images/agent-workflow-20261018/01-workflow-comparison.png"
+    },
+    {
+      "page": 2,
+      "title": "exp001：どこで問題が起きたか",
+      "generated_file": "/mnt/c/Users/kento/.codex/generated_images/01a14a28-755c-7862-ad5e-4d8a01a8e7be/exec-51bca861-bf55-4d6f-9dda-f7f3406ed2d8.png",
+      "saved_file": "docs/images/agent-workflow-20261018/02-exp001-failure-map.png"
+    },
+    {
+      "page": 3,
+      "title": "失敗を具体的な操作から追う",
+      "generated_file": "/mnt/c/Users/kento/.codex/generated_images/01a14a28-755c-7862-ad5e-4d8a01a8e7be/exec-7812240b-c89e-41f5-be5f-7cfdecaec16e.png",
+      "saved_file": "docs/images/agent-workflow-20261018/03-exp001-failure-cases.png"
+    }
+  ],
+  "pdf": "docs/images/agent-workflow-20261018/exp001-exp004-agent-workflow.pdf",
+  "packaging": "These three images are pages 1-3. package_generated_images.cjs now combines them with five tool-guide images as an eight-page PDF without editing image content.",
+  "tool_guide_manifest": "imagegen_tool_guide_outputs_20261018.json",
+  "checks": [
+    "Final images visually inspected against source prompts and saved local evidence.",
+    "Failure-map counts use distinct tasks among 75 failures, allowing overlap between observation categories.",
+    "Generation trace and repaired-environment rescoring are distinguished.",
+    "Example command failures, changed files, and timeout authority checked against saved records."
+  ]
+}

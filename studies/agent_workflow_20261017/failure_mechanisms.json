@@ -1,0 +1,3110 @@
+{
+  "scope": "75 failed public tasks, original v2 traces and unchanged rescore v1 patches",
+  "failed_tasks": 75,
+  "recorded_tool_requests": 1989,
+  "source_sha256": {
+    "studies/agent_workflow_20261017/failure_operation_inventory.json": "8b2b04a21412b2e42d84033458f461f7179fdb00d976f8f34fc3751860282e64",
+    "studies/agent_workflow_20261017/exp001_failures.json": "bbf23a7c42c9b2acd282137b59ad33840e09bd7953c4f4da014d54a62459e254",
+    "experiments/exp001_budget_fit_baseline/artifacts/kaggle_v2/artifacts/task_results.json": "5106d8c24ee04af498c63addbf42c3dc7a31366b126fc400e0ad342bb1cf4b0d",
+    "studies/exp001_public_error_analysis/task_features.csv": "833df1818269e4f622ebd698cd368bd856533b95fcf9c24e59db668ebe9f2c02"
+  },
+  "notes": [
+    "Task counts overlap and are observations, not exclusive root-cause attribution.",
+    "A failed request can be recovered later; it does not itself explain final failure.",
+    "Tool outputs were not exhaustively replayed against historical file contents.",
+    "Unexpected read keys are observed tool arguments; model/parser responsibility is not isolated.",
+    "Test-runner commands are inspected separately from keyword presence inside scripts."
+  ],
+  "counts": {
+    "actual_test_runner_request": {
+      "tasks": 13,
+      "requests": 17,
+      "task_ids": [
+        "fastapi_14371",
+        "fastapi_14448",
+        "fastapi_14583",
+        "fastapi_14953",
+        "fastapi_14962",
+        "requests_6757",
+        "rich_3105",
+        "rich_3471",
+        "rich_3506",
+        "rich_3934",
+        "rich_3942",
+        "rich_3944",
+        "rich_4006"
+      ],
+      "occurrences": [
+        {
+          "instance_id": "fastapi_14962",
+          "ordinal": 21
+        },
+        {
+          "instance_id": "rich_4006",
+          "ordinal": 14
+        },
+        {
+          "instance_id": "fastapi_14448",
+          "ordinal": 15
+        },
+        {
+          "instance_id": "rich_3934",
+          "ordinal": 15
+        },
+        {
+          "instance_id": "rich_3944",
+          "ordinal": 13
+        },
+        {
+          "instance_id": "rich_3942",
+          "ordinal": 9
+        },
+        {
+          "instance_id": "fastapi_14371",
+          "ordinal": 7
+        },
+        {
+          "instance_id": "fastapi_14371",
+          "ordinal": 12
+        },
+        {
+          "instance_id": "fastapi_14583",
+          "ordinal": 24
+        },
+        {
+          "instance_id": "fastapi_14953",
+          "ordinal": 5
+        },
+        {
+          "instance_id": "requests_6757",
+          "ordinal": 13
+        },
+        {
+          "instance_id": "requests_6757",
+          "ordinal": 15
+        },
+        {
+          "instance_id": "rich_3506",
+          "ordinal": 24
+        },
+        {
+          "instance_id": "rich_3471",
+          "ordinal": 28
+        },
+        {
+          "instance_id": "rich_3105",
+          "ordinal": 5
+        },
+        {
+          "instance_id": "rich_3105",
+          "ordinal": 6
+        },
+        {
+          "instance_id": "rich_3105",
+          "ordinal": 20
+        }
+      ]
+    },
+    "budget_rejection": {
+      "tasks": 17,
+      "requests": 22,
+      "task_ids": [
+        "fastapi_13713",
+        "fastapi_14266",
+        "fastapi_14430",
+        "fastapi_14512",
+        "fastapi_14616",
+        "fastapi_14873",
+        "fastapi_14962",
+        "fastapi_14978",
+        "fastapi_15023",
+        "fastapi_15280",
+        "fastapi_15785",
+        "fastapi_15800",
+        "requests_6629",
+        "rich_3469",
+        "rich_3472",
+        "rich_3676",
+        "rich_3882"
+      ],
+      "occurrences": [
+        {
+          "instance_id": "fastapi_14962",
+          "ordinal": 29
+        },
+        {
+          "instance_id": "fastapi_14962",
+          "ordinal": 30
+        },
+        {
+          "instance_id": "fastapi_15280",
+          "ordinal": 29
+        },
+        {
+          "instance_id": "fastapi_15023",
+          "ordinal": 29
+        },
+        {
+          "instance_id": "fastapi_14978",
+          "ordinal": 29
+        },
+        {
+          "instance_id": "fastapi_14873",
+          "ordinal": 29
+        },
+        {
+          "instance_id": "fastapi_14512",
+          "ordinal": 29
+        },
+        {
+          "instance_id": "fastapi_14430",
+          "ordinal": 29
+        },
+        {
+          "instance_id": "fastapi_14266",
+          "ordinal": 29
+        },
+        {
+          "instance_id": "fastapi_14266",
+          "ordinal": 30
+        },
+        {
+          "instance_id": "fastapi_13713",
+          "ordinal": 29
+        },
+        {
+          "instance_id": "rich_3882",
+          "ordinal": 29
+        },
+        {
+          "instance_id": "rich_3882",
+          "ordinal": 30
+        },
+        {
+          "instance_id": "fastapi_15800",
+          "ordinal": 29
+        },
+        {
+          "instance_id": "fastapi_15785",
+          "ordinal": 29
+        },
+        {
+          "instance_id": "fastapi_14616",
+          "ordinal": 30
+        },
+        {
+          "instance_id": "requests_6629",
+          "ordinal": 29
+        },
+        {
+          "instance_id": "requests_6629",
+          "ordinal": 31
+        },
+        {
+          "instance_id": "rich_3676",
+          "ordinal": 29
+        },
+        {
+          "instance_id": "rich_3676",
+          "ordinal": 30
+        },
+        {
+          "instance_id": "rich_3472",
+          "ordinal": 29
+        },
+        {
+          "instance_id": "rich_3469",
+          "ordinal": 29
+        }
+      ]
+    },
+    "edit_budget_rejection": {
+      "tasks": 15,
+      "requests": 16,
+      "task_ids": [
+        "fastapi_13713",
+        "fastapi_14266",
+        "fastapi_14430",
+        "fastapi_14512",
+        "fastapi_14616",
+        "fastapi_14962",
+        "fastapi_15023",
+        "fastapi_15280",
+        "fastapi_15785",
+        "fastapi_15800",
+        "requests_6629",
+        "rich_3469",
+        "rich_3472",
+        "rich_3676",
+        "rich_3882"
+      ],
+      "occurrences": [
+        {
+          "instance_id": "fastapi_14962",
+          "ordinal": 30
+        },
+        {
+          "instance_id": "fastapi_15280",
+          "ordinal": 29
+        },
+        {
+          "instance_id": "fastapi_15023",
+          "ordinal": 29
+        },
+        {
+          "instance_id": "fastapi_14512",
+          "ordinal": 29
+        },
+        {
+          "instance_id": "fastapi_14430",
+          "ordinal": 29
+        },
+        {
+          "instance_id": "fastapi_14266",
+          "ordinal": 30
+        },
+        {
+          "instance_id": "fastapi_13713",
+          "ordinal": 29
+        },
+        {
+          "instance_id": "rich_3882",
+          "ordinal": 30
+        },
+        {
+          "instance_id": "fastapi_15800",
+          "ordinal": 29
+        },
+        {
+          "instance_id": "fastapi_15785",
+          "ordinal": 29
+        },
+        {
+          "instance_id": "fastapi_14616",
+          "ordinal": 30
+        },
+        {
+          "instance_id": "requests_6629",
+          "ordinal": 29
+        },
+        {
+          "instance_id": "requests_6629",
+          "ordinal": 31
+        },
+        {
+          "instance_id": "rich_3676",
+          "ordinal": 30
+        },
+        {
+          "instance_id": "rich_3472",
+          "ordinal": 29
+        },
+        {
+          "instance_id": "rich_3469",
+          "ordinal": 29
+        }
+      ]
+    },
+    "edit_match_error": {
+      "tasks": 17,
+      "requests": 29,
+      "task_ids": [
+        "fastapi_13713",
+        "fastapi_13786",
+        "fastapi_13920",
+        "fastapi_14186",
+        "fastapi_14609",
+        "fastapi_14978",
+        "fastapi_14986",
+        "fastapi_15588",
+        "fastapi_15745",
+        "fastapi_15800",
+        "requests_6757",
+        "rich_3469",
+        "rich_3521",
+        "rich_3777",
+        "rich_3934",
+        "rich_3944",
+        "rich_4070"
+      ],
+      "occurrences": [
+        {
+          "instance_id": "fastapi_15588",
+          "ordinal": 13
+        },
+        {
+          "instance_id": "fastapi_14986",
+          "ordinal": 12
+        },
+        {
+          "instance_id": "fastapi_14978",
+          "ordinal": 9
+        },
+        {
+          "instance_id": "fastapi_14978",
+          "ordinal": 11
+        },
+        {
+          "instance_id": "fastapi_14978",
+          "ordinal": 14
+        },
+        {
+          "instance_id": "fastapi_14978",
+          "ordinal": 15
+        },
+        {
+          "instance_id": "fastapi_14978",
+          "ordinal": 16
+        },
+        {
+          "instance_id": "rich_4070",
+          "ordinal": 26
+        },
+        {
+          "instance_id": "fastapi_13920",
+          "ordinal": 10
+        },
+        {
+          "instance_id": "fastapi_14609",
+          "ordinal": 12
+        },
+        {
+          "instance_id": "fastapi_14609",
+          "ordinal": 22
+        },
+        {
+          "instance_id": "fastapi_14186",
+          "ordinal": 3
+        },
+        {
+          "instance_id": "fastapi_14186",
+          "ordinal": 5
+        },
+        {
+          "instance_id": "fastapi_13713",
+          "ordinal": 21
+        },
+        {
+          "instance_id": "rich_3934",
+          "ordinal": 6
+        },
+        {
+          "instance_id": "rich_3934",
+          "ordinal": 9
+        },
+        {
+          "instance_id": "rich_3934",
+          "ordinal": 10
+        },
+        {
+          "instance_id": "rich_3934",
+          "ordinal": 12
+        },
+        {
+          "instance_id": "rich_3944",
+          "ordinal": 20
+        },
+        {
+          "instance_id": "fastapi_15800",
+          "ordinal": 28
+        },
+        {
+          "instance_id": "fastapi_15745",
+          "ordinal": 21
+        },
+        {
+          "instance_id": "fastapi_15745",
+          "ordinal": 28
+        },
+        {
+          "instance_id": "fastapi_13786",
+          "ordinal": 17
+        },
+        {
+          "instance_id": "fastapi_13786",
+          "ordinal": 28
+        },
+        {
+          "instance_id": "requests_6757",
+          "ordinal": 26
+        },
+        {
+          "instance_id": "requests_6757",
+          "ordinal": 27
+        },
+        {
+          "instance_id": "rich_3777",
+          "ordinal": 28
+        },
+        {
+          "instance_id": "rich_3521",
+          "ordinal": 16
+        },
+        {
+          "instance_id": "rich_3469",
+          "ordinal": 28
+        }
+      ]
+    },
+    "edit_multiple_matches": {
+      "tasks": 3,
+      "requests": 6,
+      "task_ids": [
+        "fastapi_14978",
+        "fastapi_14986",
+        "rich_3934"
+      ],
+      "occurrences": [
+        {
+          "instance_id": "fastapi_14986",
+          "ordinal": 12
+        },
+        {
+          "instance_id": "fastapi_14978",
+          "ordinal": 9
+        },
+        {
+          "instance_id": "fastapi_14978",
+          "ordinal": 11
+        },
+        {
+          "instance_id": "fastapi_14978",
+          "ordinal": 14
+        },
+        {
+          "instance_id": "fastapi_14978",
+          "ordinal": 16
+        },
+        {
+          "instance_id": "rich_3934",
+          "ordinal": 9
+        }
+      ]
+    },
+    "edit_no_change": {
+      "tasks": 2,
+      "requests": 3,
+      "task_ids": [
+        "fastapi_14978",
+        "requests_6757"
+      ],
+      "occurrences": [
+        {
+          "instance_id": "fastapi_14978",
+          "ordinal": 15
+        },
+        {
+          "instance_id": "requests_6757",
+          "ordinal": 26
+        },
+        {
+          "instance_id": "requests_6757",
+          "ordinal": 27
+        }
+      ]
+    },
+    "edit_old_string_not_found": {
+      "tasks": 14,
+      "requests": 20,
+      "task_ids": [
+        "fastapi_13713",
+        "fastapi_13786",
+        "fastapi_13920",
+        "fastapi_14186",
+        "fastapi_14609",
+        "fastapi_15588",
+        "fastapi_15745",
+        "fastapi_15800",
+        "rich_3469",
+        "rich_3521",
+        "rich_3777",
+        "rich_3934",
+        "rich_3944",
+        "rich_4070"
+      ],
+      "occurrences": [
+        {
+          "instance_id": "fastapi_15588",
+          "ordinal": 13
+        },
+        {
+          "instance_id": "rich_4070",
+          "ordinal": 26
+        },
+        {
+          "instance_id": "fastapi_13920",
+          "ordinal": 10
+        },
+        {
+          "instance_id": "fastapi_14609",
+          "ordinal": 12
+        },
+        {
+          "instance_id": "fastapi_14609",
+          "ordinal": 22
+        },
+        {
+          "instance_id": "fastapi_14186",
+          "ordinal": 3
+        },
+        {
+          "instance_id": "fastapi_14186",
+          "ordinal": 5
+        },
+        {
+          "instance_id": "fastapi_13713",
+          "ordinal": 21
+        },
+        {
+          "instance_id": "rich_3934",
+          "ordinal": 6
+        },
+        {
+          "instance_id": "rich_3934",
+          "ordinal": 10
+        },
+        {
+          "instance_id": "rich_3934",
+          "ordinal": 12
+        },
+        {
+          "instance_id": "rich_3944",
+          "ordinal": 20
+        },
+        {
+          "instance_id": "fastapi_15800",
+          "ordinal": 28
+        },
+        {
+          "instance_id": "fastapi_15745",
+          "ordinal": 21
+        },
+        {
+          "instance_id": "fastapi_15745",
+          "ordinal": 28
+        },
+        {
+          "instance_id": "fastapi_13786",
+          "ordinal": 17
+        },
+        {
+          "instance_id": "fastapi_13786",
+          "ordinal": 28
+        },
+        {
+          "instance_id": "rich_3777",
+          "ordinal": 28
+        },
+        {
+          "instance_id": "rich_3521",
+          "ordinal": 16
+        },
+        {
+          "instance_id": "rich_3469",
+          "ordinal": 28
+        }
+      ]
+    },
+    "first_edit_request_budget_rejected": {
+      "tasks": 7,
+      "requests": 7,
+      "task_ids": [
+        "fastapi_14266",
+        "fastapi_14430",
+        "fastapi_14512",
+        "fastapi_15280",
+        "fastapi_15785",
+        "rich_3472",
+        "rich_3676"
+      ],
+      "occurrences": [
+        {
+          "instance_id": "fastapi_15280",
+          "ordinal": 29
+        },
+        {
+          "instance_id": "fastapi_14512",
+          "ordinal": 29
+        },
+        {
+          "instance_id": "fastapi_14430",
+          "ordinal": 29
+        },
+        {
+          "instance_id": "fastapi_14266",
+          "ordinal": 30
+        },
+        {
+          "instance_id": "fastapi_15785",
+          "ordinal": 29
+        },
+        {
+          "instance_id": "rich_3676",
+          "ordinal": 30
+        },
+        {
+          "instance_id": "rich_3472",
+          "ordinal": 29
+        }
+      ]
+    },
+    "generation_command_timeout": {
+      "tasks": 1,
+      "requests": 1,
+      "task_ids": [
+        "rich_3052"
+      ],
+      "occurrences": [
+        {
+          "instance_id": "rich_3052",
+          "ordinal": 10
+        }
+      ]
+    },
+    "grep_no_match_reported_error": {
+      "tasks": 40,
+      "requests": 99,
+      "task_ids": [
+        "fastapi_11355",
+        "fastapi_14099",
+        "fastapi_14246",
+        "fastapi_14266",
+        "fastapi_14371",
+        "fastapi_14430",
+        "fastapi_14448",
+        "fastapi_14487",
+        "fastapi_14512",
+        "fastapi_14609",
+        "fastapi_14616",
+        "fastapi_14873",
+        "fastapi_14953",
+        "fastapi_14978",
+        "fastapi_14986",
+        "fastapi_15023",
+        "fastapi_15030",
+        "fastapi_15280",
+        "fastapi_15745",
+        "fastapi_15763",
+        "fastapi_15785",
+        "fastapi_15800",
+        "requests_7427",
+        "rich_2943",
+        "rich_3061",
+        "rich_3105",
+        "rich_3468",
+        "rich_3469",
+        "rich_3472",
+        "rich_3480",
+        "rich_3535",
+        "rich_3676",
+        "rich_3777",
+        "rich_3782",
+        "rich_3930",
+        "rich_3938",
+        "rich_3953",
+        "rich_4070",
+        "rich_4076",
+        "rich_4079"
+      ],
+      "occurrences": [
+        {
+          "instance_id": "fastapi_15030",
+          "ordinal": 2
+        },
+        {
+          "instance_id": "fastapi_15030",
+          "ordinal": 6
+        },
+        {
+          "instance_id": "fastapi_15030",
+          "ordinal": 10
+        },
+        {
+          "instance_id": "fastapi_15280",
+          "ordinal": 6
+        },
+        {
+          "instance_id": "fastapi_15280",
+          "ordinal": 21
+        },
+        {
+          "instance_id": "fastapi_15280",
+          "ordinal": 24
+        },
+        {
+          "instance_id": "fastapi_15023",
+          "ordinal": 14
+        },
+        {
+          "instance_id": "fastapi_14986",
+          "ordinal": 1
+        },
+        {
+          "instance_id": "fastapi_14978",
+          "ordinal": 7
+        },
+        {
+          "instance_id": "requests_7427",
+          "ordinal": 11
+        },
+        {
+          "instance_id": "rich_4070",
+          "ordinal": 16
+        },
+        {
+          "instance_id": "rich_4079",
+          "ordinal": 1
+        },
+        {
+          "instance_id": "rich_4079",
+          "ordinal": 17
+        },
+        {
+          "instance_id": "rich_4076",
+          "ordinal": 1
+        },
+        {
+          "instance_id": "rich_4076",
+          "ordinal": 4
+        },
+        {
+          "instance_id": "rich_4076",
+          "ordinal": 19
+        },
+        {
+          "instance_id": "rich_4076",
+          "ordinal": 20
+        },
+        {
+          "instance_id": "rich_4076",
+          "ordinal": 21
+        },
+        {
+          "instance_id": "fastapi_14873",
+          "ordinal": 28
+        },
+        {
+          "instance_id": "fastapi_14099",
+          "ordinal": 13
+        },
+        {
+          "instance_id": "fastapi_14099",
+          "ordinal": 14
+        },
+        {
+          "instance_id": "fastapi_14099",
+          "ordinal": 16
+        },
+        {
+          "instance_id": "fastapi_14099",
+          "ordinal": 22
+        },
+        {
+          "instance_id": "fastapi_14609",
+          "ordinal": 19
+        },
+        {
+          "instance_id": "fastapi_14512",
+          "ordinal": 9
+        },
+        {
+          "instance_id": "fastapi_14512",
+          "ordinal": 25
+        },
+        {
+          "instance_id": "fastapi_14487",
+          "ordinal": 1
+        },
+        {
+          "instance_id": "fastapi_14487",
+          "ordinal": 2
+        },
+        {
+          "instance_id": "fastapi_14487",
+          "ordinal": 4
+        },
+        {
+          "instance_id": "fastapi_14487",
+          "ordinal": 5
+        },
+        {
+          "instance_id": "fastapi_14487",
+          "ordinal": 6
+        },
+        {
+          "instance_id": "fastapi_14487",
+          "ordinal": 23
+        },
+        {
+          "instance_id": "fastapi_14487",
+          "ordinal": 24
+        },
+        {
+          "instance_id": "fastapi_14487",
+          "ordinal": 25
+        },
+        {
+          "instance_id": "fastapi_11355",
+          "ordinal": 1
+        },
+        {
+          "instance_id": "fastapi_11355",
+          "ordinal": 3
+        },
+        {
+          "instance_id": "fastapi_11355",
+          "ordinal": 8
+        },
+        {
+          "instance_id": "fastapi_11355",
+          "ordinal": 26
+        },
+        {
+          "instance_id": "fastapi_14448",
+          "ordinal": 1
+        },
+        {
+          "instance_id": "fastapi_14448",
+          "ordinal": 3
+        },
+        {
+          "instance_id": "fastapi_14430",
+          "ordinal": 23
+        },
+        {
+          "instance_id": "fastapi_14430",
+          "ordinal": 24
+        },
+        {
+          "instance_id": "fastapi_14266",
+          "ordinal": 13
+        },
+        {
+          "instance_id": "fastapi_14266",
+          "ordinal": 18
+        },
+        {
+          "instance_id": "fastapi_14266",
+          "ordinal": 23
+        },
+        {
+          "instance_id": "fastapi_14246",
+          "ordinal": 3
+        },
+        {
+          "instance_id": "fastapi_14246",
+          "ordinal": 4
+        },
+        {
+          "instance_id": "fastapi_14246",
+          "ordinal": 18
+        },
+        {
+          "instance_id": "rich_3953",
+          "ordinal": 1
+        },
+        {
+          "instance_id": "rich_3938",
+          "ordinal": 22
+        },
+        {
+          "instance_id": "rich_3938",
+          "ordinal": 23
+        },
+        {
+          "instance_id": "rich_3930",
+          "ordinal": 1
+        },
+        {
+          "instance_id": "rich_3930",
+          "ordinal": 14
+        },
+        {
+          "instance_id": "fastapi_15800",
+          "ordinal": 6
+        },
+        {
+          "instance_id": "fastapi_15800",
+          "ordinal": 14
+        },
+        {
+          "instance_id": "fastapi_15800",
+          "ordinal": 18
+        },
+        {
+          "instance_id": "fastapi_15800",
+          "ordinal": 19
+        },
+        {
+          "instance_id": "fastapi_15785",
+          "ordinal": 1
+        },
+        {
+          "instance_id": "fastapi_15785",
+          "ordinal": 10
+        },
+        {
+          "instance_id": "fastapi_15785",
+          "ordinal": 19
+        },
+        {
+          "instance_id": "fastapi_15785",
+          "ordinal": 25
+        },
+        {
+          "instance_id": "fastapi_15785",
+          "ordinal": 28
+        },
+        {
+          "instance_id": "fastapi_14371",
+          "ordinal": 19
+        },
+        {
+          "instance_id": "fastapi_15763",
+          "ordinal": 25
+        },
+        {
+          "instance_id": "fastapi_15763",
+          "ordinal": 26
+        },
+        {
+          "instance_id": "fastapi_15745",
+          "ordinal": 12
+        },
+        {
+          "instance_id": "fastapi_14953",
+          "ordinal": 6
+        },
+        {
+          "instance_id": "fastapi_14953",
+          "ordinal": 7
+        },
+        {
+          "instance_id": "fastapi_14953",
+          "ordinal": 8
+        },
+        {
+          "instance_id": "fastapi_14953",
+          "ordinal": 9
+        },
+        {
+          "instance_id": "fastapi_14953",
+          "ordinal": 13
+        },
+        {
+          "instance_id": "fastapi_14953",
+          "ordinal": 14
+        },
+        {
+          "instance_id": "fastapi_14616",
+          "ordinal": 3
+        },
+        {
+          "instance_id": "rich_3777",
+          "ordinal": 5
+        },
+        {
+          "instance_id": "rich_3777",
+          "ordinal": 10
+        },
+        {
+          "instance_id": "rich_3777",
+          "ordinal": 19
+        },
+        {
+          "instance_id": "rich_3777",
+          "ordinal": 20
+        },
+        {
+          "instance_id": "rich_3468",
+          "ordinal": 7
+        },
+        {
+          "instance_id": "rich_3782",
+          "ordinal": 1
+        },
+        {
+          "instance_id": "rich_3676",
+          "ordinal": 10
+        },
+        {
+          "instance_id": "rich_3676",
+          "ordinal": 14
+        },
+        {
+          "instance_id": "rich_3676",
+          "ordinal": 17
+        },
+        {
+          "instance_id": "rich_3535",
+          "ordinal": 1
+        },
+        {
+          "instance_id": "rich_3480",
+          "ordinal": 6
+        },
+        {
+          "instance_id": "rich_3472",
+          "ordinal": 24
+        },
+        {
+          "instance_id": "rich_3469",
+          "ordinal": 7
+        },
+        {
+          "instance_id": "rich_3469",
+          "ordinal": 8
+        },
+        {
+          "instance_id": "rich_3469",
+          "ordinal": 11
+        },
+        {
+          "instance_id": "rich_3469",
+          "ordinal": 12
+        },
+        {
+          "instance_id": "rich_3469",
+          "ordinal": 14
+        },
+        {
+          "instance_id": "rich_3469",
+          "ordinal": 19
+        },
+        {
+          "instance_id": "rich_2943",
+          "ordinal": 1
+        },
+        {
+          "instance_id": "rich_2943",
+          "ordinal": 2
+        },
+        {
+          "instance_id": "rich_3105",
+          "ordinal": 3
+        },
+        {
+          "instance_id": "rich_3105",
+          "ordinal": 4
+        },
+        {
+          "instance_id": "rich_3061",
+          "ordinal": 1
+        },
+        {
+          "instance_id": "rich_3061",
+          "ordinal": 2
+        },
+        {
+          "instance_id": "rich_3061",
+          "ordinal": 3
+        },
+        {
+          "instance_id": "rich_3061",
+          "ordinal": 4
+        }
+      ]
+    },
+    "missing_required_edit_argument": {
+      "tasks": 9,
+      "requests": 117,
+      "task_ids": [
+        "fastapi_13207",
+        "fastapi_14482",
+        "fastapi_14964",
+        "fastapi_15763",
+        "rich_2943",
+        "rich_3067",
+        "rich_3471",
+        "rich_3782",
+        "rich_4075"
+      ],
+      "occurrences": [
+        {
+          "instance_id": "fastapi_14964",
+          "ordinal": 8
+        },
+        {
+          "instance_id": "fastapi_14964",
+          "ordinal": 9
+        },
+        {
+          "instance_id": "rich_4075",
+          "ordinal": 14
+        },
+        {
+          "instance_id": "rich_4075",
+          "ordinal": 15
+        },
+        {
+          "instance_id": "rich_4075",
+          "ordinal": 16
+        },
+        {
+          "instance_id": "rich_4075",
+          "ordinal": 17
+        },
+        {
+          "instance_id": "rich_4075",
+          "ordinal": 18
+        },
+        {
+          "instance_id": "rich_4075",
+          "ordinal": 19
+        },
+        {
+          "instance_id": "rich_4075",
+          "ordinal": 20
+        },
+        {
+          "instance_id": "rich_4075",
+          "ordinal": 21
+        },
+        {
+          "instance_id": "rich_4075",
+          "ordinal": 22
+        },
+        {
+          "instance_id": "rich_4075",
+          "ordinal": 23
+        },
+        {
+          "instance_id": "rich_4075",
+          "ordinal": 24
+        },
+        {
+          "instance_id": "rich_4075",
+          "ordinal": 25
+        },
+        {
+          "instance_id": "rich_4075",
+          "ordinal": 26
+        },
+        {
+          "instance_id": "rich_4075",
+          "ordinal": 27
+        },
+        {
+          "instance_id": "rich_4075",
+          "ordinal": 28
+        },
+        {
+          "instance_id": "rich_4075",
+          "ordinal": 29
+        },
+        {
+          "instance_id": "rich_4075",
+          "ordinal": 30
+        },
+        {
+          "instance_id": "rich_4075",
+          "ordinal": 31
+        },
+        {
+          "instance_id": "rich_4075",
+          "ordinal": 32
+        },
+        {
+          "instance_id": "rich_4075",
+          "ordinal": 33
+        },
+        {
+          "instance_id": "rich_4075",
+          "ordinal": 34
+        },
+        {
+          "instance_id": "rich_4075",
+          "ordinal": 35
+        },
+        {
+          "instance_id": "rich_4075",
+          "ordinal": 36
+        },
+        {
+          "instance_id": "rich_4075",
+          "ordinal": 37
+        },
+        {
+          "instance_id": "rich_4075",
+          "ordinal": 38
+        },
+        {
+          "instance_id": "rich_4075",
+          "ordinal": 39
+        },
+        {
+          "instance_id": "rich_4075",
+          "ordinal": 40
+        },
+        {
+          "instance_id": "rich_4075",
+          "ordinal": 41
+        },
+        {
+          "instance_id": "rich_4075",
+          "ordinal": 42
+        },
+        {
+          "instance_id": "rich_4075",
+          "ordinal": 43
+        },
+        {
+          "instance_id": "rich_4075",
+          "ordinal": 44
+        },
+        {
+          "instance_id": "rich_4075",
+          "ordinal": 45
+        },
+        {
+          "instance_id": "rich_4075",
+          "ordinal": 46
+        },
+        {
+          "instance_id": "rich_4075",
+          "ordinal": 47
+        },
+        {
+          "instance_id": "rich_4075",
+          "ordinal": 48
+        },
+        {
+          "instance_id": "rich_4075",
+          "ordinal": 49
+        },
+        {
+          "instance_id": "rich_4075",
+          "ordinal": 50
+        },
+        {
+          "instance_id": "rich_4075",
+          "ordinal": 51
+        },
+        {
+          "instance_id": "fastapi_14482",
+          "ordinal": 20
+        },
+        {
+          "instance_id": "fastapi_14482",
+          "ordinal": 21
+        },
+        {
+          "instance_id": "fastapi_14482",
+          "ordinal": 22
+        },
+        {
+          "instance_id": "fastapi_14482",
+          "ordinal": 23
+        },
+        {
+          "instance_id": "fastapi_14482",
+          "ordinal": 24
+        },
+        {
+          "instance_id": "fastapi_14482",
+          "ordinal": 25
+        },
+        {
+          "instance_id": "fastapi_14482",
+          "ordinal": 27
+        },
+        {
+          "instance_id": "fastapi_14482",
+          "ordinal": 28
+        },
+        {
+          "instance_id": "fastapi_14482",
+          "ordinal": 29
+        },
+        {
+          "instance_id": "fastapi_14482",
+          "ordinal": 30
+        },
+        {
+          "instance_id": "fastapi_14482",
+          "ordinal": 32
+        },
+        {
+          "instance_id": "fastapi_14482",
+          "ordinal": 34
+        },
+        {
+          "instance_id": "fastapi_14482",
+          "ordinal": 36
+        },
+        {
+          "instance_id": "fastapi_13207",
+          "ordinal": 20
+        },
+        {
+          "instance_id": "fastapi_13207",
+          "ordinal": 21
+        },
+        {
+          "instance_id": "fastapi_13207",
+          "ordinal": 22
+        },
+        {
+          "instance_id": "fastapi_13207",
+          "ordinal": 23
+        },
+        {
+          "instance_id": "fastapi_13207",
+          "ordinal": 24
+        },
+        {
+          "instance_id": "fastapi_13207",
+          "ordinal": 25
+        },
+        {
+          "instance_id": "fastapi_13207",
+          "ordinal": 26
+        },
+        {
+          "instance_id": "fastapi_13207",
+          "ordinal": 27
+        },
+        {
+          "instance_id": "fastapi_13207",
+          "ordinal": 31
+        },
+        {
+          "instance_id": "fastapi_13207",
+          "ordinal": 32
+        },
+        {
+          "instance_id": "fastapi_13207",
+          "ordinal": 35
+        },
+        {
+          "instance_id": "fastapi_13207",
+          "ordinal": 38
+        },
+        {
+          "instance_id": "fastapi_13207",
+          "ordinal": 39
+        },
+        {
+          "instance_id": "fastapi_13207",
+          "ordinal": 40
+        },
+        {
+          "instance_id": "fastapi_15763",
+          "ordinal": 10
+        },
+        {
+          "instance_id": "fastapi_15763",
+          "ordinal": 11
+        },
+        {
+          "instance_id": "fastapi_15763",
+          "ordinal": 15
+        },
+        {
+          "instance_id": "fastapi_15763",
+          "ordinal": 16
+        },
+        {
+          "instance_id": "rich_3782",
+          "ordinal": 15
+        },
+        {
+          "instance_id": "rich_3782",
+          "ordinal": 16
+        },
+        {
+          "instance_id": "rich_3471",
+          "ordinal": 22
+        },
+        {
+          "instance_id": "rich_2943",
+          "ordinal": 22
+        },
+        {
+          "instance_id": "rich_2943",
+          "ordinal": 23
+        },
+        {
+          "instance_id": "rich_2943",
+          "ordinal": 24
+        },
+        {
+          "instance_id": "rich_2943",
+          "ordinal": 25
+        },
+        {
+          "instance_id": "rich_2943",
+          "ordinal": 26
+        },
+        {
+          "instance_id": "rich_2943",
+          "ordinal": 27
+        },
+        {
+          "instance_id": "rich_2943",
+          "ordinal": 28
+        },
+        {
+          "instance_id": "rich_2943",
+          "ordinal": 29
+        },
+        {
+          "instance_id": "rich_2943",
+          "ordinal": 30
+        },
+        {
+          "instance_id": "rich_2943",
+          "ordinal": 31
+        },
+        {
+          "instance_id": "rich_2943",
+          "ordinal": 32
+        },
+        {
+          "instance_id": "rich_2943",
+          "ordinal": 33
+        },
+        {
+          "instance_id": "rich_2943",
+          "ordinal": 34
+        },
+        {
+          "instance_id": "rich_2943",
+          "ordinal": 35
+        },
+        {
+          "instance_id": "rich_2943",
+          "ordinal": 36
+        },
+        {
+          "instance_id": "rich_2943",
+          "ordinal": 37
+        },
+        {
+          "instance_id": "rich_2943",
+          "ordinal": 38
+        },
+        {
+          "instance_id": "rich_2943",
+          "ordinal": 39
+        },
+        {
+          "instance_id": "rich_2943",
+          "ordinal": 40
+        },
+        {
+          "instance_id": "rich_2943",
+          "ordinal": 41
+        },
+        {
+          "instance_id": "rich_2943",
+          "ordinal": 46
+        },
+        {
+          "instance_id": "rich_2943",
+          "ordinal": 47
+        },
+        {
+          "instance_id": "rich_2943",
+          "ordinal": 48
+        },
+        {
+          "instance_id": "rich_2943",
+          "ordinal": 49
+        },
+        {
+          "instance_id": "rich_2943",
+          "ordinal": 50
+        },
+        {
+          "instance_id": "rich_2943",
+          "ordinal": 51
+        },
+        {
+          "instance_id": "rich_2943",
+          "ordinal": 52
+        },
+        {
+          "instance_id": "rich_2943",
+          "ordinal": 53
+        },
+        {
+          "instance_id": "rich_2943",
+          "ordinal": 54
+        },
+        {
+          "instance_id": "rich_2943",
+          "ordinal": 55
+        },
+        {
+          "instance_id": "rich_2943",
+          "ordinal": 56
+        },
+        {
+          "instance_id": "rich_2943",
+          "ordinal": 57
+        },
+        {
+          "instance_id": "rich_2943",
+          "ordinal": 58
+        },
+        {
+          "instance_id": "rich_3067",
+          "ordinal": 9
+        },
+        {
+          "instance_id": "rich_3067",
+          "ordinal": 10
+        },
+        {
+          "instance_id": "rich_3067",
+          "ordinal": 11
+        },
+        {
+          "instance_id": "rich_3067",
+          "ordinal": 12
+        },
+        {
+          "instance_id": "rich_3067",
+          "ordinal": 13
+        },
+        {
+          "instance_id": "rich_3067",
+          "ordinal": 14
+        },
+        {
+          "instance_id": "rich_3067",
+          "ordinal": 15
+        },
+        {
+          "instance_id": "rich_3067",
+          "ordinal": 16
+        },
+        {
+          "instance_id": "rich_3067",
+          "ordinal": 17
+        },
+        {
+          "instance_id": "rich_3067",
+          "ordinal": 19
+        }
+      ]
+    },
+    "read_guessed_path_not_found": {
+      "tasks": 2,
+      "requests": 2,
+      "task_ids": [
+        "fastapi_13786",
+        "fastapi_14371"
+      ],
+      "occurrences": [
+        {
+          "instance_id": "fastapi_14371",
+          "ordinal": 21
+        },
+        {
+          "instance_id": "fastapi_13786",
+          "ordinal": 24
+        }
+      ]
+    },
+    "read_invalid_line_range": {
+      "tasks": 1,
+      "requests": 1,
+      "task_ids": [
+        "rich_3944"
+      ],
+      "occurrences": [
+        {
+          "instance_id": "rich_3944",
+          "ordinal": 22
+        }
+      ]
+    },
+    "read_misspelled_argument_ignored": {
+      "tasks": 7,
+      "requests": 8,
+      "task_ids": [
+        "fastapi_13713",
+        "fastapi_14099",
+        "fastapi_14262",
+        "fastapi_14873",
+        "fastapi_15745",
+        "rich_3772",
+        "rich_4079"
+      ],
+      "occurrences": [
+        {
+          "instance_id": "rich_4079",
+          "ordinal": 4
+        },
+        {
+          "instance_id": "fastapi_14873",
+          "ordinal": 4
+        },
+        {
+          "instance_id": "fastapi_14099",
+          "ordinal": 19
+        },
+        {
+          "instance_id": "fastapi_14262",
+          "ordinal": 2
+        },
+        {
+          "instance_id": "fastapi_13713",
+          "ordinal": 2
+        },
+        {
+          "instance_id": "fastapi_15745",
+          "ordinal": 5
+        },
+        {
+          "instance_id": "fastapi_15745",
+          "ordinal": 8
+        },
+        {
+          "instance_id": "rich_3772",
+          "ordinal": 2
+        }
+      ]
+    },
+    "read_path_contains_line_argument": {
+      "tasks": 4,
+      "requests": 16,
+      "task_ids": [
+        "fastapi_11355",
+        "fastapi_14487",
+        "rich_3506",
+        "rich_3676"
+      ],
+      "occurrences": [
+        {
+          "instance_id": "fastapi_14487",
+          "ordinal": 15
+        },
+        {
+          "instance_id": "fastapi_14487",
+          "ordinal": 16
+        },
+        {
+          "instance_id": "fastapi_11355",
+          "ordinal": 16
+        },
+        {
+          "instance_id": "fastapi_11355",
+          "ordinal": 21
+        },
+        {
+          "instance_id": "rich_3676",
+          "ordinal": 5
+        },
+        {
+          "instance_id": "rich_3676",
+          "ordinal": 6
+        },
+        {
+          "instance_id": "rich_3676",
+          "ordinal": 7
+        },
+        {
+          "instance_id": "rich_3676",
+          "ordinal": 12
+        },
+        {
+          "instance_id": "rich_3676",
+          "ordinal": 18
+        },
+        {
+          "instance_id": "rich_3676",
+          "ordinal": 19
+        },
+        {
+          "instance_id": "rich_3676",
+          "ordinal": 22
+        },
+        {
+          "instance_id": "rich_3676",
+          "ordinal": 26
+        },
+        {
+          "instance_id": "rich_3506",
+          "ordinal": 8
+        },
+        {
+          "instance_id": "rich_3506",
+          "ordinal": 12
+        },
+        {
+          "instance_id": "rich_3506",
+          "ordinal": 13
+        },
+        {
+          "instance_id": "rich_3506",
+          "ordinal": 17
+        }
+      ]
+    },
+    "read_path_not_found": {
+      "tasks": 6,
+      "requests": 18,
+      "task_ids": [
+        "fastapi_11355",
+        "fastapi_13786",
+        "fastapi_14371",
+        "fastapi_14487",
+        "rich_3506",
+        "rich_3676"
+      ],
+      "occurrences": [
+        {
+          "instance_id": "fastapi_14487",
+          "ordinal": 15
+        },
+        {
+          "instance_id": "fastapi_14487",
+          "ordinal": 16
+        },
+        {
+          "instance_id": "fastapi_11355",
+          "ordinal": 16
+        },
+        {
+          "instance_id": "fastapi_11355",
+          "ordinal": 21
+        },
+        {
+          "instance_id": "fastapi_14371",
+          "ordinal": 21
+        },
+        {
+          "instance_id": "fastapi_13786",
+          "ordinal": 24
+        },
+        {
+          "instance_id": "rich_3676",
+          "ordinal": 5
+        },
+        {
+          "instance_id": "rich_3676",
+          "ordinal": 6
+        },
+        {
+          "instance_id": "rich_3676",
+          "ordinal": 7
+        },
+        {
+          "instance_id": "rich_3676",
+          "ordinal": 12
+        },
+        {
+          "instance_id": "rich_3676",
+          "ordinal": 18
+        },
+        {
+          "instance_id": "rich_3676",
+          "ordinal": 19
+        },
+        {
+          "instance_id": "rich_3676",
+          "ordinal": 22
+        },
+        {
+          "instance_id": "rich_3676",
+          "ordinal": 26
+        },
+        {
+          "instance_id": "rich_3506",
+          "ordinal": 8
+        },
+        {
+          "instance_id": "rich_3506",
+          "ordinal": 12
+        },
+        {
+          "instance_id": "rich_3506",
+          "ordinal": 13
+        },
+        {
+          "instance_id": "rich_3506",
+          "ordinal": 17
+        }
+      ]
+    },
+    "read_search_budget_rejection": {
+      "tasks": 6,
+      "requests": 6,
+      "task_ids": [
+        "fastapi_14266",
+        "fastapi_14873",
+        "fastapi_14962",
+        "fastapi_14978",
+        "rich_3676",
+        "rich_3882"
+      ],
+      "occurrences": [
+        {
+          "instance_id": "fastapi_14962",
+          "ordinal": 29
+        },
+        {
+          "instance_id": "fastapi_14978",
+          "ordinal": 29
+        },
+        {
+          "instance_id": "fastapi_14873",
+          "ordinal": 29
+        },
+        {
+          "instance_id": "fastapi_14266",
+          "ordinal": 29
+        },
+        {
+          "instance_id": "rich_3882",
+          "ordinal": 29
+        },
+        {
+          "instance_id": "rich_3676",
+          "ordinal": 29
+        }
+      ]
+    },
+    "read_truncated": {
+      "tasks": 61,
+      "requests": 186,
+      "task_ids": [
+        "fastapi_11355",
+        "fastapi_13207",
+        "fastapi_13713",
+        "fastapi_13786",
+        "fastapi_13920",
+        "fastapi_14099",
+        "fastapi_14186",
+        "fastapi_14258",
+        "fastapi_14262",
+        "fastapi_14266",
+        "fastapi_14306",
+        "fastapi_14371",
+        "fastapi_14448",
+        "fastapi_14455",
+        "fastapi_14482",
+        "fastapi_14487",
+        "fastapi_14512",
+        "fastapi_14583",
+        "fastapi_14609",
+        "fastapi_14616",
+        "fastapi_14873",
+        "fastapi_14953",
+        "fastapi_14962",
+        "fastapi_14986",
+        "fastapi_15280",
+        "fastapi_15588",
+        "fastapi_15661",
+        "fastapi_15745",
+        "fastapi_15763",
+        "fastapi_15785",
+        "fastapi_15800",
+        "requests_7427",
+        "rich_2943",
+        "rich_3052",
+        "rich_3061",
+        "rich_3067",
+        "rich_3105",
+        "rich_3180",
+        "rich_3468",
+        "rich_3471",
+        "rich_3472",
+        "rich_3480",
+        "rich_3486",
+        "rich_3506",
+        "rich_3535",
+        "rich_3676",
+        "rich_3772",
+        "rich_3777",
+        "rich_3782",
+        "rich_3882",
+        "rich_3930",
+        "rich_3934",
+        "rich_3935",
+        "rich_3938",
+        "rich_3942",
+        "rich_3944",
+        "rich_3953",
+        "rich_4006",
+        "rich_4070",
+        "rich_4075",
+        "rich_4079"
+      ],
+      "occurrences": [
+        {
+          "instance_id": "fastapi_15661",
+          "ordinal": 3
+        },
+        {
+          "instance_id": "fastapi_15661",
+          "ordinal": 5
+        },
+        {
+          "instance_id": "fastapi_15661",
+          "ordinal": 11
+        },
+        {
+          "instance_id": "fastapi_15588",
+          "ordinal": 1
+        },
+        {
+          "instance_id": "fastapi_15588",
+          "ordinal": 4
+        },
+        {
+          "instance_id": "fastapi_15588",
+          "ordinal": 8
+        },
+        {
+          "instance_id": "fastapi_14962",
+          "ordinal": 6
+        },
+        {
+          "instance_id": "fastapi_14962",
+          "ordinal": 7
+        },
+        {
+          "instance_id": "fastapi_14962",
+          "ordinal": 10
+        },
+        {
+          "instance_id": "fastapi_15280",
+          "ordinal": 1
+        },
+        {
+          "instance_id": "fastapi_15280",
+          "ordinal": 13
+        },
+        {
+          "instance_id": "fastapi_14986",
+          "ordinal": 10
+        },
+        {
+          "instance_id": "fastapi_14986",
+          "ordinal": 11
+        },
+        {
+          "instance_id": "requests_7427",
+          "ordinal": 3
+        },
+        {
+          "instance_id": "rich_4070",
+          "ordinal": 1
+        },
+        {
+          "instance_id": "rich_4070",
+          "ordinal": 6
+        },
+        {
+          "instance_id": "rich_4079",
+          "ordinal": 3
+        },
+        {
+          "instance_id": "rich_4079",
+          "ordinal": 4
+        },
+        {
+          "instance_id": "rich_4079",
+          "ordinal": 18
+        },
+        {
+          "instance_id": "rich_4075",
+          "ordinal": 3
+        },
+        {
+          "instance_id": "rich_4006",
+          "ordinal": 2
+        },
+        {
+          "instance_id": "rich_4006",
+          "ordinal": 4
+        },
+        {
+          "instance_id": "fastapi_14258",
+          "ordinal": 1
+        },
+        {
+          "instance_id": "fastapi_14873",
+          "ordinal": 1
+        },
+        {
+          "instance_id": "fastapi_14873",
+          "ordinal": 4
+        },
+        {
+          "instance_id": "fastapi_14873",
+          "ordinal": 9
+        },
+        {
+          "instance_id": "fastapi_14873",
+          "ordinal": 14
+        },
+        {
+          "instance_id": "fastapi_13920",
+          "ordinal": 4
+        },
+        {
+          "instance_id": "fastapi_13920",
+          "ordinal": 25
+        },
+        {
+          "instance_id": "fastapi_14099",
+          "ordinal": 3
+        },
+        {
+          "instance_id": "fastapi_14099",
+          "ordinal": 12
+        },
+        {
+          "instance_id": "fastapi_14099",
+          "ordinal": 17
+        },
+        {
+          "instance_id": "fastapi_14099",
+          "ordinal": 19
+        },
+        {
+          "instance_id": "fastapi_14609",
+          "ordinal": 2
+        },
+        {
+          "instance_id": "fastapi_14609",
+          "ordinal": 5
+        },
+        {
+          "instance_id": "fastapi_14609",
+          "ordinal": 7
+        },
+        {
+          "instance_id": "fastapi_14609",
+          "ordinal": 13
+        },
+        {
+          "instance_id": "fastapi_14609",
+          "ordinal": 27
+        },
+        {
+          "instance_id": "fastapi_14512",
+          "ordinal": 11
+        },
+        {
+          "instance_id": "fastapi_14512",
+          "ordinal": 14
+        },
+        {
+          "instance_id": "fastapi_14487",
+          "ordinal": 14
+        },
+        {
+          "instance_id": "fastapi_11355",
+          "ordinal": 9
+        },
+        {
+          "instance_id": "fastapi_11355",
+          "ordinal": 10
+        },
+        {
+          "instance_id": "fastapi_11355",
+          "ordinal": 11
+        },
+        {
+          "instance_id": "fastapi_11355",
+          "ordinal": 13
+        },
+        {
+          "instance_id": "fastapi_11355",
+          "ordinal": 14
+        },
+        {
+          "instance_id": "fastapi_14482",
+          "ordinal": 31
+        },
+        {
+          "instance_id": "fastapi_14482",
+          "ordinal": 37
+        },
+        {
+          "instance_id": "fastapi_14306",
+          "ordinal": 1
+        },
+        {
+          "instance_id": "fastapi_14306",
+          "ordinal": 15
+        },
+        {
+          "instance_id": "fastapi_14306",
+          "ordinal": 16
+        },
+        {
+          "instance_id": "fastapi_14306",
+          "ordinal": 19
+        },
+        {
+          "instance_id": "fastapi_14448",
+          "ordinal": 5
+        },
+        {
+          "instance_id": "fastapi_14448",
+          "ordinal": 10
+        },
+        {
+          "instance_id": "fastapi_14455",
+          "ordinal": 4
+        },
+        {
+          "instance_id": "fastapi_14455",
+          "ordinal": 8
+        },
+        {
+          "instance_id": "fastapi_14455",
+          "ordinal": 10
+        },
+        {
+          "instance_id": "fastapi_14455",
+          "ordinal": 20
+        },
+        {
+          "instance_id": "fastapi_13207",
+          "ordinal": 2
+        },
+        {
+          "instance_id": "fastapi_13207",
+          "ordinal": 3
+        },
+        {
+          "instance_id": "fastapi_13207",
+          "ordinal": 10
+        },
+        {
+          "instance_id": "fastapi_13207",
+          "ordinal": 33
+        },
+        {
+          "instance_id": "fastapi_13207",
+          "ordinal": 34
+        },
+        {
+          "instance_id": "fastapi_13207",
+          "ordinal": 36
+        },
+        {
+          "instance_id": "fastapi_14262",
+          "ordinal": 1
+        },
+        {
+          "instance_id": "fastapi_14262",
+          "ordinal": 2
+        },
+        {
+          "instance_id": "fastapi_14262",
+          "ordinal": 3
+        },
+        {
+          "instance_id": "fastapi_14262",
+          "ordinal": 9
+        },
+        {
+          "instance_id": "fastapi_14262",
+          "ordinal": 11
+        },
+        {
+          "instance_id": "fastapi_14262",
+          "ordinal": 24
+        },
+        {
+          "instance_id": "fastapi_14262",
+          "ordinal": 26
+        },
+        {
+          "instance_id": "fastapi_14262",
+          "ordinal": 28
+        },
+        {
+          "instance_id": "fastapi_14266",
+          "ordinal": 5
+        },
+        {
+          "instance_id": "fastapi_14266",
+          "ordinal": 6
+        },
+        {
+          "instance_id": "fastapi_14266",
+          "ordinal": 7
+        },
+        {
+          "instance_id": "fastapi_14266",
+          "ordinal": 17
+        },
+        {
+          "instance_id": "fastapi_14266",
+          "ordinal": 25
+        },
+        {
+          "instance_id": "fastapi_14186",
+          "ordinal": 1
+        },
+        {
+          "instance_id": "fastapi_14186",
+          "ordinal": 2
+        },
+        {
+          "instance_id": "fastapi_13713",
+          "ordinal": 1
+        },
+        {
+          "instance_id": "fastapi_13713",
+          "ordinal": 2
+        },
+        {
+          "instance_id": "fastapi_13713",
+          "ordinal": 10
+        },
+        {
+          "instance_id": "fastapi_13713",
+          "ordinal": 13
+        },
+        {
+          "instance_id": "fastapi_13713",
+          "ordinal": 14
+        },
+        {
+          "instance_id": "fastapi_13713",
+          "ordinal": 28
+        },
+        {
+          "instance_id": "rich_3934",
+          "ordinal": 1
+        },
+        {
+          "instance_id": "rich_3953",
+          "ordinal": 4
+        },
+        {
+          "instance_id": "rich_3953",
+          "ordinal": 7
+        },
+        {
+          "instance_id": "rich_3944",
+          "ordinal": 3
+        },
+        {
+          "instance_id": "rich_3944",
+          "ordinal": 12
+        },
+        {
+          "instance_id": "rich_3942",
+          "ordinal": 1
+        },
+        {
+          "instance_id": "rich_3942",
+          "ordinal": 3
+        },
+        {
+          "instance_id": "rich_3942",
+          "ordinal": 5
+        },
+        {
+          "instance_id": "rich_3942",
+          "ordinal": 7
+        },
+        {
+          "instance_id": "rich_3938",
+          "ordinal": 19
+        },
+        {
+          "instance_id": "rich_3882",
+          "ordinal": 25
+        },
+        {
+          "instance_id": "rich_3935",
+          "ordinal": 4
+        },
+        {
+          "instance_id": "rich_3935",
+          "ordinal": 12
+        },
+        {
+          "instance_id": "rich_3930",
+          "ordinal": 3
+        },
+        {
+          "instance_id": "rich_3930",
+          "ordinal": 4
+        },
+        {
+          "instance_id": "rich_3930",
+          "ordinal": 7
+        },
+        {
+          "instance_id": "rich_3930",
+          "ordinal": 12
+        },
+        {
+          "instance_id": "rich_3930",
+          "ordinal": 15
+        },
+        {
+          "instance_id": "rich_3930",
+          "ordinal": 18
+        },
+        {
+          "instance_id": "fastapi_15800",
+          "ordinal": 2
+        },
+        {
+          "instance_id": "fastapi_15800",
+          "ordinal": 3
+        },
+        {
+          "instance_id": "fastapi_15800",
+          "ordinal": 27
+        },
+        {
+          "instance_id": "fastapi_15785",
+          "ordinal": 2
+        },
+        {
+          "instance_id": "fastapi_15785",
+          "ordinal": 7
+        },
+        {
+          "instance_id": "fastapi_14371",
+          "ordinal": 24
+        },
+        {
+          "instance_id": "fastapi_15763",
+          "ordinal": 3
+        },
+        {
+          "instance_id": "fastapi_15763",
+          "ordinal": 5
+        },
+        {
+          "instance_id": "fastapi_15763",
+          "ordinal": 7
+        },
+        {
+          "instance_id": "fastapi_15763",
+          "ordinal": 9
+        },
+        {
+          "instance_id": "fastapi_14583",
+          "ordinal": 2
+        },
+        {
+          "instance_id": "fastapi_14583",
+          "ordinal": 3
+        },
+        {
+          "instance_id": "fastapi_14583",
+          "ordinal": 8
+        },
+        {
+          "instance_id": "fastapi_14583",
+          "ordinal": 11
+        },
+        {
+          "instance_id": "fastapi_15745",
+          "ordinal": 1
+        },
+        {
+          "instance_id": "fastapi_15745",
+          "ordinal": 5
+        },
+        {
+          "instance_id": "fastapi_15745",
+          "ordinal": 8
+        },
+        {
+          "instance_id": "fastapi_14953",
+          "ordinal": 15
+        },
+        {
+          "instance_id": "fastapi_13786",
+          "ordinal": 1
+        },
+        {
+          "instance_id": "fastapi_13786",
+          "ordinal": 3
+        },
+        {
+          "instance_id": "fastapi_13786",
+          "ordinal": 4
+        },
+        {
+          "instance_id": "fastapi_13786",
+          "ordinal": 7
+        },
+        {
+          "instance_id": "fastapi_13786",
+          "ordinal": 10
+        },
+        {
+          "instance_id": "fastapi_13786",
+          "ordinal": 18
+        },
+        {
+          "instance_id": "fastapi_13786",
+          "ordinal": 20
+        },
+        {
+          "instance_id": "fastapi_14616",
+          "ordinal": 2
+        },
+        {
+          "instance_id": "fastapi_14616",
+          "ordinal": 5
+        },
+        {
+          "instance_id": "fastapi_14616",
+          "ordinal": 8
+        },
+        {
+          "instance_id": "rich_3180",
+          "ordinal": 2
+        },
+        {
+          "instance_id": "rich_3486",
+          "ordinal": 1
+        },
+        {
+          "instance_id": "rich_3486",
+          "ordinal": 2
+        },
+        {
+          "instance_id": "rich_3486",
+          "ordinal": 3
+        },
+        {
+          "instance_id": "rich_3486",
+          "ordinal": 4
+        },
+        {
+          "instance_id": "rich_3486",
+          "ordinal": 5
+        },
+        {
+          "instance_id": "rich_3777",
+          "ordinal": 6
+        },
+        {
+          "instance_id": "rich_3777",
+          "ordinal": 12
+        },
+        {
+          "instance_id": "rich_3468",
+          "ordinal": 6
+        },
+        {
+          "instance_id": "rich_3782",
+          "ordinal": 2
+        },
+        {
+          "instance_id": "rich_3782",
+          "ordinal": 7
+        },
+        {
+          "instance_id": "rich_3782",
+          "ordinal": 12
+        },
+        {
+          "instance_id": "rich_3782",
+          "ordinal": 20
+        },
+        {
+          "instance_id": "rich_3772",
+          "ordinal": 1
+        },
+        {
+          "instance_id": "rich_3772",
+          "ordinal": 2
+        },
+        {
+          "instance_id": "rich_3772",
+          "ordinal": 3
+        },
+        {
+          "instance_id": "rich_3772",
+          "ordinal": 4
+        },
+        {
+          "instance_id": "rich_3772",
+          "ordinal": 5
+        },
+        {
+          "instance_id": "rich_3772",
+          "ordinal": 6
+        },
+        {
+          "instance_id": "rich_3772",
+          "ordinal": 9
+        },
+        {
+          "instance_id": "rich_3772",
+          "ordinal": 10
+        },
+        {
+          "instance_id": "rich_3676",
+          "ordinal": 2
+        },
+        {
+          "instance_id": "rich_3676",
+          "ordinal": 3
+        },
+        {
+          "instance_id": "rich_3676",
+          "ordinal": 16
+        },
+        {
+          "instance_id": "rich_3676",
+          "ordinal": 23
+        },
+        {
+          "instance_id": "rich_3535",
+          "ordinal": 9
+        },
+        {
+          "instance_id": "rich_3506",
+          "ordinal": 1
+        },
+        {
+          "instance_id": "rich_3506",
+          "ordinal": 2
+        },
+        {
+          "instance_id": "rich_3506",
+          "ordinal": 10
+        },
+        {
+          "instance_id": "rich_3480",
+          "ordinal": 2
+        },
+        {
+          "instance_id": "rich_3480",
+          "ordinal": 3
+        },
+        {
+          "instance_id": "rich_3472",
+          "ordinal": 2
+        },
+        {
+          "instance_id": "rich_3472",
+          "ordinal": 3
+        },
+        {
+          "instance_id": "rich_3472",
+          "ordinal": 4
+        },
+        {
+          "instance_id": "rich_3472",
+          "ordinal": 5
+        },
+        {
+          "instance_id": "rich_3472",
+          "ordinal": 7
+        },
+        {
+          "instance_id": "rich_3472",
+          "ordinal": 10
+        },
+        {
+          "instance_id": "rich_3471",
+          "ordinal": 2
+        },
+        {
+          "instance_id": "rich_3052",
+          "ordinal": 1
+        },
+        {
+          "instance_id": "rich_3052",
+          "ordinal": 2
+        },
+        {
+          "instance_id": "rich_2943",
+          "ordinal": 19
+        },
+        {
+          "instance_id": "rich_2943",
+          "ordinal": 42
+        },
+        {
+          "instance_id": "rich_3105",
+          "ordinal": 8
+        },
+        {
+          "instance_id": "rich_3105",
+          "ordinal": 10
+        },
+        {
+          "instance_id": "rich_3105",
+          "ordinal": 14
+        },
+        {
+          "instance_id": "rich_3105",
+          "ordinal": 16
+        },
+        {
+          "instance_id": "rich_3105",
+          "ordinal": 17
+        },
+        {
+          "instance_id": "rich_3105",
+          "ordinal": 19
+        },
+        {
+          "instance_id": "rich_3105",
+          "ordinal": 22
+        },
+        {
+          "instance_id": "rich_3067",
+          "ordinal": 6
+        },
+        {
+          "instance_id": "rich_3067",
+          "ordinal": 18
+        },
+        {
+          "instance_id": "rich_3061",
+          "ordinal": 6
+        },
+        {
+          "instance_id": "rich_3061",
+          "ordinal": 10
+        },
+        {
+          "instance_id": "rich_3061",
+          "ordinal": 13
+        }
+      ]
+    },
+    "test_command_exit_zero": {
+      "tasks": 6,
+      "requests": 6,
+      "task_ids": [
+        "fastapi_14448",
+        "requests_6757",
+        "rich_3934",
+        "rich_3942",
+        "rich_3944",
+        "rich_4006"
+      ],
+      "occurrences": [
+        {
+          "instance_id": "rich_4006",
+          "ordinal": 14
+        },
+        {
+          "instance_id": "fastapi_14448",
+          "ordinal": 15
+        },
+        {
+          "instance_id": "rich_3934",
+          "ordinal": 15
+        },
+        {
+          "instance_id": "rich_3944",
+          "ordinal": 13
+        },
+        {
+          "instance_id": "rich_3942",
+          "ordinal": 9
+        },
+        {
+          "instance_id": "requests_6757",
+          "ordinal": 15
+        }
+      ]
+    },
+    "test_dependency_collection_error": {
+      "tasks": 2,
+      "requests": 3,
+      "task_ids": [
+        "fastapi_14371",
+        "fastapi_14583"
+      ],
+      "occurrences": [
+        {
+          "instance_id": "fastapi_14371",
+          "ordinal": 7
+        },
+        {
+          "instance_id": "fastapi_14371",
+          "ordinal": 12
+        },
+        {
+          "instance_id": "fastapi_14583",
+          "ordinal": 24
+        }
+      ]
+    },
+    "test_failed": {
+      "tasks": 4,
+      "requests": 6,
+      "task_ids": [
+        "fastapi_14953",
+        "fastapi_14962",
+        "rich_3105",
+        "rich_3506"
+      ],
+      "occurrences": [
+        {
+          "instance_id": "fastapi_14962",
+          "ordinal": 21
+        },
+        {
+          "instance_id": "fastapi_14953",
+          "ordinal": 5
+        },
+        {
+          "instance_id": "rich_3506",
+          "ordinal": 24
+        },
+        {
+          "instance_id": "rich_3105",
+          "ordinal": 5
+        },
+        {
+          "instance_id": "rich_3105",
+          "ordinal": 6
+        },
+        {
+          "instance_id": "rich_3105",
+          "ordinal": 20
+        }
+      ]
+    },
+    "test_nothing_selected": {
+      "tasks": 1,
+      "requests": 1,
+      "task_ids": [
+        "rich_3471"
+      ],
+      "occurrences": [
+        {
+          "instance_id": "rich_3471",
+          "ordinal": 28
+        }
+      ]
+    },
+    "test_path_missing": {
+      "tasks": 1,
+      "requests": 1,
+      "task_ids": [
+        "requests_6757"
+      ],
+      "occurrences": [
+        {
+          "instance_id": "requests_6757",
+          "ordinal": 13
+        }
+      ]
+    },
+    "undeclared_tool_name": {
+      "tasks": 0,
+      "requests": 0,
+      "task_ids": [],
+      "occurrences": []
+    }
+  },
+  "limits": {
+    "model_calls_80_reached": [],
+    "max_observed_model_calls": 58,
+    "missing_argument_and_generation_timeout": [
+      "fastapi_13207",
+      "fastapi_14482",
+      "rich_2943",
+      "rich_4075"
+    ],
+    "no_actual_test_runner_request": [
+      "fastapi_11355",
+      "fastapi_13207",
+      "fastapi_13713",
+      "fastapi_13786",
+      "fastapi_13920",
+      "fastapi_14099",
+      "fastapi_14186",
+      "fastapi_14246",
+      "fastapi_14258",
+      "fastapi_14262",
+      "fastapi_14266",
+      "fastapi_14306",
+      "fastapi_14430",
+      "fastapi_14455",
+      "fastapi_14479",
+      "fastapi_14482",
+      "fastapi_14487",
+      "fastapi_14512",
+      "fastapi_14609",
+      "fastapi_14616",
+      "fastapi_14873",
+      "fastapi_14964",
+      "fastapi_14978",
+      "fastapi_14986",
+      "fastapi_15023",
+      "fastapi_15030",
+      "fastapi_15280",
+      "fastapi_15588",
+      "fastapi_15661",
+      "fastapi_15745",
+      "fastapi_15763",
+      "fastapi_15785",
+      "fastapi_15800",
+      "requests_6629",
+      "requests_7427",
+      "rich_2943",
+      "rich_3052",
+      "rich_3061",
+      "rich_3064",
+      "rich_3067",
+      "rich_3180",
+      "rich_3468",
+      "rich_3469",
+      "rich_3472",
+      "rich_3480",
+      "rich_3486",
+      "rich_3521",
+      "rich_3535",
+      "rich_3675",
+      "rich_3676",
+      "rich_3772",
+      "rich_3777",
+      "rich_3782",
+      "rich_3882",
+      "rich_3930",
+      "rich_3935",
+      "rich_3938",
+      "rich_3953",
+      "rich_4070",
+      "rich_4075",
+      "rich_4076",
+      "rich_4079"
+    ]
+  },
+  "test_requests": [
+    {
+      "instance_id": "fastapi_14962",
+      "ordinal": 21,
+      "command": "pytest tests/test_validate_response.py",
+      "kind": "test_failed",
+      "exit_code": 1,
+      "output_tail": "e, receive, sender)\nfastapi/routing.py:105: in app\n    response = await f(request)\n               ^^^^^^^^^^^^^^^^\nfastapi/routing.py:461: in app\n    response = actual_response_class(content, **response_args)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.12/dist-packages/starlette/responses.py:189: in __init__\n    super().__init__(content, status_code, headers, media_type, background)\n/usr/local/lib/python3.12/dist-packages/starlette/responses.py:46: in __init__\n    self.body = self.render(content)\n                ^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/pyth"
+    },
+    {
+      "instance_id": "rich_4006",
+      "ordinal": 14,
+      "command": "pytest tests/test_cells.py::test_zwj",
+      "kind": "test_command_exit_zero",
+      "exit_code": 0,
+      "output_tail": "============================= test session starts ==============================\nplatform linux -- Python 3.12.13, pytest-8.4.2, pluggy-1.6.0\nrootdir: /tmp/swegemma_sandbox_ee996d80-3fc_u8sks9u8/workspace/tests\nconfigfile: pytest.ini\nplugins: anyio-4.13.0, typeguard-4.5.1, langsmith-0.7.34\ncollected 1 item\n\ntests/test_cells.py .                                                    [100%]\n\n============================== 1 passed in 0.05s ===============================\n"
+    },
+    {
+      "instance_id": "fastapi_14448",
+      "ordinal": 15,
+      "command": "pytest tests/test_dependency_partial.py",
+      "kind": "test_command_exit_zero",
+      "exit_code": 0,
+      "output_tail": "============================= test session starts ==============================\nplatform linux -- Python 3.12.13, pytest-8.4.2, pluggy-1.6.0\nrootdir: /tmp/swegemma_sandbox_6f7f7553-55f_fl9volns/workspace\nconfigfile: pytest.ini\nplugins: typeguard-4.5.1, langsmith-0.7.34\ncollected 12 items\n\ntests/test_dependency_partial.py ............                            [100%]\n\n============================== 12 passed in 0.42s ==============================\n"
+    },
+    {
+      "instance_id": "rich_3934",
+      "ordinal": 15,
+      "command": "pytest tests/test_live_render.py tests/test_live.py",
+      "kind": "test_command_exit_zero",
+      "exit_code": 0,
+      "output_tail": "============================= test session starts ==============================\nplatform linux -- Python 3.12.13, pytest-8.4.2, pluggy-1.6.0\nrootdir: /tmp/swegemma_sandbox_fa57317e-8ca_kezq2p43/workspace/tests\nconfigfile: pytest.ini\nplugins: anyio-4.13.0, typeguard-4.5.1, langsmith-0.7.34\ncollected 14 items\n\ntests/test_live_render.py ....                                           [ 28%]\ntests/test_live.py ..........                                            [100%]\n\n============================== 14 passed in 2.10s ==============================\n"
+    },
+    {
+      "instance_id": "rich_3944",
+      "ordinal": 13,
+      "command": "pytest tests/test_console.py -k test_export_svg",
+      "kind": "test_command_exit_zero",
+      "exit_code": 0,
+      "output_tail": "============================= test session starts ==============================\nplatform linux -- Python 3.12.13, pytest-8.4.2, pluggy-1.6.0\nrootdir: /tmp/swegemma_sandbox_5a155ed1-350_p59p3ekz/workspace/tests\nconfigfile: pytest.ini\nplugins: anyio-4.13.0, typeguard-4.5.1, langsmith-0.7.34\ncollected 99 items / 97 deselected / 2 selected\n\ntests/test_console.py ..                                                 [100%]\n\n======================= 2 passed, 97 deselected in 0.12s =======================\n"
+    },
+    {
+      "instance_id": "rich_3942",
+      "ordinal": 9,
+      "command": "pytest tests/test_markdown.py",
+      "kind": "test_command_exit_zero",
+      "exit_code": 0,
+      "output_tail": "============================= test session starts ==============================\nplatform linux -- Python 3.12.13, pytest-8.4.2, pluggy-1.6.0\nrootdir: /tmp/swegemma_sandbox_15833078-a2d_c0vj2_n9/workspace/tests\nconfigfile: pytest.ini\nplugins: anyio-4.13.0, typeguard-4.5.1, langsmith-0.7.34\ncollected 7 items\n\ntests/test_markdown.py .......                                           [100%]\n\n============================== 7 passed in 0.77s ===============================\n"
+    },
+    {
+      "instance_id": "fastapi_14371",
+      "ordinal": 7,
+      "command": "pytest tests/test_request_params/test_file/test_list.py",
+      "kind": "test_dependency_collection_error",
+      "exit_code": 2,
+      "output_tail": " in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntests/test_request_params/test_file/test_list.py:4: in <module>\n    from dirty_equals import IsDict\nE   ModuleNotFoundError: No module named 'dirty_equals'\n=========================== short test summary info ============================\nERROR tests/test_request_params/test_file/test_list.py\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n=============================== 1 error in 0.19s ===============================\n"
+    },
+    {
+      "instance_id": "fastapi_14371",
+      "ordinal": 12,
+      "command": "pytest tests/test_request_param_model_by_alias.py",
+      "kind": "test_dependency_collection_error",
+      "exit_code": 2,
+      "output_tail": "y:90: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntests/test_request_param_model_by_alias.py:1: in <module>\n    from dirty_equals import IsPartialDict\nE   ModuleNotFoundError: No module named 'dirty_equals'\n=========================== short test summary info ============================\nERROR tests/test_request_param_model_by_alias.py\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n=============================== 1 error in 0.16s ===============================\n"
+    },
+    {
+      "instance_id": "fastapi_14583",
+      "ordinal": 24,
+      "command": "pytest tests/test_pydantic_v1_v2_01.py",
+      "kind": "test_dependency_collection_error",
+      "exit_code": 2,
+      "output_tail": "importlib/__init__.py:90: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntests/test_pydantic_v1_v2_01.py:12: in <module>\n    from inline_snapshot import snapshot\nE   ModuleNotFoundError: No module named 'inline_snapshot'\n=========================== short test summary info ============================\nERROR tests/test_pydantic_v1_v2_01.py\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n=============================== 1 error in 0.53s ===============================\n"
+    },
+    {
+      "instance_id": "fastapi_14953",
+      "ordinal": 5,
+      "command": "pytest tests/test_request_params/test_file/test_required.py",
+      "kind": "test_failed",
+      "exit_code": 1,
+      "output_tail": "ion_alias_schema[/required-uploadfile-alias-and-validation-alias] _\n\npath = '/required-uploadfile-alias-and-validation-alias'\n\n    @pytest.mark.parametrize(\n        \"path\",\n        [\n            \"/required-bytes-alias-and-validation-alias\",\n            \"/required-uploadfile-alias-and-validation-alias\",\n        ],\n    )\n    def test_required_alias_and_validation_alias_schema(path: str):\n        openapi = app.openapi()\n        body_model_name = get_body_model_name(openapi, path)\n    \n>       assert app.openapi()[\"components\"][\"schemas\"][body_model_name] == {\n            \"properties\": {\n         "
+    },
+    {
+      "instance_id": "requests_6757",
+      "ordinal": 13,
+      "command": "pytest tests/test_api.py -k \"test_get\" | head -n 20",
+      "kind": "test_path_missing",
+      "exit_code": 0,
+      "output_tail": "============================= test session starts ==============================\nplatform linux -- Python 3.12.13, pytest-8.4.2, pluggy-1.6.0\nrootdir: /tmp/swegemma_sandbox_877da515-9bf_sn9ghq8c/workspace\nconfigfile: pytest.ini\nplugins: typeguard-4.5.1, langsmith-0.7.34\ncollected 0 items\n\n============================ no tests ran in 0.00s =============================\nERROR: file or directory not found: tests/test_api.py\n\n"
+    },
+    {
+      "instance_id": "requests_6757",
+      "ordinal": 15,
+      "command": "pytest tests/test_help.py | head -n 20",
+      "kind": "test_command_exit_zero",
+      "exit_code": 0,
+      "output_tail": "============================= test session starts ==============================\nplatform linux -- Python 3.12.13, pytest-8.4.2, pluggy-1.6.0\nrootdir: /tmp/swegemma_sandbox_877da515-9bf_sn9ghq8c/workspace\nconfigfile: pytest.ini\nplugins: typeguard-4.5.1, langsmith-0.7.34\ncollected 3 items\n\ntests/test_help.py ...                                                   [100%]\n\n============================== 3 passed in 0.13s ===============================\n"
+    },
+    {
+      "instance_id": "rich_3506",
+      "ordinal": 24,
+      "command": "pytest tests/test_segment.py -k test_split_cells_emoji",
+      "kind": "test_failed",
+      "exit_code": 1,
+      "output_tail": "\nE       AssertionError: assert (Segment(' '), Segment('💩X')) == (Segment(' '), Segment(' X'))\nE         \nE         At index 1 diff: Segment('💩X') != Segment(' X')\nE         Use -v to get more diff\n\ntests/test_segment.py:284: AssertionError\n____________ test_split_cells_emoji[\\U0001f4a9\\U0001f4a9-1-result5] ____________\n\ntext = '💩💩', split = 1, result = (Segment(' '), Segment(' 💩'))\n\n    @pytest.mark.parametrize(\n        \"text,split,result\",\n        [\n            (\"XX\", 4, (Segment(\"XX\"), Segment(\"\"))),\n            (\"X\", 1, (Segment(\"X\"), Segment(\"\"))),\n            (\"💩\", 1, (Segment(\" \"), Segm"
+    },
+    {
+      "instance_id": "rich_3471",
+      "ordinal": 28,
+      "command": "pytest tests/test_text.py -k append_tokens",
+      "kind": "test_nothing_selected",
+      "exit_code": 5,
+      "output_tail": "============================= test session starts ==============================\nplatform linux -- Python 3.12.13, pytest-8.4.2, pluggy-1.6.0\nrootdir: /tmp/swegemma_sandbox_ee61d1fa-4df_w1yo0lex/workspace/tests\nconfigfile: pytest.ini\nplugins: anyio-4.13.0, typeguard-4.5.1, langsmith-0.7.34\ncollected 107 items / 107 deselected / 0 selected\n\n=========================== 107 deselected in 0.19s ============================\n"
+    },
+    {
+      "instance_id": "rich_3105",
+      "ordinal": 5,
+      "command": "pytest tests/",
+      "kind": "test_failed",
+      "exit_code": 1,
+      "output_tail": "st_stack.py .                                                    [ 72%]\ntests/test_status.py ..                                                  [ 72%]\ntests/test_style.py ..........................                           [ 76%]\ntests/test_styled.py .                                                   [ 76%]\ntests/test_syntax.py F...F...........F...F..                             [ 79%]\ntests/test_table.py ...............                                      [ 80%]\ntests/test_text.py ..................................................... [ 87%]\n................................................"
+    },
+    {
+      "instance_id": "rich_3105",
+      "ordinal": 6,
+      "command": "pytest tests/test_syntax.py",
+      "kind": "test_failed",
+      "exit_code": 1,
+      "output_tail": "r_values = \\x1b[36miter\\x1b[0m(values)\\n\\x1b[2m│   \\x1b[0m\\x1b[34mtry\\x1b[0m:\\n\\x1b[2m│   │   \\x1b[0mprevious_value = \\x1b[36mnext\\x1b[0m(iter_values)\\n\\x1b[2m│   \\x1b[0m\\x1b[34mexcept\\x1b[0m \\x1b[36mStopIteration\\x1b[0m:\\n\\x1b[2m│   │   \\x1b[0m\\x1b[34mreturn\\x1b[0m\\n\\x1b[2m│   \\x1b[0mfirst = \\x1b[34mTrue\\x1b[0m\\n\\x1b[2m│   \\x1b[0m\\x1b[34mfor\\x1b[0m value \\x1b[35min\\x1b[0m iter_values:\\n\\x1b[2m│   │   \\x1b[0m\\x1b[34myield\\x1b[0m first, \\x1b[34mFalse\\x1b[0m, previous_value\\n\\x1b[2m│   │   \\x1b[0mfirst = \\x1b[34mFalse\\x1b[0m\\n\\x1b[2m│   │   \\x1b[0mprevious_value = value\\n\\x1b[2m│   \\x1b[0m\\x1b[3"
+    },
+    {
+      "instance_id": "rich_3105",
+      "ordinal": 20,
+      "command": "pytest tests/test_syntax.py -k test_blank_lines -s",
+      "kind": "test_failed",
+      "exit_code": 1,
+      "output_tail": "namespace`. See https://setuptools.pypa.io/en/latest/references/keywords.html#keyword-namespace-packages\n    declare_namespace(pkg)\n\n../../../usr/local/lib/python3.12/dist-packages/pkg_resources/__init__.py:3148\n  /usr/local/lib/python3.12/dist-packages/pkg_resources/__init__.py:3148: DeprecationWarning: Deprecated call to `pkg_resources.declare_namespace('google.cloud')`.\n  Implementing implicit namespace packages (as specified in PEP 420) is preferred to `pkg_resources.declare_namespace`. See https://setuptools.pypa.io/en/latest/references/keywords.html#keyword-namespace-packages\n    declare"
+    }
+  ],
+  "reference_file_overlap": {
+    "no_reference_source_file": [
+      "fastapi_15661",
+      "fastapi_15023",
+      "rich_4079",
+      "rich_4076",
+      "rich_4075",
+      "fastapi_14258",
+      "fastapi_14873",
+      "fastapi_13920",
+      "fastapi_14512",
+      "fastapi_14487",
+      "fastapi_13207",
+      "rich_3944",
+      "rich_3882",
+      "rich_3935",
+      "fastapi_14583",
+      "requests_6757",
+      "requests_6629",
+      "rich_3469"
+    ],
+    "all_reference_source_files": [
+      "fastapi_15588",
+      "fastapi_14964",
+      "fastapi_14986",
+      "requests_7427",
+      "rich_4006",
+      "fastapi_14479",
+      "fastapi_11355",
+      "fastapi_14482",
+      "fastapi_14306",
+      "fastapi_14455",
+      "fastapi_14246",
+      "rich_3953",
+      "fastapi_15763",
+      "fastapi_14616",
+      "rich_3468",
+      "rich_3782",
+      "rich_3772",
+      "rich_3521",
+      "rich_3506",
+      "rich_3480",
+      "rich_3471",
+      "rich_3052",
+      "rich_3067",
+      "rich_3064",
+      "rich_3061"
+    ],
+    "some_reference_source_files": [
+      "fastapi_15030",
+      "fastapi_14962",
+      "fastapi_14978",
+      "rich_4070",
+      "fastapi_14099",
+      "fastapi_14609",
+      "fastapi_14448",
+      "fastapi_14262",
+      "fastapi_14186",
+      "fastapi_13713",
+      "rich_3934",
+      "rich_3942",
+      "rich_3938",
+      "rich_3930",
+      "fastapi_14371",
+      "fastapi_15745",
+      "fastapi_14953",
+      "fastapi_13786",
+      "rich_3180",
+      "rich_3486",
+      "rich_3777",
+      "rich_3675",
+      "rich_3535"
+    ],
+    "empty": [
+      "fastapi_15280",
+      "fastapi_14430",
+      "fastapi_14266",
+      "fastapi_15800",
+      "fastapi_15785",
+      "rich_3676",
+      "rich_3472",
+      "rich_2943",
+      "rich_3105"
+    ]
+  }
+}
