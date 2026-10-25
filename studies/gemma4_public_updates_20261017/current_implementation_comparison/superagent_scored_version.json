@@ -1,0 +1,23 @@
+{
+  "checked_at": "2026-10-17T09:43:30.286372+00:00",
+  "ref": "jvnhonglei/gemma-4-superagent-reproduction",
+  "requested_version_id": 358224038,
+  "submission": {
+    "id": 57170394,
+    "sourceScriptVersionId": 358224038,
+    "scoreFormatted": "0.20"
+  },
+  "bestSubmissionScore": {
+    "scoreFormatted": "0.20",
+    "kernelVersionNumber": 1,
+    "kernelSessionUrl": "/code/jvnhonglei/gemma-4-superagent-reproduction?scriptVersionId=358224038"
+  },
+  "kernelRun": {
+    "id": 358224038,
+    "kernelId": 138615187,
+    "status": "COMPLETE",
+    "kernelVersionNumber": 1,
+    "dateCreated": "2026-10-14T05:33:06.430Z",
+    "dateEvaluated": "2026-10-14T05:33:08.933Z"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "ref": "jvnhonglei/gemma-4-superagent-reproduction",
+  "retrieved_at": "2026-10-17T09:28:53.614329+00:00",
+  "path": "docs/notebooks/gemma-4-developer-agent/jvnhonglei__gemma-4-superagent-reproduction/gemma-4-superagent-reproduction.ipynb",
+  "sha256": "fa16bfd9f58f8f0249611ad4c350107ebab292e3b494311fe56e3716ef9c08de",
+  "score_evidence": "studies/gemma4_public_updates_20261017/public_scores/scored_versions_summary.json"
+}

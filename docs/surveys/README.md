@@ -39,6 +39,7 @@ task validate-surveys
 
 | 日付 | レポート | 種類 | 上位仮説 | 実験 | トピック | 状態 | 後継 | 一行要約 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 2026-10-17 | [採点済みBudget-Aware・SuperAgentと現行実装の比較](gemma4-scored-public-agents-comparison_20261017.md) | `analysis`, `survey` | `HYP-20261009-01`, `HYP-20261014-01` | `exp001_budget_fit_baseline`, `exp002_issue_reproduction_verification`, `exp004_budget_control_local_edit`, `exp005_external_rebench_edit_sft` | `public-notebooks`, `agent-evaluation` | `final` | - | 10月25日追記。exp004の42/129と提出時間超過を受け、公式toolsとBudget-Aware V10全文の比較をP1バックログへ移行し設計確定。候補1構成・129初回生成、保存済みexp001との比較、解決数と全生成12時間で判断する。実験化と採否は未確定。 |
 | 2026-10-14 | [公開v19の提出成功と再現提出の時間超過の比較](v19-submission-timeout-comparison_20261014.md) | `analysis` | `HYP-20261009-02` | `exp003_v19_reference_reproduction` | `submission`, `reproducibility`, `execution-time` | `final` | - | 公開ZIPとの完全一致を再確認したが、作者の採点済み実行との差は未特定。時間設定の短縮を必須とした推奨を撤回し、確認済み事実と未取得の実行証拠を整理した。 |
 | 2026-10-14 | [Gemma 4 外部データ編集SFTの学習構成とGPU選定](gemma4-external-edit-sft-training-design_20261014.md) | `survey` | `HYP-20261014-01` | `exp001_budget_fit_baseline` | `fine-tuning`, `external-data`, `gpu` | `final` | - | 利用環境をKaggleとColab Proに限定し、KaggleはL4×4、Colab ProはA100×1を選定。既定はKaggle。BF16・8,192 tokenを維持するColab案は80GB版の割当が条件。H100×2案とPro+の機能を前提から外した。 |
 | 2026-10-10 | [exp001 参照解不合格課題の原因調査](budget-fit-gold-failures_20261010.md) | `analysis` | - | `exp001_budget_fit_baseline` | `validation`, `harness` | `final` | - | CPU監査version 7の全129参照解合格と保存パッチの再採点version 1を照合。解答を変えず31件から54件が合格、退行0件。既存解答の評価にGPU再生成は不要。 |
@@ -51,30 +52,32 @@ task validate-surveys
 
 | キー | レポート |
 | --- | --- |
-| `HYP-20261009-01` | [Gemma 4 公開データEDAとexp001・exp002・exp003の分析](gemma4-public-eda-exp001-errors_20261010.md) |
+| `HYP-20261009-01` | [採点済みBudget-Aware・SuperAgentと現行実装の比較](gemma4-scored-public-agents-comparison_20261017.md)<br>[Gemma 4 公開データEDAとexp001・exp002・exp003の分析](gemma4-public-eda-exp001-errors_20261010.md) |
 | `HYP-20261009-02` | [公開v19の提出成功と再現提出の時間超過の比較](v19-submission-timeout-comparison_20261014.md)<br>[Gemma 4 公開データEDAとexp001・exp002・exp003の分析](gemma4-public-eda-exp001-errors_20261010.md) |
-| `HYP-20261014-01` | [Gemma 4 外部データ編集SFTの学習構成とGPU選定](gemma4-external-edit-sft-training-design_20261014.md) |
+| `HYP-20261014-01` | [採点済みBudget-Aware・SuperAgentと現行実装の比較](gemma4-scored-public-agents-comparison_20261017.md)<br>[Gemma 4 外部データ編集SFTの学習構成とGPU選定](gemma4-external-edit-sft-training-design_20261014.md) |
 
 ## 実験番号別
 
 | キー | レポート |
 | --- | --- |
-| `exp001_budget_fit_baseline` | [Gemma 4 外部データ編集SFTの学習構成とGPU選定](gemma4-external-edit-sft-training-design_20261014.md)<br>[exp001 参照解不合格課題の原因調査](budget-fit-gold-failures_20261010.md)<br>[Gemma 4 公開データEDAとexp001・exp002・exp003の分析](gemma4-public-eda-exp001-errors_20261010.md) |
-| `exp002_issue_reproduction_verification` | [Gemma 4 公開データEDAとexp001・exp002・exp003の分析](gemma4-public-eda-exp001-errors_20261010.md) |
+| `exp001_budget_fit_baseline` | [採点済みBudget-Aware・SuperAgentと現行実装の比較](gemma4-scored-public-agents-comparison_20261017.md)<br>[Gemma 4 外部データ編集SFTの学習構成とGPU選定](gemma4-external-edit-sft-training-design_20261014.md)<br>[exp001 参照解不合格課題の原因調査](budget-fit-gold-failures_20261010.md)<br>[Gemma 4 公開データEDAとexp001・exp002・exp003の分析](gemma4-public-eda-exp001-errors_20261010.md) |
+| `exp002_issue_reproduction_verification` | [採点済みBudget-Aware・SuperAgentと現行実装の比較](gemma4-scored-public-agents-comparison_20261017.md)<br>[Gemma 4 公開データEDAとexp001・exp002・exp003の分析](gemma4-public-eda-exp001-errors_20261010.md) |
 | `exp003_v19_reference_reproduction` | [公開v19の提出成功と再現提出の時間超過の比較](v19-submission-timeout-comparison_20261014.md)<br>[Gemma 4 公開データEDAとexp001・exp002・exp003の分析](gemma4-public-eda-exp001-errors_20261010.md) |
+| `exp004_budget_control_local_edit` | [採点済みBudget-Aware・SuperAgentと現行実装の比較](gemma4-scored-public-agents-comparison_20261017.md) |
+| `exp005_external_rebench_edit_sft` | [採点済みBudget-Aware・SuperAgentと現行実装の比較](gemma4-scored-public-agents-comparison_20261017.md) |
 
 ## 種類別
 
 | キー | レポート |
 | --- | --- |
-| `analysis` | [公開v19の提出成功と再現提出の時間超過の比較](v19-submission-timeout-comparison_20261014.md)<br>[exp001 参照解不合格課題の原因調査](budget-fit-gold-failures_20261010.md)<br>[Gemma 4 公開データEDAとexp001・exp002・exp003の分析](gemma4-public-eda-exp001-errors_20261010.md) |
-| `survey` | [Gemma 4 外部データ編集SFTの学習構成とGPU選定](gemma4-external-edit-sft-training-design_20261014.md)<br>[Gemma 4 ホスト提供データの内容と用途](gemma4-host-data-guide_20261010.md)<br>[Gemma 4 公開課題の検証方針と提出仕様](gemma4-validation-submission_20261009.md)<br>[Gemma 4 公開NotebookとDiscussionの評価方法](gemma4-public-evaluation-guide_20261009.md) |
+| `analysis` | [採点済みBudget-Aware・SuperAgentと現行実装の比較](gemma4-scored-public-agents-comparison_20261017.md)<br>[公開v19の提出成功と再現提出の時間超過の比較](v19-submission-timeout-comparison_20261014.md)<br>[exp001 参照解不合格課題の原因調査](budget-fit-gold-failures_20261010.md)<br>[Gemma 4 公開データEDAとexp001・exp002・exp003の分析](gemma4-public-eda-exp001-errors_20261010.md) |
+| `survey` | [採点済みBudget-Aware・SuperAgentと現行実装の比較](gemma4-scored-public-agents-comparison_20261017.md)<br>[Gemma 4 外部データ編集SFTの学習構成とGPU選定](gemma4-external-edit-sft-training-design_20261014.md)<br>[Gemma 4 ホスト提供データの内容と用途](gemma4-host-data-guide_20261010.md)<br>[Gemma 4 公開課題の検証方針と提出仕様](gemma4-validation-submission_20261009.md)<br>[Gemma 4 公開NotebookとDiscussionの評価方法](gemma4-public-evaluation-guide_20261009.md) |
 
 ## トピック別
 
 | キー | レポート |
 | --- | --- |
-| `agent-evaluation` | [Gemma 4 公開NotebookとDiscussionの評価方法](gemma4-public-evaluation-guide_20261009.md) |
+| `agent-evaluation` | [採点済みBudget-Aware・SuperAgentと現行実装の比較](gemma4-scored-public-agents-comparison_20261017.md)<br>[Gemma 4 公開NotebookとDiscussionの評価方法](gemma4-public-evaluation-guide_20261009.md) |
 | `data-structure` | [Gemma 4 ホスト提供データの内容と用途](gemma4-host-data-guide_20261010.md) |
 | `error-analysis` | [Gemma 4 公開データEDAとexp001・exp002・exp003の分析](gemma4-public-eda-exp001-errors_20261010.md) |
 | `execution-time` | [公開v19の提出成功と再現提出の時間超過の比較](v19-submission-timeout-comparison_20261014.md)<br>[Gemma 4 公開データEDAとexp001・exp002・exp003の分析](gemma4-public-eda-exp001-errors_20261010.md) |
@@ -84,7 +87,7 @@ task validate-surveys
 | `harness` | [exp001 参照解不合格課題の原因調査](budget-fit-gold-failures_20261010.md) |
 | `official-data` | [Gemma 4 ホスト提供データの内容と用途](gemma4-host-data-guide_20261010.md) |
 | `public-data` | [Gemma 4 公開データEDAとexp001・exp002・exp003の分析](gemma4-public-eda-exp001-errors_20261010.md) |
-| `public-notebooks` | [Gemma 4 公開NotebookとDiscussionの評価方法](gemma4-public-evaluation-guide_20261009.md) |
+| `public-notebooks` | [採点済みBudget-Aware・SuperAgentと現行実装の比較](gemma4-scored-public-agents-comparison_20261017.md)<br>[Gemma 4 公開NotebookとDiscussionの評価方法](gemma4-public-evaluation-guide_20261009.md) |
 | `reproducibility` | [公開v19の提出成功と再現提出の時間超過の比較](v19-submission-timeout-comparison_20261014.md) |
 | `submission` | [公開v19の提出成功と再現提出の時間超過の比較](v19-submission-timeout-comparison_20261014.md)<br>[Gemma 4 公開課題の検証方針と提出仕様](gemma4-validation-submission_20261009.md) |
 | `validation` | [exp001 参照解不合格課題の原因調査](budget-fit-gold-failures_20261010.md)<br>[Gemma 4 公開課題の検証方針と提出仕様](gemma4-validation-submission_20261009.md)<br>[Gemma 4 公開NotebookとDiscussionの評価方法](gemma4-public-evaluation-guide_20261009.md) |

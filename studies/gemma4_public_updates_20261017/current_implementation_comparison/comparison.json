@@ -1,0 +1,267 @@
+{
+  "checked_at": "2026-10-17T09:43:30.286372+00:00",
+  "public": {
+    "budget_aware": {
+      "ref": "flexonafft/gemma-4-budget-aware-coding-agent-v2",
+      "version_id": 357955943,
+      "model": "gemma-4-31b-it-qat-w4a16-ct",
+      "tools": [
+        "run_command",
+        "read_file",
+        "edit_file",
+        "write_file",
+        "get_status",
+        "submit_patch",
+        "get_code_neighbors",
+        "search_similar_code",
+        "get_code_subgraph"
+      ],
+      "sampling": {
+        "temperature": 0.2,
+        "top_p": 0.95,
+        "max_output_tokens": 8192,
+        "thinking_config": {
+          "thinking_budget": 4096,
+          "include_thoughts": true
+        }
+      },
+      "evaluation": {
+        "timeout_seconds": 240,
+        "max_tool_calls": 28,
+        "max_time_minutes": 8,
+        "max_turns": 80
+      },
+      "prompt_chars": 6323,
+      "file_sha256": {
+        "agent.yaml": "680799291cc7d156d06fb7bfb5577f683ccc0d555b00e8ddb662d577f9bfa5e4",
+        "configs/sampling.yaml": "571a934e89911734927533f1d36cbcc7b8d493592febe63b217e911cf7ed4926",
+        "eval_config.yaml": "916cf6cb34a6cc3de39837fa72cac681599b9ac2a3ee0b893adadfd36474c531",
+        "prompts/system.md": "7f8dde62578a247ffbfc1a519b712ae65849fcfae1ee70c49e0628cab74cbef6"
+      },
+      "submission": {
+        "id": 57139437,
+        "sourceScriptVersionId": 357955943,
+        "scoreFormatted": "0.22"
+      },
+      "matches_exp001": {
+        "model": true,
+        "tools": true,
+        "sampling": true,
+        "evaluation": true
+      },
+      "matches_exp001_reference_files": {
+        "agent.yaml": true,
+        "configs/sampling.yaml": true,
+        "eval_config.yaml": true,
+        "prompts/system.md": false
+      }
+    },
+    "superagent": {
+      "ref": "jvnhonglei/gemma-4-superagent-reproduction",
+      "version_id": 358224038,
+      "model": "gemma-4-31b-it-qat-w4a16-ct",
+      "tools": [
+        "run_command",
+        "read_file",
+        "edit_file",
+        "write_file",
+        "get_status",
+        "submit_patch",
+        "get_code_neighbors",
+        "search_similar_code",
+        "get_code_subgraph"
+      ],
+      "sampling": {
+        "temperature": 0.2,
+        "top_p": 0.95,
+        "max_output_tokens": 8192,
+        "thinking_config": {
+          "thinking_budget": 4096,
+          "include_thoughts": true
+        }
+      },
+      "evaluation": {
+        "timeout_seconds": 240,
+        "max_tool_calls": 28,
+        "max_time_minutes": 8,
+        "max_turns": 80
+      },
+      "prompt_chars": 4913,
+      "file_sha256": {
+        "agent.yaml": "680799291cc7d156d06fb7bfb5577f683ccc0d555b00e8ddb662d577f9bfa5e4",
+        "configs/sampling.yaml": "571a934e89911734927533f1d36cbcc7b8d493592febe63b217e911cf7ed4926",
+        "eval_config.yaml": "916cf6cb34a6cc3de39837fa72cac681599b9ac2a3ee0b893adadfd36474c531",
+        "prompts/system.md": "9eb0bc7d9e3eaef21dac45a64d6c3ea69246dfde0b6a5e34c9563b7fbed3b291"
+      },
+      "submission": {
+        "id": 57170394,
+        "sourceScriptVersionId": 358224038,
+        "scoreFormatted": "0.20"
+      },
+      "matches_exp001": {
+        "model": true,
+        "tools": true,
+        "sampling": true,
+        "evaluation": true
+      },
+      "matches_exp001_reference_files": {
+        "agent.yaml": true,
+        "configs/sampling.yaml": true,
+        "eval_config.yaml": true,
+        "prompts/system.md": false
+      }
+    }
+  },
+  "local": {
+    "exp001_budget_fit_baseline": {
+      "model": {
+        "name": "gemma-4-31b-it-qat-w4a16-ct",
+        "params": {}
+      },
+      "tools": [
+        "run_command",
+        "read_file",
+        "edit_file",
+        "write_file",
+        "get_status",
+        "submit_patch",
+        "get_code_neighbors",
+        "search_similar_code",
+        "get_code_subgraph"
+      ],
+      "skills": [],
+      "sampling": {
+        "temperature": 0.2,
+        "top_p": 0.95,
+        "max_output_tokens": 8192,
+        "thinking_config": {
+          "thinking_budget": 4096,
+          "include_thoughts": true
+        }
+      },
+      "evaluation": {
+        "timeout_seconds": 240,
+        "max_tool_calls": 28,
+        "max_time_minutes": 8,
+        "max_turns": 80
+      },
+      "control": null,
+      "comparison": null,
+      "prompt_chars": 4677
+    },
+    "exp004_budget_control_local_edit": {
+      "model": {
+        "name": "gemma-4-31b-it-qat-w4a16-ct",
+        "params": {}
+      },
+      "tools": [
+        "submit_patch"
+      ],
+      "skills": [
+        "skills/budget-control"
+      ],
+      "sampling": {
+        "temperature": 0.2,
+        "top_p": 0.95,
+        "max_output_tokens": 8192,
+        "thinking_config": {
+          "thinking_budget": 4096,
+          "include_thoughts": true
+        }
+      },
+      "evaluation": {
+        "timeout_seconds": 240,
+        "max_tool_calls": 28,
+        "max_time_minutes": 8,
+        "max_turns": 80
+      },
+      "control": {
+        "early_search_stop": 12,
+        "search_stop": 20,
+        "extra_pre_edit_reads": 2,
+        "max_read_lines": 200,
+        "max_read_chars": 12000,
+        "max_search_matches": 20,
+        "max_file_matches": 40,
+        "max_tool_calls": 28,
+        "submit_notice_operation": 27,
+        "command_timeout_seconds": 240
+      },
+      "comparison": {
+        "variants": [
+          "budget_fit",
+          "budget_control_local_edit"
+        ],
+        "active_variant": "budget_control_local_edit",
+        "primary_attempt": 1,
+        "verification_timeout_seconds": 300,
+        "parent_config": "assets/parent_config.yaml",
+        "parent_config_sha256": "0cb321ad13fc5a48197ecd08785ae5ddfdc281064aa657860cc58840b7d86bef",
+        "revision": "v3",
+        "baseline_generation_revision": "v2",
+        "baseline_source_sha256": "6d9509818f64b5ac0c30e065330d604da81bed35c0292f1059ff292625cdc186"
+      },
+      "prompt_chars": 1723
+    },
+    "exp005_external_rebench_edit_sft": {
+      "model": {
+        "name": "gemma-4-31b-it-qat-w4a16-ct",
+        "params": {}
+      },
+      "tools": [
+        "run_command",
+        "read_file",
+        "edit_file",
+        "write_file",
+        "get_status",
+        "submit_patch",
+        "get_code_neighbors",
+        "search_similar_code",
+        "get_code_subgraph"
+      ],
+      "skills": [],
+      "sampling": {
+        "temperature": 0.2,
+        "top_p": 0.95,
+        "max_output_tokens": 8192,
+        "thinking_config": {
+          "thinking_budget": 4096,
+          "include_thoughts": true
+        }
+      },
+      "evaluation": {
+        "timeout_seconds": 240,
+        "max_tool_calls": 28,
+        "max_time_minutes": 8,
+        "max_turns": 80
+      },
+      "control": null,
+      "comparison": {
+        "variants": [
+          "base",
+          "adapter"
+        ],
+        "adapter_name": "edit_sft",
+        "adapter_dir": "/kaggle/input/exp005-edit-adapter",
+        "repeat_max_public_delta": 3,
+        "maximum_repeats": 3,
+        "probability_tolerance": 1e-07,
+        "corpus_dir": "/kaggle/input/exp005-edit-corpus"
+      },
+      "prompt_chars": 4677
+    }
+  },
+  "source_sha256": {
+    "docs/notebooks/gemma-4-developer-agent/flexonafft__gemma-4-budget-aware-coding-agent-v2/gemma-4-budget-aware-coding-agent-v2.ipynb": "ec76bd9a4dedc4626bee9d31781469023e6cfe29b666afd095dff5723f717e7b",
+    "docs/notebooks/gemma-4-developer-agent/jvnhonglei__gemma-4-superagent-reproduction/gemma-4-superagent-reproduction.ipynb": "fa16bfd9f58f8f0249611ad4c350107ebab292e3b494311fe56e3716ef9c08de",
+    "experiments/exp001_budget_fit_baseline/config.yaml": "0cb321ad13fc5a48197ecd08785ae5ddfdc281064aa657860cc58840b7d86bef",
+    "experiments/exp004_budget_control_local_edit/config.yaml": "72475f3cb0e4a43a00189daef2a93af9bb69808ed4dc1b35aedda6f4e24788e6",
+    "experiments/exp005_external_rebench_edit_sft/config.yaml": "886d657efea7f4908f11333197ad053955c56832aed32c6b758f1d8c1577d658",
+    "experiments/exp004_budget_control_local_edit/skill/SKILL.md": "86f19541f9d93bc747bce58f70a521101c28e38b26e2fcea6f30cdaace73633c",
+    "experiments/exp004_budget_control_local_edit/skill/scripts/control.py": "4dc371e03237026486ce93575bc427784df9be74acb5af18e3baf8bd8de2e169",
+    "experiments/exp004_budget_control_local_edit/skill/assets/editor.py": "b489721804485cd641979f8ebe17e3480b37af8ebf4f8f8e80c3540a97dbc105",
+    "experiments/exp004_budget_control_local_edit/result.md": "110ced1c5ea33f142f8577a56ae5bf72ba368939173e5e11f2ca5537b5add7bc",
+    "experiments/exp005_external_rebench_edit_sft/SESSION_NOTES.md": "3d48d9e401cf76b5c1c6d9f2dd2f334527a55c953f0104f87bb06570f965e70a"
+  },
+  "exp005_prompt_identical_to_exp001": true
+}

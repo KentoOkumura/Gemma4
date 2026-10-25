@@ -1,0 +1,15 @@
+{
+  "ref": "flexonafft/gemma-4-budget-aware-coding-agent-v2",
+  "url": "https://www.kaggle.com/code/flexonafft/gemma-4-budget-aware-coding-agent-v2",
+  "retrieved_at": "2026-10-17T09:07:08.634602+00:00",
+  "listing": {
+    "ref": "flexonafft/gemma-4-budget-aware-coding-agent-v2",
+    "title": "Gemma 4 | Budget - Aware Coding Agent v2",
+    "author": "Igor Zharov",
+    "lastRunTime": "2026-10-13 10:14:40.733000",
+    "totalVotes": "148"
+  },
+  "result": "pulled flexonafft/gemma-4-budget-aware-coding-agent-v2 -> /home/kento/work/kaggle/Gemma4/docs/notebooks/gemma-4-developer-agent/flexonafft__gemma-4-budget-aware-coding-agent-v2",
+  "path": "docs/notebooks/gemma-4-developer-agent/flexonafft__gemma-4-budget-aware-coding-agent-v2/gemma-4-budget-aware-coding-agent-v2.ipynb",
+  "sha256": "ec76bd9a4dedc4626bee9d31781469023e6cfe29b666afd095dff5723f717e7b"
+}
