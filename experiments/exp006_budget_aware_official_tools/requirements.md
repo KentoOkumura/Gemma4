@@ -1,3 +1,63 @@
+# exp006_budget_aware_official_tools 要件と実装方法
+
+## 実験化の入口・引き継ぎ・承認
+
+- 2026-10-25の依頼原文: 「budget_aware_official_toolsを実装してください」
+- 設計済み・未決事項なしの候補に対する実験化・実装の承認として扱う。
+- 上位仮説は `HYP-20261009-01`、親は `exp001_budget_fit_baseline`。
+- 以下の移行元全文の承認前の記述は履歴。実装とKaggle実行は承認済みで、実測の記録はmetrics.jsonとSESSION_NOTES.mdを正とする。実際のsubmission、実験の採否・完了判断は別途扱う。
+
+## 2026-10-25: Kaggle実行の承認
+
+- 依頼原文: 「実行してください」。固定候補1構成・公開129課題の初回生成と共通採点をKaggleで実行する。対照の再生成、反復、予算変更は追加しない。
+- 既存の実装・比較条件を維持する。実際のsubmissionと実験の採用・完了判断は含まない。
+
+## 2026-10-26: 公式提出の承認
+
+- 依頼原文: 「提出してください」。公開129課題で検証済みのversion 1が生成した同一agent ZIPの公式提出を承認した。
+- ZIP・prompt・予算・モデルは変更しない。提出番号を固定して採点状態とスコアを記録する。実験の採用・不採用・完了判断はこの提出承認とは区別する。
+
+## 2026-10-26: 提出用Notebookでの出力作成
+
+手動でもinference version 1の`submission.zip`未検出が発生したため、評価済みZIPをコピーするCPU・offlineのsubmission Notebookを追加する。提出内容は既存の「提出してください」の承認と同一とし、モデル・prompt・予算・ZIP内4ファイルを変更しない。入力は版指定で取得・SHA照合した固定ZIP、出力は`/kaggle/working/submission.zip`。GPU評価を再実行せず、正解patch・trace・仮想環境を提出用Notebookへ含めない。
+
+受け入れ条件は、元ZIP・内包4ファイルの一致、Kaggle上のCPU実行完了、出力一覧へのルートZIP掲載と再取得SHA一致。提出処理が受理するまでは、出力取得だけで未検出問題の解消と判断しない。既存inference Notebookと実行証拠を保持する。提出用Notebookでも未検出が続けば、反復提出せず、その証拠を運営照合へ渡す。
+
+## 2026-10-29: 同一ZIPの再提出の承認
+
+- 依頼原文: 「ではもう一度提出してみてください」。同一agentでもスコアが変動するDiscussionを確認した後、前回採点済みのZIPを公式評価へもう1回提出する承認として扱う。
+- CPU submission Notebookのversion 1・ルート`submission.zip`をそのまま使用する。ZIP全体と4ファイルのSHA、保存版のsource、完了状態を再確認する。モデル・prompt・sampling・予算の変更、新しいNotebook版の作成、公開129課題や対照の再生成は含めない。
+- 前回と今回のsubmission refを区別し、全結果を残す。高い方だけで改善を判断せず、今回の再提出だけで平均性能や変動幅が十分に推定できたとも扱わない。実験の採否・完了判断は保留する。
+
+## 手法契約
+
+入力は問題文・許可されたヒント・修正前snapshot、出力は課題別patch、損失・追加学習はなし。同じGemmaと公式toolsで固定V10全文に従って生成する。1課題・1作業ツリー・初回attemptを単位とする。詳細と固定条件は下の移行元全文に保持した。`inference_task` / `new_context`が入力の非露出、`render_agent_files` / `package_agent`が参照構成、`make_candidate_evaluator`が公式runnerと生成・採点の境界、`begin_attempt`が処理単位を担当する。
+
+## 実装方法
+
+- `config.yaml`を設定の正、`exp006_budget_aware_official_tools_inference.py`をJupytext percent形式の編集元とし、同名Notebookへ変換する。親の自己完結Notebookの10章を継承する。学習は行わない。
+- `assets/reference/`へ固定4ファイルを変更せず保存する。ZIP生成時には設定から再構成した4ファイルのSHAを照合し、ZIPへそれ以外を入れない。
+- 親の公式runner・sandbox環境修復・監査照合を保持する。生成は240秒のコマンド上限、生成後の採点だけ300秒へ切り替える。公開課題とsnapshotの入力SHA・順序、モデル、wheel、GPU、sourceをmanifestへ記録する。
+- 生成前に初回attemptの開始を保存し、再開は未開始課題だけ。保存済みpatchの採点が中断した場合は同じpatchの採点だけを回復でき、生成を繰り返さない。初回の中断と計時欠測を残す。
+- sandbox準備からagent終了までを課題別に記録する。共通準備・再開準備・生成外の処理時間も保守的に加算し、採点時間とAPIのNotebook実行時間を区別する。計時欠測、基盤障害、未開始課題があれば成功判定を保留する。独自の開始締切は加えない。
+- 保存済み比較表とexp001の300秒再採点manifest・patch SHAを固定入力へ保存する。全129課題のIDと結果を照合し、追加成功・失った成功・同時成功・repository別を集計する。生成環境差を伴う履歴比較として出力する。
+- 入力・ZIP一致、非露出、初回attempt保持、採点timeout、再開時の不一致拒否、計時欠測、固定分母、比較・成功判定を対象テストで検証する。`check-exp`、`test-exp`、`validate-exp`とKaggle package validatorを通す。実測の受け入れ条件は下記候補全文を正とする。
+- 追加のseed・独自parser・controller・専用editor・複数agentは導入しない。faithful / mechanismはこのリポジトリ内の管理用ラベルであり、中核の省略はない。
+
+## 探索幅とpivot判定
+
+候補1構成の初回比較を実装する。成功・精度不足・時間超過・判断不能の次の判断は下の「成功条件と停止条件」に従う。時間予測用試走、対照の新規生成、promptの自動調整は追加しない。
+
+## 再現性・リスク
+
+固定入力は`assets/`の実ファイルと`config.yaml`のSHAを照合する。環境監査と同じ11関数を保持し、source SHAも照合する。推論のseedは追加せず、反復間の一致を保証しない。履歴対照の生成環境差と公開評価の限界は移行元全文を参照。モデル・公式compile・GPU実機はKaggle実行時に検証する。
+
+## 受け入れ基準
+
+実装の検証では4ファイルの一致、非露出、固定分母、初回attempt、300秒採点、再開・計時・比較の契約、Notebook変換とpackage一致を要求する。実測では下記の55件以上と全生成時間43,200秒以内を適用する。Kaggleの実行証拠が揃うまでは採用・完了を判断しない。
+
+## 移行元候補の全文（承認前の履歴）
+
 # Budget-Aware採点版を公式ツールで比較する
 
 - 候補名: `budget_aware_official_tools`
@@ -8,15 +68,15 @@
 - 最終更新日: 2026-10-25
 - 依頼原文: 「原因の切り分けをしてほしいのではなく、exp004の結果を受けて採用すべき設計を考えてください。」「バックログを作成してください。設計も確定させてください。」
 - 期待する成果: 公式ツールを直接使い、要求確認・独立した検索の一括実行・編集失敗からの復帰・最終diff確認を含むBudget-Aware V10の構成が、保存済みexp001を上回る解決数と全課題の時間予算を両立するか判断する。
-- 親実験 / 比較対象: [exp001の契約](../experiments/exp001_budget_fit_baseline/requirements.md)・[config](../experiments/exp001_budget_fit_baseline/config.yaml)を親とする。主な参考対照はexp001 version 2生成パッチを共通環境・300秒上限で再採点した54/129。exp004の文字列形式v7の42/129は補助比較。新規生成は候補だけで、対照の再生成は初回に含めない。生成環境差を伴う履歴比較であり、同時に生成した対照実験とは扱わない。[現行の比較基準](KAGGLE_DIRECTION.md#現行の比較基準)を参照。
+- 親実験 / 比較対象: [exp001の契約](../../experiments/exp001_budget_fit_baseline/requirements.md)・[config](../../experiments/exp001_budget_fit_baseline/config.yaml)を親とする。主な参考対照はexp001 version 2生成パッチを共通環境・300秒上限で再採点した54/129。exp004の文字列形式v7の42/129は補助比較。新規生成は候補だけで、対照の再生成は初回に含めない。生成環境差を伴う履歴比較であり、同時に生成した対照実験とは扱わない。[現行の比較基準](../../backlog/KAGGLE_DIRECTION.md#現行の比較基準)を参照。
 - 優先度: P1
 - 優先度の理由: exp004の全課題結果と時間超過を受け、次に比較する推論構成として指定する。公開採点版の中核を保つ1候補で、解決数と時間内の成立を同時に判断できる。exp004の追加診断・時間短縮・再提出を前提にせず、既に進行中のexp005も停止・変更しない。
-- `backlog/KAGGLE_DIRECTION.md` の対応箇所: [検証中の仮説・未着手バックログ](KAGGLE_DIRECTION.md#アイデアバックログ)の`HYP-20261009-01`。
+- `backlog/KAGGLE_DIRECTION.md` の対応箇所: [検証中の仮説・未着手バックログ](../../backlog/KAGGLE_DIRECTION.md#アイデアバックログ)の`HYP-20261009-01`。
 
 ## 観測事実と根拠
 
 - 実測済みの事実: exp004の現行v7は42/129で、保存済みexp001の54/129を12件下回った。exp004のみ成功7件、exp001のみ成功19件。終了128課題の生成処理は約12時間22分で、公式提出ref 57599247も時間超過・LB未取得。単一skill・探索制限・専用editorの各寄与は分離できないが、構成全体を新しい比較基準へ採用する改善根拠は得られなかった。
-- 根拠ファイル / 一次資料: [比較調査の10月25日追記](../docs/surveys/gemma4-scored-public-agents-comparison_20261017.md#2026-10-25-exp004の結果を受けた設計の推奨)、[exp004全課題結果](../experiments/exp004_budget_control_local_edit/result.md#2026-10-24-文字列形式の実行終了と全129課題比較)、[提出の時間超過](../experiments/exp004_budget_control_local_edit/result.md#2026-10-25-公式採点のタイムアウト)、[Budget-Aware V10](https://www.kaggle.com/code/flexonafft/gemma-4-budget-aware-coding-agent-v2?scriptVersionId=357955943)。公開LB 0.22は10月17日に版ID・提出IDと照合した値で、最新順位や今回の再現スコアではない。
+- 根拠ファイル / 一次資料: [比較調査の10月25日追記](../../docs/surveys/gemma4-scored-public-agents-comparison_20261017.md#2026-10-25-exp004の結果を受けた設計の推奨)、[exp004全課題結果](../../experiments/exp004_budget_control_local_edit/result.md#2026-10-24-文字列形式の実行終了と全129課題比較)、[提出の時間超過](../../experiments/exp004_budget_control_local_edit/result.md#2026-10-25-公式採点のタイムアウト)、[Budget-Aware V10](https://www.kaggle.com/code/flexonafft/gemma-4-budget-aware-coding-agent-v2?scriptVersionId=357955943)。公開LB 0.22は10月17日に版ID・提出IDと照合した値で、最新順位や今回の再現スコアではない。
 - 利用する保存済み生成物とSHA: 下記4ファイル、固定した親config、公開課題と比較表を使う。SHAは今回ローカルで再計算して確認した。実験化時に同じ入力を当該実験の固定資料へコピーし、再照合する。
 - 調査・実行時に確認する事項: 入力・出力ZIP・各パッチ・JUnit・traceのSHA、実機とモデル版、公式compile、生成条件の一致、課題別解決、得失、課題・全体の生成時間、時間切れ、引数エラー、ソース編集到達、出力上限による途中切断。未実測値は設計の未決事項ではない。
 - 先行条件 / 依存: 固定4ファイル、公開129課題の修正前snapshot、指定モデル、公式wheelhouse、親の修復済み評価環境、保存済みexp001のパッチと採点証拠。入力欠損時は復元するまで該当工程を開始しない。exp004の追加実行・採否・完了、exp005の学習結果は依存ではない。
@@ -25,20 +85,20 @@
 ### 固定する参照版とファイル
 
 参照Notebookは`flexonafft/gemma-4-budget-aware-coding-agent-v2`、V10、版ID `357955943`、提出ID `57139437`。
-[採点版照合記録](../studies/gemma4_public_updates_20261017/current_implementation_comparison/budget_aware_scored_version.json)と[静的比較](../studies/gemma4_public_updates_20261017/current_implementation_comparison/comparison.json)を根拠にする。
+[採点版照合記録](../../studies/gemma4_public_updates_20261017/current_implementation_comparison/budget_aware_scored_version.json)と[静的比較](../../studies/gemma4_public_updates_20261017/current_implementation_comparison/comparison.json)を根拠にする。
 `latest`を取得して置き換えない。以下の保存文字列から4ファイルを組み立て、内容を変えずにZIPへ入れる。Notebookセル自体は実行しない。
 
 | ZIP内のパス | 保存資料 | SHA-256 |
 | --- | --- | --- |
-| `agent.yaml` | [保存文字列](../studies/gemma4_public_updates_20261017/current_implementation_comparison/budget_aware__agent.yaml.txt) | `680799291cc7d156d06fb7bfb5577f683ccc0d555b00e8ddb662d577f9bfa5e4` |
-| `configs/sampling.yaml` | [保存文字列](../studies/gemma4_public_updates_20261017/current_implementation_comparison/budget_aware__configs__sampling.yaml.txt) | `571a934e89911734927533f1d36cbcc7b8d493592febe63b217e911cf7ed4926` |
-| `eval_config.yaml` | [保存文字列](../studies/gemma4_public_updates_20261017/current_implementation_comparison/budget_aware__eval_config.yaml.txt) | `916cf6cb34a6cc3de39837fa72cac681599b9ac2a3ee0b893adadfd36474c531` |
-| `prompts/system.md` | [保存文字列](../studies/gemma4_public_updates_20261017/current_implementation_comparison/budget_aware__prompts__system.md.txt) | `7f8dde62578a247ffbfc1a519b712ae65849fcfae1ee70c49e0628cab74cbef6` |
+| `agent.yaml` | [保存文字列](../../studies/gemma4_public_updates_20261017/current_implementation_comparison/budget_aware__agent.yaml.txt) | `680799291cc7d156d06fb7bfb5577f683ccc0d555b00e8ddb662d577f9bfa5e4` |
+| `configs/sampling.yaml` | [保存文字列](../../studies/gemma4_public_updates_20261017/current_implementation_comparison/budget_aware__configs__sampling.yaml.txt) | `571a934e89911734927533f1d36cbcc7b8d493592febe63b217e911cf7ed4926` |
+| `eval_config.yaml` | [保存文字列](../../studies/gemma4_public_updates_20261017/current_implementation_comparison/budget_aware__eval_config.yaml.txt) | `916cf6cb34a6cc3de39837fa72cac681599b9ac2a3ee0b893adadfd36474c531` |
+| `prompts/system.md` | [保存文字列](../../studies/gemma4_public_updates_20261017/current_implementation_comparison/budget_aware__prompts__system.md.txt) | `7f8dde62578a247ffbfc1a519b712ae65849fcfae1ee70c49e0628cab74cbef6` |
 
 この4ファイルのうち、親の参照4ファイルから変わるのは`prompts/system.md`だけ。
 親configのSHAは`0cb321ad13fc5a48197ecd08785ae5ddfdc281064aa657860cc58840b7d86bef`。
 公開`data/raw/tasks.jsonl`は`e4b3fd60f69dbc2b9213e54eeb9636db78aefe92c1d06269d73d9f5f8f3c8ad6`。
-[既存比較JSON](../experiments/exp004_budget_control_local_edit/artifacts/comparison_exp001_full129_v7/comparison.json)は`c720d00c5f2b6bc83b51a7adf9329394ab536ebb517b774809e26aca71c75d83`、[課題別比較CSV](../experiments/exp004_budget_control_local_edit/artifacts/comparison_exp001_full129_v7/paired_results.csv)は`c5909910bc75f4b6b3acefe59b4bd0c53252b7b4c8c29ed784c2f209a027764c`。
+[既存比較JSON](../../experiments/exp004_budget_control_local_edit/artifacts/comparison_exp001_full129_v7/comparison.json)は`c720d00c5f2b6bc83b51a7adf9329394ab536ebb517b774809e26aca71c75d83`、[課題別比較CSV](../../experiments/exp004_budget_control_local_edit/artifacts/comparison_exp001_full129_v7/paired_results.csv)は`c5909910bc75f4b6b3acefe59b4bd0c53252b7b4c8c29ed784c2f209a027764c`。
 比較JSONの`baseline.scoring_source`が指す`exp003/.../common_rescore/budget_fit`はexp001パッチの300秒再採点であり、exp003のagent結果ではない。
 
 ## この候補が直接検証する仮説と範囲
@@ -58,7 +118,7 @@
 - loss: なし。追加学習・adapterの適用・検索器学習は行わない。
 - decode / 推論方法: 同じGemma 4 31Bの単一agentが公式toolsを直接使う。V10 promptの全文を使用し、要約・追記・独自の言い換えをしない。先に要求を整理し、既知の独立した検索と局所読解をまとめ、編集・対象検証・最終diff・submitへ進む。
 - 処理単位: 1課題・1修正前snapshot・1作業ツリー・初回attempt。全129課題を元の順序で処理し、課題間で会話・修正・検索結果を共有しない。
-- 実装区分: 参照版の4ファイルと操作方法を保持し、省略する中核処理はない。このリポジトリ内の管理ラベルでは[faithful](../docs/glossary.md#参照手法の実装区分)。公開開発評価の環境修復と記録処理はローカルの既存実装を使い、公開Notebookと実行環境まで完全同一と主張しない。
+- 実装区分: 参照版の4ファイルと操作方法を保持し、省略する中核処理はない。このリポジトリ内の管理ラベルでは[faithful](../../docs/glossary.md#参照手法の実装区分)。公開開発評価の環境修復と記録処理はローカルの既存実装を使い、公開Notebookと実行環境まで完全同一と主張しない。
 
 ### 確定した設定
 
@@ -84,7 +144,7 @@ Dockerは親と同じ`gcr.io/kaggle-private-byod/python@sha256:37c64f7dd9c54116e
 
 - 変更するもの: agent ZIPのsystem promptだけを上記V10全文へ置換する。推論手順の変更であり、このリポジトリ内の変更分類では`mechanism`。ローカルの公開評価では、すでに修復済みの環境と下記300秒の採点条件を明示して使用する。
 - 固定するもの: 残る3ファイル、モデル、公式tools、sampling、課題別予算、全129課題・順序、1課題1初回attempt、評価環境・テスト・採点判定、公式parser。
-- 再利用するコード / config / 生成物: [親inference](../experiments/exp001_budget_fit_baseline/exp001_budget_fit_baseline_inference.py)のZIP生成・公式compile・モデル起動・課題実行・保存・再開・修復済み公開評価を再利用。保存済みexp001の300秒再採点とexp004 v7の課題別比較を参照する。exp004から再利用する場合も記録・再開など評価用処理に限り、agentの操作処理は移植しない。
+- 再利用するコード / config / 生成物: [親inference](../../experiments/exp001_budget_fit_baseline/exp001_budget_fit_baseline_inference.py)のZIP生成・公式compile・モデル起動・課題実行・保存・再開・修復済み公開評価を再利用。保存済みexp001の300秒再採点とexp004 v7の課題別比較を参照する。exp004から再利用する場合も記録・再開など評価用処理に限り、agentの操作処理は移植しない。
 - 新しく作るもの: 実験化承認後に、固定入力を持つconfig、候補ZIP、公開129課題の自己完結Notebook、課題別保存・時間集計・履歴対照との比較記録を作る。今は実験番号・実験フォルダ・実装を作らない。
 
 ## 最小の反証可能な検証
@@ -120,7 +180,7 @@ Dockerは親と同じ`gcr.io/kaggle-private-byod/python@sha256:37c64f7dd9c54116e
 
 ## リスク
 
-- leakage / validation: 公開129課題は繰り返し使った開発評価であり、独立したCVではない。保存済みexp001と新候補の生成環境・実行日・乱数は異なる。共通採点はこの差を消さない。[検証方針](../docs/03_validation.md)と[評価比較](../docs/evaluation_comparison.md)に従い、比較条件と主張範囲を保存する。
+- leakage / validation: 公開129課題は繰り返し使った開発評価であり、独立したCVではない。保存済みexp001と新候補の生成環境・実行日・乱数は異なる。共通採点はこの差を消さない。[検証方針](../../docs/03_validation.md)と[評価比較](../../docs/evaluation_comparison.md)に従い、比較条件と主張範囲を保存する。
 - hidden test: 公開LB 0.22は参照版の過去の結果で、再現を保証しない。公開データや修復処理を提出ZIPへ混ぜず、未知の課題ID・repositoryにも公式toolsで対応する。公開129課題が12時間以内でも公式hidden完走は別途確認する。
 - runtime / memory: 8分の課題別上限は全課題12時間以内を保証しない。検索の一括実行は出力量を増やす可能性があり、call数の減少だけを時間短縮とみなさない。モデル・contextのメモリ条件は親を固定し、OOM時にモデルや精度を無断変更しない。
 - 再現性: 参照版の強い指示には「空patchは常に0」「不確かでも編集する」など、既存分析で一般化できない表現もある。今回は全文再現を優先して保持し、事実として支持したとは扱わない。改善して見えても指示を事後に削除・追加して同じ条件の結果にしない。SHA不一致時は止めて参照版を復元する。

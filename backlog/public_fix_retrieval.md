@@ -10,7 +10,7 @@
 - 期待する成果: 他リポジトリの公開修正事例を検索して渡すことで、参照なしの構成が解けない課題を解けるか、悪化も含めて判断できる比較。
 - 親実験 / 比較対象: `experiments/exp001_budget_fit_baseline/`のBudget-Fit単一エージェントと評価コードを出発点とする。基準採用は未判断。参照なし／ありを同一環境で新しく推論・採点する。親実験の記録は別作業の未コミット資料のため、本設計の保存には含めない。構成の参照元は[保存済み公開Notebook](../docs/notebooks/gemma-4-developer-agent/verracodeguacas__gemma-4-agent-budget-fit-single-agent/gemma-4-agent-budget-fit-single-agent.ipynb)に残っている。
 - 優先度: P4
-- 優先度の理由: 推論時に利用できる情報を増やす別の仮説として設計を保持し、P4を維持する。exp004後の[Budget-Aware比較](budget_aware_official_tools.md)を先に扱い、その結果から別の情報を加える本仮説を優先する判断、またはユーザーの指定で再開する。先行候補の成功や既存実験の完了・採否は技術的な依存ではなく、所要時間の予測を根拠とした棄却でもない。
+- 優先度の理由: 推論時に利用できる情報を増やす別の仮説として設計を保持し、P4を維持する。exp004後の[Budget-Aware比較](../experiments/exp006_budget_aware_official_tools/requirements.md)を先に扱い、その結果から別の情報を加える本仮説を優先する判断、またはユーザーの指定で再開する。先行候補の成功や既存実験の完了・採否は技術的な依存ではなく、所要時間の予測を根拠とした棄却でもない。
 - `backlog/KAGGLE_DIRECTION.md` の対応箇所: [検証中の仮説・未着手バックログ](KAGGLE_DIRECTION.md#アイデアバックログ)
 
 ## 観測事実と根拠

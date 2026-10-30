@@ -1,0 +1,843 @@
+{
+  "experiment": "exp006_budget_aware_official_tools",
+  "status": "completed",
+  "cv": 0.3953488372093023,
+  "public_lb": null,
+  "private_lb": null,
+  "metric": "resolution_rate",
+  "evidence": {
+    "kaggle": {
+      "kernel_id": "kentookumura/exp006-budget-aware-official-tools-inference",
+      "kernel_version": 1,
+      "url": "https://www.kaggle.com/code/kentookumura/exp006-budget-aware-official-tools-inference",
+      "kernel_source_ids": [],
+      "resource": "NvidiaL4",
+      "notebook_runtime_seconds": null,
+      "internet_enabled": false,
+      "gpus": [
+        {
+          "name": "NVIDIA L4",
+          "memory_total_mib": 23034
+        },
+        {
+          "name": "NVIDIA L4",
+          "memory_total_mib": 23034
+        },
+        {
+          "name": "NVIDIA L4",
+          "memory_total_mib": 23034
+        },
+        {
+          "name": "NVIDIA L4",
+          "memory_total_mib": 23034
+        }
+      ],
+      "python_version": "3.12.13",
+      "worker_status": "KernelWorkerStatus.COMPLETE",
+      "checked_at": "2026-10-26T19:10:19.652019+09:00"
+    },
+    "artifacts": {
+      "input_file_sha": "e4b3fd60f69dbc2b9213e54eeb9636db78aefe92c1d06269d73d9f5f8f3c8ad6",
+      "cache_file_sha": null,
+      "feature_schema_sha": null,
+      "feature_content_sha": null,
+      "row_count": null,
+      "group_count": null,
+      "feature_count": null,
+      "raw_gzip_sha": null,
+      "decompressed_content_sha": null,
+      "model_manifest_sha": null,
+      "model_count": null,
+      "model_shas": {
+        "README.md": "b68c4f66b6bbe75f72f54a5aed65ed08a7faf6ca056bdf11beefedf8591adad3",
+        "chat_template.jinja": "94899c0f917d93f6fe81c95744d1e8ddab2d21d39228d2e4aec1fb2a25bff413",
+        "config.json": "b100d85e571c25b688e82919d819253063a1defb0e6cee3b9b1c1fbad99bd0c2",
+        "generation_config.json": "70110aa886fa7ee25ce47346d102dd29ca5f967500490b4362fc72068e1db70a",
+        "model.safetensors": "1b9b1d622a93f02c0d33f98e502f233b5d707443af6ddc464ed0bf5498506c20",
+        "processor_config.json": "32bdf45d2ad4cc29a0822ddd157a182de76644f0419a6228d151495256e9813c",
+        "tokenizer.json": "cc8d3a0ce36466ccc1278bf987df5f71db1719b9ca6b4118264f45cb627bfe0f",
+        "tokenizer_config.json": "a284d1243b62be31faa9c13e1c28cece940c4abaa7bd9ad87b94f61b40687200"
+      },
+      "selected_mode": null,
+      "selected_model": null,
+      "oof_prediction_sha": null,
+      "test_prediction_content_sha": "72d8f1179fd64836af44558b03886b90d5ba023616211643344470d05a7c1ff7",
+      "submission_sha": "5bdead6f6419fe0366c74052b5c1e1da9657a175b03412b28e21d92564789b6d"
+    },
+    "submission_validation": {
+      "passed": true,
+      "submission": "/home/kento/work/kaggle/Gemma4/experiments/exp006_budget_aware_official_tools/artifacts/submission_repeat_20261029/submission.zip",
+      "submission_sha256": "5bdead6f6419fe0366c74052b5c1e1da9657a175b03412b28e21d92564789b6d",
+      "submission_format": "agent_zip",
+      "validation_scope": "static",
+      "official_compile_checked": false,
+      "file_count": 4,
+      "unpacked_bytes": 6850,
+      "root_config": "agent.yaml",
+      "agent_count": 1,
+      "models": [
+        "gemma-4-31b-it-qat-w4a16-ct"
+      ],
+      "adapters": [],
+      "errors": [],
+      "warnings": [
+        "Static checks only: official ADK compilation, adapter tensor compatibility, skill execution, model execution and scoring are not checked."
+      ],
+      "validator_versions": {
+        "adk_submission": "0.2.13",
+        "swegemma": "0.2.10"
+      },
+      "checked_at": "2026-10-29T10:35:49.401456+00:00"
+    },
+    "cpu_gpu_comparison": {
+      "cv_delta": null,
+      "prediction_diff_abs_mean": null,
+      "prediction_diff_abs_max": null,
+      "prediction_diff_mean": null
+    },
+    "reruns": [],
+    "implementation_validation": {
+      "recorded_at": "2026-10-25T21:55:52.354860+09:00",
+      "local_report": "artifacts/local_validation/report.json",
+      "local_report_values": {
+        "official_compile_executed": false,
+        "model_inference_executed": false,
+        "agent_file_sha256": {
+          "agent.yaml": "680799291cc7d156d06fb7bfb5577f683ccc0d555b00e8ddb662d577f9bfa5e4",
+          "configs/sampling.yaml": "571a934e89911734927533f1d36cbcc7b8d493592febe63b217e911cf7ed4926",
+          "eval_config.yaml": "916cf6cb34a6cc3de39837fa72cac681599b9ac2a3ee0b893adadfd36474c531",
+          "prompts/system.md": "7f8dde62578a247ffbfc1a519b712ae65849fcfae1ee70c49e0628cab74cbef6"
+        },
+        "submission_sha256": "5bdead6f6419fe0366c74052b5c1e1da9657a175b03412b28e21d92564789b6d",
+        "repair_source_sha256": "826e8da66656e6e1cd67e8c66528ffd83dbd159ffd34d89d902fcc55cd849403",
+        "source_sha256": "6758ccc456943852d7438a9312dd573c774a467cf50134bc407f7bda0ab256fc",
+        "config_sha256": "848b33cbad92fff35e07c2904c4f6b9d24e03e75f77e45c6797323e0f4b23772"
+      },
+      "unit_tests_passed": 30,
+      "unit_tests_failed": 0,
+      "check_exp_passed": true,
+      "validate_exp_passed": true,
+      "jupytext_roundtrip_passed": true,
+      "strategy_docs_passed": true,
+      "changed_document_links_checked": 9,
+      "changed_document_link_errors": 0,
+      "kaggle_package_validated": true,
+      "prepared_kernel_id": "kentookumura/exp006-budget-aware-official-tools-inference",
+      "notebook_sha256": "d21f8b2e73ef26985057ac4ecd06951b6c2b2342b4e4a7c7799172e3b4028157",
+      "kaggle_pushed": false,
+      "full_public_evaluation_executed": false,
+      "submission_executed": false
+    },
+    "execution_resource_before_v1": {
+      "observed_at": "2026-10-25T22:42:37.347903+09:00",
+      "resource": "NvidiaL4",
+      "gpu_quota_used_hours": 2.68,
+      "gpu_quota_remaining_hours": 42.32,
+      "gpu_quota_total_hours": 45.0,
+      "quota_refresh_at_raw": "2026-10-31T00:00:00",
+      "quota_refresh_timezone": "not supplied by API",
+      "l4_quota_multiplier": 2,
+      "quota_multiplier_source": "https://www.kaggle.com/competitions/gemma-4-developer-agent/overview/upgraded-accelerators",
+      "notebook_time_limit_hours": 12,
+      "notebook_limit_source": "https://www.kaggle.com/docs/notebooks#technical-specifications",
+      "candidate_configs": 1,
+      "initial_generation_tasks": 129,
+      "control_regenerations": 0,
+      "repeats": 0,
+      "full_run_authorized": true,
+      "submission_authorized": false
+    },
+    "execution_runs": {
+      "v1": {
+        "push_confirmed": true,
+        "requested_resource": "NvidiaL4",
+        "checked_at": "2026-10-25T22:44:51.517440+09:00",
+        "kernel_id": "kentookumura/exp006-budget-aware-official-tools-inference",
+        "kernel_version": 1,
+        "kernel_id_no": 140786949,
+        "pulled_metadata_matches": true,
+        "pulled_source_cells_match": true,
+        "source_cells": 24,
+        "dataset_versions_returned_by_pull": false,
+        "dataset_content_check": "Enforced by pinned SHA at runtime",
+        "internet_enabled": false,
+        "package_notebook_sha256": "e0bfbd1bebdeabe25b8de7b1dac3ab82efec6f9920c70982f194c5c6be314e5f",
+        "pulled_notebook_sha256": "2c24393256a173b7c276b818405311f5676929a9f61b3d6dc1d855b2e2dcdfc8",
+        "deployment_check": "artifacts/kaggle_v1/deployment_check.json",
+        "progress": {
+          "observed_at": "2026-10-25T22:54:26.369959+09:00",
+          "log": "artifacts/kaggle_v1/live.log",
+          "official_compile_passed": false,
+          "started_task_ids_observed": [],
+          "task_results_observed": {},
+          "started_tasks_observed": 0,
+          "finished_tasks_observed": 0,
+          "resolved_tasks_observed": 0,
+          "python_version": "3.12.13"
+        },
+        "gpus": [
+          {
+            "name": "NVIDIA L4",
+            "memory_total_mib": 23034
+          },
+          {
+            "name": "NVIDIA L4",
+            "memory_total_mib": 23034
+          },
+          {
+            "name": "NVIDIA L4",
+            "memory_total_mib": 23034
+          },
+          {
+            "name": "NVIDIA L4",
+            "memory_total_mib": 23034
+          }
+        ],
+        "execution_finished": true,
+        "output_directory": "artifacts/kaggle_v1/output/artifacts",
+        "output_downloaded_at": "2026-10-26T19:10:19.652019+09:00",
+        "download_inventory": "artifacts/kaggle_v1/download_inventory.json",
+        "verification": {
+          "observed_at": "2026-10-26T19:10:36.758503+09:00",
+          "passed": true,
+          "downloaded_files_verified": 2043,
+          "checkpoint_files_verified": 2025,
+          "tasks_verified": 129,
+          "first_attempts_only": true,
+          "trace_files_verified": 129,
+          "junit_files_verified": 111,
+          "patch_files_verified": 129,
+          "official_compile_passed": true,
+          "source_config_reference_zip_match": true,
+          "missing_timing": [],
+          "raw_empty_patch_tasks": 28,
+          "argument_error_tasks": 48,
+          "no_edit_file_or_write_file_request_tasks": 10,
+          "files": {
+            "manifest.json": {
+              "path": "artifacts/kaggle_v1/output/artifacts/manifest.json",
+              "sha256": "2cec2db090644c571dcf3f6c64d69392b2c2119369d4c59ff3f783e9274964e8"
+            },
+            "checkpoint_sha256.json": {
+              "path": "artifacts/kaggle_v1/output/artifacts/checkpoint_sha256.json",
+              "sha256": "f5b446dc2188b621570a522f6b61ce4c18770ba2f56c802a5eab66e2eba4afa4"
+            },
+            "task_results.json": {
+              "path": "artifacts/kaggle_v1/output/artifacts/task_results.json",
+              "sha256": "63b0196e05ea4a1441e6cfaae06d6a0a7c2d42be280e3db048991963fa7d41de"
+            },
+            "summary.json": {
+              "path": "artifacts/kaggle_v1/output/artifacts/summary.json",
+              "sha256": "c53a18217822652a392c6cc82e32a5ddcf97edbd9933dcc8915633bd2b0d4a8d"
+            },
+            "comparison.json": {
+              "path": "artifacts/kaggle_v1/output/artifacts/comparison.json",
+              "sha256": "8bff41a27b41b6fc69d45691df8a2cd3a202022568237df58d3fbaf2a79db5a2"
+            },
+            "metrics.json": {
+              "path": "artifacts/kaggle_v1/output/artifacts/metrics.json",
+              "sha256": "a6667a8834961e241144e0040251a7305bd25db9845c18d27a7f55a407bd00d8"
+            },
+            "official_compile.json": {
+              "path": "artifacts/kaggle_v1/output/artifacts/official_compile.json",
+              "sha256": "f59fb58009f8a2cd1971fb950c2bce6386aa00fc0f0f10451e952c5d0b632705"
+            },
+            "submission.zip": {
+              "path": "artifacts/kaggle_v1/output/artifacts/submission.zip",
+              "sha256": "5bdead6f6419fe0366c74052b5c1e1da9657a175b03412b28e21d92564789b6d"
+            },
+            "development_predictions.parquet": {
+              "path": "artifacts/kaggle_v1/output/artifacts/development_predictions.parquet",
+              "sha256": "50a35207370792651f52d70f3ab010c0125829fa5aa4f923f7edbef0c8cf1dfd"
+            },
+            "reused_environment_audit.json": {
+              "path": "artifacts/kaggle_v1/output/artifacts/reused_environment_audit.json",
+              "sha256": "7f97b054fdb005f888f10d59e7b9ca97a58de473bf3bbdf6bf2bd55e4daaa40c"
+            }
+          },
+          "observed_summary": {
+            "resolved": 51,
+            "denominator": 129,
+            "gained": 8,
+            "lost": 11,
+            "generation_seconds": 39297.47520433499,
+            "verification_seconds": 1218.7487516440124
+          }
+        },
+        "completed_log": "artifacts/kaggle_v1/completed.log",
+        "completed_log_sha256": "27f5966fa7aad8fb516cb21afb0f8232530a05fc537035842273eec0dc5c4a83",
+        "official_compile": {
+          "passed": true,
+          "checked_at": "2026-10-25T13:57:15.124280+00:00",
+          "official_versions": {
+            "adk-submission": "0.2.13",
+            "swegemma": "0.2.10"
+          },
+          "declared_model": "gemma-4-31b-it-qat-w4a16-ct",
+          "generate_content_config": {
+            "temperature": 0.2,
+            "top_p": 0.95,
+            "max_output_tokens": 8192,
+            "thinking_config": {
+              "include_thoughts": true,
+              "thinking_budget": 4096
+            }
+          },
+          "reference_sampling": {
+            "temperature": 0.2,
+            "top_p": 0.95,
+            "max_output_tokens": 8192,
+            "thinking_config": {
+              "thinking_budget": 4096,
+              "include_thoughts": true
+            }
+          },
+          "thinking_support": "Declaration compiled; effective backend support requires server/trace inspection"
+        },
+        "worker_status": "KernelWorkerStatus.COMPLETE",
+        "record_validation": {
+          "strict_experiment": true,
+          "strict_document_review": true,
+          "document_links_checked": 3,
+          "document_link_errors": 0
+        }
+      }
+    },
+    "development_evaluation": {
+      "evaluation_environment_revision": "repaired_v3",
+      "source_sha256": "6758ccc456943852d7438a9312dd573c774a467cf50134bc407f7bda0ab256fc",
+      "execution_finished": true,
+      "evaluation_kind": "public_development_tasks",
+      "updated_at": "2026-10-26T00:59:08.506571+00:00",
+      "manifest": "artifacts/kaggle_v1/output/artifacts/manifest.json",
+      "task_results": "artifacts/kaggle_v1/output/artifacts/task_results.json",
+      "error": null,
+      "summary": {
+        "denominator": 129,
+        "resolved": 51,
+        "resolution_rate": 0.3953488372093023,
+        "primary_attempt": 1,
+        "states": {
+          "finished": 129
+        },
+        "outcomes": {
+          "timeout": 19,
+          "unresolved": 44,
+          "empty_patch": 12,
+          "resolved": 51,
+          "budget_exhausted": 3
+        },
+        "by_repo": {
+          "Textualize/rich": {
+            "denominator": 48,
+            "resolved": 15,
+            "states": {
+              "finished": 48
+            }
+          },
+          "encode/httpx": {
+            "denominator": 1,
+            "resolved": 1,
+            "states": {
+              "finished": 1
+            }
+          },
+          "fastapi/fastapi": {
+            "denominator": 67,
+            "resolved": 24,
+            "states": {
+              "finished": 67
+            }
+          },
+          "psf/requests": {
+            "denominator": 13,
+            "resolved": 11,
+            "states": {
+              "finished": 13
+            }
+          }
+        },
+        "environment_checks": {
+          "gold": {
+            "resolved": 129
+          },
+          "empty": {
+            "empty_patch": 127,
+            "resolved": 2
+          }
+        },
+        "comparison": {
+          "comparison_kind": "historical_generation_common_grading",
+          "causal_improvement_claim_allowed": false,
+          "generation_environment_difference": "exp001 generated before repaired_v3; this candidate uses repaired_v3",
+          "primary": {
+            "denominator": 129,
+            "baseline_resolved": 54,
+            "candidate_resolved": 51,
+            "gained_ids": [
+              "requests_7427",
+              "fastapi_13207",
+              "rich_3882",
+              "requests_6629",
+              "rich_3777",
+              "rich_3782",
+              "rich_2943",
+              "rich_3067"
+            ],
+            "lost_ids": [
+              "fastapi_15589",
+              "requests_7505",
+              "fastapi_14485",
+              "fastapi_14459",
+              "fastapi_5624",
+              "fastapi_14419",
+              "fastapi_9425",
+              "rich_3296",
+              "rich_3470",
+              "rich_3278",
+              "rich_3063"
+            ],
+            "both_resolved": 43
+          },
+          "auxiliary_exp004": {
+            "denominator": 129,
+            "baseline_resolved": 42,
+            "candidate_resolved": 51,
+            "gained_ids": [
+              "requests_7328",
+              "fastapi_9753",
+              "fastapi_5077",
+              "fastapi_13207",
+              "fastapi_14356",
+              "fastapi_14301",
+              "rich_3718",
+              "rich_3894",
+              "fastapi_14791",
+              "fastapi_14605",
+              "fastapi_11194",
+              "requests_6644",
+              "rich_3777",
+              "rich_3782"
+            ],
+            "lost_ids": [
+              "requests_7505",
+              "fastapi_14873",
+              "fastapi_9425",
+              "rich_3296",
+              "rich_3480"
+            ],
+            "both_resolved": 37
+          },
+          "by_repo": {
+            "Textualize/rich": {
+              "denominator": 48,
+              "baseline_resolved": 14,
+              "candidate_resolved": 15,
+              "gained_ids": [
+                "rich_3882",
+                "rich_3777",
+                "rich_3782",
+                "rich_2943",
+                "rich_3067"
+              ],
+              "lost_ids": [
+                "rich_3296",
+                "rich_3470",
+                "rich_3278",
+                "rich_3063"
+              ],
+              "both_resolved": 10
+            },
+            "encode/httpx": {
+              "denominator": 1,
+              "baseline_resolved": 1,
+              "candidate_resolved": 1,
+              "gained_ids": [],
+              "lost_ids": [],
+              "both_resolved": 1
+            },
+            "fastapi/fastapi": {
+              "denominator": 67,
+              "baseline_resolved": 29,
+              "candidate_resolved": 24,
+              "gained_ids": [
+                "fastapi_13207"
+              ],
+              "lost_ids": [
+                "fastapi_15589",
+                "fastapi_14485",
+                "fastapi_14459",
+                "fastapi_5624",
+                "fastapi_14419",
+                "fastapi_9425"
+              ],
+              "both_resolved": 23
+            },
+            "psf/requests": {
+              "denominator": 13,
+              "baseline_resolved": 10,
+              "candidate_resolved": 11,
+              "gained_ids": [
+                "requests_7427",
+                "requests_6629"
+              ],
+              "lost_ids": [
+                "requests_7505"
+              ],
+              "both_resolved": 9
+            }
+          },
+          "all_tasks_started": true,
+          "infrastructure_or_incomplete_scoring": false,
+          "generation_time": {
+            "sessions": [
+              {
+                "session": "2026-10-25T13-43-52.875160+00-00",
+                "observed_at": "2026-10-26T00:59:08.233815+00:00",
+                "closed": true,
+                "observed_notebook_seconds": 40516.223955978996,
+                "common_setup_seconds": 803.1161816250001,
+                "other_overhead_seconds": 81.40775047501529,
+                "generation_pipeline_seconds": 38412.95127223497,
+                "verification_seconds": 1218.7487516440124,
+                "conservative_generation_seconds_observed": 39297.47520433499,
+                "missing_timing": []
+              }
+            ],
+            "missing_timing": [],
+            "observed_generation_seconds_lower_bound": 39297.47520433499,
+            "conservative_generation_seconds": 39297.47520433499,
+            "budget_seconds": 43200,
+            "within_budget": true
+          },
+          "initial_success_condition_met": false,
+          "user_adoption_or_completion_decided": false
+        }
+      },
+      "primary_attempt": 1,
+      "observed_notebook_seconds": 40516.489193637,
+      "all_first_attempts_finished": true,
+      "summary_file": "artifacts/kaggle_v1/output/artifacts/summary.json",
+      "comparison_file": "artifacts/kaggle_v1/output/artifacts/comparison.json",
+      "saved_output_verification": "artifacts/kaggle_v1/verification.json"
+    },
+    "official_submission_v1": {
+      "authorized_user_message": "2026-10-26: 提出してください",
+      "attempts": {
+        "57662733": {
+          "preflight": {
+            "observed_at": "2026-10-26T10:15:26.891646+00:00",
+            "kernel": "kentookumura/exp006-budget-aware-official-tools-inference",
+            "kernel_version": 1,
+            "kernel_id_no": 140786949,
+            "worker_status": "KernelWorkerStatus.COMPLETE",
+            "output_file": "submission.zip",
+            "submission_sha256": "5bdead6f6419fe0366c74052b5c1e1da9657a175b03412b28e21d92564789b6d",
+            "file_sha256": {
+              "agent.yaml": "680799291cc7d156d06fb7bfb5577f683ccc0d555b00e8ddb662d577f9bfa5e4",
+              "configs/sampling.yaml": "571a934e89911734927533f1d36cbcc7b8d493592febe63b217e911cf7ed4926",
+              "eval_config.yaml": "916cf6cb34a6cc3de39837fa72cac681599b9ac2a3ee0b893adadfd36474c531",
+              "prompts/system.md": "7f8dde62578a247ffbfc1a519b712ae65849fcfae1ee70c49e0628cab74cbef6"
+            },
+            "matches_evaluated_zip": true,
+            "official_compile_evidence": "artifacts/kaggle_v1/output/artifacts/official_compile.json",
+            "user_authorization": "2026-10-26: 提出してください",
+            "message": "exp006 Budget-Aware V10 official tools v1 public51of129 zip5bdead6f6419"
+          },
+          "identity": {
+            "observed_at": "2026-10-26T10:17:02.149810+00:00",
+            "submission": {
+              "ref": "57662733",
+              "submitted_at": "2026-10-26T10:16:25.807000+00:00",
+              "description": "exp006 Budget-Aware V10 official tools v1 public51of129 zip5bdead6f6419",
+              "file_name": "submission.zip",
+              "api_status": "SubmissionStatus.ERROR",
+              "public_score": "",
+              "private_score": "",
+              "error_description": "A system error. Please try resubmitting to resolve the error and contact Kaggle Support if it persists."
+            },
+            "kernel": "kentookumura/exp006-budget-aware-official-tools-inference",
+            "kernel_version": 1,
+            "message": "exp006 Budget-Aware V10 official tools v1 public51of129 zip5bdead6f6419",
+            "submission_sha256": "5bdead6f6419fe0366c74052b5c1e1da9657a175b03412b28e21d92564789b6d",
+            "kernel_version_evidence": "preflight.json and submit-code invocation in submit.log"
+          },
+          "monitor_log": "artifacts/submission_v1/monitor.log",
+          "monitor_exit_code": 3,
+          "monitor_continues": false
+        },
+        "57662791": {
+          "preflight": {
+            "observed_at": "2026-10-26T10:18:01.570913+00:00",
+            "kernel": "kentookumura/exp006-budget-aware-official-tools-inference",
+            "kernel_version": 1,
+            "kernel_id_no": 140786949,
+            "worker_status": "KernelWorkerStatus.COMPLETE",
+            "output_file": "submission.zip",
+            "submission_sha256": "5bdead6f6419fe0366c74052b5c1e1da9657a175b03412b28e21d92564789b6d",
+            "file_sha256": {
+              "agent.yaml": "680799291cc7d156d06fb7bfb5577f683ccc0d555b00e8ddb662d577f9bfa5e4",
+              "configs/sampling.yaml": "571a934e89911734927533f1d36cbcc7b8d493592febe63b217e911cf7ed4926",
+              "eval_config.yaml": "916cf6cb34a6cc3de39837fa72cac681599b9ac2a3ee0b893adadfd36474c531",
+              "prompts/system.md": "7f8dde62578a247ffbfc1a519b712ae65849fcfae1ee70c49e0628cab74cbef6"
+            },
+            "matches_evaluated_zip": true,
+            "official_compile_evidence": "artifacts/kaggle_v1/output/artifacts/official_compile.json",
+            "user_authorization": "2026-10-26: 提出してください",
+            "message": "exp006 Budget-Aware V10 official tools v1 public51of129 zip5bdead6f6419"
+          },
+          "identity": {
+            "observed_at": "2026-10-26T10:19:00.003087+00:00",
+            "submission": {
+              "ref": "57662791",
+              "submitted_at": "2026-10-26T10:18:50.237000+00:00",
+              "description": "exp006 Budget-Aware V10 official tools v1 public51of129 zip5bdead6f6419",
+              "file_name": "submission.zip",
+              "api_status": "SubmissionStatus.ERROR",
+              "public_score": "",
+              "private_score": "",
+              "error_description": "A system error. Please try resubmitting to resolve the error and contact Kaggle Support if it persists."
+            },
+            "kernel": "kentookumura/exp006-budget-aware-official-tools-inference",
+            "kernel_version": 1,
+            "message": "exp006 Budget-Aware V10 official tools v1 public51of129 zip5bdead6f6419",
+            "submission_sha256": "5bdead6f6419fe0366c74052b5c1e1da9657a175b03412b28e21d92564789b6d",
+            "kernel_version_evidence": "preflight.json and submit-code invocation in submit.log"
+          },
+          "monitor_log": "artifacts/submission_v1/retry1/monitor.log",
+          "monitor_exit_code": 3,
+          "monitor_continues": false
+        }
+      },
+      "outcome": "Both attempts ended with the same Kaggle system error and no score",
+      "additional_submissions_scheduled": false
+    },
+    "official_submission_cpu_v1": {
+      "authorized_user_message": "2026-10-26: 提出してください",
+      "submission_ref": "57663950",
+      "preflight": {
+        "observed_at": "2026-10-26T11:05:49.789702+00:00",
+        "kernel": "kentookumura/exp006-budget-aware-official-tools-submission",
+        "kernel_version": 1,
+        "kernel_id_no": 140966555,
+        "output_file": "submission.zip",
+        "submission_sha256": "5bdead6f6419fe0366c74052b5c1e1da9657a175b03412b28e21d92564789b6d",
+        "deployed_source_cells_match": true,
+        "worker_status": "KernelWorkerStatus.COMPLETE",
+        "gpu_enabled": false,
+        "internet_enabled": false,
+        "machine_shape": "None",
+        "output_files": [
+          "artifacts/submission_manifest.json",
+          "assets/submission_v1.zip",
+          "config.yaml",
+          "exp006_budget_aware_official_tools_submission.py",
+          "project.yml",
+          "submission.zip"
+        ],
+        "outputs": {
+          "submission.zip": {
+            "bytes": 3713,
+            "sha256": "5bdead6f6419fe0366c74052b5c1e1da9657a175b03412b28e21d92564789b6d"
+          },
+          "artifacts/submission_manifest.json": {
+            "bytes": 1104,
+            "sha256": "a9653de0293b730406e5ba5661f5486e4ce2aa9ecff7d99fd5533cd6b47345a9"
+          }
+        },
+        "message": "exp006 evaluated ZIP CPU v1 5bdead6f6419",
+        "authorization": "2026-10-26: 提出してください; exact evaluated ZIP"
+      },
+      "packaging_manifest": {
+        "experiment": "exp006_budget_aware_official_tools",
+        "finished_at": "2026-10-26T11:04:25.853538+00:00",
+        "submission_file": "submission.zip",
+        "submission_sha256": "5bdead6f6419fe0366c74052b5c1e1da9657a175b03412b28e21d92564789b6d",
+        "file_sha256": {
+          "agent.yaml": "680799291cc7d156d06fb7bfb5577f683ccc0d555b00e8ddb662d577f9bfa5e4",
+          "configs/sampling.yaml": "571a934e89911734927533f1d36cbcc7b8d493592febe63b217e911cf7ed4926",
+          "eval_config.yaml": "916cf6cb34a6cc3de39837fa72cac681599b9ac2a3ee0b893adadfd36474c531",
+          "prompts/system.md": "7f8dde62578a247ffbfc1a519b712ae65849fcfae1ee70c49e0628cab74cbef6"
+        },
+        "evaluated_kernel": "kentookumura/exp006-budget-aware-official-tools-inference",
+        "evaluated_kernel_version": 1,
+        "source_sha256": "a303397bc2a4b878adb8655077fe7807c00527bd0770960f6724aed125e3a9b8",
+        "config_sha256": "507036bd0c1a2164472f8fc7f05e5c2cb63850064577c8d9f2b48c8798d472a5",
+        "packaging_elapsed_seconds": 0.05953397199999699,
+        "notebook_runtime_seconds": null,
+        "model_generation_run": false,
+        "task_evaluation_run": false,
+        "execution_finished": true
+      },
+      "deployment_evidence": "artifacts/submission_cpu/deployed.ipynb",
+      "identity_evidence": "artifacts/submission_cpu/submission_identity.json",
+      "scoring_evidence": "artifacts/submission_cpu/scoring_result_20261027.json",
+      "validation": {
+        "check_exp": "passed",
+        "test_exp_passed": 30,
+        "validate_exp": "passed",
+        "package_metadata": "passed",
+        "static_submission": "passed",
+        "local_notebook_smoke": "passed",
+        "kaggle_cpu_notebook": "complete"
+      },
+      "additional_submissions_scheduled": false,
+      "monitor_continues": false
+    },
+    "official_submission_repeat_20261029": {
+      "authorized_user_message": "2026-10-29: ではもう一度提出してみてください",
+      "submission_ref": "57768077",
+      "previous_submission_ref": "57663950",
+      "preflight_evidence": "artifacts/submission_repeat_20261029/preflight.json",
+      "identity_evidence": "artifacts/submission_repeat_20261029/submission_identity.json",
+      "same_zip_bytes": true,
+      "same_kernel_version": true,
+      "agent_changed": false,
+      "public_task_generation_rerun": false,
+      "additional_submissions_scheduled": false,
+      "monitor_continues": false,
+      "scoring_evidence": "artifacts/submission_repeat_20261029/scoring_result_20261030.json"
+    },
+    "submission_output_lookup": {
+      "manual_error_user_report": "Submit failed. Did not find output file 'submission.zip' in the submitted Notebook.",
+      "manual_kernel_version_confirmed_by_user": 1,
+      "kernel": "kentookumura/exp006-budget-aware-official-tools-inference",
+      "version_pinned_download_evidence": "../../studies/gemma4_submission_errors_20261026/notebook_output_probe.json",
+      "listed_path_retry": "artifacts/submission_v1/path_retry/submission_identity.json",
+      "listed_path_retry_http_status": 400,
+      "listed_path_retry_new_submission_count": 0,
+      "root_cause": "unidentified; same ZIP accepted from dedicated CPU packaging notebook"
+    },
+    "official_submission_repeat_comparison": {
+      "submission_refs": [
+        "57663950",
+        "57768077"
+      ],
+      "scored_run_count": 2,
+      "previous_public_lb": 0.15,
+      "repeat_public_lb": 0.12,
+      "repeat_minus_previous": -0.03,
+      "mean_public_lb": 0.135,
+      "min_public_lb": 0.12,
+      "max_public_lb": 0.15,
+      "observed_range": 0.03,
+      "basis": "Two API-reported scores; descriptive statistics only; not an estimate of all possible run variability.",
+      "evaluation_environment_equivalence_verified": false,
+      "observed_at": "2026-10-30T12:07:53.415173+00:00",
+      "scoring_evidence": "artifacts/submission_repeat_20261029/scoring_result_20261030.json",
+      "same_zip_bytes": true,
+      "submission_sha256": "5bdead6f6419fe0366c74052b5c1e1da9657a175b03412b28e21d92564789b6d"
+    },
+    "user_completion_decision": {
+      "date": "2026-10-30",
+      "user_message": "実験は完了とし、commitとpushしてください。",
+      "adoption_decision": "not specified",
+      "further_execution_planned": false
+    },
+    "completion_validation": {
+      "date": "2026-10-30",
+      "scope": "Working tree and an export containing only staged files",
+      "check_exp": "passed",
+      "test_exp": {
+        "passed": 30,
+        "failed": 0,
+        "skipped": 0
+      },
+      "validate_exp": "passed (strict)",
+      "check_strategy_docs": "passed",
+      "validate_surveys": "passed",
+      "unrelated_working_changes_included": false
+    }
+  },
+  "notes": "2026-10-30にユーザーが実験完了とcommit・pushを指示。公開51/129、同一ZIPの公式LBは0.15と0.12。完了は採用・不採用や主対照との優劣確定を意味しない。追加実行予定なし。",
+  "submissions": {
+    "57662733": {
+      "cv": 0.3953488372093023,
+      "public_lb": null,
+      "private_lb": null,
+      "submission_status": "error",
+      "submitted_at": "2026-10-26T10:16:25.807000+00:00",
+      "kernel_id": "kentookumura/exp006-budget-aware-official-tools-inference",
+      "kernel_version": 1,
+      "output_file": "submission.zip",
+      "submission_sha256": "5bdead6f6419fe0366c74052b5c1e1da9657a175b03412b28e21d92564789b6d",
+      "error_description": "A system error. Please try resubmitting to resolve the error and contact Kaggle Support if it persists.",
+      "observed_at": "2026-10-26T10:17:02.149810+00:00",
+      "identity_evidence": "artifacts/submission_v1/submission_identity.json",
+      "monitor_log": "artifacts/submission_v1/monitor.log",
+      "monitor_started_at": "2026-10-26T10:20:32+00:00",
+      "terminal_observed_at": "2026-10-26T10:20:33+00:00",
+      "scoring_elapsed_minutes": null,
+      "scoring_elapsed_basis": "Already terminal at first monitor observation; actual scoring duration unavailable"
+    },
+    "57662791": {
+      "cv": 0.3953488372093023,
+      "public_lb": null,
+      "private_lb": null,
+      "submission_status": "error",
+      "submitted_at": "2026-10-26T10:18:50.237000+00:00",
+      "kernel_id": "kentookumura/exp006-budget-aware-official-tools-inference",
+      "kernel_version": 1,
+      "output_file": "submission.zip",
+      "submission_sha256": "5bdead6f6419fe0366c74052b5c1e1da9657a175b03412b28e21d92564789b6d",
+      "error_description": "A system error. Please try resubmitting to resolve the error and contact Kaggle Support if it persists.",
+      "observed_at": "2026-10-26T10:19:00.003087+00:00",
+      "identity_evidence": "artifacts/submission_v1/retry1/submission_identity.json",
+      "monitor_log": "artifacts/submission_v1/retry1/monitor.log",
+      "monitor_started_at": "2026-10-26T10:20:31+00:00",
+      "terminal_observed_at": "2026-10-26T10:20:32+00:00",
+      "scoring_elapsed_minutes": null,
+      "scoring_elapsed_basis": "Already terminal at first monitor observation; actual scoring duration unavailable"
+    },
+    "57663950": {
+      "cv": 0.3953488372093023,
+      "public_lb": 0.15,
+      "private_lb": null,
+      "submission_status": "complete",
+      "kernel_id": "kentookumura/exp006-budget-aware-official-tools-submission",
+      "kernel_version": 1,
+      "output_file": "submission.zip",
+      "submission_sha256": "5bdead6f6419fe0366c74052b5c1e1da9657a175b03412b28e21d92564789b6d",
+      "submitted_at": "2026-10-26T11:06:26.557000+00:00",
+      "observed_at": "2026-10-27T14:49:24.424520+00:00",
+      "error_description": "",
+      "identity_evidence": "artifacts/submission_cpu/submission_identity.json",
+      "monitor_log": "artifacts/submission_cpu/monitor_scoring_20261027.log",
+      "scoring_evidence": "artifacts/submission_cpu/scoring_result_20261027.json",
+      "first_monitor_started_at": "2026-10-26T11:07:31+00:00",
+      "first_terminal_observed_at": "2026-10-27T14:48:29+00:00",
+      "scoring_completed_at": null,
+      "monitoring_was_continuous": false,
+      "monitor_continues": false,
+      "scoring_elapsed_minutes": 1660.97,
+      "scoring_elapsed_basis": "first_monitor_start_to_terminal_observation_upper_bound"
+    },
+    "57768077": {
+      "cv": 0.3953488372093023,
+      "public_lb": 0.12,
+      "private_lb": null,
+      "submission_status": "complete",
+      "submitted_at": "2026-10-29T10:36:04.813000+00:00",
+      "kernel_id": "kentookumura/exp006-budget-aware-official-tools-submission",
+      "kernel_version": 1,
+      "output_file": "submission.zip",
+      "submission_sha256": "5bdead6f6419fe0366c74052b5c1e1da9657a175b03412b28e21d92564789b6d",
+      "repeat_of_submission_ref": "57663950",
+      "cv_source": "initial_public129_run; not regenerated for this resubmission",
+      "observed_at": "2026-10-30T12:07:53.415173+00:00",
+      "error_description": "",
+      "identity_evidence": "artifacts/submission_repeat_20261029/submission_identity.json",
+      "monitor_log": "artifacts/submission_repeat_20261029/monitor_scoring_20261030.log",
+      "first_monitor_started_at": "2026-10-29T10:37:03+00:00",
+      "scoring_elapsed_minutes": 1529.5,
+      "monitoring_was_continuous": false,
+      "monitor_continues": false,
+      "scoring_evidence": "artifacts/submission_repeat_20261029/scoring_result_20261030.json",
+      "first_terminal_observed_at": "2026-10-30T12:06:33+00:00",
+      "scoring_completed_at": null,
+      "scoring_elapsed_basis": "first_monitor_start_to_terminal_observation_upper_bound"
+    }
+  },
+  "key_idea": "固定Budget-Aware V10と公式toolsの単一agent",
+  "updated_at": "2026-10-30T12:16:20.167537+00:00"
+}

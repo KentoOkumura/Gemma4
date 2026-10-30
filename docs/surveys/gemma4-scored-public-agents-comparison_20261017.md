@@ -16,7 +16,7 @@ topics:
 - public-notebooks
 - agent-evaluation
 status: final
-summary: 10月25日追記。exp004の42/129と提出時間超過を受け、公式toolsとBudget-Aware V10全文の比較をP1バックログへ移行し設計確定。候補1構成・129初回生成、保存済みexp001との比較、解決数と全生成12時間で判断する。実験化と採否は未確定。
+summary: 公式toolsとBudget-Aware V10全文の設計をexp006へ移行。公開51/129、同一ZIPの公式LB 0.15と0.12を確認し、10月30日にユーザーが実験完了を承認。採否・主対照との性能差・上位仮説の結論は未確定。
 ---
 
 # 採点済みBudget-Aware・SuperAgentと現行実装の比較
@@ -29,7 +29,9 @@ summary: 10月25日追記。exp004の42/129と提出時間超過を受け、公�
 
 **次の構成の土台には、exp001の公式toolsと、採点版Budget-Aware V10のpromptを推奨する。exp004の単一skill・探索の強制拒否を維持した時間短縮を、次の本命にはしない。**
 
-同日の「バックログを作成してください。設計も確定させてください。」を受け、[budget_aware_official_tools](../../backlog/budget_aware_official_tools.md)へ引き継いだ。P1・設計可能・実験化未承認、未決事項なし。固定版・4ファイルのSHA、比較方法・閾値・時間集計・停止条件の正は候補詳細とし、実装や実験の採否を確定したものではない。
+同日の「バックログを作成してください。設計も確定させてください。」を受け、[budget_aware_official_toolsの移行先契約](../../experiments/exp006_budget_aware_official_tools/requirements.md)へ引き継いだ。P1・設計可能・実験化未承認、未決事項なし。固定版・4ファイルのSHA、比較方法・閾値・時間集計・停止条件の正は候補詳細とし、実装や実験の採否を確定したものではない。
+
+2026-10-30追記: 設計を[exp006](../../experiments/exp006_budget_aware_official_tools/)へ移し、公開評価と同一ZIPの公式採点2回を終了した。ユーザーが実験完了を承認し、採否・優劣は未確定のまま保持した。契約・結果・判断はexp006を正とし、上の設計時点の記述は履歴として読む。
 
 ### 判断に使う結果
 

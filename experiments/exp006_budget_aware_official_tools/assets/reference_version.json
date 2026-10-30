@@ -1,0 +1,24 @@
+{
+  "checked_at": "2026-10-17T09:43:30.286372+00:00",
+  "ref": "flexonafft/gemma-4-budget-aware-coding-agent-v2",
+  "requested_version_id": 357955943,
+  "submission": {
+    "id": 57139437,
+    "sourceScriptVersionId": 357955943,
+    "scoreFormatted": "0.22"
+  },
+  "bestSubmissionScore": {
+    "scoreFormatted": "0.22",
+    "kernelVersionName": "--try batched-search & edit-recovery",
+    "kernelVersionNumber": 10,
+    "kernelSessionUrl": "/code/flexonafft/gemma-4-budget-aware-coding-agent-v2?scriptVersionId=357955943"
+  },
+  "kernelRun": {
+    "id": 357955943,
+    "kernelId": 135978120,
+    "status": "COMPLETE",
+    "kernelVersionNumber": 10,
+    "dateCreated": "2026-10-13T10:14:39.527Z",
+    "dateEvaluated": "2026-10-13T10:14:40.733Z"
+  }
+}

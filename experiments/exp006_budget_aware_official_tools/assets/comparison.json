@@ -1,0 +1,1104 @@
+{
+  "baseline": {
+    "experiment": "exp001_budget_fit_baseline",
+    "generation_kernel_version": 2,
+    "note": "The exp003 directory stores a 300-second regrade of exp001 patches; no exp003/v19 agent results are used.",
+    "original_exp001_rescore_timeout_seconds": 240,
+    "same_patch_bytes_in_both_rescorings": true,
+    "same_resolved_outcome_in_both_rescorings": true,
+    "scoring_source": "experiments/exp003_v19_reference_reproduction/artifacts/rescore_v1/output/artifacts/common_rescore/budget_fit",
+    "scoring_timeout_seconds": 300
+  },
+  "baseline_provenance_source": "artifacts/comparison_exp001_full129/comparison.json",
+  "baseline_provenance_source_sha256": "b6ffbca16e45470cb28d3c56a696efef563903b3c9e80906cb4c72db2170e320",
+  "by_repo": {
+    "Textualize/rich": {
+      "both_resolved": 9,
+      "delta_percentage_points": -2.0833333333333335,
+      "denominator": 48,
+      "exp001_resolution_rate": 0.2916666666666667,
+      "exp001_resolved": 14,
+      "exp004_resolution_rate": 0.2708333333333333,
+      "exp004_resolved": 13,
+      "gained_ids": [
+        "rich_3882",
+        "rich_3480",
+        "rich_2943",
+        "rich_3067"
+      ],
+      "lost_ids": [
+        "rich_3718",
+        "rich_3894",
+        "rich_3470",
+        "rich_3278",
+        "rich_3063"
+      ],
+      "neither_resolved": 30,
+      "resolved_delta": -1
+    },
+    "encode/httpx": {
+      "both_resolved": 1,
+      "delta_percentage_points": 0.0,
+      "denominator": 1,
+      "exp001_resolution_rate": 1.0,
+      "exp001_resolved": 1,
+      "exp004_resolution_rate": 1.0,
+      "exp004_resolved": 1,
+      "gained_ids": [],
+      "lost_ids": [],
+      "neither_resolved": 0,
+      "resolved_delta": 0
+    },
+    "fastapi/fastapi": {
+      "both_resolved": 17,
+      "delta_percentage_points": -16.417910447761194,
+      "denominator": 67,
+      "exp001_resolution_rate": 0.43283582089552236,
+      "exp001_resolved": 29,
+      "exp004_resolution_rate": 0.26865671641791045,
+      "exp004_resolved": 18,
+      "gained_ids": [
+        "fastapi_14873"
+      ],
+      "lost_ids": [
+        "fastapi_15589",
+        "fastapi_14485",
+        "fastapi_14459",
+        "fastapi_9753",
+        "fastapi_5077",
+        "fastapi_14356",
+        "fastapi_5624",
+        "fastapi_14419",
+        "fastapi_14301",
+        "fastapi_14791",
+        "fastapi_14605",
+        "fastapi_11194"
+      ],
+      "neither_resolved": 37,
+      "resolved_delta": -11
+    },
+    "psf/requests": {
+      "both_resolved": 8,
+      "delta_percentage_points": 0.0,
+      "denominator": 13,
+      "exp001_resolution_rate": 0.7692307692307693,
+      "exp001_resolved": 10,
+      "exp004_resolution_rate": 0.7692307692307693,
+      "exp004_resolved": 10,
+      "gained_ids": [
+        "requests_7427",
+        "requests_6629"
+      ],
+      "lost_ids": [
+        "requests_7328",
+        "requests_6644"
+      ],
+      "neither_resolved": 1,
+      "resolved_delta": 0
+    }
+  },
+  "candidate": {
+    "generation_revision": "v7",
+    "interrupted_in_denominator": [
+      "rich_3052"
+    ],
+    "kernel_versions": [
+      12,
+      13
+    ],
+    "states": {
+      "finished": 128,
+      "interrupted": 1
+    }
+  },
+  "candidate_manifest_sha256": "27037940052e8e00a8389abfd7b7f0b2a267343bdad3a706811a4761a3e5e926",
+  "candidate_results_sha256": "09ca1a8d24de12b408a76d2493f3ebda14d7fc696292c22cc703d8b7b26568ae",
+  "causal_improvement_claim_allowed": false,
+  "conditions": {
+    "differences": [
+      {
+        "effect": "Regrading saved exp001 patches does not replace the test feedback observed during original generation.",
+        "exp001": "original environment before dependency/profile/certificate repair",
+        "exp004": "repaired_v3 environment during generation and grading",
+        "item": "generation_test_environment"
+      },
+      {
+        "effect": "Timing overhead and stochastic run-to-run variability are not measured separately.",
+        "exp001": "original execution recording",
+        "exp004": "raw-call/server recording; v12 and v13 generation sessions",
+        "item": "recording_and_sessions"
+      },
+      {
+        "effect": "Policy, dependency versions and timeout match; worker resources and execution dates differ.",
+        "exp001": "saved patches graded in a CPU Notebook",
+        "exp004": "graded after generation in GPU Notebooks",
+        "item": "grading_execution"
+      }
+    ],
+    "grading_installed_versions_equal": true,
+    "grading_policy_equal": true,
+    "grading_timeout_seconds": 300,
+    "matching_generation_manifest_fields": [
+      "tasks_sha256",
+      "task_ids",
+      "gpus",
+      "python",
+      "official_versions",
+      "installed_versions",
+      "inputs",
+      "wheelhouse",
+      "model"
+    ],
+    "parser_progress_guard_enabled": false,
+    "same_generation_environment": false,
+    "same_parser_code": true
+  },
+  "observed_at": "2026-10-24T04:19:37.841409+00:00",
+  "pairs": [
+    {
+      "exp001_resolved": false,
+      "exp004_resolved": false,
+      "exp004_state": "finished",
+      "instance_id": "fastapi_15661",
+      "repo": "fastapi/fastapi"
+    },
+    {
+      "exp001_resolved": false,
+      "exp004_resolved": false,
+      "exp004_state": "finished",
+      "instance_id": "fastapi_15588",
+      "repo": "fastapi/fastapi"
+    },
+    {
+      "exp001_resolved": true,
+      "exp004_resolved": false,
+      "exp004_state": "finished",
+      "instance_id": "fastapi_15589",
+      "repo": "fastapi/fastapi"
+    },
+    {
+      "exp001_resolved": false,
+      "exp004_resolved": false,
+      "exp004_state": "finished",
+      "instance_id": "fastapi_15030",
+      "repo": "fastapi/fastapi"
+    },
+    {
+      "exp001_resolved": false,
+      "exp004_resolved": false,
+      "exp004_state": "finished",
+      "instance_id": "fastapi_14962",
+      "repo": "fastapi/fastapi"
+    },
+    {
+      "exp001_resolved": false,
+      "exp004_resolved": false,
+      "exp004_state": "finished",
+      "instance_id": "fastapi_15280",
+      "repo": "fastapi/fastapi"
+    },
+    {
+      "exp001_resolved": false,
+      "exp004_resolved": false,
+      "exp004_state": "finished",
+      "instance_id": "fastapi_14964",
+      "repo": "fastapi/fastapi"
+    },
+    {
+      "exp001_resolved": false,
+      "exp004_resolved": false,
+      "exp004_state": "finished",
+      "instance_id": "fastapi_15023",
+      "repo": "fastapi/fastapi"
+    },
+    {
+      "exp001_resolved": false,
+      "exp004_resolved": false,
+      "exp004_state": "finished",
+      "instance_id": "fastapi_14986",
+      "repo": "fastapi/fastapi"
+    },
+    {
+      "exp001_resolved": false,
+      "exp004_resolved": false,
+      "exp004_state": "finished",
+      "instance_id": "fastapi_14978",
+      "repo": "fastapi/fastapi"
+    },
+    {
+      "exp001_resolved": true,
+      "exp004_resolved": true,
+      "exp004_state": "finished",
+      "instance_id": "requests_7505",
+      "repo": "psf/requests"
+    },
+    {
+      "exp001_resolved": true,
+      "exp004_resolved": true,
+      "exp004_state": "finished",
+      "instance_id": "requests_7502",
+      "repo": "psf/requests"
+    },
+    {
+      "exp001_resolved": true,
+      "exp004_resolved": true,
+      "exp004_state": "finished",
+      "instance_id": "requests_7433",
+      "repo": "psf/requests"
+    },
+    {
+      "exp001_resolved": false,
+      "exp004_resolved": true,
+      "exp004_state": "finished",
+      "instance_id": "requests_7427",
+      "repo": "psf/requests"
+    },
+    {
+      "exp001_resolved": true,
+      "exp004_resolved": true,
+      "exp004_state": "finished",
+      "instance_id": "requests_7315",
+      "repo": "psf/requests"
+    },
+    {
+      "exp001_resolved": true,
+      "exp004_resolved": false,
+      "exp004_state": "finished",
+      "instance_id": "requests_7328",
+      "repo": "psf/requests"
+    },
+    {
+      "exp001_resolved": true,
+      "exp004_resolved": true,
+      "exp004_state": "finished",
+      "instance_id": "requests_7309",
+      "repo": "psf/requests"
+    },
+    {
+      "exp001_resolved": true,
+      "exp004_resolved": true,
+      "exp004_state": "finished",
+      "instance_id": "requests_7205",
+      "repo": "psf/requests"
+    },
+    {
+      "exp001_resolved": false,
+      "exp004_resolved": false,
+      "exp004_state": "finished",
+      "instance_id": "rich_4070",
+      "repo": "Textualize/rich"
+    },
+    {
+      "exp001_resolved": true,
+      "exp004_resolved": true,
+      "exp004_state": "finished",
+      "instance_id": "rich_4077",
+      "repo": "Textualize/rich"
+    },
+    {
+      "exp001_resolved": false,
+      "exp004_resolved": false,
+      "exp004_state": "finished",
+      "instance_id": "rich_4079",
+      "repo": "Textualize/rich"
+    },
+    {
+      "exp001_resolved": false,
+      "exp004_resolved": false,
+      "exp004_state": "finished",
+      "instance_id": "rich_4076",
+      "repo": "Textualize/rich"
+    },
+    {
+      "exp001_resolved": false,
+      "exp004_resolved": false,
+      "exp004_state": "finished",
+      "instance_id": "rich_4075",
+      "repo": "Textualize/rich"
+    },
+    {
+      "exp001_resolved": false,
+      "exp004_resolved": false,
+      "exp004_state": "finished",
+      "instance_id": "rich_4006",
+      "repo": "Textualize/rich"
+    },
+    {
+      "exp001_resolved": false,
+      "exp004_resolved": false,
+      "exp004_state": "finished",
+      "instance_id": "fastapi_14258",
+      "repo": "fastapi/fastapi"
+    },
+    {
+      "exp001_resolved": true,
+      "exp004_resolved": true,
+      "exp004_state": "finished",
+      "instance_id": "fastapi_14851",
+      "repo": "fastapi/fastapi"
+    },
+    {
+      "exp001_resolved": false,
+      "exp004_resolved": true,
+      "exp004_state": "finished",
+      "instance_id": "fastapi_14873",
+      "repo": "fastapi/fastapi"
+    },
+    {
+      "exp001_resolved": false,
+      "exp004_resolved": false,
+      "exp004_state": "finished",
+      "instance_id": "fastapi_13920",
+      "repo": "fastapi/fastapi"
+    },
+    {
+      "exp001_resolved": true,
+      "exp004_resolved": true,
+      "exp004_state": "finished",
+      "instance_id": "fastapi_14794",
+      "repo": "fastapi/fastapi"
+    },
+    {
+      "exp001_resolved": true,
+      "exp004_resolved": true,
+      "exp004_state": "finished",
+      "instance_id": "fastapi_14786",
+      "repo": "fastapi/fastapi"
+    },
+    {
+      "exp001_resolved": true,
+      "exp004_resolved": true,
+      "exp004_state": "finished",
+      "instance_id": "fastapi_14492",
+      "repo": "fastapi/fastapi"
+    },
+    {
+      "exp001_resolved": false,
+      "exp004_resolved": false,
+      "exp004_state": "finished",
+      "instance_id": "fastapi_14479",
+      "repo": "fastapi/fastapi"
+    },
+    {
+      "exp001_resolved": true,
+      "exp004_resolved": true,
+      "exp004_state": "finished",
+      "instance_id": "fastapi_14463",
+      "repo": "fastapi/fastapi"
+    },
+    {
+      "exp001_resolved": true,
+      "exp004_resolved": true,
+      "exp004_state": "finished",
+      "instance_id": "fastapi_12942",
+      "repo": "fastapi/fastapi"
+    },
+    {
+      "exp001_resolved": false,
+      "exp004_resolved": false,
+      "exp004_state": "finished",
+      "instance_id": "fastapi_14099",
+      "repo": "fastapi/fastapi"
+    },
+    {
+      "exp001_resolved": false,
+      "exp004_resolved": false,
+      "exp004_state": "finished",
+      "instance_id": "fastapi_14609",
+      "repo": "fastapi/fastapi"
+    },
+    {
+      "exp001_resolved": true,
+      "exp004_resolved": true,
+      "exp004_state": "finished",
+      "instance_id": "fastapi_14372",
+      "repo": "fastapi/fastapi"
+    },
+    {
+      "exp001_resolved": true,
+      "exp004_resolved": true,
+      "exp004_state": "finished",
+      "instance_id": "fastapi_14349",
+      "repo": "fastapi/fastapi"
+    },
+    {
+      "exp001_resolved": false,
+      "exp004_resolved": false,
+      "exp004_state": "finished",
+      "instance_id": "fastapi_14512",
+      "repo": "fastapi/fastapi"
+    },
+    {
+      "exp001_resolved": false,
+      "exp004_resolved": false,
+      "exp004_state": "finished",
+      "instance_id": "fastapi_14487",
+      "repo": "fastapi/fastapi"
+    },
+    {
+      "exp001_resolved": false,
+      "exp004_resolved": false,
+      "exp004_state": "finished",
+      "instance_id": "fastapi_11355",
+      "repo": "fastapi/fastapi"
+    },
+    {
+      "exp001_resolved": true,
+      "exp004_resolved": false,
+      "exp004_state": "finished",
+      "instance_id": "fastapi_14485",
+      "repo": "fastapi/fastapi"
+    },
+    {
+      "exp001_resolved": false,
+      "exp004_resolved": false,
+      "exp004_state": "finished",
+      "instance_id": "fastapi_14482",
+      "repo": "fastapi/fastapi"
+    },
+    {
+      "exp001_resolved": false,
+      "exp004_resolved": false,
+      "exp004_state": "finished",
+      "instance_id": "fastapi_14306",
+      "repo": "fastapi/fastapi"
+    },
+    {
+      "exp001_resolved": true,
+      "exp004_resolved": true,
+      "exp004_state": "finished",
+      "instance_id": "fastapi_14458",
+      "repo": "fastapi/fastapi"
+    },
+    {
+      "exp001_resolved": true,
+      "exp004_resolved": false,
+      "exp004_state": "finished",
+      "instance_id": "fastapi_14459",
+      "repo": "fastapi/fastapi"
+    },
+    {
+      "exp001_resolved": false,
+      "exp004_resolved": false,
+      "exp004_state": "finished",
+      "instance_id": "fastapi_14448",
+      "repo": "fastapi/fastapi"
+    },
+    {
+      "exp001_resolved": false,
+      "exp004_resolved": false,
+      "exp004_state": "finished",
+      "instance_id": "fastapi_14455",
+      "repo": "fastapi/fastapi"
+    },
+    {
+      "exp001_resolved": true,
+      "exp004_resolved": false,
+      "exp004_state": "finished",
+      "instance_id": "fastapi_9753",
+      "repo": "fastapi/fastapi"
+    },
+    {
+      "exp001_resolved": false,
+      "exp004_resolved": false,
+      "exp004_state": "finished",
+      "instance_id": "fastapi_14430",
+      "repo": "fastapi/fastapi"
+    },
+    {
+      "exp001_resolved": true,
+      "exp004_resolved": false,
+      "exp004_state": "finished",
+      "instance_id": "fastapi_5077",
+      "repo": "fastapi/fastapi"
+    },
+    {
+      "exp001_resolved": true,
+      "exp004_resolved": true,
+      "exp004_state": "finished",
+      "instance_id": "fastapi_9555",
+      "repo": "fastapi/fastapi"
+    },
+    {
+      "exp001_resolved": true,
+      "exp004_resolved": true,
+      "exp004_state": "finished",
+      "instance_id": "fastapi_14361",
+      "repo": "fastapi/fastapi"
+    },
+    {
+      "exp001_resolved": false,
+      "exp004_resolved": false,
+      "exp004_state": "finished",
+      "instance_id": "fastapi_13207",
+      "repo": "fastapi/fastapi"
+    },
+    {
+      "exp001_resolved": true,
+      "exp004_resolved": true,
+      "exp004_state": "finished",
+      "instance_id": "fastapi_14360",
+      "repo": "fastapi/fastapi"
+    },
+    {
+      "exp001_resolved": true,
+      "exp004_resolved": false,
+      "exp004_state": "finished",
+      "instance_id": "fastapi_14356",
+      "repo": "fastapi/fastapi"
+    },
+    {
+      "exp001_resolved": true,
+      "exp004_resolved": false,
+      "exp004_state": "finished",
+      "instance_id": "fastapi_5624",
+      "repo": "fastapi/fastapi"
+    },
+    {
+      "exp001_resolved": true,
+      "exp004_resolved": false,
+      "exp004_state": "finished",
+      "instance_id": "fastapi_14419",
+      "repo": "fastapi/fastapi"
+    },
+    {
+      "exp001_resolved": true,
+      "exp004_resolved": false,
+      "exp004_state": "finished",
+      "instance_id": "fastapi_14301",
+      "repo": "fastapi/fastapi"
+    },
+    {
+      "exp001_resolved": false,
+      "exp004_resolved": false,
+      "exp004_state": "finished",
+      "instance_id": "fastapi_14262",
+      "repo": "fastapi/fastapi"
+    },
+    {
+      "exp001_resolved": false,
+      "exp004_resolved": false,
+      "exp004_state": "finished",
+      "instance_id": "fastapi_14266",
+      "repo": "fastapi/fastapi"
+    },
+    {
+      "exp001_resolved": false,
+      "exp004_resolved": false,
+      "exp004_state": "finished",
+      "instance_id": "fastapi_14246",
+      "repo": "fastapi/fastapi"
+    },
+    {
+      "exp001_resolved": false,
+      "exp004_resolved": false,
+      "exp004_state": "finished",
+      "instance_id": "fastapi_14186",
+      "repo": "fastapi/fastapi"
+    },
+    {
+      "exp001_resolved": true,
+      "exp004_resolved": true,
+      "exp004_state": "finished",
+      "instance_id": "fastapi_9425",
+      "repo": "fastapi/fastapi"
+    },
+    {
+      "exp001_resolved": false,
+      "exp004_resolved": false,
+      "exp004_state": "finished",
+      "instance_id": "fastapi_13713",
+      "repo": "fastapi/fastapi"
+    },
+    {
+      "exp001_resolved": true,
+      "exp004_resolved": true,
+      "exp004_state": "finished",
+      "instance_id": "fastapi_14077",
+      "repo": "fastapi/fastapi"
+    },
+    {
+      "exp001_resolved": true,
+      "exp004_resolved": false,
+      "exp004_state": "finished",
+      "instance_id": "rich_3718",
+      "repo": "Textualize/rich"
+    },
+    {
+      "exp001_resolved": false,
+      "exp004_resolved": false,
+      "exp004_state": "finished",
+      "instance_id": "rich_3934",
+      "repo": "Textualize/rich"
+    },
+    {
+      "exp001_resolved": false,
+      "exp004_resolved": false,
+      "exp004_state": "finished",
+      "instance_id": "rich_3953",
+      "repo": "Textualize/rich"
+    },
+    {
+      "exp001_resolved": false,
+      "exp004_resolved": false,
+      "exp004_state": "finished",
+      "instance_id": "rich_3944",
+      "repo": "Textualize/rich"
+    },
+    {
+      "exp001_resolved": false,
+      "exp004_resolved": false,
+      "exp004_state": "finished",
+      "instance_id": "rich_3942",
+      "repo": "Textualize/rich"
+    },
+    {
+      "exp001_resolved": false,
+      "exp004_resolved": false,
+      "exp004_state": "finished",
+      "instance_id": "rich_3938",
+      "repo": "Textualize/rich"
+    },
+    {
+      "exp001_resolved": false,
+      "exp004_resolved": true,
+      "exp004_state": "finished",
+      "instance_id": "rich_3882",
+      "repo": "Textualize/rich"
+    },
+    {
+      "exp001_resolved": true,
+      "exp004_resolved": false,
+      "exp004_state": "finished",
+      "instance_id": "rich_3894",
+      "repo": "Textualize/rich"
+    },
+    {
+      "exp001_resolved": false,
+      "exp004_resolved": false,
+      "exp004_state": "finished",
+      "instance_id": "rich_3935",
+      "repo": "Textualize/rich"
+    },
+    {
+      "exp001_resolved": true,
+      "exp004_resolved": true,
+      "exp004_state": "finished",
+      "instance_id": "rich_3905",
+      "repo": "Textualize/rich"
+    },
+    {
+      "exp001_resolved": false,
+      "exp004_resolved": false,
+      "exp004_state": "finished",
+      "instance_id": "rich_3930",
+      "repo": "Textualize/rich"
+    },
+    {
+      "exp001_resolved": true,
+      "exp004_resolved": true,
+      "exp004_state": "finished",
+      "instance_id": "httpx_3672",
+      "repo": "encode/httpx"
+    },
+    {
+      "exp001_resolved": true,
+      "exp004_resolved": false,
+      "exp004_state": "finished",
+      "instance_id": "fastapi_14791",
+      "repo": "fastapi/fastapi"
+    },
+    {
+      "exp001_resolved": false,
+      "exp004_resolved": false,
+      "exp004_state": "finished",
+      "instance_id": "fastapi_15800",
+      "repo": "fastapi/fastapi"
+    },
+    {
+      "exp001_resolved": false,
+      "exp004_resolved": false,
+      "exp004_state": "finished",
+      "instance_id": "fastapi_15785",
+      "repo": "fastapi/fastapi"
+    },
+    {
+      "exp001_resolved": false,
+      "exp004_resolved": false,
+      "exp004_state": "finished",
+      "instance_id": "fastapi_14371",
+      "repo": "fastapi/fastapi"
+    },
+    {
+      "exp001_resolved": true,
+      "exp004_resolved": false,
+      "exp004_state": "finished",
+      "instance_id": "fastapi_14605",
+      "repo": "fastapi/fastapi"
+    },
+    {
+      "exp001_resolved": false,
+      "exp004_resolved": false,
+      "exp004_state": "finished",
+      "instance_id": "fastapi_15763",
+      "repo": "fastapi/fastapi"
+    },
+    {
+      "exp001_resolved": false,
+      "exp004_resolved": false,
+      "exp004_state": "finished",
+      "instance_id": "fastapi_14583",
+      "repo": "fastapi/fastapi"
+    },
+    {
+      "exp001_resolved": false,
+      "exp004_resolved": false,
+      "exp004_state": "finished",
+      "instance_id": "fastapi_15745",
+      "repo": "fastapi/fastapi"
+    },
+    {
+      "exp001_resolved": true,
+      "exp004_resolved": true,
+      "exp004_state": "finished",
+      "instance_id": "fastapi_14297",
+      "repo": "fastapi/fastapi"
+    },
+    {
+      "exp001_resolved": true,
+      "exp004_resolved": true,
+      "exp004_state": "finished",
+      "instance_id": "fastapi_14303",
+      "repo": "fastapi/fastapi"
+    },
+    {
+      "exp001_resolved": true,
+      "exp004_resolved": true,
+      "exp004_state": "finished",
+      "instance_id": "fastapi_13537",
+      "repo": "fastapi/fastapi"
+    },
+    {
+      "exp001_resolved": false,
+      "exp004_resolved": false,
+      "exp004_state": "finished",
+      "instance_id": "fastapi_14953",
+      "repo": "fastapi/fastapi"
+    },
+    {
+      "exp001_resolved": false,
+      "exp004_resolved": false,
+      "exp004_state": "finished",
+      "instance_id": "fastapi_13786",
+      "repo": "fastapi/fastapi"
+    },
+    {
+      "exp001_resolved": false,
+      "exp004_resolved": false,
+      "exp004_state": "finished",
+      "instance_id": "fastapi_14616",
+      "repo": "fastapi/fastapi"
+    },
+    {
+      "exp001_resolved": true,
+      "exp004_resolved": false,
+      "exp004_state": "finished",
+      "instance_id": "fastapi_11194",
+      "repo": "fastapi/fastapi"
+    },
+    {
+      "exp001_resolved": false,
+      "exp004_resolved": false,
+      "exp004_state": "finished",
+      "instance_id": "requests_6757",
+      "repo": "psf/requests"
+    },
+    {
+      "exp001_resolved": false,
+      "exp004_resolved": true,
+      "exp004_state": "finished",
+      "instance_id": "requests_6629",
+      "repo": "psf/requests"
+    },
+    {
+      "exp001_resolved": true,
+      "exp004_resolved": false,
+      "exp004_state": "finished",
+      "instance_id": "requests_6644",
+      "repo": "psf/requests"
+    },
+    {
+      "exp001_resolved": true,
+      "exp004_resolved": true,
+      "exp004_state": "finished",
+      "instance_id": "requests_6589",
+      "repo": "psf/requests"
+    },
+    {
+      "exp001_resolved": true,
+      "exp004_resolved": true,
+      "exp004_state": "finished",
+      "instance_id": "requests_6592",
+      "repo": "psf/requests"
+    },
+    {
+      "exp001_resolved": false,
+      "exp004_resolved": false,
+      "exp004_state": "finished",
+      "instance_id": "rich_3180",
+      "repo": "Textualize/rich"
+    },
+    {
+      "exp001_resolved": false,
+      "exp004_resolved": false,
+      "exp004_state": "finished",
+      "instance_id": "rich_3486",
+      "repo": "Textualize/rich"
+    },
+    {
+      "exp001_resolved": false,
+      "exp004_resolved": false,
+      "exp004_state": "finished",
+      "instance_id": "rich_3777",
+      "repo": "Textualize/rich"
+    },
+    {
+      "exp001_resolved": false,
+      "exp004_resolved": false,
+      "exp004_state": "finished",
+      "instance_id": "rich_3468",
+      "repo": "Textualize/rich"
+    },
+    {
+      "exp001_resolved": false,
+      "exp004_resolved": false,
+      "exp004_state": "finished",
+      "instance_id": "rich_3782",
+      "repo": "Textualize/rich"
+    },
+    {
+      "exp001_resolved": false,
+      "exp004_resolved": false,
+      "exp004_state": "finished",
+      "instance_id": "rich_3772",
+      "repo": "Textualize/rich"
+    },
+    {
+      "exp001_resolved": true,
+      "exp004_resolved": true,
+      "exp004_state": "finished",
+      "instance_id": "rich_3296",
+      "repo": "Textualize/rich"
+    },
+    {
+      "exp001_resolved": false,
+      "exp004_resolved": false,
+      "exp004_state": "finished",
+      "instance_id": "rich_3675",
+      "repo": "Textualize/rich"
+    },
+    {
+      "exp001_resolved": false,
+      "exp004_resolved": false,
+      "exp004_state": "finished",
+      "instance_id": "rich_3676",
+      "repo": "Textualize/rich"
+    },
+    {
+      "exp001_resolved": true,
+      "exp004_resolved": true,
+      "exp004_state": "finished",
+      "instance_id": "rich_3518",
+      "repo": "Textualize/rich"
+    },
+    {
+      "exp001_resolved": false,
+      "exp004_resolved": false,
+      "exp004_state": "finished",
+      "instance_id": "rich_3535",
+      "repo": "Textualize/rich"
+    },
+    {
+      "exp001_resolved": false,
+      "exp004_resolved": false,
+      "exp004_state": "finished",
+      "instance_id": "rich_3521",
+      "repo": "Textualize/rich"
+    },
+    {
+      "exp001_resolved": false,
+      "exp004_resolved": false,
+      "exp004_state": "finished",
+      "instance_id": "rich_3506",
+      "repo": "Textualize/rich"
+    },
+    {
+      "exp001_resolved": false,
+      "exp004_resolved": true,
+      "exp004_state": "finished",
+      "instance_id": "rich_3480",
+      "repo": "Textualize/rich"
+    },
+    {
+      "exp001_resolved": false,
+      "exp004_resolved": false,
+      "exp004_state": "finished",
+      "instance_id": "rich_3472",
+      "repo": "Textualize/rich"
+    },
+    {
+      "exp001_resolved": true,
+      "exp004_resolved": true,
+      "exp004_state": "finished",
+      "instance_id": "rich_3454",
+      "repo": "Textualize/rich"
+    },
+    {
+      "exp001_resolved": false,
+      "exp004_resolved": false,
+      "exp004_state": "finished",
+      "instance_id": "rich_3471",
+      "repo": "Textualize/rich"
+    },
+    {
+      "exp001_resolved": true,
+      "exp004_resolved": false,
+      "exp004_state": "finished",
+      "instance_id": "rich_3470",
+      "repo": "Textualize/rich"
+    },
+    {
+      "exp001_resolved": false,
+      "exp004_resolved": false,
+      "exp004_state": "finished",
+      "instance_id": "rich_3469",
+      "repo": "Textualize/rich"
+    },
+    {
+      "exp001_resolved": false,
+      "exp004_resolved": false,
+      "exp004_state": "interrupted",
+      "instance_id": "rich_3052",
+      "repo": "Textualize/rich"
+    },
+    {
+      "exp001_resolved": true,
+      "exp004_resolved": false,
+      "exp004_state": "finished",
+      "instance_id": "rich_3278",
+      "repo": "Textualize/rich"
+    },
+    {
+      "exp001_resolved": false,
+      "exp004_resolved": true,
+      "exp004_state": "finished",
+      "instance_id": "rich_2943",
+      "repo": "Textualize/rich"
+    },
+    {
+      "exp001_resolved": true,
+      "exp004_resolved": true,
+      "exp004_state": "finished",
+      "instance_id": "rich_2725",
+      "repo": "Textualize/rich"
+    },
+    {
+      "exp001_resolved": false,
+      "exp004_resolved": false,
+      "exp004_state": "finished",
+      "instance_id": "rich_3105",
+      "repo": "Textualize/rich"
+    },
+    {
+      "exp001_resolved": true,
+      "exp004_resolved": true,
+      "exp004_state": "finished",
+      "instance_id": "rich_3130",
+      "repo": "Textualize/rich"
+    },
+    {
+      "exp001_resolved": true,
+      "exp004_resolved": true,
+      "exp004_state": "finished",
+      "instance_id": "rich_3043",
+      "repo": "Textualize/rich"
+    },
+    {
+      "exp001_resolved": false,
+      "exp004_resolved": true,
+      "exp004_state": "finished",
+      "instance_id": "rich_3067",
+      "repo": "Textualize/rich"
+    },
+    {
+      "exp001_resolved": true,
+      "exp004_resolved": true,
+      "exp004_state": "finished",
+      "instance_id": "rich_3006",
+      "repo": "Textualize/rich"
+    },
+    {
+      "exp001_resolved": false,
+      "exp004_resolved": false,
+      "exp004_state": "finished",
+      "instance_id": "rich_3064",
+      "repo": "Textualize/rich"
+    },
+    {
+      "exp001_resolved": true,
+      "exp004_resolved": false,
+      "exp004_state": "finished",
+      "instance_id": "rich_3063",
+      "repo": "Textualize/rich"
+    },
+    {
+      "exp001_resolved": false,
+      "exp004_resolved": false,
+      "exp004_state": "finished",
+      "instance_id": "rich_3061",
+      "repo": "Textualize/rich"
+    }
+  ],
+  "reference_comparison_complete": true,
+  "summary": {
+    "both_resolved": 35,
+    "delta_percentage_points": -9.30232558139535,
+    "denominator": 129,
+    "exp001_resolution_rate": 0.4186046511627907,
+    "exp001_resolved": 54,
+    "exp004_resolution_rate": 0.32558139534883723,
+    "exp004_resolved": 42,
+    "gained_ids": [
+      "requests_7427",
+      "fastapi_14873",
+      "rich_3882",
+      "requests_6629",
+      "rich_3480",
+      "rich_2943",
+      "rich_3067"
+    ],
+    "lost_ids": [
+      "fastapi_15589",
+      "requests_7328",
+      "fastapi_14485",
+      "fastapi_14459",
+      "fastapi_9753",
+      "fastapi_5077",
+      "fastapi_14356",
+      "fastapi_5624",
+      "fastapi_14419",
+      "fastapi_14301",
+      "rich_3718",
+      "rich_3894",
+      "fastapi_14791",
+      "fastapi_14605",
+      "fastapi_11194",
+      "requests_6644",
+      "rich_3470",
+      "rich_3278",
+      "rich_3063"
+    ],
+    "neither_resolved": 68,
+    "resolved_delta": -12
+  }
+}
