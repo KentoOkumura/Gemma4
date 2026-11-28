@@ -1,0 +1,306 @@
+{
+  "experiment": "exp007_scored_v9_external_comparison",
+  "status": "completed",
+  "cv": null,
+  "public_lb": null,
+  "private_lb": null,
+  "metric": "paired external resolved fraction",
+  "evidence": {
+    "kaggle": {
+      "kernel_id": "kentookumura/exp007-scored-v9-external-inference",
+      "kernel_version": 1,
+      "url": "https://www.kaggle.com/code/kentookumura/exp007-scored-v9-external-inference",
+      "kernel_source_ids": [],
+      "resource": "NVIDIA L4 × 4",
+      "notebook_runtime_seconds": 12808,
+      "internet_enabled": false,
+      "gpu_devices": [
+        {
+          "name": "NVIDIA L4",
+          "memory_total_mib": 23034
+        },
+        {
+          "name": "NVIDIA L4",
+          "memory_total_mib": 23034
+        },
+        {
+          "name": "NVIDIA L4",
+          "memory_total_mib": 23034
+        },
+        {
+          "name": "NVIDIA L4",
+          "memory_total_mib": 23034
+        }
+      ],
+      "packages": {
+        "adk-submission": "0.2.13",
+        "swegemma": "0.2.10"
+      },
+      "adapter_probability_check_verified": true,
+      "execution_finished": true,
+      "notebook_runtime_source": "Approximate elapsed seconds at the last Kaggle V1 notebook log entry (HTML export).",
+      "docker_image": "gcr.io/kaggle-private-byod/python@sha256:37c64f7dd9c54116ecd1bcc88817c5469b88387388fade02bfa8bf3fc647d461"
+    },
+    "artifacts": {
+      "input_file_sha": null,
+      "cache_file_sha": null,
+      "feature_schema_sha": null,
+      "feature_content_sha": null,
+      "row_count": null,
+      "group_count": null,
+      "feature_count": null,
+      "raw_gzip_sha": null,
+      "decompressed_content_sha": null,
+      "model_manifest_sha": null,
+      "model_count": null,
+      "model_shas": {},
+      "selected_mode": null,
+      "selected_model": null,
+      "oof_prediction_sha": null,
+      "test_prediction_content_sha": null,
+      "submission_sha": null
+    },
+    "submission_validation": {
+      "passed": null,
+      "checked_at": null,
+      "row_count": null,
+      "id_column": null,
+      "target_columns": [],
+      "duplicate_id_count": null,
+      "missing_value_count": null,
+      "infinite_value_count": null,
+      "target_statistics": {},
+      "errors": [],
+      "fallback_rows": null,
+      "prediction_min": null,
+      "prediction_max": null,
+      "prediction_mean": null,
+      "prediction_std": null
+    },
+    "cpu_gpu_comparison": {
+      "cv_delta": null,
+      "prediction_diff_abs_mean": null,
+      "prediction_diff_abs_max": null,
+      "prediction_diff_mean": null
+    },
+    "reruns": [],
+    "reference": {
+      "kernel_version": 9,
+      "script_version_id": 366835192,
+      "public_submission_ref": 58154452,
+      "source_public_lb": 0.22,
+      "submission_zip_bytes": 42542592,
+      "submission_zip_sha256": "76fa9c00e6d66fffc9b4b9e76ef2244360bd5e80786b59261f14a307f83058c5",
+      "adapter_sha256": "0835e79de5bd9e4b13225aed7cc2f7eebda4142e993a02aad7ba56ebdcfa5fa9",
+      "private_input_version": 1
+    },
+    "overlap_audit": {
+      "kernel": "kentookumura/exp007-v9-training-audit",
+      "kernel_version": 3,
+      "source_training_kernel_version": 2,
+      "source_training_script_version_id": 366776559,
+      "dataset_version": 15,
+      "dataset_version_id": 21807884,
+      "source_examples_seen": 217,
+      "source_optimizer_updates": 54,
+      "source_oom_skips": 0,
+      "effective_max_context": 8192,
+      "source_counts": {
+        "train_examples": 52,
+        "train_native": 49,
+        "train_external": 3,
+        "held_out": 8,
+        "train_tokens": 331220,
+        "supervised_tokens": 6790
+      },
+      "source_file_sha256": {
+        "lora_native_resolved.jsonl": "2a4771640ed867adf273945f75e7392707d62427c6c3468c8ad46db8a19fc3ca",
+        "lora_external_A.jsonl": "91e202b3af2984a12391ef66b19975c32e4388bdebea84e879c6b74da6d1aee4",
+        "lora_external_B.part000.jsonl": "b0b52726ee1a6edd8742a9aa372aa9efa1b30cd569175e03363100e0c8ba6864",
+        "lora_external_B.part001.jsonl": "c0c33edc0b90936dbdc3a86b6289ce0267a2e6b7abebc9d8cd1d813a939addd7",
+        "lora_external_B.part002.jsonl": "82c3339915152d149f8d7996bdba1c5b5886a9becd8db725d277aed4580c32e3",
+        "lora_external_B.part003.jsonl": "3fbfbced9f2a39cb1b28fed13a7cb0c7e24a851fedb7e7c2524705d0f9b472ea",
+        "lora_index.csv": "c8f0d9c932d5ebd051bd565be26550a7831c1af3cd18d639e3bcae871a03ce04",
+        "lora_sources_native.json": "98bc35de7a780cc0c66f22dfd136a6e20ca4aecb213870cf6c9e881361617b52"
+      },
+      "unique_source_prs": 36,
+      "train_unique_prs": 30,
+      "held_out_unique_prs": 6,
+      "source_and_evaluation_prs_verified": 74,
+      "population": 38,
+      "nonoverlap": 38,
+      "overlap": 0,
+      "undetermined": 0,
+      "baseline_resolved": 15,
+      "baseline_rate": 0.39473684210526316,
+      "cohort_sha256": "1f37d7f4c987208da0dd15c16cf9c5d5ae9c8598cdeba91baf49a46ec04f41f8",
+      "files": {
+        "audit_v3_output/selected_examples.json": "3b439dd435d7ee15b3841c6c7c4e61987fb35aa5d8a0da0bad33914321fe8435",
+        "training_provenance.csv": "9032bc5514c1a93c1de0d7d1fe83430a0b1a225d988a317002cb20d24c4d08e2",
+        "overlap_audit.csv": "14a251b9f59fc99f98ff061147b358cdf34839d4487838fd102717da9b395050",
+        "overlap_candidates.json": "01c3bf1f8704cb9fcd98cbd34366f378201bfc9f47225eabcea8523a3b5255b6",
+        "pr_sources.json": "91fbb27a3a5669de3f013aa5a90b4dd2747c009a6b9279baee8f49bde2cc40a7",
+        "training_v2.ipynb": "83e2a4889a56c0cf119df39bebe3cfe986575967a4b5aecbafc34b815a6d0478"
+      }
+    },
+    "external_comparison": {
+      "overall": {
+        "denominator": 38,
+        "control_resolved": 15,
+        "v9_resolved": 17,
+        "control_rate": 0.39473684210526316,
+        "v9_rate": 0.4473684210526316,
+        "net_gain": 2,
+        "both_resolved": 14,
+        "v9_only": 3,
+        "control_only": 1,
+        "both_failed": 20
+      },
+      "by_repository": {
+        "Delgan/loguru": {
+          "denominator": 2,
+          "control_resolved": 0,
+          "v9_resolved": 0,
+          "control_rate": 0.0,
+          "v9_rate": 0.0,
+          "net_gain": 0,
+          "both_resolved": 0,
+          "v9_only": 0,
+          "control_only": 0,
+          "both_failed": 2
+        },
+        "Galileo-Galilei/kedro-mlflow": {
+          "denominator": 1,
+          "control_resolved": 1,
+          "v9_resolved": 1,
+          "control_rate": 1.0,
+          "v9_rate": 1.0,
+          "net_gain": 0,
+          "both_resolved": 1,
+          "v9_only": 0,
+          "control_only": 0,
+          "both_failed": 0
+        },
+        "alteryx/woodwork": {
+          "denominator": 5,
+          "control_resolved": 4,
+          "v9_resolved": 4,
+          "control_rate": 0.8,
+          "v9_rate": 0.8,
+          "net_gain": 0,
+          "both_resolved": 4,
+          "v9_only": 0,
+          "control_only": 0,
+          "both_failed": 1
+        },
+        "dynaconf/dynaconf": {
+          "denominator": 3,
+          "control_resolved": 1,
+          "v9_resolved": 2,
+          "control_rate": 0.3333333333333333,
+          "v9_rate": 0.6666666666666666,
+          "net_gain": 1,
+          "both_resolved": 1,
+          "v9_only": 1,
+          "control_only": 0,
+          "both_failed": 1
+        },
+        "niconoe/pyinaturalist": {
+          "denominator": 2,
+          "control_resolved": 0,
+          "v9_resolved": 0,
+          "control_rate": 0.0,
+          "v9_rate": 0.0,
+          "net_gain": 0,
+          "both_resolved": 0,
+          "v9_only": 0,
+          "control_only": 0,
+          "both_failed": 2
+        },
+        "opendatacube/odc-geo": {
+          "denominator": 1,
+          "control_resolved": 1,
+          "v9_resolved": 1,
+          "control_rate": 1.0,
+          "v9_rate": 1.0,
+          "net_gain": 0,
+          "both_resolved": 1,
+          "v9_only": 0,
+          "control_only": 0,
+          "both_failed": 0
+        },
+        "pallets/click": {
+          "denominator": 18,
+          "control_resolved": 7,
+          "v9_resolved": 7,
+          "control_rate": 0.3888888888888889,
+          "v9_rate": 0.3888888888888889,
+          "net_gain": 0,
+          "both_resolved": 6,
+          "v9_only": 1,
+          "control_only": 1,
+          "both_failed": 10
+        },
+        "prometheus/client_python": {
+          "denominator": 4,
+          "control_resolved": 1,
+          "v9_resolved": 2,
+          "control_rate": 0.25,
+          "v9_rate": 0.5,
+          "net_gain": 1,
+          "both_resolved": 1,
+          "v9_only": 1,
+          "control_only": 0,
+          "both_failed": 2
+        },
+        "tefra/xsdata": {
+          "denominator": 2,
+          "control_resolved": 0,
+          "v9_resolved": 0,
+          "control_rate": 0.0,
+          "v9_rate": 0.0,
+          "net_gain": 0,
+          "both_resolved": 0,
+          "v9_only": 0,
+          "control_only": 0,
+          "both_failed": 2
+        }
+      },
+      "auxiliary": {
+        "control_empty_patches": 4,
+        "control_timeouts": 1,
+        "v9_empty_patches": 1,
+        "v9_timeouts": 0
+      },
+      "v9_generation_seconds": 8678.862336140997,
+      "control_generation_seconds": null,
+      "rate_difference_percentage_points": 5.263157894736842,
+      "v9_generation_median_seconds": 225.84386343550023,
+      "first_attempts_per_task_per_configuration": 1,
+      "graded_v9_tasks": 38,
+      "junit_reports_verified_with_control_test_ids": 38,
+      "infrastructure_failures": 0,
+      "untested_tasks": 0,
+      "official_runner_sha256": "1a5672a86e495b3c9a86bdea4b7fc44ebc571798a69f5ba7c754fa5df3b3f079",
+      "v9_only_ids": [
+        "prometheus__client_python-666",
+        "dynaconf__dynaconf-811",
+        "pallets__click-1615"
+      ],
+      "control_only_ids": [
+        "pallets__click-1617"
+      ],
+      "files": {
+        "paired_results.csv": "4f40f51dcd6c69cce1288024882a517fb1f85d2d185119516f2c1836f7ec123e",
+        "paired_summary.json": "8835764d4851e3bd3142492674b2829346eec7f9f9929e2d3b9c47a61248cca9",
+        "paired_evidence_sha256.json": "613a1e2d26051be2ce1457f194bcf72bc275adbe4321f495eddb5c3215eda721",
+        "inference_v1_output/v9_file_manifest.json": "901ba204b579950c8b2e60c3e8b271f49341a7392fadbcc77fca206481464b59",
+        "inference_v1_output/kernel.log": "97a42386ab53995ce7fab5c3d6c91304b2058ed41b8062dd18b75e812866d011",
+        "inference_v1_output/v9_results/environment.json": "f1ece49bb03b33e7a728f970488609a843cadb12145a65a706364fda550ae66f"
+      }
+    }
+  },
+  "notes": "非重複38課題の初回採点と照合を終了。ユーザー判断はresult.mdに記録。",
+  "submissions": {},
+  "updated_at": "2026-11-28T08:13:36.647561+00:00"
+}

@@ -1,0 +1,137 @@
+experiment:
+  name: exp007_scored_v9_external_comparison
+  description: 採点済みの公開 V9 と保存済み Budget-Fit の外部課題別比較
+  created_at: '2026-11-28'
+  route: scored_v9_external_comparison
+  notebooks:
+  - audit
+  - inference
+lineage:
+  parent: exp005_external_rebench_edit_sft
+  hypothesis_id: HYP-20261128-01
+  backlog_candidate: scored_v9_external_comparison
+  diff_summary: 公開 V9 の提出物全体を使い、訓練・損失確認に使われた課題との重複を除外する。
+validation:
+  strategy: fixed_external_paired_first_attempt
+  metric: resolution_rate
+model:
+  name: gemma-4-31b-it-qat-w4a16-ct
+reference:
+  kernel: ayush04barai/version-1-added-adaptor
+  script_version_id: 366835192
+  submission_ref: 58154452
+  archive_sha256: 76fa9c00e6d66fffc9b4b9e76ef2244360bd5e80786b59261f14a307f83058c5
+  adapter_sha256: 0835e79de5bd9e4b13225aed7cc2f7eebda4142e993a02aad7ba56ebdcfa5fa9
+  training_kernel: ayush04barai/lora-step-2
+  training_script_version_id: 366776559
+  training_notebook_sha256: 83e2a4889a56c0cf119df39bebe3cfe986575967a4b5aecbafc34b815a6d0478
+  dataset: dmitriigluzdov/gemma-4-serving-and-lora-verification-kit
+  dataset_version: 15
+  dataset_version_id: 21807884
+  training_manifest_sha256: d2b3beba525f32adb1c4ee7a1885102e1030442e23bec555877cbef8a7c8f90d
+control:
+  package: assets/comparison_base_v2.json.gz
+  package_sha256: 97a6e02bcb704bc35e713417ecaa4b6076811d84144b423eb60ac4ebfbc2ccdb
+  manifest: artifacts/adapter_partitions_20261107/baseline_remote/comparison_manifest.json
+selection:
+  tokenizer_sha256: cc8d3a0ce36466ccc1278bf987df5f71db1719b9ca6b4118264f45cb627bfe0f
+  skipped:
+    too long: 1085
+    not an edit of a source file: 26168
+  max_context: 8192
+  max_target: 1536
+  seed: 42
+  held_out: 8
+  train_examples: 52
+  train_native: 49
+  train_external: 3
+  train_tokens: 331220
+  supervised_tokens: 6790
+comparison:
+  population: 38
+  harness_sha256: d4787e3a7c54f684c98f2aba9bcec5e9259c1f3377a1bf3599cdb09a248a47af
+  minimum_net_gain: 2
+  evaluation_sha256: bb127b37e7472f65cf1ddb2b03a8ac9814f55a76df4f4841596817b88ba8aaeb
+  eligible_ids_sha256: 1f37d7f4c987208da0dd15c16cf9c5d5ae9c8598cdeba91baf49a46ec04f41f8
+reproducibility:
+  deterministic_anchor: false
+  seed_policy: published_v2_split_and_unmodified_v9_sampling
+  stochastic_components:
+  - model_sampling
+  parallel_rng_policy: sequential_per_task
+runtime:
+  kaggle:
+    audit:
+      include_experiment_sources: false
+      bootstrap_files:
+      - config.yaml
+      - training_examples.py
+      kernel_id: kentookumura/exp007-v9-training-audit
+      title: exp007 v9 training audit
+      enable_gpu: false
+      enable_internet: false
+      machine_shape: null
+      dataset_sources:
+      - dmitriigluzdov/gemma-4-serving-and-lora-verification-kit
+      model_sources:
+      - google/gemma-4/transformers/gemma-4-31b-it-qat-q4_0-unquantized/2
+    inference:
+      dataset_sources:
+      - metric/gemma-4-developer-agent-wheelhouse
+      - kentookumura/gemma4-exp001-evaluation-wheels
+      - kentookumura/gemma4-exp001-environment-audit
+      - kentookumura/exp007-scored-v9-reference
+      kernel_sources:
+      - kentookumura/exp005-external-rebench-edit-sft-official-wheels
+      - kentookumura/exp005-external-rebench-edit-sft-env-prepare
+      - kentookumura/exp005-env-compat-prepare
+      - kentookumura/exp005-external-rebench-edit-sft-deps-merge-001
+      - kentookumura/exp005-external-rebench-edit-sft-deps-merge-002
+      - kentookumura/exp005-external-rebench-edit-sft-deps-merge-003
+      - kentookumura/exp005-external-rebench-edit-sft-deps-merge-004
+      - kentookumura/exp005-external-rebench-edit-sft-deps-merge-005
+      - kentookumura/exp005-external-rebench-edit-sft-deps-merge-006
+      - kentookumura/exp005-external-rebench-edit-sft-deps-merge-007
+      - kentookumura/exp005-external-rebench-edit-sft-deps-merge-008
+      - kentookumura/exp005-external-rebench-edit-sft-deps-merge-009
+      - kentookumura/exp005-external-rebench-edit-sft-deps-merge-010
+      - kentookumura/exp005-external-rebench-edit-sft-deps-merge-011
+      - kentookumura/exp005-external-rebench-edit-sft-deps-merge-012
+      - kentookumura/exp005-external-rebench-edit-sft-deps-merge-013
+      - kentookumura/exp005-external-rebench-edit-sft-deps-merge-014
+      - kentookumura/exp005-external-rebench-edit-sft-deps-merge-015
+      - kentookumura/exp005-external-rebench-edit-sft-deps-merge-016
+      - kentookumura/exp005-external-rebench-edit-sft-deps-merge-017
+      - kentookumura/exp005-external-rebench-edit-sft-deps-merge-018
+      - kentookumura/exp005-external-rebench-edit-sft-deps-merge-019
+      - kentookumura/exp005-external-rebench-edit-sft-deps-merge-020
+      - kentookumura/exp005-external-rebench-edit-sft-deps-merge-021
+      - kentookumura/exp005-external-rebench-edit-sft-deps-merge-022
+      - kentookumura/exp005-external-rebench-edit-sft-deps-merge-023
+      - kentookumura/exp005-external-rebench-edit-sft-deps-merge-024
+      - kentookumura/exp005-external-rebench-edit-sft-deps-merge-025
+      - kentookumura/exp005-external-rebench-edit-sft-deps-merge-026
+      - kentookumura/exp005-external-rebench-edit-sft-deps-merge-027
+      - kentookumura/exp005-external-rebench-edit-sft-deps-merge-028
+      - kentookumura/exp005-external-rebench-edit-sft-deps-merge-029
+      - kentookumura/exp005-external-rebench-edit-sft-deps-merge-030
+      - kentookumura/exp005-external-rebench-edit-sft-deps-merge-031
+      - kentookumura/exp005-corpus-training-input
+      model_sources:
+      - google/gemma-4/Other/gemma-4-31b-it-qat-w4a16-ct/2
+      docker_image: gcr.io/kaggle-private-byod/python@sha256:37c64f7dd9c54116ecd1bcc88817c5469b88387388fade02bfa8bf3fc647d461
+      docker_image_pinning_type: original
+      kernel_slug: exp007-scored-v9-external-inference
+      title: exp007 scored v9 external inference
+      enable_gpu: true
+      enable_internet: false
+      machine_shape: NvidiaL4
+      include_experiment_sources: false
+      bootstrap_files:
+      - config.yaml
+      - evaluate_v9.py
+      - assets/evaluation.json.gz
+      - assets/eligible_ids.json
+      bootstrap_dependency_files:
+      - source: experiments/exp005_external_rebench_edit_sft/exp005_external_rebench_edit_sft_inference.py
+        destination: baseline_harness.py
