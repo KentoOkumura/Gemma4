@@ -1,0 +1,140 @@
+[
+  {
+    "id": 751973,
+    "retrieved_at": "2026-10-26T10:23:22.048915+00:00",
+    "returncode": 0,
+    "result": ".venv/bin/python scripts/archive_kaggle_discussions.py --competition gemma-4-developer-agent --topic-id 751973 --output-dir docs/discussions/gemma-4-developer-agent --force\n/home/kento/work/kaggle/Gemma4/docs/discussions/gemma-4-developer-agent/.discussion-lmvacch3/discussion.md\nWarning: Looks like you're using an outdated `kaggle` version (installed: 2.2.4), please consider upgrading to the latest version (2.2.5)\narchived 751973 -> docs/discussions/gemma-4-developer-agent/gemma-4-developer-agent-751973-our-whole-entry-is-public-configs-local-runs-hidden-scores-apache-2-0.md\ntotal_topics=1 listing=None output_dir=docs/discussions/gemma-4-developer-agent\n/home/kento/work/kaggle/Gemma4/.agents/skills/kaggle-discussion-archive/scripts/html_to_discussion_md.py:117: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).\n  now = datetime.utcnow().isoformat(timespec=\"seconds\") + \"Z\"\n"
+  },
+  {
+    "id": 751596,
+    "retrieved_at": "2026-10-26T10:23:28.137479+00:00",
+    "returncode": 0,
+    "result": ".venv/bin/python scripts/archive_kaggle_discussions.py --competition gemma-4-developer-agent --topic-id 751596 --output-dir docs/discussions/gemma-4-developer-agent --force\n/home/kento/work/kaggle/Gemma4/docs/discussions/gemma-4-developer-agent/.discussion-epogsghc/discussion.md\nWarning: Looks like you're using an outdated `kaggle` version (installed: 2.2.4), please consider upgrading to the latest version (2.2.5)\narchived 751596 -> docs/discussions/gemma-4-developer-agent/gemma-4-developer-agent-751596-sft-distillation-loras-on-gemma-4-31b-loss-falls-a-lot-solve-rate-doesn-t-move-w.md\ntotal_topics=1 listing=None output_dir=docs/discussions/gemma-4-developer-agent\n/home/kento/work/kaggle/Gemma4/.agents/skills/kaggle-discussion-archive/scripts/html_to_discussion_md.py:117: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).\n  now = datetime.utcnow().isoformat(timespec=\"seconds\") + \"Z\"\n"
+  },
+  {
+    "id": 750713,
+    "retrieved_at": "2026-10-26T10:23:34.441546+00:00",
+    "returncode": 0,
+    "result": ".venv/bin/python scripts/archive_kaggle_discussions.py --competition gemma-4-developer-agent --topic-id 750713 --output-dir docs/discussions/gemma-4-developer-agent --force\n/home/kento/work/kaggle/Gemma4/docs/discussions/gemma-4-developer-agent/.discussion-b5zqeoka/discussion.md\nWarning: Looks like you're using an outdated `kaggle` version (installed: 2.2.4), please consider upgrading to the latest version (2.2.5)\narchived 750713 -> docs/discussions/gemma-4-developer-agent/gemma-4-developer-agent-750713-fine-tuning-gemma-4-31b-on-1-500-agent-trajectories-lora-scaling-budgets-and-why.md\ntotal_topics=1 listing=None output_dir=docs/discussions/gemma-4-developer-agent\n/home/kento/work/kaggle/Gemma4/.agents/skills/kaggle-discussion-archive/scripts/html_to_discussion_md.py:117: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).\n  now = datetime.utcnow().isoformat(timespec=\"seconds\") + \"Z\"\n"
+  },
+  {
+    "id": 750961,
+    "retrieved_at": "2026-10-26T10:23:40.445063+00:00",
+    "returncode": 0,
+    "result": ".venv/bin/python scripts/archive_kaggle_discussions.py --competition gemma-4-developer-agent --topic-id 750961 --output-dir docs/discussions/gemma-4-developer-agent --force\n/home/kento/work/kaggle/Gemma4/docs/discussions/gemma-4-developer-agent/.discussion-7l_zymuf/discussion.md\nWarning: Looks like you're using an outdated `kaggle` version (installed: 2.2.4), please consider upgrading to the latest version (2.2.5)\narchived 750961 -> docs/discussions/gemma-4-developer-agent/gemma-4-developer-agent-750961-has-anyone-achieved-reliable-gains-from-lora-trajectory-sft-on-gemma-4-coding-ag.md\ntotal_topics=1 listing=None output_dir=docs/discussions/gemma-4-developer-agent\n/home/kento/work/kaggle/Gemma4/.agents/skills/kaggle-discussion-archive/scripts/html_to_discussion_md.py:117: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).\n  now = datetime.utcnow().isoformat(timespec=\"seconds\") + \"Z\"\n"
+  },
+  {
+    "id": 750974,
+    "retrieved_at": "2026-10-26T10:23:46.103541+00:00",
+    "returncode": 0,
+    "result": ".venv/bin/python scripts/archive_kaggle_discussions.py --competition gemma-4-developer-agent --topic-id 750974 --output-dir docs/discussions/gemma-4-developer-agent --force\n/home/kento/work/kaggle/Gemma4/docs/discussions/gemma-4-developer-agent/.discussion-goubp3nh/discussion.md\nWarning: Looks like you're using an outdated `kaggle` version (installed: 2.2.4), please consider upgrading to the latest version (2.2.5)\narchived 750974 -> docs/discussions/gemma-4-developer-agent/gemma-4-developer-agent-750974-31b-vs-12b-vs-e4b-with-the-same-agent-files-a-local-comparison.md\ntotal_topics=1 listing=None output_dir=docs/discussions/gemma-4-developer-agent\n/home/kento/work/kaggle/Gemma4/.agents/skills/kaggle-discussion-archive/scripts/html_to_discussion_md.py:117: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).\n  now = datetime.utcnow().isoformat(timespec=\"seconds\") + \"Z\"\n"
+  },
+  {
+    "id": 750573,
+    "retrieved_at": "2026-10-26T10:23:54.156089+00:00",
+    "returncode": 0,
+    "result": ".venv/bin/python scripts/archive_kaggle_discussions.py --competition gemma-4-developer-agent --topic-id 750573 --output-dir docs/discussions/gemma-4-developer-agent --force\n/home/kento/work/kaggle/Gemma4/docs/discussions/gemma-4-developer-agent/.discussion-90gawh4x/discussion.md\nWarning: Looks like you're using an outdated `kaggle` version (installed: 2.2.4), please consider upgrading to the latest version (2.2.5)\narchived 750573 -> docs/discussions/gemma-4-developer-agent/gemma-4-developer-agent-750573-ood-45-45-post-release-tasks-to-check-if-your-agent-s-local-score-carries-over.md\ntotal_topics=1 listing=None output_dir=docs/discussions/gemma-4-developer-agent\n/home/kento/work/kaggle/Gemma4/.agents/skills/kaggle-discussion-archive/scripts/html_to_discussion_md.py:117: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).\n  now = datetime.utcnow().isoformat(timespec=\"seconds\") + \"Z\"\n"
+  },
+  {
+    "id": 750521,
+    "retrieved_at": "2026-10-26T10:23:59.489627+00:00",
+    "returncode": 0,
+    "result": ".venv/bin/python scripts/archive_kaggle_discussions.py --competition gemma-4-developer-agent --topic-id 750521 --output-dir docs/discussions/gemma-4-developer-agent --force\n/home/kento/work/kaggle/Gemma4/docs/discussions/gemma-4-developer-agent/.discussion-krfdry5x/discussion.md\nWarning: Looks like you're using an outdated `kaggle` version (installed: 2.2.4), please consider upgrading to the latest version (2.2.5)\narchived 750521 -> docs/discussions/gemma-4-developer-agent/gemma-4-developer-agent-750521-different-public-scores-from-an-identical-submission-zip-reproducibility-questio.md\ntotal_topics=1 listing=None output_dir=docs/discussions/gemma-4-developer-agent\n/home/kento/work/kaggle/Gemma4/.agents/skills/kaggle-discussion-archive/scripts/html_to_discussion_md.py:117: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).\n  now = datetime.utcnow().isoformat(timespec=\"seconds\") + \"Z\"\n"
+  },
+  {
+    "id": 750496,
+    "retrieved_at": "2026-10-26T10:24:05.304535+00:00",
+    "returncode": 0,
+    "result": ".venv/bin/python scripts/archive_kaggle_discussions.py --competition gemma-4-developer-agent --topic-id 750496 --output-dir docs/discussions/gemma-4-developer-agent --force\n/home/kento/work/kaggle/Gemma4/docs/discussions/gemma-4-developer-agent/.discussion-fyw2s_4g/discussion.md\nWarning: Looks like you're using an outdated `kaggle` version (installed: 2.2.4), please consider upgrading to the latest version (2.2.5)\narchived 750496 -> docs/discussions/gemma-4-developer-agent/gemma-4-developer-agent-750496-architectural-questions-for-0-22-0-24-single-agent-configurations.md\ntotal_topics=1 listing=None output_dir=docs/discussions/gemma-4-developer-agent\n/home/kento/work/kaggle/Gemma4/.agents/skills/kaggle-discussion-archive/scripts/html_to_discussion_md.py:117: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).\n  now = datetime.utcnow().isoformat(timespec=\"seconds\") + \"Z\"\n"
+  },
+  {
+    "id": 750490,
+    "retrieved_at": "2026-10-26T10:24:11.821579+00:00",
+    "returncode": 0,
+    "result": ".venv/bin/python scripts/archive_kaggle_discussions.py --competition gemma-4-developer-agent --topic-id 750490 --output-dir docs/discussions/gemma-4-developer-agent --force\n/home/kento/work/kaggle/Gemma4/docs/discussions/gemma-4-developer-agent/.discussion-_rxfadqt/discussion.md\nWarning: Looks like you're using an outdated `kaggle` version (installed: 2.2.4), please consider upgrading to the latest version (2.2.5)\narchived 750490 -> docs/discussions/gemma-4-developer-agent/gemma-4-developer-agent-750490-budget-warning-from-harness-can-it-be-given-for-all-tool-responses.md\ntotal_topics=1 listing=None output_dir=docs/discussions/gemma-4-developer-agent\n/home/kento/work/kaggle/Gemma4/.agents/skills/kaggle-discussion-archive/scripts/html_to_discussion_md.py:117: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).\n  now = datetime.utcnow().isoformat(timespec=\"seconds\") + \"Z\"\n"
+  },
+  {
+    "id": 752017,
+    "retrieved_at": "2026-10-26T10:24:17.073420+00:00",
+    "returncode": 0,
+    "result": ".venv/bin/python scripts/archive_kaggle_discussions.py --competition gemma-4-developer-agent --topic-id 752017 --output-dir docs/discussions/gemma-4-developer-agent --force\n/home/kento/work/kaggle/Gemma4/docs/discussions/gemma-4-developer-agent/.discussion-1aylpagz/discussion.md\nWarning: Looks like you're using an outdated `kaggle` version (installed: 2.2.4), please consider upgrading to the latest version (2.2.5)\narchived 752017 -> docs/discussions/gemma-4-developer-agent/gemma-4-developer-agent-752017-current-scorer-contract-charged-time-limit-compaction-settings-and-repository-sp.md\ntotal_topics=1 listing=None output_dir=docs/discussions/gemma-4-developer-agent\n/home/kento/work/kaggle/Gemma4/.agents/skills/kaggle-discussion-archive/scripts/html_to_discussion_md.py:117: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).\n  now = datetime.utcnow().isoformat(timespec=\"seconds\") + \"Z\"\n"
+  },
+  {
+    "id": 752511,
+    "retrieved_at": "2026-10-26T10:24:22.302158+00:00",
+    "returncode": 0,
+    "result": ".venv/bin/python scripts/archive_kaggle_discussions.py --competition gemma-4-developer-agent --topic-id 752511 --output-dir docs/discussions/gemma-4-developer-agent --force\n/home/kento/work/kaggle/Gemma4/docs/discussions/gemma-4-developer-agent/.discussion-xfwf6vvh/discussion.md\nWarning: Looks like you're using an outdated `kaggle` version (installed: 2.2.4), please consider upgrading to the latest version (2.2.5)\narchived 752511 -> docs/discussions/gemma-4-developer-agent/gemma-4-developer-agent-752511-practical-lessons-keeping-a-gemma-4-agent-inside-time-and-tool-call-budgets-what.md\ntotal_topics=1 listing=None output_dir=docs/discussions/gemma-4-developer-agent\n/home/kento/work/kaggle/Gemma4/.agents/skills/kaggle-discussion-archive/scripts/html_to_discussion_md.py:117: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).\n  now = datetime.utcnow().isoformat(timespec=\"seconds\") + \"Z\"\n"
+  },
+  {
+    "id": 752672,
+    "retrieved_at": "2026-10-26T10:24:28.207206+00:00",
+    "returncode": 0,
+    "result": ".venv/bin/python scripts/archive_kaggle_discussions.py --competition gemma-4-developer-agent --topic-id 752672 --output-dir docs/discussions/gemma-4-developer-agent --force\n/home/kento/work/kaggle/Gemma4/docs/discussions/gemma-4-developer-agent/.discussion-v56xq16e/discussion.md\nWarning: Looks like you're using an outdated `kaggle` version (installed: 2.2.4), please consider upgrading to the latest version (2.2.5)\narchived 752672 -> docs/discussions/gemma-4-developer-agent/gemma-4-developer-agent-752672-local-notebook-evaluation-imports-the-installed-package-instead-of-the-snapshot.md\ntotal_topics=1 listing=None output_dir=docs/discussions/gemma-4-developer-agent\n/home/kento/work/kaggle/Gemma4/.agents/skills/kaggle-discussion-archive/scripts/html_to_discussion_md.py:117: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).\n  now = datetime.utcnow().isoformat(timespec=\"seconds\") + \"Z\"\n"
+  },
+  {
+    "id": 751707,
+    "retrieved_at": "2026-10-26T10:24:34.238027+00:00",
+    "returncode": 0,
+    "result": ".venv/bin/python scripts/archive_kaggle_discussions.py --competition gemma-4-developer-agent --topic-id 751707 --output-dir docs/discussions/gemma-4-developer-agent --force\n/home/kento/work/kaggle/Gemma4/docs/discussions/gemma-4-developer-agent/.discussion-ey7vk51z/discussion.md\nWarning: Looks like you're using an outdated `kaggle` version (installed: 2.2.4), please consider upgrading to the latest version (2.2.5)\narchived 751707 -> docs/discussions/gemma-4-developer-agent/gemma-4-developer-agent-751707-p-no-anyio-and-four-other-scorer-conventions-make-about-a-quarter-of-real-fixes.md\ntotal_topics=1 listing=None output_dir=docs/discussions/gemma-4-developer-agent\n/home/kento/work/kaggle/Gemma4/.agents/skills/kaggle-discussion-archive/scripts/html_to_discussion_md.py:117: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).\n  now = datetime.utcnow().isoformat(timespec=\"seconds\") + \"Z\"\n"
+  },
+  {
+    "id": 751487,
+    "retrieved_at": "2026-10-26T10:24:40.499641+00:00",
+    "returncode": 0,
+    "result": ".venv/bin/python scripts/archive_kaggle_discussions.py --competition gemma-4-developer-agent --topic-id 751487 --output-dir docs/discussions/gemma-4-developer-agent --force\n/home/kento/work/kaggle/Gemma4/docs/discussions/gemma-4-developer-agent/.discussion-vzsrgjzx/discussion.md\nWarning: Looks like you're using an outdated `kaggle` version (installed: 2.2.4), please consider upgrading to the latest version (2.2.5)\narchived 751487 -> docs/discussions/gemma-4-developer-agent/gemma-4-developer-agent-751487-local-eval-in-a-scorer-like-sandbox-gold-patches-pass-on-127-129-public-tasks-wa.md\ntotal_topics=1 listing=None output_dir=docs/discussions/gemma-4-developer-agent\n/home/kento/work/kaggle/Gemma4/.agents/skills/kaggle-discussion-archive/scripts/html_to_discussion_md.py:117: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).\n  now = datetime.utcnow().isoformat(timespec=\"seconds\") + \"Z\"\n"
+  },
+  {
+    "id": 751986,
+    "retrieved_at": "2026-10-26T10:24:46.793217+00:00",
+    "returncode": 0,
+    "result": ".venv/bin/python scripts/archive_kaggle_discussions.py --competition gemma-4-developer-agent --topic-id 751986 --output-dir docs/discussions/gemma-4-developer-agent --force\n/home/kento/work/kaggle/Gemma4/docs/discussions/gemma-4-developer-agent/.discussion-xw19ehfh/discussion.md\nWarning: Looks like you're using an outdated `kaggle` version (installed: 2.2.4), please consider upgrading to the latest version (2.2.5)\narchived 751986 -> docs/discussions/gemma-4-developer-agent/gemma-4-developer-agent-751986-ay-update-on-the-search-similar-code-tool.md\ntotal_topics=1 listing=None output_dir=docs/discussions/gemma-4-developer-agent\n/home/kento/work/kaggle/Gemma4/.agents/skills/kaggle-discussion-archive/scripts/html_to_discussion_md.py:117: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).\n  now = datetime.utcnow().isoformat(timespec=\"seconds\") + \"Z\"\n"
+  },
+  {
+    "id": 751104,
+    "retrieved_at": "2026-10-26T10:24:52.044189+00:00",
+    "returncode": 0,
+    "result": ".venv/bin/python scripts/archive_kaggle_discussions.py --competition gemma-4-developer-agent --topic-id 751104 --output-dir docs/discussions/gemma-4-developer-agent --force\n/home/kento/work/kaggle/Gemma4/docs/discussions/gemma-4-developer-agent/.discussion-q6mzayzy/discussion.md\nWarning: Looks like you're using an outdated `kaggle` version (installed: 2.2.4), please consider upgrading to the latest version (2.2.5)\narchived 751104 -> docs/discussions/gemma-4-developer-agent/gemma-4-developer-agent-751104-bonus-prize-small-model-development-10-000.md\ntotal_topics=1 listing=None output_dir=docs/discussions/gemma-4-developer-agent\n/home/kento/work/kaggle/Gemma4/.agents/skills/kaggle-discussion-archive/scripts/html_to_discussion_md.py:117: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).\n  now = datetime.utcnow().isoformat(timespec=\"seconds\") + \"Z\"\n"
+  },
+  {
+    "id": 752239,
+    "retrieved_at": "2026-10-26T10:24:57.342733+00:00",
+    "returncode": 0,
+    "result": ".venv/bin/python scripts/archive_kaggle_discussions.py --competition gemma-4-developer-agent --topic-id 752239 --output-dir docs/discussions/gemma-4-developer-agent --force\n/home/kento/work/kaggle/Gemma4/docs/discussions/gemma-4-developer-agent/.discussion-qdhjsynx/discussion.md\nWarning: Looks like you're using an outdated `kaggle` version (installed: 2.2.4), please consider upgrading to the latest version (2.2.5)\narchived 752239 -> docs/discussions/gemma-4-developer-agent/gemma-4-developer-agent-752239-lora-adapters-on-smaller-variants-12b-e4b-e2b-confirmed-on-the-scorer-s-vllm-0-1.md\ntotal_topics=1 listing=None output_dir=docs/discussions/gemma-4-developer-agent\n/home/kento/work/kaggle/Gemma4/.agents/skills/kaggle-discussion-archive/scripts/html_to_discussion_md.py:117: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).\n  now = datetime.utcnow().isoformat(timespec=\"seconds\") + \"Z\"\n"
+  },
+  {
+    "id": 751560,
+    "retrieved_at": "2026-10-26T10:25:03.417443+00:00",
+    "returncode": 0,
+    "result": ".venv/bin/python scripts/archive_kaggle_discussions.py --competition gemma-4-developer-agent --topic-id 751560 --output-dir docs/discussions/gemma-4-developer-agent --force\n/home/kento/work/kaggle/Gemma4/docs/discussions/gemma-4-developer-agent/.discussion-syh1g_3r/discussion.md\nWarning: Looks like you're using an outdated `kaggle` version (installed: 2.2.4), please consider upgrading to the latest version (2.2.5)\narchived 751560 -> docs/discussions/gemma-4-developer-agent/gemma-4-developer-agent-751560-request-let-skill-scripts-reach-the-code-graph-data.md\ntotal_topics=1 listing=None output_dir=docs/discussions/gemma-4-developer-agent\n/home/kento/work/kaggle/Gemma4/.agents/skills/kaggle-discussion-archive/scripts/html_to_discussion_md.py:117: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).\n  now = datetime.utcnow().isoformat(timespec=\"seconds\") + \"Z\"\n"
+  },
+  {
+    "id": 751959,
+    "retrieved_at": "2026-10-26T10:25:09.140234+00:00",
+    "returncode": 0,
+    "result": ".venv/bin/python scripts/archive_kaggle_discussions.py --competition gemma-4-developer-agent --topic-id 751959 --output-dir docs/discussions/gemma-4-developer-agent --force\n/home/kento/work/kaggle/Gemma4/docs/discussions/gemma-4-developer-agent/.discussion-6ahya6mi/discussion.md\nWarning: Looks like you're using an outdated `kaggle` version (installed: 2.2.4), please consider upgrading to the latest version (2.2.5)\narchived 751959 -> docs/discussions/gemma-4-developer-agent/gemma-4-developer-agent-751959-open-benchmark-suite-10-0-usability-trap-25-bug-traps-300-swe-loop-pairs-w4a16-t.md\ntotal_topics=1 listing=None output_dir=docs/discussions/gemma-4-developer-agent\n/home/kento/work/kaggle/Gemma4/.agents/skills/kaggle-discussion-archive/scripts/html_to_discussion_md.py:117: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).\n  now = datetime.utcnow().isoformat(timespec=\"seconds\") + \"Z\"\n"
+  },
+  {
+    "id": 749198,
+    "retrieved_at": "2026-10-26T10:25:14.370423+00:00",
+    "returncode": 0,
+    "result": ".venv/bin/python scripts/archive_kaggle_discussions.py --competition gemma-4-developer-agent --topic-id 749198 --output-dir docs/discussions/gemma-4-developer-agent --force\n/home/kento/work/kaggle/Gemma4/docs/discussions/gemma-4-developer-agent/.discussion-4fxhticw/discussion.md\nWarning: Looks like you're using an outdated `kaggle` version (installed: 2.2.4), please consider upgrading to the latest version (2.2.5)\narchived 749198 -> docs/discussions/gemma-4-developer-agent/gemma-4-developer-agent-749198-found-not-fixed-38-of-default-prompt-tasks-never-edit-a-source-file-an-edit-dead.md\ntotal_topics=1 listing=None output_dir=docs/discussions/gemma-4-developer-agent\n/home/kento/work/kaggle/Gemma4/.agents/skills/kaggle-discussion-archive/scripts/html_to_discussion_md.py:117: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).\n  now = datetime.utcnow().isoformat(timespec=\"seconds\") + \"Z\"\n"
+  },
+  {
+    "id": 747696,
+    "retrieved_at": "2026-10-26T10:25:20.731397+00:00",
+    "returncode": 0,
+    "result": ".venv/bin/python scripts/archive_kaggle_discussions.py --competition gemma-4-developer-agent --topic-id 747696 --output-dir docs/discussions/gemma-4-developer-agent --force\n/home/kento/work/kaggle/Gemma4/docs/discussions/gemma-4-developer-agent/.discussion-r_kkv90k/discussion.md\nWarning: Looks like you're using an outdated `kaggle` version (installed: 2.2.4), please consider upgrading to the latest version (2.2.5)\narchived 747696 -> docs/discussions/gemma-4-developer-agent/gemma-4-developer-agent-747696-time-budget-and-thinking-gemma-4-coding-agent-experiments.md\ntotal_topics=1 listing=None output_dir=docs/discussions/gemma-4-developer-agent\n/home/kento/work/kaggle/Gemma4/.agents/skills/kaggle-discussion-archive/scripts/html_to_discussion_md.py:117: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).\n  now = datetime.utcnow().isoformat(timespec=\"seconds\") + \"Z\"\n"
+  },
+  {
+    "id": 750350,
+    "retrieved_at": "2026-10-26T10:25:26.001486+00:00",
+    "returncode": 0,
+    "result": ".venv/bin/python scripts/archive_kaggle_discussions.py --competition gemma-4-developer-agent --topic-id 750350 --output-dir docs/discussions/gemma-4-developer-agent --force\n/home/kento/work/kaggle/Gemma4/docs/discussions/gemma-4-developer-agent/.discussion-da9b08cj/discussion.md\nWarning: Looks like you're using an outdated `kaggle` version (installed: 2.2.4), please consider upgrading to the latest version (2.2.5)\narchived 750350 -> docs/discussions/gemma-4-developer-agent/gemma-4-developer-agent-750350-submission-with-a-skill-scored-0-00-with-no-error-do-skills-still-work-on-the-sc.md\ntotal_topics=1 listing=None output_dir=docs/discussions/gemma-4-developer-agent\n/home/kento/work/kaggle/Gemma4/.agents/skills/kaggle-discussion-archive/scripts/html_to_discussion_md.py:117: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).\n  now = datetime.utcnow().isoformat(timespec=\"seconds\") + \"Z\"\n"
+  },
+  {
+    "id": 752220,
+    "retrieved_at": "2026-10-26T10:25:31.262602+00:00",
+    "returncode": 0,
+    "result": ".venv/bin/python scripts/archive_kaggle_discussions.py --competition gemma-4-developer-agent --topic-id 752220 --output-dir docs/discussions/gemma-4-developer-agent --force\n/home/kento/work/kaggle/Gemma4/docs/discussions/gemma-4-developer-agent/.discussion-pmptd699/discussion.md\nWarning: Looks like you're using an outdated `kaggle` version (installed: 2.2.4), please consider upgrading to the latest version (2.2.5)\narchived 752220 -> docs/discussions/gemma-4-developer-agent/gemma-4-developer-agent-752220-two-final-submissions-is-the-private-score-the-better-of-the-two.md\ntotal_topics=1 listing=None output_dir=docs/discussions/gemma-4-developer-agent\n/home/kento/work/kaggle/Gemma4/.agents/skills/kaggle-discussion-archive/scripts/html_to_discussion_md.py:117: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).\n  now = datetime.utcnow().isoformat(timespec=\"seconds\") + \"Z\"\n"
+  }
+]

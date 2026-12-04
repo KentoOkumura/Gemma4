@@ -1,0 +1,29 @@
+{
+  "id": "evgendvorkin/gemma-4-rich-3894-41-42-42-42",
+  "id_no": 135555139,
+  "title": "\ud83d\udc08\u200d\u2b1bGemma 4 | rich_3894: 41/42 \u2192 42/42",
+  "code_file": "gemma-4-rich-3894-41-42-42-42.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [
+    "evgendvorkin/gemma4-patchsmith-p7",
+    "evgendvorkin/lokalka555",
+    "evgendvorkin/okruzhenie555",
+    "evgendvorkin/topckor-0-22",
+    "evgendvorkin/topskor"
+  ],
+  "kernel_sources": [],
+  "competition_sources": [
+    "gemma-4-developer-agent"
+  ],
+  "model_sources": [
+    "google/gemma-4/Other/gemma-4-31b-it-qat-w4a16-ct/2"
+  ],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:dafd4ce5668bbf1ad422e4c109e0f18c9623c3a7c7f48b0235f13142755c40b9",
+  "machine_shape": "NvidiaL4"
+}

@@ -1,0 +1,13 @@
+{
+  "archive_sha256": "2c619a45326f6821362023a47d8639de4adda2b3a19fd5ee87e20c8df99865b9",
+  "files_sha256": {
+    "config.yaml": "f54f2cd344f388bd8f8e2ad45e85f59b0d81add41f1a40adbe1decb46a6229c6",
+    "exp004_budget_control_local_edit_inference.py": "cd2a0c8cb2c9c09ed1a76bae5aaf87c60774aa7f414deedc1c2e4316f7652a74",
+    "exp004_budget_control_local_edit_control.py": "6d9509818f64b5ac0c30e065330d604da81bed35c0292f1059ff292625cdc186",
+    "compare_runs.py": "eb931de16daa9782499de60a71c745d7c1926b4644e68975ed126509436c209c",
+    "prepare_notebooks.py": "7678442a08e850ccc285e00011c8cd48ce5a69028a2e68fab02338f2d6912dcc",
+    "skill/SKILL.md": "37d7cea6751003af1d6e0b6f041c67f4a9053767f09ed1214d1aada14af12dbe",
+    "skill/scripts/control.py": "7f5cfbb86ac8fce8f1f24b2c957117ff7d24430b13ea2fcd00ec9ea1990183cd",
+    "skill/assets/editor.py": "b489721804485cd641979f8ebe17e3480b37af8ebf4f8f8e80c3540a97dbc105"
+  }
+}

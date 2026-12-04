@@ -17,6 +17,8 @@ summary: 利用環境をKaggleとColab Proに限定し、KaggleはL4×4、Colab 
 
 # Gemma 4 外部データ編集SFTの学習構成とGPU選定
 
+2026-10-17追記: [最新公開情報の追調査](gemma4-public-updates_20261017.md)で、Den Pugovkinの別NotebookにT4×2・1,024 tokenのQLoRA学習完走と損失低下を確認した。以下の10月14日時点の取得結果は履歴として維持する。公式推論への適用・課題解決率の改善、および8,192 tokenのBF16学習成立はこの新しい証拠でも未確認。
+
 作成日・GPU再選定日: 2026-10-14
 
 ## 結論
@@ -25,7 +27,7 @@ summary: 利用環境をKaggleとColab Proに限定し、KaggleはL4×4、Colab 
 
 指定モデルと同じQAT（quantization-aware training、量子化を考慮した学習）系統の未量子化checkpointに、BF16（16-bitの浮動小数点形式）でLoRA（low-rank adaptation、少数の追加パラメータを学習する方式）を追加する。KaggleはFSDP2（Fully Sharded Data Parallel）で4 GPUへ分割し、CPUへ重みとactivationを退避する。Colabは80GBの1 GPUへ重みを置き、activationだけを退避する。計算途中の値を再計算するgradient checkpointingは共通で使う。
 
-外部データはSWE-rebench V2のPython課題を使い、リポジトリとfork・重複課題をまとめた単位で80％／10％／10％へ固定分割する。初回は編集操作だけの教師あり追加学習を1 epoch実行し、最終checkpointを評価する。具体的な教師生成、設定、停止・再開の正本は[候補詳細](../../backlog/external_rebench_edit_sft.md#確定した設計)に置く。
+外部データはSWE-rebench V2のPython課題を使い、リポジトリとfork・重複課題をまとめた単位で80％／10％／10％へ固定分割する。初回は編集操作だけの教師あり追加学習を1 epoch実行し、最終checkpointを評価する。具体的な教師生成、設定、停止・再開の正本は[実験契約](../../experiments/exp005_external_rebench_edit_sft/requirements.md#確定した設計)に置く。
 
 実行先の指定がなければKaggleを既定とする。両環境で1本ずつ学習して優劣を選ぶ実験は追加しない。前のH100×2案は外部クラウドの確保を前提としており、今回の利用環境から外れたため現行案から除外する。どちらの環境でも今回のcheckpoint・8,192 tokenでの学習成立は未実測。資源確保・実験化・GPU起動は未実施。
 
@@ -119,7 +121,7 @@ H100論文は著者による完了報告で、こちらでrunを再現した結�
 | [競技参加者のTPU LoRA実装](https://github.com/damsolanke/gemma4-swe-kit/blob/main/examples/tpu/README.md) | KaggleのQAT未量子化checkpoint version 2を使い、PEFT形式へexportしている。作者はTunixとvLLMのK/Vの扱いに注意し、q/o/downを学習対象にしている。 | checkpointの取得先とq/o/downの選択を参考にする。対象は全60層とし、TPUや層範囲を試す探索は採用しない。学習損失の改善は競技スコアの改善を意味しない。 |
 | [公式config](https://huggingface.co/google/gemma-4-31B-it-qat-q4_0-unquantized/blob/main/config.json) / [chat template](https://huggingface.co/google/gemma-4-31B-it-qat-q4_0-unquantized/blob/main/chat_template.jinja) | text decoderは60層、`attention_k_eq_v=true`、global head dimensionは512、logit softcapは30。thinking channel、ツール呼び出しと応答に専用の境界がある。 | K/Vを初回の学習対象から外す。ツール境界に沿ってlossを限定し、思考文は生成せず、空thoughtの境界にもlossを掛けない。実装には親の推論checkpoint同梱版を使う。 |
 
-既存の[公開Notebookの検討](../../backlog/external_rebench_edit_sft.md#公開notebookdiscussionから採るものと限界)も維持する。正解パッチの再実行や学習損失が良くても、追加学習後の課題解決を検証したことにはならない。
+既存の[公開Notebookの検討](../../experiments/exp005_external_rebench_edit_sft/requirements.md#公開notebookdiscussionから採るものと限界)も維持する。正解パッチの再実行や学習損失が良くても、追加学習後の課題解決を検証したことにはならない。
 
 ### 分割と入力範囲を固定した理由
 
@@ -137,7 +139,7 @@ H100論文は著者による完了報告で、こちらでrunを再現した結�
 
 ## 関連ファイル
 
-- 候補と決定した設定: [external_rebench_edit_sft](../../backlog/external_rebench_edit_sft.md)
+- 候補と決定した設定: [external_rebench_edit_sft](../../experiments/exp005_external_rebench_edit_sft/requirements.md)
 - 親の結果・設定: [result.md](../../experiments/exp001_budget_fit_baseline/result.md)、[metrics.json](../../experiments/exp001_budget_fit_baseline/metrics.json)、[config.yaml](../../experiments/exp001_budget_fit_baseline/config.yaml)
 - 保存したNotebook・metadata・取得時SHA: [Unsloth](../notebooks/gemma-4-developer-agent/danielhanchen__gemma4-31b-unsloth/)、[QLoRA Study](../notebooks/gemma-4-developer-agent/denpugovkin__can-gemma-4-fix-an-unseen-repo-31b-qlora-study/)、[QAT LoRA SFT Trainer](../notebooks/gemma-4-developer-agent/keykavus__gemma-4-31b-qat-lora-sft-trainer/)。最初の2件には取得した公開実行ログも保存。`.log.json`はCLI取得ログの内容を変えず拡張子だけを明示したもの。
 - 保存したDiscussion本文・全コメント: [学習資源](../discussions/gemma-4-developer-agent/gemma-4-developer-agent-743186-suggestions-on-infra-for-post-training-sft-and-rl.md)、[GPUアクセス](../discussions/gemma-4-developer-agent/gemma-4-developer-agent-744256-request-to-organizers-to-provide-gpu-access-to-fine-tune-model.md)、[上位LoRAという主張](../discussions/gemma-4-developer-agent/gemma-4-developer-agent-748051-the-top-of-the-leaderboard-is-dominated-by-those-who-trained-lora-s.md)。同名JSONに未整形responseを保持。
@@ -145,4 +147,4 @@ H100論文は著者による完了報告で、こちらでrunを再現した結�
 
 ## 次のアクション
 
-実装の依頼を受けたら、候補の確定した設計を実験契約へ移す。選んだcheckpointとデータのrevision・SHA、依存packageを固定し、教師の再実行と同じ設定での学習・推論比較へ進む。学習GPUや分割を再度選択するための確認は不要。実験の採否は実行証拠に基づいてユーザーが判断する。
+2026-10-14の実装依頼により、確定した設計を[exp005_external_rebench_edit_sft](../../experiments/exp005_external_rebench_edit_sft/)へ移した。以後の入力準備と実行の案内は同実験のSESSION_NOTES.mdを参照する。選んだcheckpointとデータのrevision・SHA、依存packageを固定し、教師の再実行と同じ設定での学習・推論比較へ進む。学習GPUや分割を再度選択するための確認は不要。実験の採否は実行証拠に基づいてユーザーが判断する。

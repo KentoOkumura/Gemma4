@@ -1,0 +1,11 @@
+{
+  "kernel_version": 9,
+  "instance_id": "requests_7309",
+  "request_id": "chatcmpl-a87691b041c07a87",
+  "recorded_at": "2026-10-21T04:58:48.279526+00:00",
+  "source_evidence": "artifacts/v9_failure_readout.json",
+  "parser_source_sha256": "682b2152b76c031df9c58c3ffbb5b243945be5d8957ebdce00faef1b9de6b889",
+  "model_output_sha256": "e7643a8ae1231ce6957fbe7f29e5879f04e7000d70e1a20fda5f8bb7be618bc6",
+  "model_output": "<|tool_call>call:run_skill_script{args:[<|\"|>--op<|\"|>,<|\"|>read<|\"|>,<|\"|>--path<|\"|>,<|\"|>tests/test_utils.py<|\"|>,<|\"|>--start,<|\"|>600<|\"|>,<|\"|>--end<|\"|>,<|\"|>612<|\"|>],file_path:<|\"|>control.py<|\"|>,skill_name:<|\"|>budget-control<|\"|>}<tool_call|>",
+  "argument_text": "args:[<|\"|>--op<|\"|>,<|\"|>read<|\"|>,<|\"|>--path<|\"|>,<|\"|>tests/test_utils.py<|\"|>,<|\"|>--start,<|\"|>600<|\"|>,<|\"|>--end<|\"|>,<|\"|>612<|\"|>],file_path:<|\"|>control.py<|\"|>,skill_name:<|\"|>budget-control<|\"|>"
+}

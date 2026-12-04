@@ -11,3 +11,5 @@
 ## 実行入口
 
 [学習例の復元](exp007_scored_v9_external_comparison_audit.ipynb)、[課題の重複監査](audit.py)、[非重複課題の初回評価](exp007_scored_v9_external_comparison_inference.ipynb)。監査で確定した ID を推論に渡す。
+
+[公式提出用 Notebook](exp007_scored_v9_external_comparison_submission.ipynb) は評価済み ZIP をコピーし、入出力のハッシュを照合する。公式提出は採点を完走した。[公式提出の結果](result.md#公式提出の結果)

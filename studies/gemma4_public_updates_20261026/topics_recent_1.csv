@@ -1,0 +1,23 @@
+Warning: Looks like you're using an outdated `kaggle` version (installed: 2.2.4), please consider upgrading to the latest version (2.2.5)
+id,title,authorName,commentCount,votes,postDate
+747519,"Update on ""Kaggle Error"" Submissions & Queue Delays",,92,36,2026-10-08 22:09:44.425000
+751104,"🌟Bonus Prize: Small Model Development ($10,000)",,5,33,2026-10-20 19:12:03.947000
+748287,"New Gemma 4 Models Available: 12B, E4B, and E2B",,35,35,2026-10-11 11:48:20.757000
+743007,Welcome to the Gemma 4 Developer Agent Competition,,9,10,2026-09-24 15:59:36.202000
+745998,Note on Code Graphs for Async Functions,,0,6,2026-10-05 17:37:49.016000
+742815,How to get started + Competition's Official Discord,,2,7,2026-09-23 16:34:50.717000
+752693,Interested in teaming up? Please read our public Gemma smoke-test Code first,,0,-3,2026-10-25 23:19:14.807000
+752672,Local notebook evaluation imports the installed package instead of the snapshot for some repos,,0,0,2026-10-25 21:14:17.433000
+752671,Check your agent config locally before you submit,,0,1,2026-10-25 20:53:07.504000
+752128," E4B submission returned ""Submission Scoring Error: incorrect format""",,4,0,2026-10-23 18:46:50.812000
+746336,Possible server hang in vLLM 0.19.1’s Gemma 4 tool parser,,1,1,2026-10-06 20:39:34.194000
+752513,"Rerunning ""Notebook threw exception"" notebooks",,0,1,2026-10-25 07:02:46.445000
+752511,Practical lessons: keeping a Gemma 4 agent inside time and tool-call budgets (what we changed after a timeout),,1,0,2026-10-25 06:54:50.314000
+752490,Scorer sandbox/runtime parity and traceback request for unchanged 31B baseline,,0,0,2026-10-25 05:02:48.175000
+752312,"Upvote if you have no success with LoRA so far, downvote otherwise",,2,-6,2026-10-24 11:33:31.731000
+752017,"Current scorer contract: charged time limit, compaction settings, and repository split",,2,2,2026-10-23 12:55:44.413000
+751760,"Difficult part in this competition is dealing with wheels, agree or not?",,2,5,2026-10-22 17:58:28.624000
+751339,"""Notebook Threw Exception"" on a non-LoRA submission that validates and compiles locally",,32,18,2026-10-21 13:18:53.695000
+752282,The submission with directory entries fails,,0,2,2026-10-24 08:09:46.638000
+747168,Stronger models barely beat Gemma 4 31B in this harness — teacher comparison on 124 public tasks,,4,30,2026-10-08 08:34:09.033000
+Next Page Token = 2

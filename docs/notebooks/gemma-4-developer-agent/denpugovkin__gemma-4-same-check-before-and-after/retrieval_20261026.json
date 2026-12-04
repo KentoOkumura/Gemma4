@@ -1,0 +1,15 @@
+{
+  "ref": "denpugovkin/gemma-4-same-check-before-and-after",
+  "url": "https://www.kaggle.com/code/denpugovkin/gemma-4-same-check-before-and-after",
+  "retrieved_at": "2026-10-26T10:24:06.577600+00:00",
+  "listing": {
+    "ref": "denpugovkin/gemma-4-same-check-before-and-after",
+    "title": "Gemma 4 | Same Check, Before and After",
+    "author": "Den Pugovkin",
+    "lastRunTime": "2026-10-23 19:52:40.647000",
+    "totalVotes": "4"
+  },
+  "result": "pulled denpugovkin/gemma-4-same-check-before-and-after -> /home/kento/work/kaggle/Gemma4/docs/notebooks/gemma-4-developer-agent/denpugovkin__gemma-4-same-check-before-and-after",
+  "path": "docs/notebooks/gemma-4-developer-agent/denpugovkin__gemma-4-same-check-before-and-after/gemma-4-same-check-before-and-after.ipynb",
+  "sha256": "0715b251c55f4935cbc89927f890acdfe289357250cb6edbaf560e388c7d6a52"
+}

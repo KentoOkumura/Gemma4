@@ -1,0 +1,15 @@
+{
+  "ref": "shorooghahmadi/gemma-4-budget-aware-agent-v10-v2",
+  "url": "https://www.kaggle.com/code/shorooghahmadi/gemma-4-budget-aware-agent-v10-v2",
+  "retrieved_at": "2026-10-26T10:23:54.616699+00:00",
+  "listing": {
+    "ref": "shorooghahmadi/gemma-4-budget-aware-agent-v10-v2",
+    "title": "Gemma 4 Budget-Aware Agent V10-V2",
+    "author": "Shoroogh Ahmadi",
+    "lastRunTime": "2026-10-25 07:20:26.190000",
+    "totalVotes": "1"
+  },
+  "result": "pulled shorooghahmadi/gemma-4-budget-aware-agent-v10-v2 -> /home/kento/work/kaggle/Gemma4/docs/notebooks/gemma-4-developer-agent/shorooghahmadi__gemma-4-budget-aware-agent-v10-v2",
+  "path": "docs/notebooks/gemma-4-developer-agent/shorooghahmadi__gemma-4-budget-aware-agent-v10-v2/gemma-4-budget-aware-agent-v10-v2.ipynb",
+  "sha256": "7e5083e680b3741540dce56bdf704ba423445621e0cdd59b9b9a343991ad34c7"
+}

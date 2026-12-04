@@ -1,0 +1,36 @@
+
+CELL 0 markdown count=None
+# Gemma 4 Developer Agent: v6 (0.22 config, prompt-only edits)
+
+Base: `flexonafft/gemma-4-budget-aware-coding-agent-v2` (public 0.22). `agent.yaml`, `configs/sampling.yaml` and `eval_config.yaml` are copied byte-for-byte from it (8 min, 28 calls, 240 s, 8192 output tokens, temperature 0.2, thinking on). v5 lowered those limits and scored 0.13, so they stay untouched here.
+
+Prompt edits (none adds a tool call or a longer command):
+1. `pytest.ini` / `conftest.py` protected; scratch files only in `/tmp`.
+2. Apply the change to every parallel implementation (sync/async, Client/AsyncClient, backends, overloads, `__all__`).
+3. Final check is `git status --short && git diff`, because `git diff` hides untracked files that `submit_patch` stages. The call plan says the same.
+
+Run on CPU, internet off. The notebook only writes `submission.zip`.
+
+CELL 1 code count=None
+import hashlib, json, zipfile
+from pathlib import Path
+
+FILES = json.loads('{\n "agent.yaml": "name: swe_agent\\nmodel: gemma-4-31b-it-qat-w4a16-ct\\ninstruction: !include prompts/system.md\\ntools:\\n  - run_command\\n  - read_file\\n  - edit_file\\n  - write_file\\n  - get_status\\n  - submit_patch\\n  - get_code_neighbors\\n  - search_similar_code\\n  - get_code_subgraph\\ngenerate_content_config: !include configs/sampling.yaml\\n",\n "configs/sampling.yaml": "temperature: 0.2\\ntop_p: 0.95\\nmax_output_tokens: 8192\\nthinking_config:\\n  thinking [long line omitted]
+
+assert "{" not in FILES["prompts/system.md"] and "}" not in FILES["prompts/system.md"]
+out = Path("/kaggle/working") if Path("/kaggle/working").is_dir() else Path.cwd()
+zip_path = out / "submission.zip"
+with zipfile.ZipFile(zip_path, "w") as zf:
+    for name, content in sorted(FILES.items()):
+        info = zipfile.ZipInfo(name, date_time=(1980, 1, 1, 0, 0, 0))
+        info.compress_type = zipfile.ZIP_DEFLATED
+        info.external_attr = 0o100644 << 16
+        zf.writestr(info, content.encode("utf-8"))
+with zipfile.ZipFile(zip_path) as zf:
+    assert zf.testzip() is None and set(zf.namelist()) == set(FILES)
+print("Submission:", zip_path)
+print("SHA-256:", hashlib.sha256(zip_path.read_bytes()).hexdigest())
+
+CELL 2 code count=None
+# Full system prompt (for review)
+print(FILES['prompts/system.md'])

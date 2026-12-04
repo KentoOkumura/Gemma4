@@ -1,0 +1,15 @@
+{
+  "ref": "boristown/gemma-4-e2b-lora-fine-tuning-swe-agent-baseline",
+  "url": "https://www.kaggle.com/code/boristown/gemma-4-e2b-lora-fine-tuning-swe-agent-baseline",
+  "retrieved_at": "2026-10-29T22:02:18.681533+00:00",
+  "listing": {
+    "ref": "boristown/gemma-4-e2b-lora-fine-tuning-swe-agent-baseline",
+    "title": "Gemma 4 E2B LoRA Fine-Tuning & SWE-Agent Baseline",
+    "author": "暗黑AGI",
+    "lastRunTime": "2026-10-29 00:30:37.023000",
+    "totalVotes": "15"
+  },
+  "result": "pulled boristown/gemma-4-e2b-lora-fine-tuning-swe-agent-baseline -> /home/kento/work/kaggle/Gemma4/docs/notebooks/gemma-4-developer-agent/boristown__gemma-4-e2b-lora-fine-tuning-swe-agent-baseline",
+  "path": "docs/notebooks/gemma-4-developer-agent/boristown__gemma-4-e2b-lora-fine-tuning-swe-agent-baseline/gemma-4-e2b-lora-fine-tuning-swe-agent-baseline.ipynb",
+  "sha256": "a57e8d75e3969f5f7a9c819317486320446f99c9ad3782743a152a368177f033"
+}

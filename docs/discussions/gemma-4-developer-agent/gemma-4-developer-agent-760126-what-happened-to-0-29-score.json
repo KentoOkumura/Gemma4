@@ -1,0 +1,222 @@
+{
+  "topic": {
+    "id": 760126,
+    "title": "What happened to 0.29 score?",
+    "url": "/competitions/gemma-4-developer-agent/discussion/760126",
+    "postDate": "2026-11-18T16:47:59.446Z",
+    "lastCommentDate": null,
+    "authorName": "Sinan Calisir",
+    "authorUrl": "https://www.kaggle.com/snnclsr",
+    "votes": 26,
+    "commentCount": 21,
+    "forumName": "Google - The Gemma 4 Developer Agent Competition",
+    "forumId": 11630393,
+    "content": "<p>Yeah just got curious what happened there</p>"
+  },
+  "comment_pages": [
+    {
+      "page_token": null,
+      "next_page_token": null,
+      "comments": [
+        {
+          "id": 3556508,
+          "authorName": "Ryan Holbrook",
+          "authorUrl": "",
+          "postDate": "2026-11-18T16:52:27.120Z",
+          "content": "<p>We fixed a bug in the metric that was allowing some agents to achieve improperly high scores. We patched the metric to address this issue and rescored the involved submissions. </p>",
+          "votes": 10,
+          "replies": [
+            {
+              "id": 3556509,
+              "authorName": "Vibhanshu Singh",
+              "authorUrl": "",
+              "postDate": "2026-11-18T16:58:50.897Z",
+              "content": "<p>Could you please clarify how ties will be resolved during the final evaluation on the hidden test cases?</p>",
+              "votes": 0,
+              "replies": [
+                {
+                  "id": 3556516,
+                  "authorName": "Ryan Holbrook",
+                  "authorUrl": "",
+                  "postDate": "2026-11-18T17:04:18.110Z",
+                  "content": "<p>As in all competitions, ties are resolved by submission date. Earlier submissions win.</p>",
+                  "votes": 0,
+                  "replies": []
+                },
+                {
+                  "id": 3556524,
+                  "authorName": "Vibhanshu Singh",
+                  "authorUrl": "",
+                  "postDate": "2026-11-18T17:10:05.617Z",
+                  "content": "<p>Will the final evaluation use deterministic inference on hidden test cases? Otherwise, could randomness give an earlier submission an unfair advantage over a later, deterministic one?</p>",
+                  "votes": 0,
+                  "replies": []
+                },
+                {
+                  "id": 3556551,
+                  "authorName": "Ryan Holbrook",
+                  "authorUrl": "",
+                  "postDate": "2026-11-18T17:52:59.230Z",
+                  "content": "<p>Deterministic inference doesn't solve the problem of submission variance. It equalizes scores of byte-identical submissions on the same system, not submissions with the same generalization capability or with the same expected score on a set of tasks. Even if we ran with deterministic inference, you would still have \"effectively identical\" submissions with varying scores on the private set.</p>",
+                  "votes": 2,
+                  "replies": []
+                }
+              ]
+            },
+            {
+              "id": 3556511,
+              "authorName": "Sinan Calisir",
+              "authorUrl": "",
+              "postDate": "2026-11-18T16:59:21.050Z",
+              "content": "<p>Thanks for the update! Funny that the agents keep finding their ways :D</p>",
+              "votes": 2,
+              "replies": []
+            },
+            {
+              "id": 3556719,
+              "authorName": "Murugesan Narayanaswamy",
+              "authorUrl": "",
+              "postDate": "2026-11-19T01:34:57.587Z",
+              "content": "<p><a href=\"/ryanholbrook\" target=\"_blank\">@ryanholbrook</a> </p>\n<p>I suspect a similar discrepancy between the local eval harness and the actual LB runtime harness—the local scores do not correlate with the LB scores. On the local 127-task dataset, my agent orchestration performs at least equally well on Kaggle GPU (Gemma 4 31B), yet when submitted to the LB, the agentless system.md baseline scores at least 0.15–0.18 while my agent orchestration scores at most 0.10. If the drop were caused by context compaction or similar runtime limits, it would manifest in local testing as well. What differs between the LB runtime evaluation environment and the local Gemma SWE eval setup?</p>",
+              "votes": 0,
+              "replies": [
+                {
+                  "id": 3556848,
+                  "authorName": "Murugesan Narayanaswamy",
+                  "authorUrl": "",
+                  "postDate": "2026-11-19T09:14:21.170Z",
+                  "content": "<p>Note: local CV vs LB correlation is fine for agentless system.md but does not occur only when sequential agent / agent_tool is used - if the issue is with regard to sequential agent / agent_tool usage, then local GPU Gemma testing should also fail resolving  equivalent tasks. </p>",
+                  "votes": 0,
+                  "replies": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": 3556512,
+          "authorName": "xz",
+          "authorUrl": "",
+          "postDate": "2026-11-18T17:02:15.380Z",
+          "content": "<p>It is discouraging that no one seems to have beaten the variance. Are we sure LoRA is properly configured for evaluation?  </p>",
+          "votes": 7,
+          "replies": [
+            {
+              "id": 3556519,
+              "authorName": "Sinan Calisir",
+              "authorUrl": "",
+              "postDate": "2026-11-18T17:06:13.453Z",
+              "content": "<p>Yeah, I am a bit disappointed with that as well. I tried various data and modeling approaches but couldn't break the barier on my own.</p>",
+              "votes": 1,
+              "replies": [
+                {
+                  "id": 3556588,
+                  "authorName": "xz",
+                  "authorUrl": "",
+                  "postDate": "2026-11-18T19:22:33.730Z",
+                  "content": "<p>The default unoptimized LoRA kernel might just be too much to overcome.</p>",
+                  "votes": 3,
+                  "replies": []
+                },
+                {
+                  "id": 3556890,
+                  "authorName": "Vaibhav Nakrani",
+                  "authorUrl": "",
+                  "postDate": "2026-11-19T11:18:00.063Z",
+                  "content": "<p>oh i have tried so many things sft, opd , rl nothing seems to work on the lora path.</p>\n<p>edit: opd = on policy distillation from 31b - e4b</p>\n<p>i am targeting e4b right now.</p>",
+                  "votes": 0,
+                  "replies": []
+                },
+                {
+                  "id": 3557920,
+                  "authorName": "",
+                  "authorUrl": "",
+                  "postDate": "2026-11-21T18:52:24.940Z",
+                  "content": "",
+                  "votes": 0,
+                  "replies": []
+                }
+              ]
+            },
+            {
+              "id": 3556520,
+              "authorName": "",
+              "authorUrl": "",
+              "postDate": "2026-11-18T17:08:23.883Z",
+              "content": "",
+              "votes": 0,
+              "replies": []
+            },
+            {
+              "id": 3556530,
+              "authorName": "Tushar",
+              "authorUrl": "",
+              "postDate": "2026-11-18T17:17:21.950Z",
+              "content": "<p>yeah same idk why my lora submission are also throwing timed out error</p>",
+              "votes": 0,
+              "replies": []
+            }
+          ]
+        },
+        {
+          "id": 3557408,
+          "authorName": "Uncrowned0x0",
+          "authorUrl": "",
+          "postDate": "2026-11-20T13:10:58.687Z",
+          "content": "<p><a href=\"/ryanholbrook\" target=\"_blank\">@ryanholbrook</a>! Just a quick follow-up: we noticed the former 0.29 account's LB score kept shifting after the initial rescore (0.29 → 0.22 → 0.05 → 0.17). Is the retroactive rescoring still running asynchronously across older submissions from affected accounts?</p>\n<p>Also, without going into exploit details, could you confirm whether the metric patch strictly targets improper scoring exploits, or if any standard agent behaviors (e.g. specific git diff / test handling patterns) might be affected as well?</p>",
+          "votes": 2,
+          "replies": [
+            {
+              "id": 3557428,
+              "authorName": "Ryan Holbrook",
+              "authorUrl": "",
+              "postDate": "2026-11-20T13:47:22.057Z",
+              "content": "<p>Rescoring is finished. This was just the database syncing. Should be complete now.</p>\n<p>The metric patch only affected exploits. I confirmed that scores from a large sample of existing submissions weren't affected. Standard agent behaviors shouldn't be affected.</p>",
+              "votes": 0,
+              "replies": []
+            }
+          ]
+        },
+        {
+          "id": 3556809,
+          "authorName": "Sahil Das",
+          "authorUrl": "",
+          "postDate": "2026-11-19T06:45:38.283Z",
+          "content": "<p>I was wondering the same thing. I thought that submission was winning for sure and that it had had a breakthrough of some sort. Seems like the person has been wiped from the leaderboard altogether…</p>",
+          "votes": 0,
+          "replies": []
+        },
+        {
+          "id": 3557922,
+          "authorName": "Unknown",
+          "authorUrl": "",
+          "postDate": "2026-11-21T18:57:21.357Z",
+          "content": "<p>I'm not gloating hahaha.</p>\n<p>By the way, are all the competition on Kaggle this hard?</p>\n<p>I just gonna try the Lora(not yet), but refining the skills looks like roll the dice.😴</p>",
+          "votes": 0,
+          "replies": [
+            {
+              "id": 3558345,
+              "authorName": "DanielBay1703",
+              "authorUrl": "",
+              "postDate": "2026-11-23T03:50:08.867Z",
+              "content": "<p>This task is too dependent on randomness..I've tried all the tricks (LoRA, prompts, skills, tools), but nothing seems to improve the performance. The only thing that works is resubmitting — my score went from 0.17 to 0.20</p>",
+              "votes": 0,
+              "replies": []
+            }
+          ]
+        },
+        {
+          "id": 3557139,
+          "authorName": "",
+          "authorUrl": "",
+          "postDate": "2026-11-19T21:38:22.190Z",
+          "content": "",
+          "votes": -4,
+          "replies": []
+        }
+      ]
+    }
+  ],
+  "source": "https://www.kaggle.com/competitions/gemma-4-developer-agent/discussion/760126",
+  "retrieved_at": "2026-11-28T02:29:21.399060+00:00"
+}

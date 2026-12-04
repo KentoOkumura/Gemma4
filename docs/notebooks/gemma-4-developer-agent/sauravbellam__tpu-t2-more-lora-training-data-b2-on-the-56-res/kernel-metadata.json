@@ -1,0 +1,26 @@
+{
+  "id": "sauravbellam/tpu-t2-more-lora-training-data-b2-on-the-56-res",
+  "id_no": 138770817,
+  "title": "TPU T2 \u2014 more LoRA training data: B2 on the 56 res",
+  "code_file": "tpu-t2-more-lora-training-data-b2-on-the-56-res.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": true,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [
+    "",
+    "metric/gemma-4-developer-agent-wheelhouse"
+  ],
+  "kernel_sources": [],
+  "competition_sources": [
+    "gemma-4-developer-agent"
+  ],
+  "model_sources": [
+    "google/gemma-4/Transformers/gemma-4-31b-it-qat-q4_0-unquantized/2"
+  ],
+  "docker_image": "gcr.io/kaggle-private-byod/python-tpuvm@sha256:ed64e34ebee5f385ffe83e706d6d8e776ff61767171a3f3aadad41042d24ec9f",
+  "machine_shape": "TpuV5E8"
+}

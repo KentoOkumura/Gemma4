@@ -1,0 +1,102 @@
+Warning: Looks like you're using an outdated `kaggle` version (installed: 2.2.4), please consider upgrading to the latest version (2.2.5)
+ref,title,author,lastRunTime,totalVotes
+yunyijian/exp002-agent-4-developer-agent,EXP002 扩大执行预算 + 约束 Agent 行为-4 Developer Agent,YunYi Jian (简云翊),2026-10-20 14:57:34.687000,0
+shorooghahmadi/gemma-4-swe-agent-minimal,Gemma 4 SWE Agent Minimal,Shoroogh Ahmadi,2026-10-20 11:30:11.400000,2
+mugundhany/connectivity-not-spectra-repro,Connectivity Not Spectra Repro,Mugundhan Y,2026-10-20 05:07:27.830000,0
+vinguynvn/vivy-gemma-4-developer-agent-paper-track,Vivy Gemma 4 Developer Agent Paper Track,Vi Nguyễn Văn,2026-10-20 02:07:21.300000,0
+pokcut/gemma-4-31b-v10-baseline-six-tasks,Gemma 4 - 31B V10 baseline six tasks,Pok Cut,2026-10-20 00:09:18.687000,0
+icfoer/gemma4-developer-agent-lora-200-test,Gemma4_developer_agent_lora_200_test,icfoer,2026-10-19 19:49:19.050000,1
+adityazhivam/gemma4-papertrack-graphpeft,Gemma4_PaperTrack_GraphPEFT,Aditya Shivam,2026-10-19 19:23:02.513000,0
+davis0178/gemma-4-agent-baseline,Gemma 4 Agent Baseline,Davis,2026-10-19 14:02:58.577000,15
+shorooghahmadi/gemma-4-swe-agent-repro-patch-verify,Gemma 4 SWE Agent: Repro-Patch-Verify,Shoroogh Ahmadi,2026-10-19 13:58:26.780000,0
+noormamhidayat/sovereign-swe-dual-node-distillation,Sovereign SWE Dual-Node Distillation,OjolRadar AI Labs 🇮🇩🇮🇩🇮🇩,2026-10-19 13:50:18.800000,0
+zcy20051117/train1,train1,cy zhang,2026-10-19 11:45:55.670000,0
+adilshamim8/the-gemma-4-developer-agent-competition-101,The Gemma 4 Developer Agent Competition - 101,Adil Shamim,2026-10-19 08:23:11.740000,7
+yudityainsani/gemma-4-developer-agent,Gemma 4 Developer Agent,Yuditya Insani,2026-10-19 04:38:34.560000,3
+philgear/train-gemma-4-facts-kintsugi-lora,Train Gemma 4 FACTS Kintsugi LoRA,Phil Gear,2026-10-19 03:56:33.443000,0
+evsprakash/pharmacodebench-agent-small-starter,PharmaCodeBench agent small starter,Evsprakash,2026-10-19 02:55:42.147000,0
+evsprakash/pharmacodebench-agent-12b,PharmaCodeBench agent 12B,Evsprakash,2026-10-19 01:58:34.933000,0
+evsprakash/pharmacodebench-agent-31b-starter,PharmaCodeBench agent 31B starter,Evsprakash,2026-10-19 01:03:15.257000,1
+evsprakash/pharmacodebench-agent-small,PharmaCodeBench agent small,Evsprakash,2026-10-18 23:40:02.657000,0
+evsprakash/pharmacodebench-agent-31b,PharmaCodeBench agent 31B,Evsprakash,2026-10-18 23:12:22.927000,0
+rodrigospalma/ood45-evaluate-your-agent,ood45-evaluate-your-agent,Rodrigo Stachlewski Palma,2026-10-18 22:18:55.033000,4
+rainycloudss/gemma-4-agent-apex-v16-tdd-reproducer,Gemma 4 Agent Apex V16 TDD Reproducer,rainy-cloudss,2026-10-18 19:10:23.993000,0
+jaelle/pr10-budget-aware-abstention-candidate,PR10 Budget-Aware Abstention Candidate,jaelle,2026-10-18 16:54:35.107000,0
+hanifnoerrofiq/patchsmith-gemma-4-developer-agent,Patchsmith | Gemma 4 Developer Agent,Hanif Noer Rofiq,2026-10-18 12:28:42.807000,5
+evsprakash/pharmacodebench-gemma-4-12b,PharmaCodeBench Gemma 4 12B,Evsprakash,2026-10-18 10:58:46.300000,0
+vanductan/gemma4-paper-verifier-cpu,gemma4-paper-verifier-cpu,Văn Đức Tân,2026-10-18 10:12:57.823000,0
+chirag2318/nb-d3-base3-rollout,NB_d3_base3_rollout,chirag2318,2026-10-18 09:34:31.453000,1
+niloydebbarma/advanced-evaluation-task-slicer-crash-fixes,"Advanced Evaluation, Task slicer & Crash Fixes",Niloy Deb Barma,2026-10-18 03:42:56.237000,2
+vanductan/gemma4-paper-run-e4b-5m-40c-s2,gemma4-paper-run-e4b_5m_40c_s2,Văn Đức Tân,2026-10-18 03:10:58.893000,0
+vanductan/gemma4-paper-run-12b-5m-40c-s1,gemma4-paper-run-12b_5m_40c_s1,Văn Đức Tân,2026-10-18 03:10:48.550000,0
+woochangho/locbench-g4-reproduction,LocBench-G4 reproduction,woochangho,2026-10-18 02:56:57.623000,0
+angusliu66/gemma4-a-b-eval-pilot,Gemma4 A/B Eval Pilot,AngusLiu,2026-10-18 00:21:14.057000,0
+averywright/gemma-4-caveman-thinking-0-20,Gemma 4: Caveman Thinking (0.20),Avery Wright,2026-10-17 20:51:25.443000,2
+sushanthtiruvaipati/gemma4-swe-agent-v13-thinking-2048,gemma4-swe-agent-v13-thinking-2048,Sushanth Tiruvaipati,2026-10-17 18:08:51.673000,0
+soumik3752/getting-started-gemma-4-developer-agent-soumik,Getting Started - Gemma 4 Developer Agent(Soumik),Soumik Ghosh,2026-10-17 18:05:16.070000,0
+dariushafshar/gemma-4-lb-58-tasks-bronze-is-a-124-team-tie,"Gemma 4 LB: 58 Tasks, Bronze Is a 124-Team Tie",Dariush Afshar,2026-10-17 17:35:43.690000,10
+evsprakash/pharmacodebench-gemma-4-sizes,PharmaCodeBench Gemma 4 sizes,Evsprakash,2026-10-17 17:17:12.647000,0
+lambdaderta/single-agent-tuning,Single-Agent tuning,lyambdadelta,2026-10-17 15:54:07.567000,3
+kaiwalyaatulraut/google-the-gemma-4,Google - The Gemma 4,KAIWALYA RAUT,2026-10-17 12:52:10.830000,1
+vanductan/gemma4-paper-run-31b-5m-40c-s2,gemma4-paper-run-31b_5m_40c_s2,Văn Đức Tân,2026-10-17 08:47:00.887000,0
+ulankaggle/gemma-bench-packer,Gemma Bench Packer,ulankaggle,2026-10-17 08:40:27.487000,0
+bluefmofficial/darma-3-audio,darma 3 audio,BLUeFm official,2026-10-17 05:24:25.200000,2
+ozertuu/gemma-4-v5-submit,gemma-4-v5-submit,Ertuğrul Özer,2026-10-17 01:45:29.617000,0
+ozertuu/gemma-4-v4-submit,gemma-4-v4-submit,Ertuğrul Özer,2026-10-17 01:39:24.537000,0
+ianaldenjones/gemma-agent-localization-repro,gemma-agent-localization-repro,Ian Jones,2026-10-16 17:44:02.470000,0
+monishmagesh/bm25-retrieval-audit-gemma4,bm25-retrieval-audit-gemma4,Monish Magesh,2026-10-16 12:19:42.127000,0
+shauryaxt/agent-v1-test,Agent v1 (test),Shaurya xt,2026-10-16 10:44:37.093000,0
+evsprakash/pharmacodebench-gemma-4,PharmaCodeBench Gemma 4,Evsprakash,2026-10-16 08:39:41.807000,0
+amiramohammed2006/notebookc3702d22a6,notebookc3702d22a6,Amira Mohammed Bio,2026-10-16 07:57:55.383000,1
+kiza123123/judgeguard-gemma-4-autonomous-developer-agent,JudgeGuard: Gemma 4 Autonomous Developer Agent,Kizabgd123,2026-10-16 05:04:08.390000,3
+murugesann/gemma-4-developer-agent-local-testing,Gemma 4 Developer Agent - Local Testing,Murugesan Narayanaswamy,2026-10-16 02:05:50.213000,1
+zhukovoleksiy/gemma-4-walkthrough-findings-submission,"Gemma 4 | Walkthrough, Findings & Submission",Oleksii Zhukov,2026-10-15 22:31:57.447000,96
+muhammedidris28/gold-patch-census-of-the-public-tasks,Gold-patch census of the public tasks,MUHAMMED IDRIS BIN YACOOB,2026-10-15 19:54:43.993000,0
+muhammedidris28/where-to-edit-reproduce-every-number,Where to Edit? Reproduce every number,MUHAMMED IDRIS BIN YACOOB,2026-10-15 19:54:41.277000,0
+merriumchanna/code-graphs-for-small-coding-agents-ablation,Code Graphs for Small Coding Agents – Ablation,Maryam Khatoon,2026-10-15 19:27:23.300000,0
+fatayomichael/gemma4-code-graph-audit-and-localization-benchmark,Gemma4 code graph audit and localization benchmark,Fatayo Michael,2026-10-15 15:41:17.390000,0
+yangkuangou/gemma-4-check-your-zip-before-gpu,Gemma 4: Check Your ZIP Before GPU,Yang Kuang Ou,2026-10-15 09:13:27.763000,1
+thivnti/gemma-4-swe-bench-anytime-token-budget-writeup,Gemma 4 SWE Bench Anytime Token Budget Writeup,Thái Văn Tài,2026-10-15 06:15:14.463000,0
+thivnti/gemma-4-swe-agent-patch-telemetry-eda-starter,Gemma 4 SWE Agent Patch Telemetry EDA Starter,Thái Văn Tài,2026-10-15 04:29:50.277000,0
+sauravbellam/tpu-t2-more-lora-training-data-b2-on-the-56-res,TPU T2 — more LoRA training data: B2 on the 56 res,Saurav Bellam,2026-10-15 02:32:20.977000,0
+nihilisticneuralnet/gemma-4-developer-agent-direct-code-verifier,Gemma 4 Developer Agent: Direct Code Verifier,parthenos,2026-10-15 01:21:32.187000,15
+ipgleg/official-eval,official-eval,Олег Витальевич Вдовин,2026-10-15 01:18:10.463000,0
+hitarthjain0/gemma-4-agent-what-took-lb-0-12-0-24,Gemma 4 Agent 🧠 What Took LB 0.12 → 0.24,Hitarth Jain,2026-10-14 18:12:50.057000,23
+nateshingleton/swe-graphbench-embeddings,SWE-GraphBench embeddings,Vex,2026-10-14 17:52:51.660000,1
+boristown/gemma-4-swe-agent-github-issue,Gemma 4 SWE Agent 本地复现实战教程：手把手攻克 GitHub Issue,暗黑AGI,2026-10-14 14:35:21.253000,14
+littlecow0426/getting-started-gemma-4-developer-agent,Getting Started - Gemma 4 Developer Agent,littlecow0426,2026-10-14 10:15:56.017000,0
+clawith/same-tasks-different-facts-reproduction,"Same Tasks, Different Facts: reproduction",claWith,2026-10-14 08:52:39.077000,1
+sauravbellam/tpu-t1-smoke-test-can-a-kaggle-tpu-v5e-8-run-th,TPU T1 — smoke test: can a Kaggle TPU v5e-8 run th,Saurav Bellam,2026-10-14 08:44:27.633000,0
+jingshuifu/gemma-4-dev-agent-lb024,Gemma 4 Dev Agent lb024,Jingshui Fu,2026-10-14 07:16:59.700000,1
+vanductan/gemma4-paper-run-e4b-5m-40c-s1,gemma4-paper-run-e4b_5m_40c_s1,Văn Đức Tân,2026-10-14 06:04:10.590000,0
+nateshingleton/swe-graphbench-reproduce-the-audit-and-benchmark,SWE-GraphBench: reproduce the audit and benchmark,Vex,2026-10-14 05:35:16.783000,1
+jvnhonglei/gemma-4-superagent-reproduction,Gemma 4 SuperAgent Reproduction,sont,2026-10-14 05:33:08.933000,68
+vanductan/gemma4-paper-run-31b-5m-40c-s1,gemma4-paper-run-31b_5m_40c_s1,Văn Đức Tân,2026-10-14 02:19:46.673000,0
+royshayani/gamma4-developeragent-for-submission-v4-0-0-0-adk,Gamma4_DeveloperAgent_for submission_V4.0.0.0_ADK,Shayani Roy,2026-10-13 19:43:05.750000,0
+noormamhidayat/tactical-inference-budgeting-swe-agent-gemma4,tactical-inference-budgeting-swe-agent-gemma4,OjolRadar AI Labs 🇮🇩🇮🇩🇮🇩,2026-10-13 14:08:02.180000,0
+kmussa77/gemma-4-graph-tools-audit,Gemma 4 graph tools audit,Mussa,2026-10-13 12:24:23.860000,0
+jingshuifu/gemma-4-dev-agent-budget-fit-v1,Gemma 4 Dev Agent: Budget-Fit v1,Jingshui Fu,2026-10-13 10:25:52.400000,1
+flexonafft/gemma-4-budget-aware-coding-agent-v2,Gemma 4 | Budget - Aware Coding Agent v2,Igor Zharov,2026-10-13 10:14:40.733000,329
+sushanthtiruvaipati/gemma4-swe-agent-v11-matterhorn,gemma4-swe-agent-v11-matterhorn,Sushanth Tiruvaipati,2026-10-13 06:17:01.947000,0
+tringo288/graphloc-localization-benchmark-graph-audit,GraphLoc – localization benchmark & graph audit.,TriNgo288,2026-10-13 05:02:39.850000,0
+ozertuu/gemma-4-gold-submit,gemma-4-gold-submit,Ertuğrul Özer,2026-10-13 01:34:12.443000,1
+ozertuu/gemma-4-budget-fit-v3-submit,gemma-4-budget-fit-v3-submit,Ertuğrul Özer,2026-10-13 01:28:06.363000,0
+leoprovorov/gemma-4-the-complete-guide-expanded-full,📘Gemma-4 | The Complete Guide. Expanded full,AlekseiProvorov,2026-10-12 22:08:46.180000,12
+nilanjansaha123/gemma-4-v5,Gemma 4 v5,Nilanjan_Saha123,2026-10-12 21:51:00.333000,4
+ryanholbrook/getting-started-gemma-4-developer-agent,Getting Started - Gemma 4 Developer Agent,Ryan Holbrook,2026-10-12 21:17:01.633000,1926
+aashutoshbhardwaj5/google-the-gemma-4-developer-agent-competition,Google - The Gemma 4 Developer Agent Competition,Aashutosh Kumar Bhardwaj,2026-10-12 20:06:34.657000,0
+leoprovorov/gemma-4-the-complete-guide-expanded,📘Gemma-4 | The Complete Guide. Expanded,AlekseiProvorov,2026-10-12 18:44:19.463000,32
+leoprovorov/gemma-4-agent-working-baseline,Gemma 4 Agent Working Baseline,AlekseiProvorov,2026-10-12 18:43:57.890000,23
+username1357/g4da-methods-kit,G4DA Methods Kit,username1357,2026-10-12 15:52:04.620000,0
+smartmanoj/gemma-4-12b-mre,Gemma 4 12B MRE,Smart Manoj,2026-10-12 14:56:45.393000,1
+hitarthjain0/gemma-4-apex-silver-agent-lb-0-24,Gemma 4 Apex Silver Agent LB 0 24,Hitarth Jain,2026-10-12 09:19:43.640000,0
+kashyapsinhgohil/contract-first-gemma-4-scorecard,Contract First Gemma 4 Scorecard,Kashyapsinh gohil,2026-10-12 07:16:32.783000,6
+netaro/yaonem-gemma4-paper-harness-pareto-analysis,YaoNeM Gemma4 Paper Harness Pareto Analysis,netaro,2026-10-12 05:40:41.837000,2
+alikalwar/code-graph-bug-localization-benchmark-gemma-4-pap,Code-Graph Bug Localization Benchmark (Gemma 4 Pap,Ali Hassan,2026-10-11 19:16:09.267000,1
+samvalladares/gemma-4-agent-budget-fit-single-agent,Gemma 4 Agent: Budget-Fit Single Agent,Hibachi Fried Rice,2026-10-11 18:42:37.357000,50
+hitarthjain0/gemma-4-patch-berserker-evaluate-then-submit,"Gemma 4 Patch Berserker: Evaluate, Then Submit",Hitarth Jain,2026-10-11 11:38:49.333000,31
+rajrajak99/gemma-4-tfd-trajectories-starter-multi-turn-eda,Gemma 4 TFD Trajectories: Starter & Multi-Turn EDA,Raja Rajak,2026-10-11 07:44:26.113000,0
+xujiaying0717/fork-of-gemma-4-developer-agent-baseline,Fork of Gemma 4 Developer Agent Baseline,XUJiaying0717,2026-10-11 07:42:22.380000,0
+utsabdahal03/tracegraph-experiments,tracegraph-experiments,Utsab Dahal 03,2026-10-11 03:18:02.367000,1
+rainycloudss/gemma-4-developer-agent-paper-companion,Gemma 4 Developer Agent Paper Companion,rainy-cloudss,2026-10-11 02:59:25.267000,0
+minhtrinh2002/g4-pack-v19-fixed-trace-t7p5-m2,g4-pack-v19-fixed-trace-t7p5-m2,Minh Trịnh,2026-10-11 02:46:47.447000,0

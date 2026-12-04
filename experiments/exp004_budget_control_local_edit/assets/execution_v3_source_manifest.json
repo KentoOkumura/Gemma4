@@ -1,0 +1,16 @@
+{
+  "generation_revision": "v3",
+  "kernel_version": 3,
+  "archive_sha256": "359c5a6cf90132bd0a879d84b712cf633c6b89cd40c462d52850e9fd9ac41b16",
+  "files_sha256": {
+    "config.yaml": "0be136b925d573ad3b1516803364885dc16c284b0da9bd17aa528357aab1cc12",
+    "exp004_budget_control_local_edit_inference.py": "05e95d7ea000543e1d7d3be81f747d3137a3acfe00ee8004af02e859b5680bd1",
+    "exp004_budget_control_local_edit_control.py": "6d9509818f64b5ac0c30e065330d604da81bed35c0292f1059ff292625cdc186",
+    "compare_runs.py": "eb931de16daa9782499de60a71c745d7c1926b4644e68975ed126509436c209c",
+    "prepare_notebooks.py": "44fb248eb08bef0cfc9fe4f8bdb6c6e8dc6da53cd293a6a6196f773e02a5aac0",
+    "skill/SKILL.md": "86f19541f9d93bc747bce58f70a521101c28e38b26e2fcea6f30cdaace73633c",
+    "skill/scripts/control.py": "4dc371e03237026486ce93575bc427784df9be74acb5af18e3baf8bd8de2e169",
+    "skill/assets/editor.py": "b489721804485cd641979f8ebe17e3480b37af8ebf4f8f8e80c3540a97dbc105",
+    "assets/parent_config.yaml": "0cb321ad13fc5a48197ecd08785ae5ddfdc281064aa657860cc58840b7d86bef"
+  }
+}

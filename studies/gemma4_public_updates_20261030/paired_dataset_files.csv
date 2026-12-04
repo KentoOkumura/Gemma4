@@ -1,0 +1,23 @@
+Warning: Looks like you're using an outdated `kaggle` version (installed: 2.2.4), please consider upgrading to the latest version (2.2.5)
+Next Page Token = CfDJ8FwkkMkekkBCtzoFDl4Vj7iWWshBYkL-zrVJDVExhWwz8mAt6O5io09SjlPGgGoFZwH2PaoZ_aNcpOid3q82OXwSGGBw59kBBDu0YSih18iTrnXg-DKtwyhUbamgYmvfQbiqPmI0K9j7mr9HPfn4rg
+name,size,creationDate
+LICENSE.txt,98,2026-10-21 02:32:52.721000
+README.md,8516,2026-10-21 02:32:52.731000
+TECHNICAL_NOTES.md,4400,2026-10-21 02:32:52.721000
+VALIDATION_README.md,6853,2026-10-21 02:32:52.721000
+all_config_eval.csv,83371,2026-10-21 02:32:52.833000
+config_ablation_summary.csv,1797,2026-10-21 02:32:52.823000
+data_dictionary.json,10803,2026-10-21 02:32:52.721000
+dependency_repairs.csv,827,2026-10-21 02:32:52.836000
+evaluation_protocol.json,4354,2026-10-21 02:32:52.720000
+fresh_screen_protocol.json,1965,2026-10-21 02:32:52.890000
+fresh_screen_task_metrics.csv,27593,2026-10-21 02:32:52.854000
+idea_map_README.md,3185,2026-10-21 02:32:52.721000
+idea_map_data_dictionary.json,16653,2026-10-21 02:32:52.743000
+idea_map_leaderboard_observations.csv,3945,2026-10-21 02:32:52.835000
+idea_map_manifest.json,3329,2026-10-21 02:32:52.721000
+idea_map_provenance.json,8474,2026-10-21 02:32:52.721000
+leaderboard_observations.csv,3133,2026-10-21 02:32:52.893000
+manifest.json,2779,2026-10-21 02:32:52.721000
+model_screen_summary.csv,773,2026-10-21 02:32:52.879000
+model_screen_task_outcomes.csv,43668,2026-10-21 02:32:52.844000

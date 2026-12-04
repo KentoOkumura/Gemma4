@@ -1,0 +1,166 @@
+[
+  {
+    "ref": "dheerajpiduru/what-moved-the-score-and-what-didn-t-e4b-31b",
+    "version": 11,
+    "version_id": 374697655,
+    "date": "2026-11-27T06:05:57.773Z",
+    "url": "https://www.kaggle.com/code/dheerajpiduru/what-moved-the-score-and-what-didn-t-e4b-31b?scriptVersionId=374697655",
+    "submission": {
+      "id": 59028191,
+      "sourceScriptVersionId": 374697655
+    },
+    "best_score": null,
+    "archived_source": "docs/notebooks/gemma-4-developer-agent/dheerajpiduru__what-moved-the-score-and-what-didn-t-e4b-31b/snapshots/20261128/what-moved-the-score-and-what-didn-t-e4b-31b.ipynb",
+    "source_sha256": "93b39fccc2f3b5971af9291def7d3cc9d4a336a68dfb8df4a877d5782bd7d4b6"
+  },
+  {
+    "ref": "evgendvorkin/gemma-4-rich-3894-41-42-42-42",
+    "version": 91,
+    "version_id": 375001715,
+    "date": "2026-11-27T21:43:26.347Z",
+    "url": "https://www.kaggle.com/code/evgendvorkin/gemma-4-rich-3894-41-42-42-42?scriptVersionId=375001715",
+    "submission": {
+      "id": 59020493,
+      "sourceScriptVersionId": 375001715
+    },
+    "best_score": {
+      "scoreFormatted": "0.20",
+      "kernelVersionName": "Version 41",
+      "kernelVersionNumber": 41,
+      "kernelSessionUrl": "/code/evgendvorkin/gemma-4-rich-3894-41-42-42-42?scriptVersionId=368927856"
+    },
+    "archived_source": "docs/notebooks/gemma-4-developer-agent/evgendvorkin__gemma-4-rich-3894-41-42-42-42/snapshots/20261128/gemma-4-rich-3894-41-42-42-42.ipynb",
+    "source_sha256": "2c9507436aa150eaa64c86423a73da6e7f3c3bcdd7932c76eeb73e577ef5861e"
+  },
+  {
+    "ref": "flexonafft/gemma-4-budget-aware-short-prompt",
+    "version": 36,
+    "version_id": 374795935,
+    "date": "2026-11-27T10:53:55.337Z",
+    "url": "https://www.kaggle.com/code/flexonafft/gemma-4-budget-aware-short-prompt?scriptVersionId=374795935",
+    "submission": {
+      "id": 58997317,
+      "sourceScriptVersionId": 374795935
+    },
+    "best_score": {
+      "scoreFormatted": "0.20",
+      "kernelVersionName": "--experiment --short-prompt",
+      "kernelVersionNumber": 31,
+      "kernelSessionUrl": "/code/flexonafft/gemma-4-budget-aware-short-prompt?scriptVersionId=371435506"
+    },
+    "archived_source": "docs/notebooks/gemma-4-developer-agent/flexonafft__gemma-4-budget-aware-short-prompt/snapshots/20261128/gemma-4-budget-aware-short-prompt.ipynb",
+    "source_sha256": "654616e3976856771c24b3a1f9e396259905639686b8d36fdb694ade8a83777b"
+  },
+  {
+    "ref": "ayush04barai/version-1-added-adaptor",
+    "version": 10,
+    "version_id": 374786157,
+    "date": "2026-11-27T10:25:08.28Z",
+    "url": "https://www.kaggle.com/code/ayush04barai/version-1-added-adaptor?scriptVersionId=374786157",
+    "submission": {
+      "id": 58996296,
+      "sourceScriptVersionId": 374786157
+    },
+    "best_score": {
+      "scoreFormatted": "0.22",
+      "kernelVersionName": "version 9 which have the lora step 2 adaptor ",
+      "kernelVersionNumber": 9,
+      "kernelSessionUrl": "/code/ayush04barai/version-1-added-adaptor?scriptVersionId=366835192"
+    },
+    "archived_source": "docs/notebooks/gemma-4-developer-agent/ayush04barai__version-1-added-adaptor/snapshots/20261128/version-1-added-adaptor.ipynb",
+    "source_sha256": "33e179ba4aa2c3507dc9201eacb30efdc1a49cbf227a5b1409458d095ab8caf1"
+  },
+  {
+    "ref": "ryanholbrook/gemma-4-developer-agent-small-model-leaderboard",
+    "version": 38,
+    "version_id": 375033094,
+    "date": "2026-11-27T23:55:44.25Z",
+    "url": "https://www.kaggle.com/code/ryanholbrook/gemma-4-developer-agent-small-model-leaderboard?scriptVersionId=375033094",
+    "submission": null,
+    "best_score": null,
+    "archived_source": "docs/notebooks/gemma-4-developer-agent/ryanholbrook__gemma-4-developer-agent-small-model-leaderboard/snapshots/20261128/gemma-4-developer-agent-small-model-leaderboard.ipynb",
+    "source_sha256": "f2feb34cb3c9d50ad3683524a5ce10a80098b7f617ebb108d96236ca785af917"
+  },
+  {
+    "ref": "sankalpsthakur/gemma-4-agent-a-setting-change-looks-like-a-rerun",
+    "version": 1,
+    "version_id": 374070507,
+    "date": "2026-11-25T17:58:16.477Z",
+    "url": "https://www.kaggle.com/code/sankalpsthakur/gemma-4-agent-a-setting-change-looks-like-a-rerun?scriptVersionId=374070507",
+    "submission": null,
+    "best_score": null,
+    "archived_source": "docs/notebooks/gemma-4-developer-agent/sankalpsthakur__gemma-4-agent-a-setting-change-looks-like-a-rerun/snapshots/20261128/gemma-4-agent-a-setting-change-looks-like-a-rerun.ipynb",
+    "source_sha256": "f94e0aff399bf19cecc344288f584da942c2042f7fe205e87d0ffac88d4bbb7e"
+  },
+  {
+    "ref": "narenthirabalaji/gemma4-submission",
+    "version": 15,
+    "version_id": 375064800,
+    "date": "2026-11-28T01:47:27.737Z",
+    "url": "https://www.kaggle.com/code/narenthirabalaji/gemma4-submission?scriptVersionId=375064800",
+    "submission": {
+      "id": 59029497,
+      "sourceScriptVersionId": 375064800
+    },
+    "best_score": {
+      "scoreFormatted": "0.17",
+      "kernelVersionNumber": 14,
+      "kernelSessionUrl": "/code/narenthirabalaji/gemma4-submission?scriptVersionId=374231769"
+    },
+    "archived_source": "docs/notebooks/gemma-4-developer-agent/narenthirabalaji__gemma4-submission/snapshots/20261128/gemma4-submission.ipynb",
+    "source_sha256": "9f95347cc42e24766e3813fd2ade0ce1d78e9e067dea4dbd4def4a1e3b323f50"
+  },
+  {
+    "ref": "purnimapathak15/agent-31b-edit-by-15-vs-n-72tasks-pinned-env",
+    "version": 2,
+    "version_id": 373255392,
+    "date": "2026-11-23T23:45:44.287Z",
+    "url": "https://www.kaggle.com/code/purnimapathak15/agent-31b-edit-by-15-vs-n-72tasks-pinned-env?scriptVersionId=373255392",
+    "submission": null,
+    "best_score": null,
+    "archived_source": "docs/notebooks/gemma-4-developer-agent/purnimapathak15__agent-31b-edit-by-15-vs-n-72tasks-pinned-env/snapshots/20261128/agent-31b-edit-by-15-vs-n-72tasks-pinned-env.ipynb",
+    "source_sha256": "bb1ea040f317cd3a7e2bb1df83dec3da4a93cba9be036ab3b336ace255073a19"
+  },
+  {
+    "ref": "coltondowning/the-0-24-config-is-below-median",
+    "version": 2,
+    "version_id": 373225207,
+    "date": "2026-11-23T21:47:47.217Z",
+    "url": "https://www.kaggle.com/code/coltondowning/the-0-24-config-is-below-median?scriptVersionId=373225207",
+    "submission": null,
+    "best_score": null,
+    "archived_source": "docs/notebooks/gemma-4-developer-agent/coltondowning__the-0-24-config-is-below-median/snapshots/20261128/the-0-24-config-is-below-median.ipynb",
+    "source_sha256": "9a4ddc0e3737e7824b751293ad262a3caebdaea3a5d58f4e74d83810c0521cb0"
+  },
+  {
+    "ref": "ayush04barai/lora-step-2",
+    "version": 3,
+    "version_id": 374698733,
+    "date": "2026-11-27T06:09:25.8Z",
+    "url": "https://www.kaggle.com/code/ayush04barai/lora-step-2?scriptVersionId=374698733",
+    "submission": null,
+    "best_score": null,
+    "archived_source": "docs/notebooks/gemma-4-developer-agent/ayush04barai__lora-step-2/snapshots/20261128/lora-step-2.ipynb",
+    "source_sha256": "ce82456eefaaec457cb428eefa41c33f260ccc32a19ea876808576d82d8da702"
+  },
+  {
+    "ref": "ayush04barai/version-1-added-adaptor",
+    "version": 9,
+    "version_id": 366835192,
+    "date": "2026-11-08T06:17:55.303Z",
+    "url": "https://www.kaggle.com/code/ayush04barai/version-1-added-adaptor?scriptVersionId=366835192",
+    "submission": {
+      "id": 58154452,
+      "sourceScriptVersionId": 366835192,
+      "scoreFormatted": "0.22"
+    },
+    "best_score": {
+      "scoreFormatted": "0.22",
+      "kernelVersionName": "version 9 which have the lora step 2 adaptor ",
+      "kernelVersionNumber": 9,
+      "kernelSessionUrl": "/code/ayush04barai/version-1-added-adaptor?scriptVersionId=366835192"
+    },
+    "archived_source": null,
+    "source_sha256": null
+  }
+]

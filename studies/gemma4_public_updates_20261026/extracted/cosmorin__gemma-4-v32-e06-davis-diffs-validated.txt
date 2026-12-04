@@ -1,0 +1,250 @@
+
+CELL 0 markdown count=None
+# Gemma 4 Developer Agent — E06: V32 base + three davis0178 diffs (validated, unsubmitted)
+
+**Status (stated honestly): official validation PASS — NOT submitted.**
+E06 is a recombination candidate: the E05 package bytes plus exactly three diffs.
+We publish it before any leaderboard result of our own, so anyone can test the
+combination.
+
+## Definition
+
+Base = **E05** (prvsiyan V32 post-final-edit checkpoint: faithful V10 four files +
+prvsiyan's own head paragraph in `prompts/system.md`), submitted by us on 2026-10-26
+as ref **57648889** (scoring pending at the time of publication). On top of that base,
+exactly three diffs, each taken from the LB-verified **davis0178 v19** bundle
+(team LB **0.22**, 18th place; payload SHA-256 published by the author and
+hash-checked during our build):
+
+| # | file | change |
+|---|---|---|
+| 1 | `eval_config.yaml` | `timeout_seconds` 240 → 300 (the only eval diff between faithful V10 and davis0178 v19) |
+| 2 | `agent.yaml` | graph tools unregistered (`get_code_neighbors`, `search_similar_code`, `get_code_subgraph` removed; 9 → 6 tools) |
+| 3 | `prompts/system.md` §5 | ending discipline replaced with davis0178-style rules: after a successful `submit_patch`, reply with the single word `Done.` and call no further tools; if under 90 s remain, submit at once |
+
+No other changes. Deterministic zip: 3,999 B,
+SHA-256 `09c5b402bb0e1e774c10b7a53f2402e47c71b38bb131c8cc78a35911a1308d0b`.
+
+## Credits
+
+- **prvsiyan** — V32 / V10 lineage (base package).
+- **davis0178** — v19 diffs (timeout 300, 6 tools, ending discipline), LB-verified 0.22.
+- **flexonafft** — root of the budget-aware configuration lineage behind v19.
+
+## Validation (what the code cells do)
+
+Cell 1 stages the package and builds the deterministic zip. Cell 2 runs the
+organizer's official validation with a corrected network guard:
+
+- `validate_directory`: **PASS** (4 files)
+- `compile_submission`: **PASS** (compiled agent binds exactly 6 tools)
+- final guard: **0 real external network events → PASS**
+
+The same checks passed locally and on our private guard kernel
+(`cosmorin/muse-guard-gemma-20261026-v32-e06` v1, COMPLETE; in-kernel zip SHA
+identical to the local build).
+
+## Honest caveats
+
+- Sampling stays **temperature 0.2 with no top_k** (V10 lineage) — unlike our E07
+  replica of Idris v24, which carries temperature 1.0. E06 is therefore *not* the
+  0.24 configuration; its components are individually LB-backed (0.22 for the v19
+  bundle as a whole; the timeout-300 + 6-tools pair measured 0.18 on a different
+  prompt base in our own ref 57626843), but this exact recombination is unverified.
+- Single submissions swing by up to ~6 solved tasks (±0.08–0.11), so one draw
+  cannot prove or disprove the candidate.
+
+---
+
+CELL 1 markdown count=None
+# Gemma 4 Developer Agent: E06 — official validation (no submission)
+
+Candidate **E06** = the E05 package (prvsiyan V32: faithful V10 four files plus
+prvsiyan's own head paragraph in `prompts/system.md`; submitted 2026-10-26 as
+ref 57648889, scoring pending) with exactly three diffs, each taken from the
+LB-verified 0.22 davis0178 v19 payload (team LB 0.22, 18th; payload SHA-256
+published by the author and reproduced byte-identically during this build):
+
+1. `eval_config.yaml`: `timeout_seconds` 240 -> 300 (the only eval diff between
+   faithful V10 and davis0178 v19).
+2. `agent.yaml`: the three graph tools (`get_code_neighbors`,
+   `search_similar_code`, `get_code_subgraph`) unregistered -> 6 tools, the
+   same shape as davis0178 / lynnsakurai. (Ayush Thakur's 129-task ablation
+   measured no benefit from the graph tools.)
+3. `prompts/system.md` section 5: davis0178-style ending discipline — after a
+   successful `submit_patch`, reply with the single word `Done.` and call no
+   further tools; if `get_status` shows less than 90 seconds remaining, submit
+   at once and reply `Done.`. (Replaces E05's "single-sentence summary" line.)
+
+Everything else is byte-identical to E05 (sampling.yaml untouched; model,
+thinking budget 4096, 28 calls / 8 minutes / 80 turns unchanged).
+
+This kernel only rebuilds the deterministic zip and re-runs the official
+validation offline (`validate_directory` + `compile_submission`) under the
+corrected network guard that counts only real external events (connect / send /
+getaddrinfo to non-loopback hosts). E05's takeover established that the earlier
+"network event" failure was urllib3's import-time loopback IPv6 probe counted
+by an over-broad guard; the same corrected definition is used here.
+
+Expected deterministic zip: 3999 bytes, SHA-256 `09c5b402bb0e1e774c10b7a53f2402e47c71b38bb131c8cc78a35911a1308d0b`.
+This kernel does NOT submit anything.
+
+CELL 2 code count=None
+import base64, hashlib, io, json, zipfile
+from pathlib import Path
+
+FILES = {k: v.encode('utf-8') for k, v in json.loads(base64.b64decode('eyJhZ2VudC55YW1sIjogIm5hbWU6IHN3ZV9hZ2VudFxubW9kZWw6IGdlbW1hLTQtMzFiLWl0LXFhdC13NGExNi1jdFxuaW5zdHJ1Y3Rpb246ICFpbmNsdWRlIHByb21wdHMvc3lzdGVtLm1kXG50b29sczpcbiAgLSBydW5fY29tbWFuZFxuICAtIHJlYWRfZmlsZVxuICAtIGVkaXRfZmlsZVxuICAtIHdyaXRlX2ZpbGVcbiAgLSBnZXRfc3RhdHVzXG4gIC0gc3VibWl0X3BhdGNoXG5nZW5lcmF0ZV9jb250ZW50X2NvbmZpZzogIWluY2x1ZGUgY29uZmlncy9zYW1wbGluZy55YW1sXG4iLCAiY29uZmlncy9zYW1wbGluZy55YW1sIjogInRlbXBlcmF0dXJlOiAwLjJcbnRvc [long line omitted]
+EXPECTED = {"agent.yaml": {"bytes": 245, "sha256": "6ad913b0c0cb67d669116a4074d7b520b3a69c8d5aa960b6abe51f9850b45227"}, "configs/sampling.yaml": {"bytes": 119, "sha256": "571a934e89911734927533f1d36cbcc7b8d493592febe63b217e911cf7ed4926"}, "eval_config.yaml": {"bytes": 94, "sha256": "54c583d976fbb7ba34ab98c850b561b654b61ae5d8fb4f6b921effa52b18fcf6"}, "prompts/system.md": {"bytes": 7125, "sha256": "109539a3747cb5f4cd405337a8a166b8ed853c38f71d3f69a53a8c64454446e5"}}
+if {k: {'bytes': len(v), 'sha256': hashlib.sha256(v).hexdigest()} for k, v in FILES.items()} != EXPECTED:
+    raise ValueError('E06_MEMBER_BYTES_DRIFT')
+buf = io.BytesIO()
+with zipfile.ZipFile(buf, 'w') as z:
+    for name, data in sorted(FILES.items()):
+        entry = zipfile.ZipInfo(name, (1980, 1, 1, 0, 0, 0))
+        entry.compress_type = zipfile.ZIP_DEFLATED
+        entry.external_attr = 0o100644 << 16
+        z.writestr(entry, data)
+payload = buf.getvalue()
+with zipfile.ZipFile(io.BytesIO(payload)) as z:
+    if len(z.infolist()) != 4 or set(z.namelist()) != set(FILES) or z.testzip() is not None:
+        raise ValueError('E06_ARCHIVE_LAYOUT')
+    if any(z.read(k) != v for k, v in FILES.items()):
+        raise ValueError('E06_ARCHIVE_MEMBER_DRIFT')
+output = Path('/kaggle/working/submission.zip')
+output.write_bytes(payload)
+print(json.dumps({'status': 'PACKAGE_BUILT', 'experiment': 'E06_E05_PLUS_DAVIS_DIFFS',
+                  'bytes': len(payload), 'sha256': hashlib.sha256(payload).hexdigest(),
+                  'members': EXPECTED}, indent=1))
+assert hashlib.sha256(payload).hexdigest() == '09c5b402bb0e1e774c10b7a53f2402e47c71b38bb131c8cc78a35911a1308d0b'
+print('ZIP SHA256 MATCHES LOCAL BUILD')
+
+CELL 3 code count=None
+# Corrected-guard official validation: validate_directory + compile_submission.
+# The guard counts ONLY real external events: connect/getaddrinfo to a
+# non-loopback host, or any send-family event. Socket object creation and
+# loopback binds (urllib3 import-time IPv6 probe) are not network use.
+import json, re, subprocess, sys
+from pathlib import Path
+
+REAL_EVENTS = []
+
+def _is_local(host):
+    if host is None:
+        return True
+    h = str(host).lower()
+    return h in ('localhost', '::1', '127.0.0.1', '0.0.0.0', '::') or h.startswith('127.') or h == 'metadata.google.internal'
+
+def _audit(event, args):
+    try:
+        if event == 'socket.connect':
+            addr = args[1] if len(args) > 1 else None
+            host = addr[0] if isinstance(addr, tuple) else addr
+            if not _is_local(host):
+                REAL_EVENTS.append({'event': event, 'args': repr(args)[:300]})
+        elif event == 'socket.getaddrinfo':
+            host = args[0] if args else None
+            if not _is_local(host):
+                REAL_EVENTS.append({'event': event, 'args': repr(args)[:300]})
+        elif event.startswith('socket.send'):
+            REAL_EVENTS.append({'event': event, 'args': repr(args)[:300]})
+    except Exception:
+        pass
+
+sys.addaudithook(_audit)
+
+print('input roots:', sorted(str(p) for p in Path('/kaggle/input').iterdir()) if Path('/kaggle/input').exists() else 'NO /kaggle/input')
+wheel_dirs = sorted({p.parent for p in Path('/kaggle/input').rglob('*.whl')}) if Path('/kaggle/input').exists() else []
+print('wheel dirs:', [str(d) for d in wheel_dirs])
+MODULE_TO_PACKAGE = {
+    'yaml': 'pyyaml', 'google.cloud.storage': 'google-cloud-storage',
+    'google.auth': 'google-auth', 'tenacity': 'tenacity', 'fastapi': 'fastapi',
+    'starlette': 'starlette', 'anyio': 'anyio', 'sniffio': 'sniffio',
+    'uvicorn': 'uvicorn', 'multipart': 'python-multipart',
+    'opentelemetry': 'opentelemetry-api', 'packaging': 'packaging',
+    'pydantic': 'pydantic', 'httpx': 'httpx', 'websockets': 'websockets',
+    'requests': 'requests', 'google.genai': 'google-genai',
+}
+def _pip_no_deps(*pkgs):
+    cmd = [sys.executable, '-m', 'pip', 'install', '--quiet', '--no-index', '--no-deps']
+    for _d in wheel_dirs:
+        cmd += ['--find-links', str(_d)]
+    cmd += list(pkgs)
+    return subprocess.run(cmd, capture_output=True, text=True)
+r = _pip_no_deps('adk-submission', 'google-adk', 'google-genai', 'adk-eval-core')
+print('organizer wheels install rc:', r.returncode)
+if r.returncode:
+    print((r.stdout + r.stderr)[-3000:])
+    raise RuntimeError('ORGANIZER WHEEL INSTALL FAILED')
+for _attempt in range(25):
+    try:
+        import adk_submission  # noqa: F401
+        from google.adk.models.base_llm import BaseLlm  # noqa: F401
+        print(f'import chain OK after {_attempt} fixup rounds')
+        break
+    except ModuleNotFoundError as e:
+        missing = e.name or ''
+        pkg = None
+        for mod, p in MODULE_TO_PACKAGE.items():
+            if missing == mod or missing.startswith(mod + '.'):
+                pkg = p
+                break
+        if pkg is None:
+            pkg = missing.split('.')[0].replace('_', '-')
+        print(f'missing module {missing!r} -> trying package {pkg!r}')
+        r2 = _pip_no_deps(pkg)
+        print(f'  install rc: {r2.returncode}')
+        if r2.returncode:
+            print((r2.stdout + r2.stderr)[-1500:])
+            raise RuntimeError(f'PACKAGE {pkg} NOT AVAILABLE OFFLINE (module {missing})')
+else:
+    raise RuntimeError('IMPORT CHAIN DID NOT CONVERGE')
+
+import zipfile
+pkg = Path('/kaggle/working/e06-pkg')
+if pkg.exists():
+    import shutil; shutil.rmtree(pkg)
+pkg.mkdir(parents=True)
+with zipfile.ZipFile('/kaggle/working/submission.zip') as z:
+    z.extractall(pkg)
+
+from adk_submission import compile_submission, ModelRegistry, SubmissionLimits, GenerationConstraints, NumericRange
+from adk_submission.discovery import validate_directory
+from google.adk.models.base_llm import BaseLlm
+
+limits = SubmissionLimits(max_total_size_bytes=3 * 1024 ** 3, max_yaml_size_bytes=50 * 1024 ** 2,
+                          max_skill_size_bytes=50 * 1024 ** 2, max_file_count=10000, max_yaml_files=1000,
+                          max_instruction_chars=1000000, max_total_instruction_chars=10000000,
+                          max_agents=500, max_sub_agent_depth=50, max_skills=1000, max_loop_iterations=500)
+constraints = GenerationConstraints(allowed_fields=None, max_output_tokens=NumericRange(1, 32768),
+                                    thinking_budget=NumericRange(0, 32768))
+
+class CompilerOnlyModel(BaseLlm):
+    async def generate_content_async(self, llm_request, stream=False):
+        raise RuntimeError('Compilation only; no inference.')
+        yield
+
+def compiler_only_tool(**kwargs):
+    raise RuntimeError('Compilation only; no execution.')
+
+ORGANIZER_TOOLS = ['run_command', 'read_file', 'edit_file', 'write_file', 'get_status', 'submit_patch',
+                   'get_code_neighbors', 'search_similar_code', 'get_code_subgraph']
+declared = re.findall(r"^  - ([a-z_]+)\s*$", (pkg / 'agent.yaml').read_text(), re.MULTILINE)
+print(f'DECLARED TOOLS ({len(declared)}): {declared}')
+assert set(declared) <= set(ORGANIZER_TOOLS), 'declared tool outside organizer set'
+assert len(declared) == 6, 'E06 must declare exactly 6 tools'
+
+sub = validate_directory(pkg, limits)
+print(f'VALIDATE: PASS files={len(sub.all_files)}')
+models = ModelRegistry()
+models.register('gemma-4-31b-it-qat-w4a16-ct', CompilerOnlyModel(model='compiler-only'))
+compiled = compile_submission(pkg, tool_registry={n: compiler_only_tool for n in ORGANIZER_TOOLS},
+                              model_registry=models, limits=limits, generation_constraints=constraints)
+print(f'COMPILE: PASS compiled.name={compiled.name}')
+bound = getattr(compiled, 'tools', None)
+if bound is not None:
+    print(f'COMPILED TOOL COUNT: {len(bound)}')
+    assert len(bound) == 6, 'compiled agent must bind exactly the 6 declared tools'
+print(f'CORRECTED_GUARD: real external network events = {len(REAL_EVENTS)}')
+print(json.dumps(REAL_EVENTS, indent=1))
+assert len(REAL_EVENTS) == 0, 'REAL NETWORK EVENTS DURING VALIDATION'
+print('FINAL GUARD (corrected): PASS')

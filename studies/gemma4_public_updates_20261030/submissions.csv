@@ -1,0 +1,11 @@
+Warning: Looks like you're using an outdated `kaggle` version (installed: 2.2.4), please consider upgrading to the latest version (2.2.5)
+ref,fileName,date,description,status,publicScore,privateScore
+57768077,submission.zip,2026-10-29 10:36:04.813000,exp006 identical ZIP repeat2 20261029 5bdead6f6419,SubmissionStatus.PENDING,,
+57663950,submission.zip,2026-10-26 11:06:26.557000,exp006 evaluated ZIP CPU v1 5bdead6f6419,SubmissionStatus.COMPLETE,0.15,
+57663500,submission.zip,2026-10-26 10:49:01.253000,,SubmissionStatus.ERROR,,
+57662791,submission.zip,2026-10-26 10:18:50.237000,exp006 Budget-Aware V10 official tools v1 public51of129 zip5bdead6f6419,SubmissionStatus.ERROR,,
+57662733,submission.zip,2026-10-26 10:16:25.807000,exp006 Budget-Aware V10 official tools v1 public51of129 zip5bdead6f6419,SubmissionStatus.ERROR,,
+57599247,submission.zip,2026-10-24 15:42:34.263000,exp004 text-request-v7 cpu-v2,SubmissionStatus.COMPLETE,,
+57503648,submission.zip,2026-10-22 00:55:31.513000,exp004 evaluated agent cpu-v1 64191695,SubmissionStatus.COMPLETE,,
+57107835,submission.zip,2026-10-12 13:00:04.143000,exp003 v19 original 7.5m cpu-v1 7515f0d8,SubmissionStatus.COMPLETE,,
+57041439,submission.zip,2026-10-10 11:55:41.597000,budget-fit-baseline cpu-zip-v1 d17138de,SubmissionStatus.COMPLETE,0.15,

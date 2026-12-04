@@ -1,0 +1,23 @@
+Warning: Looks like you're using an outdated `kaggle` version (installed: 2.2.4), please consider upgrading to the latest version (2.2.5)
+id,title,authorName,commentCount,votes,postDate
+748428,"A few scoring-setup questions, so we can test offline and lean less on the queue",,8,2,2026-10-12 01:48:01.910000
+743353,Not able to download data,,4,1,2026-09-25 18:09:46.200000
+748618,"Follow-up on the 12 h limit: what counts, and are the four fields enforced as hard cuts?",,2,0,2026-10-12 17:52:46.633000
+748443,Scoring runs now take 22–46 h with a 6-min agent cap. Does the 12 h limit include queue time?,,6,2,2026-10-12 04:07:20.091000
+744800,"Submission ended with ""Notebook Threw Exception"": could you check what raised?",,6,5,2026-10-01 01:25:17.093000
+748500,Contest standstill,,6,1,2026-10-12 10:21:55.539000
+748572,Looking for a Team / Team Up? (Solo dev looking to join 2-3 member teams),,0,-2,2026-10-12 15:17:38.184000
+748400,Local Environment Evaluation Issue,,0,0,2026-10-11 20:00:52.241000
+748266,"Submission ""Scoring"" for 2 days, haven't been able to submit anything else due to ""pending submission""",,3,-4,2026-10-11 10:10:12.467000
+747914,Wheelhouse v29/v30: include_thoughts: false no longer disables thinking (thinking_budget: 0 does),,4,1,2026-10-09 22:56:58.348000
+748227,[10.0 Gold Resource] Gemma 4 TFD-Agentic Trajectories & SWE-bench Evaluation Suite,,0,2,2026-10-11 06:51:31.115000
+748165,"Title: Submission pending for 37+ hours, is scoring backlogged?",,1,-1,2026-10-10 22:55:59.405000
+748168,Some settings and Scores,,0,4,2026-10-10 23:43:47.584000
+747915,Suggestion: Temporarily Pause Gemma 4 for 24 Days to Address the L4x4 Shortage,,3,29,2026-10-09 23:05:33.583000
+747961,Submission running for 2 days,,7,3,2026-10-10 03:30:56.160000
+748044,"Submission stuck in Pending for 35+ hours, which blocks the next submission",,4,-1,2026-10-10 10:55:11.373000
+747980,How often does the first grep hit find the file the fix touches? (all 129 public tasks),,0,1,2026-10-10 05:01:42.266000
+747740,"Submission stuck in ""Pending/Running"" for 26+ hours, blocking new submissions (pending limit)",,9,7,2026-10-09 13:25:02.098000
+747928,When the wheel will be stable and the reference patches of  the train data will be corrected ?,,0,1,2026-10-10 00:46:41.538000
+744259,Reference patches fail for most FastAPI tasks in the public sandbox: are hidden tasks filtered?,,2,2,2026-09-29 05:51:35.093000
+Next Page Token = 7

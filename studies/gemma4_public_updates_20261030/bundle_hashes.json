@@ -1,0 +1,22 @@
+[
+  {
+    "ref": "leoprovorov/score-to-gemma-4",
+    "files_sha256": "c9829b6ac7093a028a7001fe180a41c6d0dd24beb04b7edfeb75575c55003364",
+    "members_sha256": {
+      "agent.yaml": "680799291cc7d156d06fb7bfb5577f683ccc0d555b00e8ddb662d577f9bfa5e4",
+      "configs/sampling.yaml": "571a934e89911734927533f1d36cbcc7b8d493592febe63b217e911cf7ed4926",
+      "eval_config.yaml": "916cf6cb34a6cc3de39837fa72cac681599b9ac2a3ee0b893adadfd36474c531",
+      "prompts/system.md": "475cc9b7fcc0dc295532f5cb5e1928f26a491f501837ad08b1c79bdbe1a3eaa4"
+    }
+  },
+  {
+    "ref": "victorzhong0110/gemma4-submission-pack-upstream-v8",
+    "files_sha256": "4a65b9a74a0b93cab444578ca5380aea4cbd198380b1c3126baeb4977a547ff5",
+    "members_sha256": {
+      "agent.yaml": "680799291cc7d156d06fb7bfb5577f683ccc0d555b00e8ddb662d577f9bfa5e4",
+      "configs/sampling.yaml": "571a934e89911734927533f1d36cbcc7b8d493592febe63b217e911cf7ed4926",
+      "eval_config.yaml": "916cf6cb34a6cc3de39837fa72cac681599b9ac2a3ee0b893adadfd36474c531",
+      "prompts/system.md": "37dbbed1a80113851abae5166b48b9205e6929c05d46682d06c64ad607190345"
+    }
+  }
+]

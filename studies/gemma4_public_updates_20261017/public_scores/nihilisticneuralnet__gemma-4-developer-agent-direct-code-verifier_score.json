@@ -1,0 +1,93 @@
+{
+  "retrieved_at": "2026-10-17T09:26:54.302346+00:00",
+  "request": {
+    "kernelIds": [
+      135845502
+    ],
+    "wantOutputFiles": false,
+    "unauthorizedAccessBehavior": "RETURN_NOTHING",
+    "deletedAccessBehavior": "RETURN_NOTHING",
+    "excludeResultsFilesOutputs": true,
+    "includeInvalidDataSources": false,
+    "outputFileTypes": []
+  },
+  "data": {
+    "kernels": [
+      {
+        "author": {
+          "id": 15559822,
+          "displayName": "parthenos",
+          "userName": "nihilisticneuralnet",
+          "thumbnailUrl": "https://storage.googleapis.com/kaggle-avatars/thumbnails/15559822-kg.png?t=2026-08-13-14-46-51",
+          "profileUrl": "/nihilisticneuralnet",
+          "performanceTier": "MASTER",
+          "thumbnailName": "15559822-kg.png?t=2026-08-13-14-46-51"
+        },
+        "dataSources": [
+          {
+            "reference": {
+              "sourceType": "DATA_SOURCE_TYPE_DATASET_VERSION",
+              "sourceId": 20005115
+            },
+            "name": "[Private Datasource]",
+            "thumbnailUrl": "/static/images/dataset-deletion-icon@2x.png",
+            "isPrivate": true
+          },
+          {
+            "reference": {
+              "sourceId": 149921
+            },
+            "name": "Google - The Gemma 4 Developer Agent Competition",
+            "dataSourceUrl": "/competitions/gemma-4-developer-agent",
+            "thumbnailUrl": "https://storage.googleapis.com/kaggle-competitions/kaggle/149921/logos/thumb76_76.png?GoogleAccessId=web-data@kaggle-161607.iam.gserviceaccount.com&Expires=1792274994&Signature=kCXmQMMwDRjwRg2LFawEQLNXvfzacHnrUlWc2QTK%2F1cCRV%2FBjNdoHs3Rtt9txjewZhNtdwYgvI8lH07L6pmFuUKEBfphdXS0ZUgbPI%2ByGhWpckIUMyDf9P5hVbEiUhE0Ts5jggNLtjzbbxcRJB624eeBQ3CX4h1%2FWlFe%2BnOT12r1RafwoX3DQ%2B8%2Fy6Cg5u3tSg9zAYLp5pl5rmUAzWIeTErleQ%2Fpr0Ht0iIURuVjPMfVftczFbRR%2Bmaai0xwX%2Fjd0eOqzhqFidxBy3TYGPJgnaJrfnmUwYh9A1jaacP3M3qQWhZgvd55jHCEDtcmxOgMZMN5F28v7UgcsNq9fipiLA%3D%3D&t=2026-08-07-17-13-03"
+          },
+          {
+            "reference": {
+              "sourceType": "DATA_SOURCE_TYPE_MODEL_INSTANCE_VERSION",
+              "sourceId": 897258,
+              "modelInstanceId": 681780,
+              "modelId": 624400
+            },
+            "name": "Gemma 4",
+            "dataSourceUrl": "/models/google/gemma-4/Other/gemma-4-31b-it-qat-w4a16-ct/2",
+            "thumbnailUrl": "https://storage.googleapis.com/kaggle-organizations/855/thumbnail.png",
+            "variationSlug": "gemma-4-31b-it-qat-w4a16-ct"
+          }
+        ],
+        "forkDiffLinesDeleted": 299,
+        "forkDiffLinesInserted": 114,
+        "id": 135845502,
+        "scriptVersionId": 358507901,
+        "isFork": true,
+        "languageName": "Python",
+        "aceLanguageName": "python",
+        "isNotebook": true,
+        "bestPublicScore": 0.17,
+        "forumTopicId": 743320,
+        "lastRunExecutionTimeSeconds": 23,
+        "title": "Gemma 4 Developer Agent: Direct Code Verifier",
+        "totalComments": 1,
+        "totalViews": 386,
+        "totalVotes": 15,
+        "totalLines": 126,
+        "currentUrlSlug": "gemma-4-developer-agent-direct-code-verifier",
+        "scriptVersionDateCreated": "2026-10-15T01:21:30.767Z",
+        "dateEvaluated": "2026-10-15T01:21:32.187Z",
+        "hasLinkedSubmission": true,
+        "forkParentInfo": {
+          "isVisible": true,
+          "authorDisplayName": "Ryan Holbrook",
+          "kernelId": 135692529,
+          "kernelUrl": "/code/ryanholbrook/getting-started-gemma-4-developer-agent"
+        },
+        "lastRunTime": "2026-10-15T01:21:32.187Z",
+        "scriptUrl": "/code/nihilisticneuralnet/gemma-4-developer-agent-direct-code-verifier",
+        "scriptCommentsUrl": "/code/nihilisticneuralnet/gemma-4-developer-agent-direct-code-verifier/comments",
+        "scriptInputUrl": "/code/nihilisticneuralnet/gemma-4-developer-agent-direct-code-verifier/input",
+        "scriptEditUrl": "/code/nihilisticneuralnet/gemma-4-developer-agent-direct-code-verifier/edit",
+        "hasDataOutputFiles": true,
+        "dateCreated": "2026-09-25T16:07:39.351448100Z"
+      }
+    ]
+  }
+}

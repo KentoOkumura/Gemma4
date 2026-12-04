@@ -1,0 +1,15 @@
+{
+  "ref": "giuseppecastelluccio/gemmaloc-edit-site-labels-and-a-gemma-4-rerank",
+  "url": "https://www.kaggle.com/code/giuseppecastelluccio/gemmaloc-edit-site-labels-and-a-gemma-4-rerank",
+  "retrieved_at": "2026-10-26T10:24:55.465454+00:00",
+  "listing": {
+    "ref": "giuseppecastelluccio/gemmaloc-edit-site-labels-and-a-gemma-4-rerank",
+    "title": "GemmaLoc: edit-site labels and a Gemma 4 rerank",
+    "author": "Giuseppe Castelluccio",
+    "lastRunTime": "2026-10-25 07:17:11.317000",
+    "totalVotes": "0"
+  },
+  "result": "pulled giuseppecastelluccio/gemmaloc-edit-site-labels-and-a-gemma-4-rerank -> /home/kento/work/kaggle/Gemma4/docs/notebooks/gemma-4-developer-agent/giuseppecastelluccio__gemmaloc-edit-site-labels-and-a-gemma-4-rerank",
+  "path": "docs/notebooks/gemma-4-developer-agent/giuseppecastelluccio__gemmaloc-edit-site-labels-and-a-gemma-4-rerank/gemmaloc-edit-site-labels-and-a-gemma-4-rerank.ipynb",
+  "sha256": "35e2a43519de058ce4e367e6739a705ea7275ca2b108e128a4c16dccdf5af24d"
+}

@@ -1,0 +1,723 @@
+
+CELL 0 markdown count=None
+# Evaluate your agent on OOD-45
+
+45 post-release bug fixes from 17 Python repositories, run through the competition harness in this notebook (subprocess sandbox, 4x L4). By default it scores the official sample submission on the rewritten statements (G1). To score your own agent, attach your submission directory as a dataset and set `USER_SUBMISSION_DIR` in the cell that defines it; set `CONDS` to `('g1', 'g2')` to also run the original mined texts. Results: `results/ood_per_task.jsonl`. Dataset card and paper: see the dataset page.
+
+CELL 1 code count=None
+# Preflight: confirm the 4x L4 shape before spending GPU quota, record the environment.
+import json
+import os
+import shutil
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+T0 = time.time()
+DEADLINE = T0 + 10.5 * 3600  # Kaggle GPU sessions stop at 12h; keep margin for analysis
+WORK = Path('/kaggle/working')
+RESULTS = WORK / 'results'
+RESULTS.mkdir(parents=True, exist_ok=True)
+EVENTS = RESULTS / 'events.jsonl'
+
+
+def log_event(kind, **fields):
+    row = {'ts': time.time(), 'since_start_s': round(time.time() - T0, 1), 'event': kind, **fields}
+    with open(EVENTS, 'a', encoding='utf-8') as fh:
+        fh.write(json.dumps(row) + '\n')
+    print(json.dumps(row))
+
+
+smi = subprocess.run(
+    ['nvidia-smi', '--query-gpu=index,name,memory.total,driver_version', '--format=csv,noheader'],
+    capture_output=True, text=True,
+)
+gpus = [line.strip() for line in smi.stdout.splitlines() if line.strip()]
+meminfo = Path('/proc/meminfo').read_text().splitlines()[:2] if Path('/proc/meminfo').exists() else []
+env_info = {
+    'gpus': gpus,
+    'cpu_count': os.cpu_count(),
+    'meminfo': meminfo,
+    'disk_working': shutil.disk_usage('/kaggle/working')._asdict(),
+    'disk_tmp': shutil.disk_usage('/tmp')._asdict(),
+    'python': sys.version,
+    'inputs': sorted(str(p) for p in Path('/kaggle/input').glob('*/*/*'))[:60],
+}
+(RESULTS / 'environment.json').write_text(json.dumps(env_info, indent=2))
+print(json.dumps(env_info, indent=2))
+if len(gpus) < 4 or not all('L4' in g for g in gpus):
+    raise RuntimeError(f'Expected 4x NVIDIA L4, got: {gpus}')
+log_event('preflight_ok', n_gpus=len(gpus))
+
+CELL 2 code count=None
+# Same environment setup as the official getting-started notebook.
+import glob
+import importlib
+
+os.environ['LITELLM_LOCAL_MODEL_COST_MAP'] = 'True'
+os.environ['TRANSFORMERS_NO_TF'] = '1'
+os.environ['VLLM_WORKER_MULTIPROC_METHOD'] = 'spawn'
+os.environ['VLLM_MEMORY_PROFILER_ESTIMATE_CUDAGRAPHS'] = '1'
+os.environ['VLLM_ENGINE_READY_TIMEOUT_S'] = '1200'
+os.environ['VLLM_NO_USAGE_STATS'] = '1'
+os.environ['OTEL_SDK_DISABLED'] = 'true'
+os.environ['PYTORCH_CUDA_ALLOC_CONF'] = 'expandable_segments:True'
+
+
+def first_existing(*candidates):
+    for c in candidates:
+        if Path(c).exists():
+            return Path(c)
+    raise FileNotFoundError(f'none of {candidates} exists')
+
+
+WHEELHOUSE_DIR = first_existing(
+    '/kaggle/input/datasets/metric/gemma-4-developer-agent-wheelhouse',
+    '/kaggle/input/gemma-4-developer-agent-wheelhouse',
+)
+
+for pth_pattern in (
+    '/usr/local/lib/python*/dist-packages/*cutlass*.pth',
+    '/usr/local/lib/python*/site-packages/*cutlass*.pth',
+):
+    for pth in glob.glob(pth_pattern):
+        try:
+            os.unlink(pth)
+        except OSError:
+            pass
+
+tmp_whl = Path('/tmp/wheelhouse')
+tmp_whl.mkdir(parents=True, exist_ok=True)
+for w in WHEELHOUSE_DIR.glob('*.whl'):
+    if 'cutlass' in w.name.lower():
+        continue
+    target_name = w.name.replace('cu128', '+cu128') if ('cu128' in w.name and '+' not in w.name) else w.name
+    target = tmp_whl / target_name
+    if not target.exists():
+        os.symlink(w, target)
+
+wheels = sorted(str(w) for w in tmp_whl.glob('*.whl'))
+t_install = time.time()
+subprocess.run(
+    [sys.executable, '-m', 'pip', 'install', '-q', '--no-deps', '--force-reinstall', *wheels],
+    check=True,
+)
+importlib.invalidate_caches()
+log_event('wheels_installed', n_wheels=len(wheels), seconds=round(time.time() - t_install, 1))
+
+from importlib.metadata import version, PackageNotFoundError
+
+versions = {}
+for pkg in ('vllm', 'torch', 'transformers', 'swegemma', 'adk-submission', 'adk-eval-core', 'google-adk', 'litellm', 'aiohttp'):
+    try:
+        versions[pkg] = version(pkg)
+    except PackageNotFoundError:
+        versions[pkg] = None
+(RESULTS / 'versions.json').write_text(json.dumps(versions, indent=2))
+print(versions)
+
+CELL 3 code count=None
+# Materialize the submissions under test, embedded verbatim from submissions/<name> in the repo.
+import re
+
+from swegemma.models import load_tasks
+
+DATA_DIR = first_existing(
+    '/kaggle/input/competitions/gemma-4-developer-agent',
+    '/kaggle/input/gemma-4-developer-agent',
+)
+TASKS_PATH = DATA_DIR / 'tasks.jsonl'
+GRAPH_DIR = str(DATA_DIR / 'graphs')
+EMBEDDINGS_DIR = str(DATA_DIR / 'embeddings')
+
+# Quota guard: Kaggle bills L4x4 at 2x, so ~2h55m of runtime is ~6h of GPU quota.
+STOP_NEW_TASKS_AT = T0 + 13800
+DEADLINE = STOP_NEW_TASKS_AT + 20 * 60  # cell 06 refuses to start tasks after DEADLINE - 20 min
+
+EMBEDDED = {}
+SUBMISSIONS = WORK / 'submissions'
+if SUBMISSIONS.exists():
+    shutil.rmtree(SUBMISSIONS)
+sub_dirs = {}
+for sub_name, files in EMBEDDED.items():
+    sub_dirs[sub_name] = SUBMISSIONS / sub_name
+    for rel, content in files.items():
+        target = sub_dirs[sub_name] / rel
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(content, encoding='utf-8')
+
+all_tasks = {t.instance_id: t for t in load_tasks(TASKS_PATH)}
+DEV = list(all_tasks.values())
+SNIPPETS_PATH = RESULTS / 'task_snippets.json'
+SNIPPETS_PATH.write_text(json.dumps({
+    t.instance_id: re.sub(r'\s+', ' ', t.problem_statement).strip()[:60] for t in DEV
+}))
+assert len(set(json.loads(SNIPPETS_PATH.read_text()).values())) == len(DEV), 'task snippets not unique'
+log_event('tasks_loaded', n=len(DEV))
+
+# Compile both with the official rules (same checks as scripts/validate_submission.py).
+from adk_submission.compiler import compile_submission
+from adk_submission.discovery import validate_directory
+from swegemma.config import build_submission_limits
+
+# Model discovery across harness versions. swegemma <= 0.2.7 ships swegemma.models.{discovery,registry};
+# 0.2.11 (wheelhouse of 2026-10-09) dropped both and discovery lives in adk_submission. This file is the only
+# place that imports them: the notebook builders paste it verbatim into cell 03, scripts and tests import it.
+COMPETITION_MODEL = 'gemma-4-31b-it-qat-w4a16-ct'
+
+try:
+    from swegemma.models.discovery import validate_single_declared_model
+    from swegemma.models.registry import setup_gemma_model_registry
+
+    HARNESS_API = 'swegemma.models'
+except ModuleNotFoundError:
+    from adk_submission import ModelRegistry
+    from adk_submission.discovery import discover_declared_models
+    from google.adk.models.lite_llm import LiteLlm
+
+    HARNESS_API = 'adk_submission'
+
+    def validate_single_declared_model(agent_dir):
+        declared = discover_declared_models(agent_dir)
+        if len(declared) != 1:
+            raise ValueError(f'expected exactly one declared model, got {sorted(declared)}')
+        return next(iter(declared))
+
+    def setup_gemma_model_registry(model=COMPETITION_MODEL):
+        models = ModelRegistry()
+        models.register(model, LiteLlm(model=f'openai/{model}', api_base='http://localhost:8000/v1', api_key='EMPTY'))
+        return models
+
+
+
+def run_command(command: str) -> str: return ''
+def submit_patch() -> str: return ''
+def get_status() -> str: return ''
+def read_file(filepath: str, start_line: int | None = None, end_line: int | None = None) -> str: return ''
+def edit_file(filepath: str, old_string: str, new_string: str, allow_multiple: bool = False) -> str: return ''
+def write_file(filepath: str, content: str) -> str: return ''
+def get_code_neighbors(node: str, edge_type: str | None = None, max_neighbors: int = 50) -> str: return ''
+def search_similar_code(query: str, k: int = 10) -> str: return ''
+def get_code_subgraph(nodes: list[str]) -> str: return ''
+
+
+STUB_TOOLS = {fn.__name__: fn for fn in (
+    run_command, submit_patch, get_status, read_file, edit_file, write_file,
+    get_code_neighbors, search_similar_code, get_code_subgraph,
+)}
+SUBMISSION_OK = {}
+for name, path in sub_dirs.items():
+    try:
+        limits, constraints = build_submission_limits()
+        validate_directory(path, limits=limits)
+        model = validate_single_declared_model(path)
+        compile_submission(
+            submission_dir=path, tool_registry=STUB_TOOLS, model_registry=setup_gemma_model_registry(),
+            limits=limits, generation_constraints=constraints,
+        )
+        SUBMISSION_OK[name] = True
+        log_event('submission_compiles', submission=name, model=model)
+    except Exception as exc:
+        SUBMISSION_OK[name] = False
+        log_event('submission_invalid', submission=name, error=repr(exc)[:2000])
+
+(RESULTS / 'llm_proxy.py').write_text('"""Transparent logging proxy between the harness (LiteLLM) and the vLLM OpenAI server.\n\nUsage: python llm_proxy.py <upstream_base> <port> <log_jsonl> <snippets_json>\n\nForwards every request byte-for-byte and appends one JSON line per chat/completions call\nwith token usage, latency, finish reason, reasoning text and any HTTP error body.\n`snippets_json` maps instance_id -> a whitespace-normalized prefix of its problem statement,\nused to attribute each  [long line omitted]
+(RESULTS / 'analyze.py').write_text('"""Summarize one measurement run: per-task timings, per-call token stats and vLLM server metrics.\n\nRuns inside the Kaggle notebook and locally on downloaded results:\n    uv run python notebooks/measure/analyze.py results/kaggle_v1_c1 [--tokenizer <model_dir>]\n\nRun directory layout (written by the notebook):\n    per_task.jsonl       one row per task: wall, setup, agent_elapsed, verify, resolved, error\n    llm_calls.jsonl      one row per model call, fro [long line omitted]
+
+CELL 4 code count=None
+# Your agent. Leave empty to score the competition's sample submission (without its LoRA adapters);
+# otherwise attach your submission directory (the folder with agent.yaml and eval_config.yaml) as a Kaggle
+# dataset and put its path here.
+USER_SUBMISSION_DIR = ''
+
+AGENT = 'agent'
+sub_dirs[AGENT] = SUBMISSIONS / AGENT
+if USER_SUBMISSION_DIR:
+    src = Path(USER_SUBMISSION_DIR)
+    if not (src / 'agent.yaml').exists():
+        raise FileNotFoundError(f'{src}/agent.yaml not found; point USER_SUBMISSION_DIR at the submission root')
+    shutil.copytree(src, sub_dirs[AGENT])
+else:
+    shutil.copytree(DATA_DIR / 'sample_submission', sub_dirs[AGENT], ignore=shutil.ignore_patterns('adapters'))
+    for yml in sub_dirs[AGENT].rglob('*.yaml'):
+        yml.write_text(re.sub(r'(?m)^\s*adapter:.*\n', '', yml.read_text(encoding='utf-8')), encoding='utf-8')
+limits, constraints = build_submission_limits()
+validate_directory(sub_dirs[AGENT], limits=limits)
+validate_single_declared_model(sub_dirs[AGENT])
+compile_submission(submission_dir=sub_dirs[AGENT], tool_registry=STUB_TOOLS,
+                   model_registry=setup_gemma_model_registry(), limits=limits, generation_constraints=constraints)
+SUBMISSION_OK[AGENT] = True
+log_event('agent_compiles', source=USER_SUBMISSION_DIR or 'competition sample_submission without adapters')
+
+CELL 5 code count=None
+# OOD-45: load the 45 tasks, both statements, and per-repo wheel sets for this kernel's Python, through the
+# dataset's own tools/ood45_harness.py (the same code a reader runs). Fails fast, before any GPU time, if the
+# swegemma version differs from the validated one, a snapshot is missing or no wheel set matches.
+OOD_DIR = first_existing(
+    '/kaggle/input/datasets/rodrigospalma/ood45-bugfix-split',
+    '/kaggle/input/ood45-bugfix-split',
+)
+sys.path.insert(0, str(OOD_DIR / 'tools'))
+import ood45_harness as ood  # noqa: E402
+
+OOD_RUN = ood.setup(OOD_DIR)
+OOD_TASKS, OOD_META, OOD_SNAPSHOTS = OOD_RUN.tasks, OOD_RUN.meta, OOD_RUN.snapshots
+OOD_ENV_INSTALL = ood.ENV_INSTALL  # cell 06 of the gate switches it off to measure the harness as shipped
+WHEEL_SET, OOD_REPO_DIRS = OOD_RUN.wheel_set, OOD_RUN.repo_dirs
+wheels_for = OOD_RUN.wheels_for
+log_event('ood_tasks_loaded', n=len(OOD_TASKS), wheel_set=WHEEL_SET, repos=len(OOD_REPO_DIRS),
+          swegemma=ood.check_swegemma(), swegemma_validated=list(ood.SWEGEMMA_VALIDATED),
+          env_overlay=sum(bool(OOD_META[i]['env_overlay']) for i in OOD_TASKS))
+
+CELL 6 code count=None
+# vLLM with the scoring settings from HARNESS_README section 3.1 (setup_vllm_server in inference.py).
+# Differences from the getting-started notebook, deliberately: gpu_memory_utilization 0.80 (not 0.90)
+# and default_chat_template_kwargs={'enable_thinking': True}.
+import copy
+import dataclasses
+import threading
+import urllib.request
+
+import litellm
+import torch
+from adk_submission import VllmConfig, VllmServer
+
+litellm.drop_params = True
+
+TARGET_MODEL_NAME = 'gemma-4-31b-it-qat-w4a16-ct'
+MODEL_PATH = first_existing(
+    '/kaggle/input/models/google/gemma-4/other/gemma-4-31b-it-qat-w4a16-ct/2',
+    '/kaggle/input/models/google/gemma-4/Other/gemma-4-31b-it-qat-w4a16-ct/2',
+    '/kaggle/input/gemma-4/other/gemma-4-31b-it-qat-w4a16-ct/2',
+)
+VLLM_PORT, PROXY_PORT = 8000, 8001
+
+cfg_fields = {f.name for f in dataclasses.fields(VllmConfig)}
+cfg_kwargs = dict(
+    model=str(MODEL_PATH),
+    port=VLLM_PORT,
+    host='127.0.0.1',
+    tool_call_parser='gemma4',
+    reasoning_parser='gemma4',
+    max_model_len=32768,
+    dtype='bfloat16' if torch.cuda.is_bf16_supported() else 'auto',
+    gpu_memory_utilization=0.80,
+    enable_auto_tool_choice=True,
+    enable_lora=True,
+    max_loras=8,
+    max_lora_rank=128,
+    tensor_parallel_size=4,
+    startup_timeout=60 * 20,
+    default_chat_template_kwargs={'enable_thinking': True},
+)
+dropped = sorted(k for k in cfg_kwargs if k not in cfg_fields)
+vllm_cfg = VllmConfig(**{k: v for k, v in cfg_kwargs.items() if k in cfg_fields})
+server_instance = VllmServer(vllm_cfg, adapter_manifest=None)
+t_boot = time.time()
+server_instance.start()
+log_event('vllm_ready', boot_seconds=round(time.time() - t_boot, 1), dropped_config_keys=dropped,
+          config={k: str(v) for k, v in dataclasses.asdict(vllm_cfg).items()})
+
+with urllib.request.urlopen(f'http://127.0.0.1:{VLLM_PORT}/v1/models', timeout=30) as r:
+    SERVED_MODEL = json.loads(r.read())['data'][0]['id']
+print('served model id:', SERVED_MODEL)
+
+# GPU utilization log
+gpu_log = open(RESULTS / 'gpu_util.csv', 'w')
+gpu_proc = subprocess.Popen(
+    ['nvidia-smi', '--query-gpu=timestamp,index,utilization.gpu,memory.used,power.draw',
+     '--format=csv,noheader', '-l', '10'],
+    stdout=gpu_log, stderr=subprocess.STDOUT,
+)
+
+# vLLM /metrics sampler (counters, gauges, histogram sums/counts; buckets dropped)
+METRICS_PATH = RESULTS / 'vllm_metrics.jsonl'
+_metrics_stop = threading.Event()
+
+
+def scrape_metrics():
+    with urllib.request.urlopen(f'http://127.0.0.1:{VLLM_PORT}/metrics', timeout=10) as r:
+        text = r.read().decode('utf-8', 'replace')
+    out = {}
+    for line in text.splitlines():
+        if not line.startswith('vllm:') or '_bucket' in line or '_created' in line:
+            continue
+        name_labels, _, value = line.rpartition(' ')
+        name = name_labels.split('{', 1)[0]
+        try:
+            out[name] = out.get(name, 0.0) + float(value)
+        except ValueError:
+            pass
+    return out
+
+
+def metrics_loop(interval=10):
+    while not _metrics_stop.is_set():
+        try:
+            snap = {'ts': time.time(), 'loadavg': os.getloadavg(), 'metrics': scrape_metrics()}
+            with open(METRICS_PATH, 'a', encoding='utf-8') as fh:
+                fh.write(json.dumps(snap) + '\n')
+        except Exception as exc:
+            print('metrics scrape failed:', exc)
+        _metrics_stop.wait(interval)
+
+
+threading.Thread(target=metrics_loop, daemon=True).start()
+
+# Logging proxy in front of vLLM; the harness talks to the proxy.
+LLM_CALLS_PATH = RESULTS / 'llm_calls.jsonl'
+proxy_log = open(RESULTS / 'proxy_stderr.log', 'w')
+proxy_proc = subprocess.Popen(
+    [sys.executable, str(RESULTS / 'llm_proxy.py'), f'http://127.0.0.1:{VLLM_PORT}', str(PROXY_PORT),
+     str(LLM_CALLS_PATH), str(SNIPPETS_PATH)],
+    stdout=proxy_log, stderr=subprocess.STDOUT,
+)
+PROXY_OK = False
+for _ in range(60):
+    try:
+        with urllib.request.urlopen(f'http://127.0.0.1:{PROXY_PORT}/v1/models', timeout=5) as r:
+            PROXY_OK = r.status == 200
+            break
+    except Exception:
+        time.sleep(1)
+log_event('proxy_status', ok=PROXY_OK)
+if not PROXY_OK:
+    raise RuntimeError('logging proxy did not start; see results/proxy_stderr.log')
+
+registry_view = copy.copy(server_instance)
+registry_view.config = dataclasses.replace(vllm_cfg, port=PROXY_PORT)
+models = registry_view.create_model_registry(
+    aliases=[TARGET_MODEL_NAME], model_prefix='openai/', api_key='EMPTY',
+)
+
+CELL 7 code count=None
+# Run a submission on the dev tasks through the official Evaluator.evaluate_task, with our own
+# context per task so setup time and agent_elapsed are captured. Concurrency mirrors Evaluator.run.
+import asyncio
+import concurrent.futures
+import logging
+import traceback
+
+import yaml
+from google.adk.agents.context_cache_config import ContextCacheConfig
+from google.adk.apps._configs import EventsCompactionConfig
+from swegemma.config import EvalConfig, build_submission_limits
+from swegemma.context import SwegemmaContext
+from swegemma.evaluate import Evaluator
+from swegemma.models import TaskResult
+from swegemma.results import append_task_result
+
+TASK_START_MARGIN_S = 20 * 60
+
+
+def run_sync(coro_fn):
+    try:
+        loop = asyncio.get_running_loop()
+    except RuntimeError:
+        loop = None
+    if loop is not None and loop.is_running():
+        with concurrent.futures.ThreadPoolExecutor(max_workers=1) as pool:
+            return pool.submit(lambda: asyncio.run(coro_fn())).result()
+    return asyncio.run(coro_fn())
+
+
+def make_eval_config(agent_dir, results_dir):
+    raw = yaml.safe_load((agent_dir / 'eval_config.yaml').read_text(encoding='utf-8')) or {}
+    sec = raw.get('evaluation', raw)
+    turns_raw = sec.get('max_turns', sec.get('max_llm_calls'))
+    limits, gen_constraints = build_submission_limits()
+    return EvalConfig(
+        tasks_path=TASKS_PATH,
+        snapshots_dir=DATA_DIR / 'snapshots',
+        results_dir=results_dir,
+        submission_dir=agent_dir,
+        models=models,
+        sandbox='subprocess',
+        timeout_seconds=int(sec.get('timeout_seconds', 300)),
+        max_time_minutes=float(sec.get('max_time_minutes', 60.0)),
+        max_tool_calls=int(sec.get('max_tool_calls', 100)),
+        max_turns=int(turns_raw) if turns_raw is not None else None,
+        limits=limits,
+        generation_constraints=gen_constraints,
+        adapter_manifest=None,
+        context_cache_config=ContextCacheConfig(min_tokens=2048, ttl_seconds=1800, cache_intervals=10),
+        # HARNESS_README 7.2 (scoring): compaction_interval=5 (the getting-started notebook uses 15)
+        events_compaction_config=EventsCompactionConfig(
+            compaction_interval=5, overlap_size=2, token_threshold=14336, event_retention_size=5,
+        ),
+        graph_dir=GRAPH_DIR,
+        embeddings_dir=EMBEDDINGS_DIR,
+        wheels_dir=DATA_DIR / 'wheels',
+        verbose=False,
+        display_mode='quiet',
+    )
+
+
+def task_row(run_name, task, ctx, res, w0, w1, p_end):
+    agent_start = getattr(ctx, 'agent_start_time', None)
+    agent_end = getattr(ctx, 'agent_end_time', None)
+    return {
+        'run': run_name,
+        'instance_id': task.instance_id,
+        'repo': task.repo,
+        't_start': w0,
+        't_end': w1,
+        'wall_s': round(w1 - w0, 2),
+        'setup_s': round(agent_start - ctx.task_start_time, 2) if agent_start else None,
+        'agent_elapsed_s': round(ctx.agent_elapsed_seconds, 2),
+        'verify_s': round(p_end - agent_end, 2) if agent_end else None,
+        'resolved': bool(res.resolved),
+        'test_exit_code': res.test_exit_code,
+        'patch_chars': len(res.agent_patch or ''),
+        'patch_submitted': bool(getattr(ctx, 'patch_submitted', False)),
+        'tool_calls': ctx.tool_calls_used,
+        'llm_calls': ctx.llm_calls_used,
+        'error': res.error,
+    }
+
+
+async def run_tasks(run_name, evaluator, tasks, concurrency, results_dir):
+    sem = asyncio.Semaphore(concurrency)
+    lock = asyncio.Lock()
+    finished = []
+    per_task_path = results_dir / 'per_task.jsonl'
+
+    async def one(i, task):
+        async with sem:
+            if time.time() > DEADLINE - TASK_START_MARGIN_S:
+                log_event('task_skipped_deadline', run=run_name, task=task.instance_id)
+                return
+            ctx = SwegemmaContext(
+                docker_manager=evaluator.docker, container_id='', problem_statement=task.problem_statement,
+                hints_text=getattr(task, 'hints_text', '') or '', task=task, repo=task.repo,
+                graph_dir=evaluator.config.graph_dir, embeddings_dir=evaluator.config.embeddings_dir,
+                budget=evaluator.config.budget, harness=evaluator.config.harness,
+            )
+            w0 = time.time()
+            try:
+                res = await evaluator.evaluate_task(task, task_index=i, total_tasks=len(tasks), context=ctx)
+            except Exception as exc:
+                res = TaskResult(
+                    instance_id=task.instance_id, repo=task.repo, resolved=False, agent_patch='',
+                    test_output='', test_exit_code=-1, duration_seconds=time.time() - w0,
+                    error=f'notebook runner exception: {exc!r}\n{traceback.format_exc()[-2000:]}',
+                    task_index=i,
+                )
+            p_end, w1 = time.perf_counter(), time.time()
+            row = task_row(run_name, task, ctx, res, w0, w1, p_end)
+            async with lock:
+                finished.append(res)
+                append_task_result(res, results_dir, list(finished))
+                with open(per_task_path, 'a', encoding='utf-8') as fh:
+                    fh.write(json.dumps(row) + '\n')
+            print(f"[{run_name}] {task.instance_id}: resolved={row['resolved']} setup={row['setup_s']}s "
+                  f"agent={row['agent_elapsed_s']}s verify={row['verify_s']}s patch={row['patch_chars']} "
+                  f"err={(row['error'] or '')[:120]!r}", flush=True)
+
+    await asyncio.gather(*(one(i, t) for i, t in enumerate(tasks, start=1)))
+
+
+def slice_jsonl(src, dst, t0, t1, key):
+    if not Path(src).exists():
+        return
+    with open(src, encoding='utf-8') as fin, open(dst, 'w', encoding='utf-8') as fout:
+        for line in fin:
+            try:
+                ts = json.loads(line).get(key)
+            except json.JSONDecodeError:
+                continue
+            if ts is not None and t0 <= ts <= t1:
+                fout.write(line)
+
+
+def run_config(run_name, submission, concurrency, tasks):
+    if not SUBMISSION_OK.get(submission):
+        log_event('run_skipped_invalid_submission', run=run_name)
+        return
+    if time.time() > DEADLINE - TASK_START_MARGIN_S:
+        log_event('run_skipped_deadline', run=run_name)
+        return
+    results_dir = RESULTS / run_name
+    results_dir.mkdir(parents=True, exist_ok=True)
+    handler = logging.FileHandler(results_dir / 'harness.log')
+    handler.setLevel(logging.INFO)
+    handler.setFormatter(logging.Formatter('%(asctime)s %(levelname)s %(name)s: %(message)s'))
+    root = logging.getLogger()
+    prev_level = root.level
+    root.setLevel(logging.INFO)
+    root.addHandler(handler)
+    evaluator = Evaluator(make_eval_config(SUBMISSIONS / submission, results_dir))
+    t0 = time.time()
+    log_event('run_start', run=run_name, submission=submission, concurrency=concurrency, n_tasks=len(tasks))
+    try:
+        run_sync(lambda: run_tasks(run_name, evaluator, tasks, concurrency, results_dir))
+    except Exception as exc:
+        log_event('run_error', run=run_name, error=repr(exc)[:2000], tb=traceback.format_exc()[-3000:])
+    finally:
+        root.removeHandler(handler)
+        root.setLevel(prev_level)
+        time.sleep(12)  # let one more metrics snapshot land inside the window
+        t1 = time.time()
+        log_event('run_end', run=run_name, seconds=round(t1 - t0, 1))
+        (results_dir / 'window.json').write_text(json.dumps({
+            't_start': t0, 't_end': t1, 'submission': submission, 'concurrency': concurrency,
+            'tasks': [t.instance_id for t in tasks],
+        }))
+        slice_jsonl(LLM_CALLS_PATH, results_dir / 'llm_calls.jsonl', t0, t1, 't_start')
+        slice_jsonl(METRICS_PATH, results_dir / 'vllm_metrics.jsonl', t0 - 11, t1, 'ts')
+
+CELL 8 code count=None
+# OOD-45 leakage experiment (paper/prereg.md): v3 on every task under G1 (rewritten statement) and G2 (original
+# text), K repetitions. Within a repetition the two conditions of a task are queued back to back in one shared
+# queue with shared concurrency, so both see the same load and a cut-off leaves whole pairs.
+import dataclasses
+
+SUBMISSION = 'agent'
+REPS = 1
+REP_OFFSET = 0  # P2: offset 1, reps 2 (repetition 2 fill-in, then repetition 3)
+CONCURRENCY = 4
+CONDS = ('g1',)  # ('g1', 'g2') for the paper; ('g1',) to score an agent on the released statements only
+OOD_PER_TASK = RESULTS / 'ood_per_task.jsonl'
+
+
+# Job plan of the OOD-45 paired run (paper/prereg.md). Pure and dependency-free: build_ood_kernel.py pastes
+# this source into cell 07 of the eval kernel, and tests/test_ood_plan.py replays it against the P1 job list.
+import random
+
+
+def stratified_order(ids, repo_of, seed):
+    """Shuffle within repo, then interleave repos by weight, so a truncated run stays stratified."""
+    rng = random.Random(seed)
+    by_repo = {}
+    for iid in ids:
+        by_repo.setdefault(repo_of[iid], []).append(iid)
+    for v in by_repo.values():
+        v.sort()
+        rng.shuffle(v)
+    queues = [list(v) for _, v in sorted(by_repo.items())]
+    total = sum(len(q) for q in queues)
+    weights, credit, ordered = [len(q) / total for q in queues], [0.0] * len(queues), []
+    while any(queues):
+        for i, q in enumerate(queues):
+            credit[i] += weights[i] if q else 0.0
+        i = max(range(len(queues)), key=lambda k: credit[k] if queues[k] else -1)
+        credit[i] -= 1.0
+        ordered.append(queues[i].pop(0))
+    return ordered
+
+
+def plan_jobs(run_ids, repo_of, reps, rep_offset, conds, done=()):
+    """(order, rep, cond, iid) for repetitions rep_offset + 1 .. rep_offset + reps, seed = repetition index.
+
+    A (rep, iid) pair in `done` already has every condition from an earlier kernel and is not queued again.
+    Which condition goes first alternates with the pair's index in the full plan counted from repetition 1,
+    skipped pairs included, so a pair filled in later keeps the orientation it had when first queued."""
+    done = {(int(rep), iid) for rep, iid in done}
+    jobs = []
+    for rep in range(rep_offset + 1, rep_offset + reps + 1):
+        for pos, iid in enumerate(stratified_order(run_ids, repo_of, seed=rep)):
+            if (rep, iid) in done:
+                continue
+            pair = (rep - 1) * len(run_ids) + pos
+            for cond in (conds if pair % 2 == 0 else tuple(reversed(conds))):
+                jobs.append((len(jobs) + 1, rep, cond, iid))
+    if not jobs:
+        raise ValueError('nothing to run: every planned pair is already done')
+    return jobs
+
+
+def ood_eval_config(agent_dir, results_dir, repo):
+    cfg = make_eval_config(agent_dir, results_dir)
+    return dataclasses.replace(cfg, snapshots_dir=OOD_SNAPSHOTS, wheels_dir=wheels_for(repo))
+
+
+EVALUATORS = {}
+
+
+def evaluator_for(cond, rep, repo):
+    key = (cond, rep, repo)
+    if key not in EVALUATORS:
+        results_dir = RESULTS / f'{cond}_r{rep}'
+        results_dir.mkdir(parents=True, exist_ok=True)
+        EVALUATORS[key] = Evaluator(ood_eval_config(SUBMISSIONS / SUBMISSION, results_dir, repo))
+    return EVALUATORS[key]
+
+
+async def run_ood_async(jobs):
+    sem = asyncio.Semaphore(CONCURRENCY)
+    lock = asyncio.Lock()
+
+    async def one(order, rep, cond, iid):
+        task = OOD_TASKS[iid][cond]
+        evaluator = evaluator_for(cond, rep, task.repo)
+        async with sem:
+            if time.time() > STOP_NEW_TASKS_AT:
+                return
+            ctx = SwegemmaContext(
+                docker_manager=evaluator.docker, container_id='', problem_statement=task.problem_statement,
+                hints_text='', task=task, repo=task.repo, graph_dir=evaluator.config.graph_dir,
+                embeddings_dir=evaluator.config.embeddings_dir, budget=evaluator.config.budget,
+                harness=evaluator.config.harness,
+            )
+            w0 = time.time()
+            try:
+                res = await evaluator.evaluate_task(task, task_index=order, total_tasks=len(jobs), context=ctx)
+            except Exception as exc:
+                res = TaskResult(
+                    instance_id=iid, repo=task.repo, resolved=False, agent_patch='', test_output='',
+                    test_exit_code=-1, duration_seconds=time.time() - w0,
+                    error=f'notebook runner exception: {exc!r}\n{traceback.format_exc()[-2000:]}', task_index=order,
+                )
+            p_end, w1 = time.perf_counter(), time.time()
+            row = task_row(f'{cond}_r{rep}', task, ctx, res, w0, w1, p_end)
+            row.update({'cond': cond, 'rep': rep, 'order': order, 'submission': SUBMISSION})
+            async with lock:
+                with open(OOD_PER_TASK, 'a', encoding='utf-8') as fh:
+                    fh.write(json.dumps(row) + '\n')
+                patch_dir = RESULTS / f'{cond}_r{rep}' / 'patches'
+                patch_dir.mkdir(parents=True, exist_ok=True)
+                (patch_dir / f'{iid}.diff').write_text(res.agent_patch or '', encoding='utf-8')
+            print(f"[{cond} r{rep} #{order}] {iid}: resolved={row['resolved']} agent={row['agent_elapsed_s']}s "
+                  f"patch={row['patch_chars']} err={(row['error'] or '')[:100]!r}", flush=True)
+
+    await asyncio.gather(*(one(*job) for job in jobs))
+
+
+if not SUBMISSION_OK.get(SUBMISSION):
+    raise RuntimeError(f'{SUBMISSION} does not compile; see events.jsonl')
+gate_path = Path('') if '' else None
+gate_fail = set(['urllib3_5279'])
+if gate_path and gate_path.exists():
+    gate_fail |= set(json.loads(gate_path.read_text())['failing'])
+RUN_IDS = sorted(i for i in OOD_TASKS if i not in gate_fail)
+DONE = []  # (rep, iid) pairs complete in an earlier kernel: P2 fills in after the P1 cut
+JOBS = plan_jobs(RUN_IDS, {i: OOD_META[i]['repo'] for i in RUN_IDS}, REPS, REP_OFFSET, CONDS, DONE)
+(RESULTS / 'ood_jobs.json').write_text(json.dumps(JOBS))
+log_event('ood_start', submission=SUBMISSION, reps=REPS, rep_offset=REP_OFFSET, n_tasks=len(RUN_IDS),
+          n_done=len(DONE), gate_dropped=sorted(gate_fail), jobs=len(JOBS), concurrency=CONCURRENCY)
+t_run0 = time.time()
+try:
+    run_sync(lambda: run_ood_async(JOBS))
+except Exception as exc:
+    log_event('ood_error', error=repr(exc)[:2000], tb=traceback.format_exc()[-3000:])
+time.sleep(12)
+t_run1 = time.time()
+done = [json.loads(line) for line in OOD_PER_TASK.read_text().splitlines()] if OOD_PER_TASK.exists() else []
+log_event('ood_end', seconds=round(t_run1 - t_run0, 1), rows=len(done),
+          resolved={c: sum(r['resolved'] for r in done if r['cond'] == c) for c in CONDS})
+slice_jsonl(LLM_CALLS_PATH, RESULTS / 'ood_llm_calls.jsonl', t_run0, t_run1, 't_start')
+slice_jsonl(METRICS_PATH, RESULTS / 'ood_vllm_metrics.jsonl', t_run0 - 11, t_run1, 'ts')
+
+CELL 9 code count=None
+# Stop the proxy, the GPU logger and vLLM; keep every raw file for the local analysis
+# (uv run python paper/experiment/analyze_g1g2.py <downloaded results dir>).
+_metrics_stop.set()
+for proc in (proxy_proc, gpu_proc):
+    proc.terminate()
+try:
+    shutil.copy(server_instance.log_path, RESULTS / 'vllm_server.log')
+except Exception as exc:
+    print('could not copy vLLM log:', exc)
+server_instance.stop()
+log_event('done', total_hours=round((time.time() - T0) / 3600, 2))

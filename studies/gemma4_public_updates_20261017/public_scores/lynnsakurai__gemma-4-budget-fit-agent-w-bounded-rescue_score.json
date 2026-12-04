@@ -1,0 +1,62 @@
+{
+  "retrieved_at": "2026-10-17T09:26:51.298723+00:00",
+  "request": {
+    "kernelIds": [
+      138663200
+    ],
+    "wantOutputFiles": false,
+    "unauthorizedAccessBehavior": "RETURN_NOTHING",
+    "deletedAccessBehavior": "RETURN_NOTHING",
+    "excludeResultsFilesOutputs": true,
+    "includeInvalidDataSources": false,
+    "outputFileTypes": []
+  },
+  "data": {
+    "kernels": [
+      {
+        "author": {
+          "id": 36087701,
+          "displayName": "Arlene",
+          "userName": "lynnsakurai",
+          "thumbnailUrl": "https://storage.googleapis.com/kaggle-avatars/thumbnails/36087701-kg.jpg?t=2026-10-11-04-11-31",
+          "profileUrl": "/lynnsakurai",
+          "performanceTier": "EXPERT",
+          "thumbnailName": "36087701-kg.jpg?t=2026-10-11-04-11-31"
+        },
+        "dataSources": [
+          {
+            "reference": {
+              "sourceId": 149921
+            },
+            "name": "Google - The Gemma 4 Developer Agent Competition",
+            "dataSourceUrl": "/competitions/gemma-4-developer-agent",
+            "thumbnailUrl": "https://storage.googleapis.com/kaggle-competitions/kaggle/149921/logos/thumb76_76.png?GoogleAccessId=web-data@kaggle-161607.iam.gserviceaccount.com&Expires=1792274994&Signature=kCXmQMMwDRjwRg2LFawEQLNXvfzacHnrUlWc2QTK%2F1cCRV%2FBjNdoHs3Rtt9txjewZhNtdwYgvI8lH07L6pmFuUKEBfphdXS0ZUgbPI%2ByGhWpckIUMyDf9P5hVbEiUhE0Ts5jggNLtjzbbxcRJB624eeBQ3CX4h1%2FWlFe%2BnOT12r1RafwoX3DQ%2B8%2Fy6Cg5u3tSg9zAYLp5pl5rmUAzWIeTErleQ%2Fpr0Ht0iIURuVjPMfVftczFbRR%2Bmaai0xwX%2Fjd0eOqzhqFidxBy3TYGPJgnaJrfnmUwYh9A1jaacP3M3qQWhZgvd55jHCEDtcmxOgMZMN5F28v7UgcsNq9fipiLA%3D%3D&t=2026-08-07-17-13-03"
+          }
+        ],
+        "id": 138663200,
+        "scriptVersionId": 358677131,
+        "languageName": "Python",
+        "aceLanguageName": "python",
+        "isNotebook": true,
+        "bestPublicScore": 0.18,
+        "lastRunExecutionTimeSeconds": 20,
+        "medal": "BRONZE",
+        "title": "Gemma 4: Budget-Fit Agent w/ Bounded Rescue",
+        "totalViews": 216,
+        "totalVotes": 13,
+        "totalLines": 49,
+        "currentUrlSlug": "gemma-4-budget-fit-agent-w-bounded-rescue",
+        "scriptVersionDateCreated": "2026-10-15T12:40:45.710Z",
+        "dateEvaluated": "2026-10-15T12:40:46.907Z",
+        "hasLinkedSubmission": true,
+        "lastRunTime": "2026-10-15T12:40:46.907Z",
+        "scriptUrl": "/code/lynnsakurai/gemma-4-budget-fit-agent-w-bounded-rescue",
+        "scriptCommentsUrl": "/code/lynnsakurai/gemma-4-budget-fit-agent-w-bounded-rescue/comments",
+        "scriptInputUrl": "/code/lynnsakurai/gemma-4-budget-fit-agent-w-bounded-rescue/input",
+        "scriptEditUrl": "/code/lynnsakurai/gemma-4-budget-fit-agent-w-bounded-rescue/edit",
+        "hasDataOutputFiles": true,
+        "dateCreated": "2026-10-14T11:24:24.318898800Z"
+      }
+    ]
+  }
+}

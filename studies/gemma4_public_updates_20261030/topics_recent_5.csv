@@ -1,0 +1,23 @@
+Warning: Looks like you're using an outdated `kaggle` version (installed: 2.2.4), please consider upgrading to the latest version (2.2.5)
+id,title,authorName,commentCount,votes,postDate
+750573,OOD-45: 45 post-release tasks to check if your agent's local score carries over,,0,3,2026-10-18 23:45:17.154000
+750509,Scorer test environment: published image resolves 0/64 fastapi reference patches,,0,0,2026-10-18 16:27:24.085000
+750493,Notebook threw exception errors 😭😔,,0,0,2026-10-18 14:46:13.199000
+750490,budget warning from harness - can it be given for all tool responses?,,0,0,2026-10-18 13:57:10.191000
+746251,Can we send released task data to DeepSeek's API for training? (Rule 2.4(b)),,1,0,2026-10-06 16:12:51.878000
+749090,Can't submit for more than a day,,3,-1,2026-10-13 23:43:58.964000
+748801,How are the embeddings in embeddings/ generated?,,2,3,2026-10-13 05:06:13.714000
+749597,"Could the 12 h be one budget for the whole run, instead of a per-task cap?",,5,2,2026-10-15 14:59:35.612000
+745699,vLLM Startup Fails with Python 3.13 Binary Incompatibility,,3,4,2026-10-03 19:03:06.431000
+750253,[Observation] Pytest 8 Incompatibility with Legacy `httpbin` Fixture in `psf/requests` Tasks,,0,0,2026-10-17 13:22:54.990000
+750175, Does patch verification include existing regression tests outside test_patch?,,0,0,2026-10-17 04:50:05.912000
+750169,Notebook Timeout,,0,0,2026-10-17 04:02:24.959000
+743573,How to package and resolve custom Python tools in submission.zip given adk-submission's closed ToolRegistry?,,3,1,2026-09-26 08:40:56.274000
+748756,How are you generating high-quality training data,,7,4,2026-10-13 01:22:53.425000
+749953,Request: publish top-agent episode/replay datasets (as in Orbit Wars / Pokémon TCG),,1,0,2026-10-16 14:43:45.825000
+749955,"Distribution of best public score per team, teams that submitted in the last 7 days (n = 1,860)",,1,0,2026-10-16 14:46:55.076000
+749801,Kaggle Gemma vs Openrouter Gemma,,1,2,2026-10-16 02:13:33.735000
+749743,Supported isolation backend for Kaggle notebook development,,1,0,2026-10-15 21:53:51.805000
+749585,Clarification on Using Claude/GPT-Generated Trajectories for Training,,1,0,2026-10-15 14:05:50.858000
+749505,Getting Started notebook fails: wheelhouse is cp312 but environment is Python 3.13 / torch 2.11,,1,1,2026-10-15 06:43:00.228000
+Next Page Token = 6

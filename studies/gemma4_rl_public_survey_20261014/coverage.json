@@ -1,0 +1,93 @@
+{
+  "recorded_at": "2026-10-14T07:03:58.278078+00:00",
+  "listed_notebook_refs": 182,
+  "rl_keyword_candidates": [
+    "abelmatas/the-gemma-4-developer-agent-complete-eda",
+    "avikdas567/dual-space-spectral-graph-swe-agent-for-gemma-4",
+    "chaitanyajamble/google-the-gemma-4-developer-11",
+    "leoprovorov/gemma-4-the-complete-guide-expanded-full",
+    "murtadhaabdabbas/hidden-interfaces-audit-and-execution",
+    "nursrijan/gemma-4-devagent-graph-reasoning-and-swe-engine",
+    "salvapiol/gemmaforge-agent"
+  ],
+  "inspected_notebooks": [
+    {
+      "ref": "abelmatas/the-gemma-4-developer-agent-complete-eda",
+      "url": "https://www.kaggle.com/code/abelmatas/the-gemma-4-developer-agent-complete-eda",
+      "path": "docs/notebooks/gemma-4-developer-agent/abelmatas__the-gemma-4-developer-agent-complete-eda/the-gemma-4-developer-agent-complete-eda.ipynb",
+      "cells": 28,
+      "code_cells": 18,
+      "sha256": "15fbc7702442c84200a67c185f51e16283ba21446083a08b332aab00f1b2e20a"
+    },
+    {
+      "ref": "avikdas567/dual-space-spectral-graph-swe-agent-for-gemma-4",
+      "url": "https://www.kaggle.com/code/avikdas567/dual-space-spectral-graph-swe-agent-for-gemma-4",
+      "path": "docs/notebooks/gemma-4-developer-agent/avikdas567__dual-space-spectral-graph-swe-agent-for-gemma-4/dual-space-spectral-graph-swe-agent-for-gemma-4.ipynb",
+      "cells": 67,
+      "code_cells": 29,
+      "sha256": "f20269cdc2b7a539467bbf3d73a526a7a0ca5917fdab26208fb3c6dbb7a5d847"
+    },
+    {
+      "ref": "chaitanyajamble/google-the-gemma-4-developer-11",
+      "url": "https://www.kaggle.com/code/chaitanyajamble/google-the-gemma-4-developer-11",
+      "path": "docs/notebooks/gemma-4-developer-agent/chaitanyajamble__google-the-gemma-4-developer-11/google-the-gemma-4-developer-11.ipynb",
+      "cells": 12,
+      "code_cells": 5,
+      "sha256": "89dee5c6c7b3273c7517bbb44b9cbaf3a5c1c417e3b49c6c13b67677ae0b2c18"
+    },
+    {
+      "ref": "denpugovkin/can-gemma-4-fix-an-unseen-repo-31b-qlora-study",
+      "url": "https://www.kaggle.com/code/denpugovkin/can-gemma-4-fix-an-unseen-repo-31b-qlora-study",
+      "path": "docs/notebooks/gemma-4-developer-agent/denpugovkin__can-gemma-4-fix-an-unseen-repo-31b-qlora-study/can-gemma-4-fix-an-unseen-repo-31b-qlora-study.ipynb",
+      "cells": 33,
+      "code_cells": 20,
+      "sha256": "ff9270595f7cbbd53dfd5e09853eb7f0a4fc10fcdd0ff6910b1173e33e84ed1a"
+    },
+    {
+      "ref": "keykavus/gemma-4-31b-qat-lora-sft-trainer",
+      "url": "https://www.kaggle.com/code/keykavus/gemma-4-31b-qat-lora-sft-trainer",
+      "path": "docs/notebooks/gemma-4-developer-agent/keykavus__gemma-4-31b-qat-lora-sft-trainer/gemma-4-31b-qat-lora-sft-trainer.ipynb",
+      "cells": 5,
+      "code_cells": 4,
+      "sha256": "6be598b5c442e2b4ba54c3b301cd793a74f95647d7cede374794b6f33a8d71ed"
+    },
+    {
+      "ref": "leoprovorov/gemma-4-the-complete-guide-expanded-full",
+      "url": "https://www.kaggle.com/code/leoprovorov/gemma-4-the-complete-guide-expanded-full",
+      "path": "docs/notebooks/gemma-4-developer-agent/leoprovorov__gemma-4-the-complete-guide-expanded-full/gemma-4-the-complete-guide-expanded-full.ipynb",
+      "cells": 41,
+      "code_cells": 18,
+      "sha256": "dc4bc8d13ecd8394e5478bf11b49827af289b80da472e9ca875a259bcf46b35c"
+    },
+    {
+      "ref": "murtadhaabdabbas/hidden-interfaces-audit-and-execution",
+      "url": "https://www.kaggle.com/code/murtadhaabdabbas/hidden-interfaces-audit-and-execution",
+      "path": "docs/notebooks/gemma-4-developer-agent/murtadhaabdabbas__hidden-interfaces-audit-and-execution/hidden-interfaces-audit-and-execution.ipynb",
+      "cells": 5,
+      "code_cells": 4,
+      "sha256": "3cc3906c9b69a7fd2c90ae5f89e84db30e0838a9299e4eebdc74cefd50eec680"
+    },
+    {
+      "ref": "nursrijan/gemma-4-devagent-graph-reasoning-and-swe-engine",
+      "url": "https://www.kaggle.com/code/nursrijan/gemma-4-devagent-graph-reasoning-and-swe-engine",
+      "path": "docs/notebooks/gemma-4-developer-agent/nursrijan__gemma-4-devagent-graph-reasoning-and-swe-engine/gemma-4-devagent-graph-reasoning-and-swe-engine.ipynb",
+      "cells": 33,
+      "code_cells": 15,
+      "sha256": "a2fc510ac6cc8a12c0429b6101ba6636a4c4bf7188a24c795f7ff04197b24664"
+    },
+    {
+      "ref": "salvapiol/gemmaforge-agent",
+      "url": "https://www.kaggle.com/code/salvapiol/gemmaforge-agent",
+      "path": "docs/notebooks/gemma-4-developer-agent/salvapiol__gemmaforge-agent/gemmaforge-agent.ipynb",
+      "cells": 28,
+      "code_cells": 27,
+      "sha256": "9fdaaf89f770706e7193a92a9a0a1037c2d3fe1b0ed2214ea4e5c193caacc990"
+    }
+  ],
+  "limitations": [
+    "Kaggle API returned HTTP 429 during topic collection and notebook pulls.",
+    "The listing and search results are not a complete source-code review.",
+    "The two SFT sources were previously downloaded on 2026-10-14; this survey reread those copies.",
+    "No notebook code was executed and no new RL training run was verified."
+  ]
+}

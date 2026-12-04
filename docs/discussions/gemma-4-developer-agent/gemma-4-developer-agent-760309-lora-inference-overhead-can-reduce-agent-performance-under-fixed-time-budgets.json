@@ -1,0 +1,44 @@
+{
+  "topic": {
+    "id": 760309,
+    "title": "LoRA Inference Overhead Can Reduce Agent Performance Under Fixed Time Budgets",
+    "url": "/competitions/gemma-4-developer-agent/discussion/760309",
+    "postDate": "2026-11-19T06:00:34.901Z",
+    "lastCommentDate": null,
+    "authorName": "Fan Luo",
+    "authorUrl": "https://www.kaggle.com/sundow",
+    "votes": 5,
+    "commentCount": 2,
+    "forumName": "Google - The Gemma 4 Developer Agent Competition",
+    "forumId": 11630393,
+    "content": "<p>I benchmarked inference speed with and without a LoRA adapter on an A100. In these tests, applying the adapter reduced token throughput by approximately <strong>22–25%</strong> and slightly increased time to first token (TTFT).</p>\n<table>\n<thead>\n<tr>\n<th>Input tokens</th>\n<th>Base TPS</th>\n<th>LoRA TPS</th>\n<th>TPS reduction</th>\n<th>Base TTFT (s)</th>\n<th>LoRA TTFT (s)</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>1,024</td>\n<td>60.43</td>\n<td>45.22</td>\n<td>25.2%</td>\n<td>0.382</td>\n<td>0.426</td>\n</tr>\n<tr>\n<td>8,192</td>\n<td>52.96</td>\n<td>40.87</td>\n<td>22.8%</td>\n<td>3.760</td>\n<td>4.025</td>\n</tr>\n<tr>\n<td>16,384</td>\n<td>49.40</td>\n<td>38.71</td>\n<td>21.6%</td>\n<td>8.835</td>\n<td>9.369</td>\n</tr>\n</tbody>\n</table>\n<p>To examine how this overhead might affect task success, I evaluated two agents on the 129-task development set using the same agent configuration and per-task time budget.</p>\n<p><strong>Base model:</strong> LoRA disabled.</p>\n<p><strong>Zero LoRA:</strong> LoRA enabled, with the adapter's B matrices set to zero.</p>\n<p>The zero adapter contributes no intended weight update, while still exercising the LoRA inference path.</p>\n<table>\n<thead>\n<tr>\n<th>Metric</th>\n<th>Base model</th>\n<th>Zero LoRA</th>\n<th>Difference</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Tasks resolved</td>\n<td>57/129</td>\n<td>50/129</td>\n<td>-7</td>\n</tr>\n<tr>\n<td>Resolution rate</td>\n<td>44.19%</td>\n<td>38.76%</td>\n<td>-5.43 pp</td>\n</tr>\n</tbody>\n</table>\n<p>Here, <strong>pp</strong> means percentage points.</p>\n<p>In this run, the zero-LoRA configuration resolved <strong>seven fewer tasks</strong>. This suggests that inference overhead can meaningfully affect agent performance under a fixed time budget: slower generation leaves less time for investigation, editing, and testing.</p>\n<p>As a rough break-even estimate for this configuration, a trained adapter would need to deliver around <strong>5.4 percentage points of improvement</strong> to offset the observed gap.</p>\n<p>However, this is a single-run comparison. Numerical differences in the LoRA execution path and run-to-run variation may also contribute, so the entire gap cannot yet be attributed to inference speed.</p>"
+  },
+  "comment_pages": [
+    {
+      "page_token": null,
+      "next_page_token": null,
+      "comments": [
+        {
+          "id": 3556888,
+          "authorName": "Ankith Savio",
+          "authorUrl": "",
+          "postDate": "2026-11-19T11:13:22.627Z",
+          "content": "<p>In the 4xL4 setup I noticed a 10-15% reduction in TPS. A finetuned Gemma would have to gain a higher score while utilizing 1k-1.5k less output tokens.</p>",
+          "votes": 2,
+          "replies": []
+        },
+        {
+          "id": 3557140,
+          "authorName": "AddyLifeapp",
+          "authorUrl": "",
+          "postDate": "2026-11-19T21:38:36.160Z",
+          "content": "<p>Really useful numbers — the reminder that speed matters as much as accuracy under a time limit is a great takeaway.</p>",
+          "votes": 0,
+          "replies": []
+        }
+      ]
+    }
+  ],
+  "source": "https://www.kaggle.com/competitions/gemma-4-developer-agent/discussion/760309",
+  "retrieved_at": "2026-11-28T02:29:24.492488+00:00"
+}

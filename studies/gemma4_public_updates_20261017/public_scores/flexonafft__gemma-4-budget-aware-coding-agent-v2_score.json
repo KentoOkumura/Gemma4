@@ -1,0 +1,64 @@
+{
+  "retrieved_at": "2026-10-17T09:26:44.742808+00:00",
+  "request": {
+    "kernelIds": [
+      135978120
+    ],
+    "wantOutputFiles": false,
+    "unauthorizedAccessBehavior": "RETURN_NOTHING",
+    "deletedAccessBehavior": "RETURN_NOTHING",
+    "excludeResultsFilesOutputs": true,
+    "includeInvalidDataSources": false,
+    "outputFileTypes": []
+  },
+  "data": {
+    "kernels": [
+      {
+        "author": {
+          "id": 31573099,
+          "displayName": "Igor Zharov",
+          "userName": "flexonafft",
+          "thumbnailUrl": "https://storage.googleapis.com/kaggle-avatars/thumbnails/31573099-kg.jpg?t=2026-08-01-13-02-23",
+          "profileUrl": "/flexonafft",
+          "performanceTier": "MASTER",
+          "thumbnailName": "31573099-kg.jpg?t=2026-08-01-13-02-23"
+        },
+        "dataSources": [
+          {
+            "reference": {
+              "sourceId": 149921
+            },
+            "name": "Google - The Gemma 4 Developer Agent Competition",
+            "dataSourceUrl": "/competitions/gemma-4-developer-agent",
+            "thumbnailUrl": "https://storage.googleapis.com/kaggle-competitions/kaggle/149921/logos/thumb76_76.png?GoogleAccessId=web-data@kaggle-161607.iam.gserviceaccount.com&Expires=1792274994&Signature=kCXmQMMwDRjwRg2LFawEQLNXvfzacHnrUlWc2QTK%2F1cCRV%2FBjNdoHs3Rtt9txjewZhNtdwYgvI8lH07L6pmFuUKEBfphdXS0ZUgbPI%2ByGhWpckIUMyDf9P5hVbEiUhE0Ts5jggNLtjzbbxcRJB624eeBQ3CX4h1%2FWlFe%2BnOT12r1RafwoX3DQ%2B8%2Fy6Cg5u3tSg9zAYLp5pl5rmUAzWIeTErleQ%2Fpr0Ht0iIURuVjPMfVftczFbRR%2Bmaai0xwX%2Fjd0eOqzhqFidxBy3TYGPJgnaJrfnmUwYh9A1jaacP3M3qQWhZgvd55jHCEDtcmxOgMZMN5F28v7UgcsNq9fipiLA%3D%3D&t=2026-08-07-17-13-03"
+          }
+        ],
+        "id": 135978120,
+        "scriptVersionId": 357955943,
+        "languageName": "Python",
+        "aceLanguageName": "python",
+        "isNotebook": true,
+        "bestPublicScore": 0.22,
+        "forumTopicId": 749868,
+        "lastRunExecutionTimeSeconds": 22,
+        "medal": "GOLD",
+        "title": "Gemma 4 | Budget - Aware Coding Agent v2",
+        "totalComments": 5,
+        "totalViews": 2358,
+        "totalVotes": 148,
+        "totalLines": 169,
+        "currentUrlSlug": "gemma-4-budget-aware-coding-agent-v2",
+        "scriptVersionDateCreated": "2026-10-13T10:14:39.527Z",
+        "dateEvaluated": "2026-10-13T10:14:40.733Z",
+        "hasLinkedSubmission": true,
+        "lastRunTime": "2026-10-13T10:14:40.733Z",
+        "scriptUrl": "/code/flexonafft/gemma-4-budget-aware-coding-agent-v2",
+        "scriptCommentsUrl": "/code/flexonafft/gemma-4-budget-aware-coding-agent-v2/comments",
+        "scriptInputUrl": "/code/flexonafft/gemma-4-budget-aware-coding-agent-v2/input",
+        "scriptEditUrl": "/code/flexonafft/gemma-4-budget-aware-coding-agent-v2/edit",
+        "hasDataOutputFiles": true,
+        "dateCreated": "2026-09-26T13:50:03.795034100Z"
+      }
+    ]
+  }
+}

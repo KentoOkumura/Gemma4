@@ -1,0 +1,278 @@
+
+CELL 0 markdown count=None
+<div style="background:#102b43;border-radius:18px;padding:30px">
+<p style="letter-spacing:2px;color:#79d4d2">GEMMA 4 · EXP016 · OCTOBER 29, 2026</p>
+<h1 style="color:#f5f8fc">Six Tools. One Unchanged Policy.</h1>
+<p style="color:#f5f8fc">An auditable interface ablation, built from our scored 0.15 archive.</p>
+<p style="color:#f5f8fc">Den Pugovkin · Same Check, Before and After</p></div>
+
+## TL;DR
+
+- Our best archive-verified public result is **exp011: 0.15**. exp014 scored **0.08**; exp015 is still scoring as of this research snapshot.
+- exp011 declares **nine tools**, but its prompt explicitly prohibits three graph tools. exp016 removes those three declarations, with the prompt **byte-identical**.
+- Model **31B QAT**, no adapter, sampling and **8 min / 28 calls / 80 turns** stay fixed. No training or model inference occurs in this packager.
+- A [published paired screen](https://www.kaggle.com/code/dmitriigluzdov/gemma-4-public-agent-ideas-and-evidence?scriptVersionId=362155983) reports 9/31 resolutions for both principal prompts. Added helper tools did not improve that screen. This motivates restraint; it does **not** validate our six-tool treatment.
+- This notebook exports candidate, runtime control and exact historical incumbent. **exp016 has no CV or Score yet.**
+
+**Contents:** [1. Evidence](#1.-What-did-we-actually-learn?) · [2. Interface](#2.-Does-the-interface-match-the-policy?) · [3. Validation](#3.-What-would-count-as-an-improvement?) · [4. Reproduce](#4.-Reproduce-and-select-the-right-output)
+
+**Run:** Internet OFF / Accelerator None. Attach competition + official Gemma 4 wheelhouse. The first code cell builds the ZIP before optional audits and figures. It reads no issue rows, reference fixes, hidden tasks or model weights.
+
+CELL 1 code count=None
+NOTEBOOK_SOURCE_SHA256='47afbe4b1fc0acf28bf153fa2197a6a15e481f949749d21b9cadf2e56a162f4c'
+CANDIDATE_FILES = {'LICENSE.txt': '\n                                 Apache License\n                           Version 2.0, January 2004\n                        http://www.apache.org/licenses/\n\n   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION\n\n   1. Definitions.\n\n      "License" shall mean the terms and conditions for use, reproduction,\n      and distribution as defined by Sections 1 through 9 of this document.\n\n      "Licensor" shall mean the copyright owner or entity [long line omitted]
+CONTROL_FILES = {'LICENSE.txt': '\n                                 Apache License\n                           Version 2.0, January 2004\n                        http://www.apache.org/licenses/\n\n   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION\n\n   1. Definitions.\n\n      "License" shall mean the terms and conditions for use, reproduction,\n      and distribution as defined by Sections 1 through 9 of this document.\n\n      "Licensor" shall mean the copyright owner or entity a [long line omitted]
+CANDIDATE_HASHES = {'LICENSE.txt': 'cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30', 'NOTICE.txt': '79d8992e3aedc6cb7dd32e694bb61d3be959b8282698f17a08f3580177ea3d0b', 'agent.yaml': '6ad913b0c0cb67d669116a4074d7b520b3a69c8d5aa960b6abe51f9850b45227', 'configs/sampling.yaml': '571a934e89911734927533f1d36cbcc7b8d493592febe63b217e911cf7ed4926', 'eval_config.yaml': '916cf6cb34a6cc3de39837fa72cac681599b9ac2a3ee0b893adadfd36474c531', 'prompts/system.md': '9aefc1d2bb3675aa1c4b61de4614599ca17c628193265005cc5b8b471a3a2648'}
+CONTROL_HASHES = {'LICENSE.txt': 'cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30', 'NOTICE.txt': '79d8992e3aedc6cb7dd32e694bb61d3be959b8282698f17a08f3580177ea3d0b', 'agent.yaml': '680799291cc7d156d06fb7bfb5577f683ccc0d555b00e8ddb662d577f9bfa5e4', 'configs/sampling.yaml': '571a934e89911734927533f1d36cbcc7b8d493592febe63b217e911cf7ed4926', 'eval_config.yaml': '916cf6cb34a6cc3de39837fa72cac681599b9ac2a3ee0b893adadfd36474c531', 'prompts/system.md': '9aefc1d2bb3675aa1c4b61de4614599ca17c628193265005cc5b8b471a3a2648'}
+REMOVED_TOOLS = ['get_code_neighbors', 'search_similar_code', 'get_code_subgraph']
+# Critical submission path: Python standard library only.
+from pathlib import Path
+import base64, hashlib, io, json, os, platform, time, zipfile
+STARTED = time.perf_counter()
+IS_COMPETITION_RERUN = os.environ.get('KAGGLE_IS_COMPETITION_RERUN', '').strip().lower() in {'1','true','yes'}
+WORK = Path('/kaggle/working') if Path('/kaggle/working').is_dir() else Path('notebook_artifacts').resolve()
+WORK.mkdir(parents=True, exist_ok=True)
+
+def digest(data):
+    return hashlib.sha256(data).hexdigest()
+
+def validate_payload(files, expected):
+    assert set(files) == set(expected) and 'agent.yaml' in files
+    for name, content in files.items():
+        path = Path(name)
+        assert not path.is_absolute() and '..' not in path.parts and '\\' not in name
+        assert path.suffix in {'.yaml','.yml','.md','.txt','.py','.json','.safetensors'}
+        assert digest(content.encode('utf-8')) == expected[name], name
+    assert sum(len(x.encode('utf-8')) for x in files.values()) < 3*1024**3
+
+def build_archive(files):
+    stream = io.BytesIO()
+    with zipfile.ZipFile(stream, 'w', compression=zipfile.ZIP_STORED) as bundle:
+        for name, content in sorted(files.items()):
+            entry = zipfile.ZipInfo(name, date_time=(1980,1,1,0,0,0))
+            entry.compress_type = zipfile.ZIP_STORED
+            entry.external_attr = 0o100644 << 16
+            bundle.writestr(entry, content.encode('utf-8'))
+    return stream.getvalue()
+
+for files, expected in ((CANDIDATE_FILES,CANDIDATE_HASHES),(CONTROL_FILES,CONTROL_HASHES)):
+    validate_payload(files, expected)
+changed = [n for n in CANDIDATE_FILES if CANDIDATE_FILES[n] != CONTROL_FILES[n]]
+assert changed == ['agent.yaml']
+candidate_bytes = build_archive(CANDIDATE_FILES)
+control_bytes = build_archive(CONTROL_FILES)
+for name, data, files in (('submission.zip',candidate_bytes,CANDIDATE_FILES),
+                          ('exp016_exp011_runtime_control.zip',control_bytes,CONTROL_FILES)):
+    with zipfile.ZipFile(io.BytesIO(data)) as bundle:
+        assert bundle.testzip() is None and set(bundle.namelist()) == set(files)
+        for member, content in files.items():
+            assert bundle.read(member) == content.encode('utf-8')
+            assert bundle.getinfo(member).compress_type == zipfile.ZIP_STORED
+    temporary = WORK/(name+'.tmp')
+    temporary.write_bytes(data)
+    temporary.replace(WORK/name)
+metrics = {'experiment':'exp016','parent':'exp011','metric':'solved_issue_fraction',
+    'direction':'maximize','public_lb':None,'private_lb':None,'overall_cv':None,'per_fold_cv':None,
+    'fold_version':'repo_holdout_v1','issue_validation_plan_version':'rich_first_sixteen_ids_v1',
+    'data_read':False,'issue_validation_executed':False,'adapter':None,'seed':None,
+    'model':'gemma-4-31b-it-qat-w4a16-ct',
+    'limits':{'timeout_seconds':240,'max_tool_calls':28,'max_time_minutes':8,'max_turns':80},
+    'sampling':{'temperature':0.2,'top_p':0.95,'max_output_tokens':8192,
+        'thinking_config':{'thinking_budget':4096,'include_thoughts':True}},
+    'is_competition_rerun':IS_COMPETITION_RERUN,'critical_path':'stdlib_only',
+    'only_runtime_change':'agent.yaml: remove three forbidden graph declarations','compression':'ZIP_STORED',
+    'submission_sha256':digest(candidate_bytes),'submission_bytes':len(candidate_bytes),
+    'control_sha256':digest(control_bytes),'control_bytes':len(control_bytes),
+    'member_hashes':CANDIDATE_HASHES,'source_sha256':NOTEBOOK_SOURCE_SHA256,
+    'python':platform.python_version(),'packaging_seconds':round(time.perf_counter()-STARTED,3),
+    'official_schema_audit':'NOT_RUN_IN_CRITICAL_PATH',
+    'quality_status':'UNMEASURED; no agent inference or training in packager',
+    'prior_result':'exp011 public 0.15; exp015 still scoring at research snapshot'}
+(WORK/'metrics.json').write_text(json.dumps(metrics,indent=2),encoding='utf-8')
+(WORK/'submission_manifest.json').write_text(json.dumps({'experiment':'exp016',
+    'sha256':metrics['submission_sha256'],'members':CANDIDATE_HASHES,
+    'source_sha256':NOTEBOOK_SOURCE_SHA256},indent=2),encoding='utf-8')
+print('submission.zip ready:', len(candidate_bytes), 'bytes', metrics['submission_sha256'])
+print('Only agent.yaml changes; prompt and runtime limits identical. No inference run.')
+print('Competition rerun:', IS_COMPETITION_RERUN)
+
+incumbent=base64.b64decode('UEsDBBQAAAAIAAAAIQC0tOKGbQ8AAF4sAAALAAAATElDRU5TRS50eHTdWltz28YVfvev2HKmU2kGpp00aRvnibHkhq1DaUS5biaThyWwILcGsMguIIr99T2XvYGkZHf6Vk2mNUns2bPn8p3vnMUL8bm/RS/LnRLvdak6p1488+Q/lHXadOLr+etC/E12o7QH8fXr1988uWg3DP2bV6/2+/1c0jZzY7evGt7KvXqBC++v735ai8XqSry9WV0t75c3q7V4d3MnPqyvC3F3fXt3c/XhLX5d0FNXy/X93fKHD/gNCfhqLq5UrTs9gHJu/sJrM/Mnmgm3k00jWiU7McBJB2VbJ2RXidJ0Fa8StbFidKoQVvXWVGOJXxdeFD5baTdYvRnxeyGdqHBLVYnNQaxVyUK+AvnWjNud+E6YGj5oeM6UY6u64VgvY08UK01/sHq7G4TZd8oKUAkW6uEg5DjsjNX/ [long line omitted]
+assert digest(incumbent)=='bb068fd5463fb2f6beb351d11c9319ab051ec6dde83e593a9df65f3da6de98ed'
+(WORK/'exp011_scored_incumbent.zip').write_bytes(incumbent)
+metrics['competition_submission_status']='NOT_SUBMITTED'
+metrics['tool_count']={'control':9,'candidate':6}
+metrics['incumbent_sha256']=digest(incumbent)
+(WORK/'metrics.json').write_text(json.dumps(metrics,indent=2))
+(WORK/'study_evidence.json').write_text(json.dumps({'as_of': '2026-10-29', 'parent': 'exp011', 'parent_public_lb': 0.15, 'candidate_public_lb': None, 'exp015_status': 'Notebook Running, checked in Dia', 'reported_screen_source': 'https://www.kaggle.com/code/dmitriigluzdov/gemma-4-public-agent-ideas-and-evidence?scriptVersionId=362155983', 'reported_resolved_of_31': [9, 9, 8, 8], 'reported_mean_seconds': [349, 359.6, 373.7, 390.5], 'external_receipts_reproduced': False, 'removed_tools': ['get_code_neighbors', 'search_similar_code', 'get_code_subgraph'], 'fold_version': 'repo_holdout_v1', 'issue_plan': 'rich_first_sixteen_ids_v1', 'issue_validation_executed': False},indent=2))
+
+CELL 2 markdown count=None
+### Offline format and interface audit
+
+Hash-pinned official sources; export precedes the optional audit. Hidden rerun needs stdlib only.
+
+CELL 3 code count=None
+ADK_WHEEL_SHA='f156f0bd84580ccb9334726d114d7a5481f16d3a6e2887cc4d276ced0ef8d99d'
+SWE_WHEEL_SHA='9ad876581f3acde8ec3c369858f0834e2b9f41a3cffce3ca42f09cb090aea9d3'
+# Presentation and pure official audits are excluded from the scoring rerun.
+if not IS_COMPETITION_RERUN:
+    import ast, importlib, types
+    from importlib.metadata import version
+    wheels = list(Path('/kaggle/input').rglob('adk_submission-0.2.13-py3-none-any.whl'))
+    swe_wheels = list(Path('/kaggle/input').rglob('swegemma-0.2.11-py3-none-any.whl'))
+    assert wheels and swe_wheels, 'Attach the official Gemma 4 wheelhouse for the visible audit.'
+    # Duplicate identical mounts are valid; mismatched versions fail the audit.
+    assert all(digest(p.read_bytes()) == ADK_WHEEL_SHA for p in wheels)
+    assert all(digest(p.read_bytes()) == SWE_WHEEL_SHA for p in swe_wheels)
+    namespace = '_exp016_official_audit'
+    package = types.ModuleType(namespace)
+    package.__path__ = [str(wheels[0])+'/adk_submission']
+    package.__package__ = namespace
+    sys_modules = importlib.import_module('sys').modules
+    sys_modules[namespace] = package
+    audit_limits = importlib.import_module(namespace+'.limits')
+    audit_discovery = importlib.import_module(namespace+'.discovery')
+    audit_schema = importlib.import_module(namespace+'.schema')
+    audit_yaml = importlib.import_module(namespace+'.yaml_loader')
+    with zipfile.ZipFile(swe_wheels[0]) as z:
+        config_source = z.read('swegemma/config.py').decode('utf-8')
+    tree = ast.parse(config_source)
+    keep = []
+    constant_names = {'MAX_SUBMISSION_SIZE_BYTES','ALLOWED_SUBMISSION_EXTENSIONS','ALLOWED_ADAPTER_EXTENSIONS'}
+    for node in tree.body:
+        if isinstance(node,ast.AnnAssign) and isinstance(node.target,ast.Name) and node.target.id in constant_names:
+            keep.append(node)
+        elif isinstance(node,ast.FunctionDef) and node.name=='build_submission_limits':
+            keep.append(node)
+    assert len(keep)==4
+    scope = {n:getattr(audit_limits,n) for n in ('SubmissionLimits','GenerationConstraints','NumericRange')}
+    exec(compile(ast.Module(body=keep,type_ignores=[]),'official-swegemma-limits','exec'),scope)
+    limits, gen_constraints = scope['build_submission_limits']()
+    for name, files in (('exp016_agent',CANDIDATE_FILES),('exp016_control',CONTROL_FILES)):
+        root = WORK/name
+        root.mkdir(exist_ok=True)
+        for member, content in files.items():
+            target = root/member; target.parent.mkdir(parents=True,exist_ok=True)
+            target.write_text(content,encoding='utf-8')
+        layout = audit_discovery.validate_directory(root,limits)
+        config = audit_schema.SandboxedAgentConfig.model_validate(
+            audit_yaml.load_yaml(layout.config_path,layout.root_dir,limits)).root
+        assert config.model=='gemma-4-31b-it-qat-w4a16-ct' and config.adapter is None
+        gen_constraints.validate_config(config.generate_content_config.model_dump(exclude_none=True),config.name)
+    metrics['official_schema_audit'] = 'PASSED_BOTH; actual swegemma limits and generation constraints'
+    metrics['audit_wheels'] = {'adk_submission':ADK_WHEEL_SHA,'swegemma':SWE_WHEEL_SHA}
+    metrics['versions'] = {n:version(n) for n in ('PyYAML','pydantic')}
+    (WORK/'metrics.json').write_text(json.dumps(metrics,indent=2),encoding='utf-8')
+    print('Actual swegemma constraints and ADK schema passed for both ZIP payloads.')
+else:
+    print('Scoring path: optional package audits and presentation skipped; ZIP is already verified.')
+
+if not IS_COMPETITION_RERUN:
+    import ast
+    with zipfile.ZipFile(swe_wheels[0]) as z:
+        registry_tree = ast.parse(z.read('swegemma/tools/__init__.py').decode())
+    create = next(n for n in registry_tree.body if isinstance(n, ast.FunctionDef) and n.name == 'create_tools')
+    returns = [n for n in ast.walk(create) if isinstance(n, ast.Return) and isinstance(n.value, ast.Dict)]
+    assert len(returns) == 1
+    known = {ast.literal_eval(k) for k in returns[0].value.keys}
+    def declarations(text):
+        lines = text.splitlines()
+        first = lines.index('tools:') + 1
+        return [x.strip()[2:] for x in lines[first:] if x.startswith('  - ')]
+    before = declarations(CONTROL_FILES['agent.yaml'])
+    after = declarations(CANDIDATE_FILES['agent.yaml'])
+    assert set(before) <= known and set(after) <= known
+    assert len(before) == 9 and len(after) == 6
+    assert set(before) - set(after) == set(REMOVED_TOOLS)
+    assert 'submit_patch' in after
+    prompt = CANDIDATE_FILES['prompts/system.md']
+    assert prompt == CONTROL_FILES['prompts/system.md']
+    ban_lines = [line for line in prompt.splitlines() if 'Never use' in line]
+    assert any(all(('`'+tool+'`') in line for tool in REMOVED_TOOLS) for line in ban_lines)
+    receipt = {'official_registry': sorted(known), 'control': before, 'candidate': after,
+               'removed': REMOVED_TOOLS, 'prompt_identical': True,
+               'tool_calls_executed': 0, 'performance_gain_measured': False,
+               'swegemma_sha256': SWE_WHEEL_SHA}
+    (WORK/'tool_surface_audit.json').write_text(json.dumps(receipt, indent=2))
+    metrics['tool_registry_audit'] = 'PASSED; actual pinned create_tools AST'
+    (WORK/'metrics.json').write_text(json.dumps(metrics, indent=2))
+    print('Official tool registry and 9-to-6 declaration audit passed; no inference run.')
+
+CELL 4 markdown count=None
+## 1. What did we actually learn?
+
+CELL 5 code count=None
+if not IS_COMPETITION_RERUN:
+    from IPython.display import Image, display
+    directory=WORK/'figures'; directory.mkdir(exist_ok=True)
+    data=base64.b64decode('iVBORw0KGgoAAAANSUhEUgAABRkAAAJsCAYAAAB5zqR6AAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAXEgAAFxIBZ5/SUgAA26VJREFUeJzs3Qd0VEUXwPGbRkJLBULvvfcqHSkqXaVJFStNFAuCghRBUUGKwiegFEFAQJr03nsNvdeEkBAINQHynZmwa0KyabvZzSb/3zl73su+efNKlix7985ch4iIiAgBAAAAAAAAgCRyTOqOAAAAAAAAAECQEQAAAAAAAIDZyGQEAAAAAAAAYBaCjAAAAAAAAADMQpARAAAAAAAAgFkIMgIAAAAAAAAwC0FGAAAAAAAAAGYhyAgAAAAAAADALAQZAQAAAAAAAJiFICMAAAAAAAAAsxBkBAAAAAAAAGAWgowAA [long line omitted]
+    (directory/'01_owned_history.png').write_bytes(data)
+    display(Image(data=data))
+
+CELL 6 markdown count=None
+**Owned evidence.** exp011's scored ZIP matches saved Version 9 (`360431087`), SHA-256 `bb068fd5463fb2f6beb351d11c9319ab051ec6dde83e593a9df65f3da6de98ed`. exp014's scored ZIP also matches its saved output, so 0.08 is a real negative branch, not an archive substitution. It changes both verification policy and cap relative to exp011; it does not isolate a cap effect. exp012's exception and exp013's timeout have no numeric Score.
+
+**Fresh public research, inspected October 29.** [Public Agent Ideas and Evidence, V8](https://www.kaggle.com/code/dmitriigluzdov/gemma-4-public-agent-ideas-and-evidence?scriptVersionId=362155983) describes a paired screen on 31 tasks from four repositories, one seed, empty-patch 0/31 and reference-patch 31/31 controls. It reports 9/31 solved for budget-fit and budget-aware, with two wins and two losses between them. Added edit-fallback/file-shortlist helpers gave 8/31 and longer mean times. Those helpers are different from the graph tools studied here. A100 concurrency and local task selection prevent direct Kaggle-runtime transfer. We inspected the displayed evidence; we have not recovered/reproduced its per-task receipts.
+
+The same source reports a 12B Kaggle timeout and only 3 or 4/31 locally against 9 or 11/31 for 31B. Smaller parameter count is therefore insufficient evidence for a faster completed evaluation. Keep 31B.
+
+[Shape of Doubt, V49](https://www.kaggle.com/code/prvsiyan/gemma-and-the-shape-of-doubt?scriptVersionId=363276777) also identifies the nine-declared/three-prohibited mismatch. Its displayed small E2B proxies and attached “E07 Verification Six Tools” input do not establish a scored six-tool advantage. We do not claim to have discovered this mismatch or a novel agent architecture. Our contribution is the controlled implementation and reproducible source/registry audit against **our own scored parent**.
+
+Native best badges inspected today include Budget-Aware 0.22 and Shape of Doubt / Score To 0.20. Badges can belong to older versions. These are foreign public draws, not expected scores for exp016. Repeated identical-file results reported in the evidence notebook also caution against ranking small prompt changes from a single draw.
+
+CELL 7 code count=None
+if not IS_COMPETITION_RERUN:
+    from IPython.display import Image, display
+    directory=WORK/'figures'; directory.mkdir(exist_ok=True)
+    data=base64.b64decode('iVBORw0KGgoAAAANSUhEUgAABmYAAAMFCAYAAABu4klIAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAXEgAAFxIBZ5/SUgABAABJREFUeJzs3QWYlFUXAOCrYiPYLXY32N3d3d3d3fljd3eh2C12t5godqDYAaKI+T/n4qyzuzPLsjt81Ps+zz47uzPffDGL3vOde84d5Z9//vknAQAAAAAAMMSNOuR3AQAAAAAAQJCYAQAAAAAAKIjEDAAAAAAAQEEkZgAAAAAAAAoiMQMAAAAAAFAQiRkAAAAAAICCSMwAAAAAAAAURGIGAAAAAACgIBIzAAAAAAAABZGYAQAAAAAAKIjEDAAAAAAAQEEkZgAAAAAAAAoiMQMAAAAAAFCQNkXtCACorYOOPSt93 [long line omitted]
+    (directory/'02_reported_paired_screen.png').write_bytes(data)
+    display(Image(data=data))
+
+CELL 8 markdown count=None
+Figure 2. Reported source measurements, not reproduced here. No six-tool comparison is contained in this screen.
+
+CELL 9 markdown count=None
+## 2. Does the interface match the policy?
+
+**Hypothesis:** removing tools already forbidden by the prompt may reduce irrelevant affordances and prevent prohibited calls without removing an intended repair action. **Rival explanation:** the model already obeys the ban, so removal has no benefit; changing tool schemas may even harm behavior.
+
+The smallest useful treatment is exactly three deleted lines in `agent.yaml`:
+`get_code_neighbors`, `search_similar_code`, `get_code_subgraph`. All six basic repository tools remain, including `submit_patch`. System prompt, import-origin guard, model, sampling and evaluation limits are byte-identical to exp011. Candidate and runtime control share the updated license notice; their **only differing member is `agent.yaml`**.
+
+The optional audit below reads the hash-pinned official swegemma 0.2.11 `create_tools` registry by AST, verifies all declared names and checks the exact 9→6 set difference. It does not initialize a model or execute graph searches. Official graph source supports dotted names **or suffixes**. The inherited prompt's broad graph warnings are policy text, not proof that graph tools cannot work. We preserve that prompt solely to isolate the interface treatment.
+
+CELL 10 code count=None
+if not IS_COMPETITION_RERUN:
+    from IPython.display import Image, display
+    directory=WORK/'figures'; directory.mkdir(exist_ok=True)
+    data=base64.b64decode('iVBORw0KGgoAAAANSUhEUgAABSUAAANHCAYAAADAHTiNAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAXEgAAFxIBZ5/SUgABAABJREFUeJzs3Qm4TdUbx/HXTOYhJFMoMyEpcyhlCmkSKqU0i0pEiaJIaBKlQcO/RIoMyRhRiooImTJF5qHM/J/fuvbpTHe+99x7+X567uN27hn22efstdd+17vele706dOnDQAAAAAAAAAiJH2kXggAAAAAAAAAhKAkAAAAAAAAgIgiKAkAAAAAAAAgoghKAgAAAAAAAIgogpIAAAAAAAAAIoqgJAAAAAAAAICIIigJAAAAAAAAIKIISgIAAAAAAACIKIKSAAAAAAAAACKKoCQAAAAAAACAiCIoCQAAAAAAACCiC [long line omitted]
+    (directory/'03_tool_surface_audit.png').write_bytes(data)
+    display(Image(data=data))
+
+CELL 11 markdown count=None
+## 3. What would count as an improvement?
+
+**Format gate:** CRC, path safety, exact bytes, official ADK schemas, actual swegemma generation limits and tool-name membership. Passing proves a valid reproducible package, not repaired issues.
+
+**Quality gate:** compare exp016 and exp011 on identical frozen public issue IDs, with empty/reference controls, same serving model and seeds, recording paired wins/losses, patch presence, actual tool calls, timeouts and wall time including setup. The original `rich_first_sixteen_ids_v1` artifact is still missing locally; preserve `repo_holdout_v1`, do not silently create replacement IDs. Rich has informed prior work, so it is development confirmation rather than pristine unseen validation. No overall/per-fold CV or issue-level OOF is claimed here.
+
+Keep the eight-minute ceiling as a controlled setting, not a runtime guarantee. The plot below is scenario arithmetic, not a hidden task count or timing measurement. Removing declarations does not establish time saved.
+
+## 4. Reproduce and select the right output
+
+1. Save Version → **Save & Run All**, Internet OFF, Accelerator None. Inputs: competition + official wheelhouse containing ADK 0.2.13 and swegemma 0.2.11. No model dataset, tokens or dependency installation required.
+2. Check successful Logs: payload/CRC checks, official schema pass and registry pass. Four static PNGs should display and also exist in Output.
+3. `submission.zip` is **unscored exp016**. `exp016_exp011_runtime_control.zip` retains exp011's runtime with the shared updated notice. `exp011_scored_incumbent.zip` is the exact historical 0.15 archive; a repeat need not score 0.15.
+4. `tool_surface_audit.json`, `study_evidence.json`, `metrics.json` and `submission_manifest.json` describe the evidence and hashes. Notebook execution is packaging, not agent training or evaluation.
+5. We are **not submitting this candidate while exp015 is scoring**. A future Notebook submission must select this exact successful saved version and its `submission.zip`, subject to the daily quota. No Score is forecast.
+
+### Credits and reuse
+
+Apache-2.0 LICENSE and existing NOTICE remain: flexonafft's Budget-Aware V10, Matterhorn3838, verracodeguacas and Google/Kaggle antecedents are credited. Our exp011 import-origin guard is retained. Dmitrii Gluzdov's V8 evidence and prvsiyan's V49 study are research references; no new external notebook code or prose was copied. Analysis, plots, controlled tool declaration removal and registry audit are authored here. [Competition](https://www.kaggle.com/competitions/gemma-4-developer-agent) · [Experiment source](https://github.com/mart1ny/Kaggle_prof/tree/master/competitions/gemma-4-developer-agent/experiments/exp016).
+
+CELL 12 code count=None
+if not IS_COMPETITION_RERUN:
+    from IPython.display import Image, display
+    directory=WORK/'figures'; directory.mkdir(exist_ok=True)
+    data=base64.b64decode('iVBORw0KGgoAAAANSUhEUgAABPQAAAKICAYAAAD3iaTvAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAXEgAAFxIBZ5/SUgABAABJREFUeJzs3Qd0U2UbB/B/9957sCl7lr03ggIOnAiK4gAXOEAFHICioH6IigIO3AMRRZC99ywbWqDM7r130++8b5pLZ5q0abr+v3Ny0iY3N7f3Jmny5BkmBQUFBSAiIiIiIiIiIqI6wbSmN4CIiIiIiIiIiIh0x4AeERERERERERFRHcKAHhERERERERERUR3CgB4REREREREREVEdwoAeERERERERERFRHcKAHhERERERERERUR3CgB4REREREREREVEdwoAeERERERERERFRHcKAHhERERERERERUR3CgB4RE [long line omitted]
+    (directory/'04_budget_scenarios.png').write_bytes(data)
+    display(Image(data=data))

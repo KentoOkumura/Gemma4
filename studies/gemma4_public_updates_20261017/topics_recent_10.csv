@@ -1,0 +1,22 @@
+id,title,authorName,commentCount,votes,postDate
+744020,Is this a python only competition for bug fixes and feature requests?,,2,1,2026-09-28 09:39:15.805000
+744256,Request to Organizers to provide GPU access to fine-tune model,,2,2,2026-09-29 05:45:26.156000
+744040,Embeddings for search_similar_code appear near-collapsed,,1,2,2026-09-28 11:39:35.773000
+743973,Gold patches fail offline for most FastAPI and requests tasks (missing test dependencies in the grading environment?,,3,7,2026-09-28 04:02:52.478000
+743964,"Clarifications on 12h overrun, ParallelAgent concurrency, LoRA loading, and self-generated training data",,3,1,2026-09-28 01:37:16.643000
+744054,L4 ×4 session queued for 13 hours—still hasn’t started,,9,5,2026-09-28 13:02:11.083000
+743297,Prize payout eligibility for participants residing in Russia,,1,1,2026-09-25 14:50:34.506000
+744099,Does the time between submitting and the scoring include queue time?,,0,1,2026-09-28 16:59:09.757000
+744078,Possible mismatch between published task base commits and snapshots,,0,0,2026-09-28 15:16:06.011000
+744070,Can the scoring server load Gemma 4 LoRA adapters?,,1,1,2026-09-28 14:36:22.378000
+744029,"swegemma 0.2.7: unpacked-wheel cache ignores the wheel set, so added wheels have no effect locally",,0,0,2026-09-28 10:23:54.893000
+743957,Onboarding notebook: what the 129 public fixes look like (+ a Kaggle survival kit),,0,4,2026-09-28 00:22:55.385000
+743901,"L4 x4 sessions stuck in ""Queued"" for 8+ hours",,1,6,2026-09-27 16:14:21.372000
+743600,Getting gpu l4*4 queued and system errror,,4,11,2026-09-26 09:13:18.132000
+743800,Which google-adk versions and YAML features does the official evaluator support?,,2,1,2026-09-27 06:28:38.330000
+743817,Task Verification Question,,1,1,2026-09-27 08:11:45.042000
+743275,Past Competition Reference ? (Anyone),,3,4,2026-09-25 13:53:29.333000
+743316,The $65k prize is cheaper than the GPUs you need to win it...,,5,0,2026-09-25 16:31:29.988000
+743752,Query regarding scorer config,,0,1,2026-09-26 19:39:36.364000
+743751,Needs clarifications on Agent Architecture + Graph/Embeddings,,0,1,2026-09-26 19:32:18.001000
+Next Page Token = 11

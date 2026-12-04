@@ -1,0 +1,15 @@
+{
+  "ref": "zhukovoleksiy/gemma-4-walkthrough-findings-submission",
+  "url": "https://www.kaggle.com/code/zhukovoleksiy/gemma-4-walkthrough-findings-submission",
+  "retrieved_at": "2026-10-17T09:07:14.296682+00:00",
+  "listing": {
+    "ref": "zhukovoleksiy/gemma-4-walkthrough-findings-submission",
+    "title": "Gemma 4 | Walkthrough, Findings & Submission",
+    "author": "Oleksii Zhukov",
+    "lastRunTime": "2026-10-15 22:31:57.447000",
+    "totalVotes": "91"
+  },
+  "result": "pulled zhukovoleksiy/gemma-4-walkthrough-findings-submission -> /home/kento/work/kaggle/Gemma4/docs/notebooks/gemma-4-developer-agent/zhukovoleksiy__gemma-4-walkthrough-findings-submission",
+  "path": "docs/notebooks/gemma-4-developer-agent/zhukovoleksiy__gemma-4-walkthrough-findings-submission/gemma-4-walkthrough-findings-submission.ipynb",
+  "sha256": "3f614aae4f6040e88a73509a88ae999a7433ec2e0937ac561abcb041f0cf1333"
+}

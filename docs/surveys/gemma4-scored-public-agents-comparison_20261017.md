@@ -16,12 +16,14 @@ topics:
 - public-notebooks
 - agent-evaluation
 status: final
-summary: 公式toolsとBudget-Aware V10全文の設計をexp006へ移行。公開51/129、同一ZIPの公式LB 0.15と0.12を確認し、10月30日にユーザーが実験完了を承認。採否・主対照との性能差・上位仮説の結論は未確定。
+summary: 採点版0.22・0.20と現行実装の差を確認し、10月25日に公式toolsとBudget-Aware全文の比較を設計、exp006へ移行した。10月26日の51/129と公開反復実行を受けた現在の推奨は後続のexp006後再調査を参照。実験完了は10月30日にユーザー承認。採否は未判断。
 ---
 
 # 採点済みBudget-Aware・SuperAgentと現行実装の比較
 
 作成日: 2026-10-17
+
+2026-10-26の後続: exp006の全課題結果と、新たな公開反復実行・修正実験を確認した。[exp006後の再調査と次の実験方針](gemma4-next-step-after-exp006_20261026.md)を現在の推奨とする。以下の10月25日の設計判断は履歴として残す。
 
 ## 2026-10-25: exp004の結果を受けた設計の推奨
 
@@ -29,9 +31,9 @@ summary: 公式toolsとBudget-Aware V10全文の設計をexp006へ移行。公�
 
 **次の構成の土台には、exp001の公式toolsと、採点版Budget-Aware V10のpromptを推奨する。exp004の単一skill・探索の強制拒否を維持した時間短縮を、次の本命にはしない。**
 
-同日の「バックログを作成してください。設計も確定させてください。」を受け、[budget_aware_official_toolsの移行先契約](../../experiments/exp006_budget_aware_official_tools/requirements.md)へ引き継いだ。P1・設計可能・実験化未承認、未決事項なし。固定版・4ファイルのSHA、比較方法・閾値・時間集計・停止条件の正は候補詳細とし、実装や実験の採否を確定したものではない。
+同日の「バックログを作成してください。設計も確定させてください。」を受け、`budget_aware_official_tools`（候補全文は現在の[exp006 requirements](../../experiments/exp006_budget_aware_official_tools/requirements.md#移行元候補の全文承認前の履歴)へ保存）へ引き継いだ。P1・設計可能・実験化未承認、未決事項なし。当時は候補詳細を固定版・4ファイルのSHA、比較方法・閾値・時間集計・停止条件の正とし、実装や実験の採否を確定したものではなかった。
 
-2026-10-30追記: 設計を[exp006](../../experiments/exp006_budget_aware_official_tools/)へ移し、公開評価と同一ZIPの公式採点2回を終了した。ユーザーが実験完了を承認し、採否・優劣は未確定のまま保持した。契約・結果・判断はexp006を正とし、上の設計時点の記述は履歴として読む。
+同日の実装依頼により、契約と判断履歴を[exp006](../../experiments/exp006_budget_aware_official_tools/)へ移行した。契約の正は同実験のrequirements.mdとconfig.yaml。当時は実測前だったが、現在の実測は同実験のmetrics.json・result.mdを参照する。実験完了は10月30日にユーザーが承認した。採否と主対照との性能差は未確定。
 
 ### 判断に使う結果
 

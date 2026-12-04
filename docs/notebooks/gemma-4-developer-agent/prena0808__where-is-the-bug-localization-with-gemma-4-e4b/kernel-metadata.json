@@ -1,0 +1,27 @@
+{
+  "id": "prena0808/where-is-the-bug-localization-with-gemma-4-e4b",
+  "id_no": 139615885,
+  "title": "Where Is the Bug? Localization with Gemma 4 E4B",
+  "code_file": "where-is-the-bug-localization-with-gemma-4-e4b.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [
+    "gpu"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "gemma-4-developer-agent",
+    "gemma-4-developer-agent-paper",
+    "gemma-4-good-hackathon"
+  ],
+  "model_sources": [
+    "google/gemma-4/Transformers/gemma-4-e4b-it/1"
+  ],
+  "docker_image": "gcr.io/kaggle-private-byod/python@sha256:2757e0c7d1e0a9cb43da657b97e223c321a98f5014bdf64f44f2f6b083ad2b2f",
+  "machine_shape": "NvidiaTeslaT4"
+}

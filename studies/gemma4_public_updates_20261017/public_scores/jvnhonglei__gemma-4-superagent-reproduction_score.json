@@ -1,0 +1,64 @@
+{
+  "retrieved_at": "2026-10-17T09:26:45.440905+00:00",
+  "request": {
+    "kernelIds": [
+      138615187
+    ],
+    "wantOutputFiles": false,
+    "unauthorizedAccessBehavior": "RETURN_NOTHING",
+    "deletedAccessBehavior": "RETURN_NOTHING",
+    "excludeResultsFilesOutputs": true,
+    "includeInvalidDataSources": false,
+    "outputFileTypes": []
+  },
+  "data": {
+    "kernels": [
+      {
+        "author": {
+          "id": 34497256,
+          "displayName": "sont",
+          "userName": "jvnhonglei",
+          "thumbnailUrl": "https://storage.googleapis.com/kaggle-avatars/thumbnails/default-thumb.png",
+          "profileUrl": "/jvnhonglei",
+          "performanceTier": "CONTRIBUTOR",
+          "thumbnailName": "default-thumb.png"
+        },
+        "dataSources": [
+          {
+            "reference": {
+              "sourceId": 149921
+            },
+            "name": "Google - The Gemma 4 Developer Agent Competition",
+            "dataSourceUrl": "/competitions/gemma-4-developer-agent",
+            "thumbnailUrl": "https://storage.googleapis.com/kaggle-competitions/kaggle/149921/logos/thumb76_76.png?GoogleAccessId=web-data@kaggle-161607.iam.gserviceaccount.com&Expires=1792274994&Signature=kCXmQMMwDRjwRg2LFawEQLNXvfzacHnrUlWc2QTK%2F1cCRV%2FBjNdoHs3Rtt9txjewZhNtdwYgvI8lH07L6pmFuUKEBfphdXS0ZUgbPI%2ByGhWpckIUMyDf9P5hVbEiUhE0Ts5jggNLtjzbbxcRJB624eeBQ3CX4h1%2FWlFe%2BnOT12r1RafwoX3DQ%2B8%2Fy6Cg5u3tSg9zAYLp5pl5rmUAzWIeTErleQ%2Fpr0Ht0iIURuVjPMfVftczFbRR%2Bmaai0xwX%2Fjd0eOqzhqFidxBy3TYGPJgnaJrfnmUwYh9A1jaacP3M3qQWhZgvd55jHCEDtcmxOgMZMN5F28v7UgcsNq9fipiLA%3D%3D&t=2026-08-07-17-13-03"
+          }
+        ],
+        "id": 138615187,
+        "scriptVersionId": 358224038,
+        "languageName": "Python",
+        "aceLanguageName": "python",
+        "isNotebook": true,
+        "bestPublicScore": 0.2,
+        "forumTopicId": 750057,
+        "lastRunExecutionTimeSeconds": 23,
+        "medal": "BRONZE",
+        "title": "Gemma 4 SuperAgent Reproduction",
+        "totalComments": 1,
+        "totalViews": 325,
+        "totalVotes": 27,
+        "totalLines": 98,
+        "currentUrlSlug": "gemma-4-superagent-reproduction",
+        "scriptVersionDateCreated": "2026-10-14T05:33:06.430Z",
+        "dateEvaluated": "2026-10-14T05:33:08.933Z",
+        "hasLinkedSubmission": true,
+        "lastRunTime": "2026-10-14T05:33:08.933Z",
+        "scriptUrl": "/code/jvnhonglei/gemma-4-superagent-reproduction",
+        "scriptCommentsUrl": "/code/jvnhonglei/gemma-4-superagent-reproduction/comments",
+        "scriptInputUrl": "/code/jvnhonglei/gemma-4-superagent-reproduction/input",
+        "scriptEditUrl": "/code/jvnhonglei/gemma-4-superagent-reproduction/edit",
+        "hasDataOutputFiles": true,
+        "dateCreated": "2026-10-14T05:33:05.637801600Z"
+      }
+    ]
+  }
+}

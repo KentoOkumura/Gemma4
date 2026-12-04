@@ -1,0 +1,211 @@
+{
+  "retrieved_at": "2026-10-17T09:28:10.968122+00:00",
+  "request": {
+    "authorUserName": "jvnhonglei",
+    "kernelSlug": "gemma-4-superagent-reproduction",
+    "kernelVersionId": 0,
+    "tab": "code"
+  },
+  "data": {
+    "kernel": {
+      "id": 138615187,
+      "title": "Gemma 4 SuperAgent Reproduction",
+      "currentRunId": 358224038,
+      "mostRecentRunId": 358224038,
+      "url": "/code/jvnhonglei/gemma-4-superagent-reproduction",
+      "upvoteCount": 27,
+      "viewCount": 325,
+      "forkCount": 26,
+      "bestPublicScore": 0.2,
+      "author": {
+        "id": 34497256,
+        "displayName": "sont",
+        "userName": "jvnhonglei",
+        "thumbnailUrl": "https://storage.googleapis.com/kaggle-avatars/thumbnails/default-thumb.png",
+        "profileUrl": "/jvnhonglei",
+        "performanceTier": "CONTRIBUTOR",
+        "progressionOptOut": false
+      },
+      "updatedTime": "2026-10-14T05:33:08.933333300Z",
+      "selfLink": "/kernels/138615187",
+      "dockerImagePinningType": "DOCKER_IMAGE_PINNING_TYPE_ORIGINAL",
+      "medal": "BRONZE",
+      "topicId": 750057,
+      "slug": "gemma-4-superagent-reproduction",
+      "hasLinkedSubmission": true,
+      "canToggleVisibility": true
+    },
+    "kernelRun": {
+      "id": 358224038,
+      "kernelId": 138615187,
+      "status": "COMPLETE",
+      "kernelVersionType": "BATCH",
+      "sourceType": "EDITOR_TYPE_NOTEBOOK",
+      "language": "LANGUAGE_PYTHON",
+      "title": "Gemma 4 SuperAgent Reproduction",
+      "dateCreated": "2026-10-14T05:33:06.430Z",
+      "dateEvaluated": "2026-10-14T05:33:08.933Z",
+      "workerUptimeSeconds": 520,
+      "workerIpAddress": "172.23.128.160 ",
+      "workerIpAddressExternal": "34.151.178.184 ",
+      "scriptLanguageId": 9,
+      "scriptLanguageName": "IPython Notebook HTML",
+      "renderedOutputUrl": "https://www.kaggleusercontent.com/kf/358224038/eyJhbGciOiJkaXIiLCJlbmMiOiJBMTI4Q0JDLUhTMjU2In0..63HkW4JWl7mIxTU_o5g6zQ.46sMMs2C6P35gMGQi27YVqtkk1wUwZZAPtsdbDeUj5QluHa6CvLeTHI0jLFo1YUItt54WVGc6oFln0LDo-qHEbCq_bkc8vz15fVV6zHf1VsOWM8kNYHZcgKlxAjNTyNPKq1LnYdrOpGTwytXPqguvlECLzT0yM1VR0XH8tkA0UiPSZz_KrDw4mu3_9MA_Z53q9U-52bcPPmmzeue_isPjiiib1ke8Ty5xAr1egodyEhoVF3VHOb66Sglnu6fdkzak193eR-rijUJFUXbv5RKmfm8_8HeAWsFjeyVy_kdiFbThfosb4IzQB8D4j1cZZI4EpUUNW7kUZfe_IzbCuPPZOf3GQazwDF_5n8QdCY6WZT2B9Nst_kyW-VcaQ7KEuTp0i9Zo93zxzEvbmCkQiqzPZ2vhZqWDj8gEW4B9ANmy-jVIgGsXc9RbOjmi_lmcItYUmz38VgWYYhzBIr8iIXRQsUdM1vBm9yCnOB7i8zRbUhE1y40bVjZeKBd0wfsCk7a8RO53gWkjjK4StHr8geAGs8oFJN631CzIpo_VjICsxvW99WMPBumGxMD9DEbIm8_XCyaUnf5RE5m00DpdTnOvwC0hjNMQ7fbrkCOMtH1I2KKfgx_4W_KmXWrYbcEKKmRnhcAOCLIOhGiybDUW1SXRw.GRdwd7GsbXf6qzYh6XprzA/__results__.html?sharingControls=true",
+      "isolatorResults": "<results><dockerfile_url>gcr.io/kaggle-images/python</dockerfile_url><docker_image_digest>81b1e7c4b4f0f2a7e0a33943c95754b1b7af6b30d65221633a284b6b601cd84a</docker_image_digest><docker_image_id>sha256:d0e14871a98b53b7f7c9422e687599b80d4c7ada8df408fcd66dc9918811bbf4</docker_image_id><docker_image_name>gcr.io/kaggle-images/python</docker_image_name><exit_code>0</exit_code><output_size_bytes>3170</output_size_bytes><run_time_seconds>23.7035008</run_time_seconds><used_all_space>false</used_all_space><timeout_exceeded>false</timeout_exceeded><out_of_memory>false</out_of_memory><invalid_path_errors>false</invalid_path_errors><succeeded>true</succeeded><was_killed>false</was_killed><infra_container_error>false</infra_container_error></results>",
+      "runInfo": {
+        "dockerfileUrl": "https://github.com/Kaggle/docker-python/blob/main/Dockerfile.tmpl",
+        "dockerHubUrl": "https://gcr.io/kaggle-images/python",
+        "dockerImageDigest": "81b1e7c4b4f0f2a7e0a33943c95754b1b7af6b30d65221633a284b6b601cd84a",
+        "dockerImageId": "sha256:d0e14871a98b53b7f7c9422e687599b80d4c7ada8df408fcd66dc9918811bbf4",
+        "dockerImageName": "gcr.io/kaggle-images/python",
+        "outputSizeBytes": 3170,
+        "runTimeSeconds": 23.7035008,
+        "succeeded": true
+      },
+      "dockerImageVersionId": 31480,
+      "dataSources": [
+        {
+          "sourceId": 149921,
+          "databundleVersionId": 21830830,
+          "mountSlug": "competitions/gemma-4-developer-agent"
+        }
+      ],
+      "useNewKernelsBackend": true,
+      "authorUserId": 34497256,
+      "kernelVersionNumber": 1
+    },
+    "author": {
+      "id": 34497256,
+      "displayName": "sont",
+      "userName": "jvnhonglei",
+      "thumbnailUrl": "https://storage.googleapis.com/kaggle-avatars/thumbnails/default-thumb.png",
+      "profileUrl": "/jvnhonglei",
+      "performanceTier": "CONTRIBUTOR",
+      "progressionOptOut": false
+    },
+    "baseUrl": "/code/jvnhonglei/gemma-4-superagent-reproduction",
+    "collaborators": {
+      "owner": {
+        "userId": 34497256,
+        "profileUrl": "/jvnhonglei",
+        "thumbnailUrl": "https://storage.googleapis.com/kaggle-avatars/thumbnails/default-thumb.png",
+        "name": "sont",
+        "slug": "jvnhonglei",
+        "userTier": "CONTRIBUTOR",
+        "type": "OWNER",
+        "progressionOptOut": false
+      }
+    },
+    "initialTab": "code",
+    "outputFiles": [
+      {
+        "kernelSessionId": 358224038,
+        "kernelId": 138615187,
+        "name": "submission.zip",
+        "contentLength": 3170,
+        "fullPath": "submission.zip",
+        "downloadUrl": "https://www.kaggleusercontent.com/kf/358224038/eyJhbGciOiJkaXIiLCJlbmMiOiJBMTI4Q0JDLUhTMjU2In0..q1nVQntj2eEQm7HZW2-IUg.QHMyC0TpFXNfoRxb6ImZnUeSnIJTNqRV5xYyQnBBMwiwYC9LoO0DyUnGYgZPXhsNUm0DdzrEZZUwbZIFwgJSb18VpRr4g7Qvj_30hOaorat-GRRHwSj2w_nUqx6bwu9UtU1eCckNirB-58BNy-YYrl-ZAFuwn3_AsgtnrtHJxqqw4rOI3UN8Yq8DyjBgWRX2DFhqKeTF1YSSqjG6JSs3dnrIBmnP9YQL8jbWFwrpGzhdlTbtql_nCcCyQ2_xWrcNO1Yq1DbhchZwFF-VdWJuGHLAblsswxPn8fS7ZSlkLKUn-ksm23i7Vj4QTshZx3H_FPFgh0ljhBKYwNPHYG7NaWftx49-n_lXDXaIirqZXRYZsHHZJDCIIQGxuCHTAgXEnc_uIlsFvwR4osCwZSl7dRPv2IDB-Bdc7rX-5OIYV8IjcA5zZc0bbbAvGYrTemPmmVh5JtRQJJu-TQLSAUnyNoc1s8Fz0dYIDidJUtQuRbiuRd4D0y7cE9vdBzlIFiz-o5JPxTaMIC9tZDmO2IF5u0gJ-ttd1pZ6QiGL9yhsqTFns-LAjI5ABRJRwXT6mlFYT3C7ILh2eq_D6Wm--gt6F1ouVMUp4SQKTnT97o_smQgBs54D4sHNtewZR-hEAmSLaQOEGZvDvvm4AKAIAsUlKQ.R3pq8NO4OB5pbeaXPHHklw/submission.zip",
+        "fileType": ""
+      }
+    ],
+    "dataSources": [
+      {
+        "sourceId": 149921,
+        "databundleVersionId": 21830830,
+        "mountSlug": "competitions/gemma-4-developer-agent"
+      }
+    ],
+    "renderableDataSources": [
+      {
+        "reference": {
+          "sourceId": 149921
+        },
+        "name": "Google - The Gemma 4 Developer Agent Competition",
+        "dataSourceUrl": "/competitions/gemma-4-developer-agent",
+        "thumbnailUrl": "https://storage.googleapis.com/kaggle-competitions/kaggle/149921/logos/thumb76_76.png?GoogleAccessId=web-data@kaggle-161607.iam.gserviceaccount.com&Expires=1792274994&Signature=kCXmQMMwDRjwRg2LFawEQLNXvfzacHnrUlWc2QTK%2F1cCRV%2FBjNdoHs3Rtt9txjewZhNtdwYgvI8lH07L6pmFuUKEBfphdXS0ZUgbPI%2ByGhWpckIUMyDf9P5hVbEiUhE0Ts5jggNLtjzbbxcRJB624eeBQ3CX4h1%2FWlFe%2BnOT12r1RafwoX3DQ%2B8%2Fy6Cg5u3tSg9zAYLp5pl5rmUAzWIeTErleQ%2Fpr0Ht0iIURuVjPMfVftczFbRR%2Bmaai0xwX%2Fjd0eOqzhqFidxBy3TYGPJgnaJrfnmUwYh9A1jaacP3M3qQWhZgvd55jHCEDtcmxOgMZMN5F28v7UgcsNq9fipiLA%3D%3D&t=2026-08-07-17-13-03"
+      }
+    ],
+    "downloadAllFilesUrl": "/code/svzip/358224038",
+    "submission": {
+      "id": 57170394,
+      "sourceScriptVersionId": 358224038,
+      "scoreFormatted": "0.20"
+    },
+    "bestSubmissionScore": {
+      "scoreFormatted": "0.20",
+      "kernelVersionNumber": 1,
+      "kernelSessionUrl": "/code/jvnhonglei/gemma-4-superagent-reproduction?scriptVersionId=358224038"
+    },
+    "menuLinks": [
+      {
+        "href": "/code/jvnhonglei/gemma-4-superagent-reproduction/code",
+        "tab": "code",
+        "text": "Code",
+        "title": "Code"
+      },
+      {
+        "href": "/code/jvnhonglei/gemma-4-superagent-reproduction/notebook",
+        "tab": "notebook",
+        "text": "Notebook",
+        "title": "Notebook"
+      },
+      {
+        "href": "/code/jvnhonglei/gemma-4-superagent-reproduction/execution",
+        "showOnMobile": false,
+        "tab": "execution",
+        "text": "Execution Info",
+        "title": "Execution Info"
+      },
+      {
+        "href": "/code/jvnhonglei/gemma-4-superagent-reproduction/log",
+        "showOnMobile": false,
+        "tab": "log",
+        "text": "Log",
+        "title": "Log"
+      },
+      {
+        "count": 0,
+        "href": "/code/jvnhonglei/gemma-4-superagent-reproduction/data",
+        "tab": "data",
+        "text": "Input",
+        "title": "Input"
+      },
+      {
+        "href": "/code/jvnhonglei/gemma-4-superagent-reproduction/output",
+        "showOnMobile": false,
+        "tab": "output",
+        "text": "Output",
+        "title": "Output"
+      },
+      {
+        "count": 1,
+        "href": "/code/jvnhonglei/gemma-4-superagent-reproduction/comments",
+        "showZeroCountExplicitly": true,
+        "tab": "comments",
+        "text": "Comments",
+        "title": "Comments"
+      }
+    ],
+    "voteButton": {
+      "totalVotes": 27,
+      "medalVotes": 14,
+      "canUpvote": true,
+      "currentUserInfo": {
+        "id": 2374911,
+        "displayName": "scratchpad",
+        "userName": "scratchpad",
+        "thumbnailUrl": "https://storage.googleapis.com/kaggle-avatars/thumbnails/default-thumb.png",
+        "profileUrl": "/scratchpad",
+        "performanceTier": "CONTRIBUTOR"
+      },
+      "showVoters": true,
+      "alwaysShowVoters": true,
+      "kernelId": 138615187
+    },
+    "showSharingControls": true,
+    "moderationStatus": "PRIVATED_MODERATION_STATUS_NO_ABUSE",
+    "description": "",
+    "totalVersionCount": 1,
+    "currentVersionNumber": 1
+  }
+}

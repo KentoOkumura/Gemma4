@@ -1,0 +1,81 @@
+{
+  "retrieved_at": "2026-10-17T09:26:46.197377+00:00",
+  "request": {
+    "kernelIds": [
+      136290657
+    ],
+    "wantOutputFiles": false,
+    "unauthorizedAccessBehavior": "RETURN_NOTHING",
+    "deletedAccessBehavior": "RETURN_NOTHING",
+    "excludeResultsFilesOutputs": true,
+    "includeInvalidDataSources": false,
+    "outputFileTypes": []
+  },
+  "data": {
+    "kernels": [
+      {
+        "author": {
+          "id": 34249579,
+          "displayName": "Dmitrii Gluzdov",
+          "userName": "dmitriigluzdov",
+          "thumbnailUrl": "https://storage.googleapis.com/kaggle-avatars/thumbnails/34249579-kg.png?t=2026-07-06-04-04-57",
+          "profileUrl": "/dmitriigluzdov",
+          "performanceTier": "EXPERT",
+          "thumbnailName": "34249579-kg.png?t=2026-07-06-04-04-57"
+        },
+        "dataSources": [
+          {
+            "reference": {
+              "sourceType": "DATA_SOURCE_TYPE_DATASET_VERSION",
+              "sourceId": 20666506
+            },
+            "name": "Gemma 4 Task Soundness and Local Results",
+            "dataSourceUrl": "/datasets/dmitriigluzdov/gemma-4-task-soundness-and-local-results",
+            "thumbnailUrl": "https://storage.googleapis.com/kaggle-datasets-images/12312610/20659646/aab1dfeaba3088548c3cb19bdd8b1dc7/dataset-thumbnail.png?t=2026-10-13-05-04-27"
+          },
+          {
+            "reference": {
+              "sourceType": "DATA_SOURCE_TYPE_DATASET_VERSION",
+              "sourceId": 20666541
+            },
+            "name": "Gemma 4 Serving and LoRA Verification Kit",
+            "dataSourceUrl": "/datasets/dmitriigluzdov/gemma-4-serving-and-lora-verification-kit",
+            "thumbnailUrl": "https://storage.googleapis.com/kaggle-datasets-images/12312635/20659624/98dcdbc4b85532a06fd0927499fa5b34/dataset-thumbnail.png?t=2026-10-13-05-04-34"
+          },
+          {
+            "reference": {
+              "sourceId": 149921
+            },
+            "name": "Google - The Gemma 4 Developer Agent Competition",
+            "dataSourceUrl": "/competitions/gemma-4-developer-agent",
+            "thumbnailUrl": "https://storage.googleapis.com/kaggle-competitions/kaggle/149921/logos/thumb76_76.png?GoogleAccessId=web-data@kaggle-161607.iam.gserviceaccount.com&Expires=1792274994&Signature=kCXmQMMwDRjwRg2LFawEQLNXvfzacHnrUlWc2QTK%2F1cCRV%2FBjNdoHs3Rtt9txjewZhNtdwYgvI8lH07L6pmFuUKEBfphdXS0ZUgbPI%2ByGhWpckIUMyDf9P5hVbEiUhE0Ts5jggNLtjzbbxcRJB624eeBQ3CX4h1%2FWlFe%2BnOT12r1RafwoX3DQ%2B8%2Fy6Cg5u3tSg9zAYLp5pl5rmUAzWIeTErleQ%2Fpr0Ht0iIURuVjPMfVftczFbRR%2Bmaai0xwX%2Fjd0eOqzhqFidxBy3TYGPJgnaJrfnmUwYh9A1jaacP3M3qQWhZgvd55jHCEDtcmxOgMZMN5F28v7UgcsNq9fipiLA%3D%3D&t=2026-08-07-17-13-03"
+          }
+        ],
+        "id": 136290657,
+        "scriptVersionId": 357924861,
+        "languageName": "Python",
+        "aceLanguageName": "python",
+        "isNotebook": true,
+        "bestPublicScore": 0.18,
+        "lastRunExecutionTimeSeconds": 26,
+        "medal": "GOLD",
+        "title": "Gemma 4: Task Soundness, Serving and Evaluation",
+        "totalViews": 2089,
+        "totalVotes": 105,
+        "totalLines": 308,
+        "currentUrlSlug": "gemma-4-task-soundness-serving-and-evaluation",
+        "scriptVersionDateCreated": "2026-10-13T08:20:40.860Z",
+        "dateEvaluated": "2026-10-13T08:20:42.807Z",
+        "hasLinkedSubmission": true,
+        "cardImageUrl": "https://www.kaggleusercontent.com/kf/357924861/eyJhbGciOiJkaXIiLCJlbmMiOiJBMTI4Q0JDLUhTMjU2In0..ApyONckYyur-nTpn_GsAJQ.FUjuyTWQsntsSxdTI25_K4IHId9k4B2SV5eiKlL7LlIvkfuXoqHE4rbusEPeJQlZmdRF2BNqtBbl-ykysNwIXRtQY2BERnI0b_CSGua8xM4h6Mj9aYpZgN39H0n9YhtoJQG_tUL5_SlikCgjBbsEocCEhutmLP6Qo8K7OR_7987f5BD_KDupeIHxamxx6CDHYbT9UPD5aDSOIZOw77fPpfMSd7n5OPvzm2oehUlYaawCDcxKf0GqZOrBr9RyT0oO6sGotsxdzzme6gjCa63bK-OTPpMRixL2yqqQPRwYmGBdoWEkWzpvICSXZA0J_Q87aaH04RvN1urscnpRauMdMPpiITfq79zPIpcjOyboE-yfkKfqghnZIizJFfXgXnQBmCwi3YocIsV5sk_OrRRF1ZEiAr6AO7_ghKzm5MS8RbpL_2T0yZiqU5nnEVxyGxSn6OxKttS3YvTbuST71wGWidPO6zE5RTsZYRlBEM_8RVR0C1UdCoWoGB8mmHUUwMsC9jo6HtP3AW8dbkcdR0IcWfcPpocENEr8C68uMqsyO1bXRCdIzDHFVffUS7RTZUP8o6_VK5U4TKtepxiEXCCanzWYoAzCnHPo2Jlte8U4LdKi523XEZIGjusgcxuKQJLMaIWFEt3OACemlmlTYrLxRA.ghn_6gX82l3rhjhjZcmivg/01_graphical_abstract.png",
+        "lastRunTime": "2026-10-13T08:20:42.807Z",
+        "scriptUrl": "/code/dmitriigluzdov/gemma-4-task-soundness-serving-and-evaluation",
+        "scriptCommentsUrl": "/code/dmitriigluzdov/gemma-4-task-soundness-serving-and-evaluation/comments",
+        "scriptInputUrl": "/code/dmitriigluzdov/gemma-4-task-soundness-serving-and-evaluation/input",
+        "scriptEditUrl": "/code/dmitriigluzdov/gemma-4-task-soundness-serving-and-evaluation/edit",
+        "hasDataOutputFiles": true,
+        "dateCreated": "2026-09-28T17:51:43.590442600Z"
+      }
+    ]
+  }
+}

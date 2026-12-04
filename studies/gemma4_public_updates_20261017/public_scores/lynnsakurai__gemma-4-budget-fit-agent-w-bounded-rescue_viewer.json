@@ -1,0 +1,211 @@
+{
+  "retrieved_at": "2026-10-17T09:28:12.834368+00:00",
+  "request": {
+    "authorUserName": "lynnsakurai",
+    "kernelSlug": "gemma-4-budget-fit-agent-w-bounded-rescue",
+    "kernelVersionId": 0,
+    "tab": "code"
+  },
+  "data": {
+    "kernel": {
+      "id": 138663200,
+      "title": "Gemma 4: Budget-Fit Agent w/ Bounded Rescue",
+      "currentRunId": 358677131,
+      "mostRecentRunId": 358677131,
+      "url": "/code/lynnsakurai/gemma-4-budget-fit-agent-w-bounded-rescue",
+      "upvoteCount": 13,
+      "viewCount": 216,
+      "forkCount": 8,
+      "bestPublicScore": 0.18,
+      "author": {
+        "id": 36087701,
+        "displayName": "Arlene",
+        "userName": "lynnsakurai",
+        "thumbnailUrl": "https://storage.googleapis.com/kaggle-avatars/thumbnails/36087701-kg.jpg?t=2026-10-11-04-11-31",
+        "profileUrl": "/lynnsakurai",
+        "performanceTier": "EXPERT",
+        "progressionOptOut": false
+      },
+      "updatedTime": "2026-10-15T12:40:46.906666700Z",
+      "selfLink": "/kernels/138663200",
+      "dockerImagePinningType": "DOCKER_IMAGE_PINNING_TYPE_ORIGINAL",
+      "originalDockerImageId": 31480,
+      "medal": "BRONZE",
+      "slug": "gemma-4-budget-fit-agent-w-bounded-rescue",
+      "hasLinkedSubmission": true,
+      "canToggleVisibility": true
+    },
+    "kernelRun": {
+      "id": 358677131,
+      "kernelId": 138663200,
+      "status": "COMPLETE",
+      "kernelVersionType": "BATCH",
+      "sourceType": "EDITOR_TYPE_NOTEBOOK",
+      "language": "LANGUAGE_PYTHON",
+      "title": "Gemma 4: Budget-Fit Agent w/ Bounded Rescue",
+      "dateCreated": "2026-10-15T12:40:45.710Z",
+      "dateEvaluated": "2026-10-15T12:40:46.907Z",
+      "workerUptimeSeconds": 531,
+      "workerIpAddress": "172.21.73.22   ",
+      "workerIpAddressExternal": "34.132.199.109 ",
+      "scriptLanguageId": 9,
+      "scriptLanguageName": "IPython Notebook HTML",
+      "renderedOutputUrl": "https://www.kaggleusercontent.com/kf/358677131/eyJhbGciOiJkaXIiLCJlbmMiOiJBMTI4Q0JDLUhTMjU2In0..G4ttLQPJRkw4WYXH_o66ew.E0UA0MXJRTWpcc0vamuDPoFYzcE-mV7a_Y7-8to1xBzhQV2qGQbHTYaFLV1_E4iZH9WQJAT_2ANuF-5d5qrvbd3lHDWtgdxNGw3I6Z3ToutEYZFX1smfc1kwbgLMDab_XsGT_PMRS5oDtvrckNi7nymCi64_y-hm3_1Fv3kB7vFkee1ha9igd9vdR_86GhLqsjcakhDl-SOynvyCcijAJty_hMngR0Q_uLDGSzDYacHLMmJMH8LP--ZOUTS2tMZv0wa6wY863rdtflSLJeLCi_W2UxE7KCm5rYhhqJS20bzVYJcRCrUcFlXWaKsbmTRyfxouN1w4eXdmaPzZfnsfG5nUWHC2-w_WpPfC5B7o640So84qZ74tY4l71Wj_ORB7IzooS-E85U_2taiI3hPCSdSmp3gt1NfmXSBIsoEo01txxHutNiqTeFhz7LV9gR8DCv-Bmjw0kMNmbWJb8sghisGtDu21ZVdvHuHCOGOlv-kJPuB3LRsPkSZxoBrjJwALCRdDVVywzZmmmwQHQArcxIsMMqs75R6mKYZbeTbVSVFOKQMDbGOfXMUx9jdxXmGRy8YfODWSP-cuVB3g2lpAS3qAlb_Tom8RkhWL4cgvaW3KjdQcEDlmBfvnUXGaPf1UklxDdRK2U0cotI-bJbW8VQ.sqwEatiU03io1sm8CYDLAQ/__results__.html?sharingControls=true",
+      "isolatorResults": "<results><dockerfile_url>gcr.io/kaggle-images/python@sha256:81b1e7c4b4f0f2a7e0a33943c95754b1b7af6b30d65221633a284b6b601cd84a</dockerfile_url><docker_image_digest>81b1e7c4b4f0f2a7e0a33943c95754b1b7af6b30d65221633a284b6b601cd84a</docker_image_digest><docker_image_id>sha256:d0e14871a98b53b7f7c9422e687599b80d4c7ada8df408fcd66dc9918811bbf4</docker_image_id><docker_image_name>gcr.io/kaggle-images/python@sha256:81b1e7c4b4f0f2a7e0a33943c95754b1b7af6b30d65221633a284b6b601cd84a</docker_image_name><exit_code>0</exit_code><output_size_bytes>3252</output_size_bytes><run_time_seconds>20.3966145</run_time_seconds><used_all_space>false</used_all_space><timeout_exceeded>false</timeout_exceeded><out_of_memory>false</out_of_memory><invalid_path_errors>false</invalid_path_errors><succeeded>true</succeeded><was_killed>false</was_killed><infra_container_error>false</infra_container_error></results>",
+      "runInfo": {
+        "dockerfileUrl": "https://github.com/Kaggle/docker-python/blob/main/Dockerfile.tmpl",
+        "dockerHubUrl": "https://gcr.io/kaggle-images/python@sha256:81b1e7c4b4f0f2a7e0a33943c95754b1b7af6b30d65221633a284b6b601cd84a",
+        "dockerImageDigest": "81b1e7c4b4f0f2a7e0a33943c95754b1b7af6b30d65221633a284b6b601cd84a",
+        "dockerImageId": "sha256:d0e14871a98b53b7f7c9422e687599b80d4c7ada8df408fcd66dc9918811bbf4",
+        "dockerImageName": "gcr.io/kaggle-images/python@sha256:81b1e7c4b4f0f2a7e0a33943c95754b1b7af6b30d65221633a284b6b601cd84a",
+        "outputSizeBytes": 3252,
+        "runTimeSeconds": 20.3966145,
+        "succeeded": true
+      },
+      "dockerImageVersionId": 31480,
+      "dataSources": [
+        {
+          "sourceId": 149921,
+          "databundleVersionId": 21830830,
+          "mountSlug": "competitions/gemma-4-developer-agent"
+        }
+      ],
+      "useNewKernelsBackend": true,
+      "authorUserId": 36087701,
+      "kernelVersionNumber": 3
+    },
+    "author": {
+      "id": 36087701,
+      "displayName": "Arlene",
+      "userName": "lynnsakurai",
+      "thumbnailUrl": "https://storage.googleapis.com/kaggle-avatars/thumbnails/36087701-kg.jpg?t=2026-10-11-04-11-31",
+      "profileUrl": "/lynnsakurai",
+      "performanceTier": "EXPERT",
+      "progressionOptOut": false
+    },
+    "baseUrl": "/code/lynnsakurai/gemma-4-budget-fit-agent-w-bounded-rescue",
+    "collaborators": {
+      "owner": {
+        "userId": 36087701,
+        "profileUrl": "/lynnsakurai",
+        "thumbnailUrl": "https://storage.googleapis.com/kaggle-avatars/thumbnails/36087701-kg.jpg?t=2026-10-11-04-11-31",
+        "name": "Arlene",
+        "slug": "lynnsakurai",
+        "userTier": "EXPERT",
+        "type": "OWNER",
+        "progressionOptOut": false
+      }
+    },
+    "initialTab": "code",
+    "outputFiles": [
+      {
+        "kernelSessionId": 358677131,
+        "kernelId": 138663200,
+        "name": "submission.zip",
+        "contentLength": 3252,
+        "fullPath": "submission.zip",
+        "downloadUrl": "https://www.kaggleusercontent.com/kf/358677131/eyJhbGciOiJkaXIiLCJlbmMiOiJBMTI4Q0JDLUhTMjU2In0..FDPMfXMIKe2MYDibn_oSmg._qj-tVrMviIZe0jTuHd4vNMRinuM0Nl-3q4ulKZwH43cJQLFvSY3t7kfTzMkjr9FQBAV1AXQNfZFNskKKCWYvP1qa0i7785ai3hW-eYOMH2FQSGUZcLSfur5iHKqCjw7kzGlrZVr82TqSHj9HtsOVjCSLOaMmMIKe3V_fAMI9SlJ-v_du7Lhite74kL9G1qFVn8bgznKeLzNjv0ppMl6NqQ3CWpNcWxf6zOC6zgrb_Wc2C9o-wW_OAvhEvPWo2NEfnKz7YNGc36sAXFJF4B7oGcfMsst0CmUb6lLPBxT3vlA6176zCSle9j0U3wY8CcLL3vlGPqRkRrxTOaQMD-ysldAXgFR70yidYGIs7aMr3X9Y5ahHdFqmXKiUdtAJMTz4otbpFVWSopSMPpAe65bMFM_ZXrNRMLn400vbu6NiT3TOjNUjSFeEBloYbBky4uK2YAPmWOjcpqw8R_LmHkuqbAgsJqi8wpCLH2BvxdLxJBZMIlx-hBb6EcLzDPCFaVb5W4uqcbv5VDE6R-MigmXfOVdKd29LpzUMGS9batLjJpB_YZmeTu5H-4zCUyvPRdaHNfpA0zlKzAVF9zk4QeTO-ywIEzIdMw2bFnjkjd-Exl_sMTsrQV4fvKJTLVzJnNjOvCawcKrFT1GxySRGGNCxg.y2PhtRwptEOjI0IzVY4W_w/submission.zip",
+        "fileType": ""
+      }
+    ],
+    "dataSources": [
+      {
+        "sourceId": 149921,
+        "databundleVersionId": 21830830,
+        "mountSlug": "competitions/gemma-4-developer-agent"
+      }
+    ],
+    "renderableDataSources": [
+      {
+        "reference": {
+          "sourceId": 149921
+        },
+        "name": "Google - The Gemma 4 Developer Agent Competition",
+        "dataSourceUrl": "/competitions/gemma-4-developer-agent",
+        "thumbnailUrl": "https://storage.googleapis.com/kaggle-competitions/kaggle/149921/logos/thumb76_76.png?GoogleAccessId=web-data@kaggle-161607.iam.gserviceaccount.com&Expires=1792274994&Signature=kCXmQMMwDRjwRg2LFawEQLNXvfzacHnrUlWc2QTK%2F1cCRV%2FBjNdoHs3Rtt9txjewZhNtdwYgvI8lH07L6pmFuUKEBfphdXS0ZUgbPI%2ByGhWpckIUMyDf9P5hVbEiUhE0Ts5jggNLtjzbbxcRJB624eeBQ3CX4h1%2FWlFe%2BnOT12r1RafwoX3DQ%2B8%2Fy6Cg5u3tSg9zAYLp5pl5rmUAzWIeTErleQ%2Fpr0Ht0iIURuVjPMfVftczFbRR%2Bmaai0xwX%2Fjd0eOqzhqFidxBy3TYGPJgnaJrfnmUwYh9A1jaacP3M3qQWhZgvd55jHCEDtcmxOgMZMN5F28v7UgcsNq9fipiLA%3D%3D&t=2026-08-07-17-13-03"
+      }
+    ],
+    "downloadAllFilesUrl": "/code/svzip/358677131",
+    "submission": {
+      "id": 57230633,
+      "sourceScriptVersionId": 358677131,
+      "scoreFormatted": "0.15"
+    },
+    "bestSubmissionScore": {
+      "scoreFormatted": "0.18",
+      "kernelVersionNumber": 2,
+      "kernelSessionUrl": "/code/lynnsakurai/gemma-4-budget-fit-agent-w-bounded-rescue?scriptVersionId=358320692"
+    },
+    "menuLinks": [
+      {
+        "href": "/code/lynnsakurai/gemma-4-budget-fit-agent-w-bounded-rescue/code",
+        "tab": "code",
+        "text": "Code",
+        "title": "Code"
+      },
+      {
+        "href": "/code/lynnsakurai/gemma-4-budget-fit-agent-w-bounded-rescue/notebook",
+        "tab": "notebook",
+        "text": "Notebook",
+        "title": "Notebook"
+      },
+      {
+        "href": "/code/lynnsakurai/gemma-4-budget-fit-agent-w-bounded-rescue/execution",
+        "showOnMobile": false,
+        "tab": "execution",
+        "text": "Execution Info",
+        "title": "Execution Info"
+      },
+      {
+        "href": "/code/lynnsakurai/gemma-4-budget-fit-agent-w-bounded-rescue/log",
+        "showOnMobile": false,
+        "tab": "log",
+        "text": "Log",
+        "title": "Log"
+      },
+      {
+        "count": 0,
+        "href": "/code/lynnsakurai/gemma-4-budget-fit-agent-w-bounded-rescue/data",
+        "tab": "data",
+        "text": "Input",
+        "title": "Input"
+      },
+      {
+        "href": "/code/lynnsakurai/gemma-4-budget-fit-agent-w-bounded-rescue/output",
+        "showOnMobile": false,
+        "tab": "output",
+        "text": "Output",
+        "title": "Output"
+      },
+      {
+        "count": 0,
+        "href": "/code/lynnsakurai/gemma-4-budget-fit-agent-w-bounded-rescue/comments",
+        "showZeroCountExplicitly": true,
+        "tab": "comments",
+        "text": "Comments",
+        "title": "Comments"
+      }
+    ],
+    "voteButton": {
+      "totalVotes": 13,
+      "medalVotes": 10,
+      "canUpvote": true,
+      "currentUserInfo": {
+        "id": 2374911,
+        "displayName": "scratchpad",
+        "userName": "scratchpad",
+        "thumbnailUrl": "https://storage.googleapis.com/kaggle-avatars/thumbnails/default-thumb.png",
+        "profileUrl": "/scratchpad",
+        "performanceTier": "CONTRIBUTOR"
+      },
+      "showVoters": true,
+      "alwaysShowVoters": true,
+      "kernelId": 138663200
+    },
+    "showSharingControls": true,
+    "moderationStatus": "PRIVATED_MODERATION_STATUS_NO_ABUSE",
+    "description": "",
+    "totalVersionCount": 3,
+    "currentVersionNumber": 3
+  }
+}

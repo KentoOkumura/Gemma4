@@ -1,0 +1,53 @@
+{
+  "topic": {
+    "id": 751973,
+    "title": "Our whole entry is public: configs, local runs, hidden scores (Apache-2.0)",
+    "url": "/competitions/gemma-4-developer-agent/discussion/751973",
+    "postDate": "2026-10-23T09:15:01.183Z",
+    "lastCommentDate": null,
+    "authorName": "Carson Rodrigues",
+    "authorUrl": "https://www.kaggle.com/carsonrodrigues",
+    "votes": 1,
+    "commentCount": 3,
+    "forumName": "Google - The Gemma 4 Developer Agent Competition",
+    "forumId": 11630393,
+    "content": "<p>Sharing our code publicly, as the rules ask:\n<a href=\"https://github.com/rodriguescarson/gemma-swe-agent\" target=\"_blank\">https://github.com/rodriguescarson/gemma-swe-agent</a></p>\n<p>It has every agent configuration we submitted, the per-task results of every 74-task local run (on Kaggle's 4xL4 and on a GPU paced to it), all our hidden scores, and the rules we wrote down before each run.</p>\n<p>One finding that might save you a slot: our local screen never ranked our hidden scores. Two configs that tied at 28/74 locally scored 0.17 and 0.10 on the hidden set. A change that won 9-0 against its parent locally scored lower hidden. Single tweaks moved about one task either way.</p>\n<p>Our best is 0.17, so this is as much a record of what didn't work as of what did. Code is Apache-2.0.</p>"
+  },
+  "comment_pages": [
+    {
+      "page_token": null,
+      "next_page_token": null,
+      "comments": [
+        {
+          "id": 3543701,
+          "authorName": "Murugesan Narayanaswamy",
+          "authorUrl": "",
+          "postDate": "2026-10-23T21:49:10.063Z",
+          "content": "<p>Thanks for sharing!  Really appreciated.</p>\n<p>I have a similar pipeline which have not yet crossed 0.08, so trying some new things..</p>",
+          "votes": 0,
+          "replies": []
+        },
+        {
+          "id": 3543381,
+          "authorName": "Yurnero",
+          "authorUrl": "",
+          "postDate": "2026-10-23T10:40:18.140Z",
+          "content": "<p>You dont have to share your code publicly</p>",
+          "votes": 0,
+          "replies": []
+        },
+        {
+          "id": 3543566,
+          "authorName": "Ahmed Awelkair",
+          "authorUrl": "",
+          "postDate": "2026-10-23T16:42:16.823Z",
+          "content": "<p>Thanks I guess</p>",
+          "votes": 0,
+          "replies": []
+        }
+      ]
+    }
+  ],
+  "source": "https://www.kaggle.com/competitions/gemma-4-developer-agent/discussion/751973",
+  "retrieved_at": "2026-10-26T10:23:21.830466+00:00"
+}

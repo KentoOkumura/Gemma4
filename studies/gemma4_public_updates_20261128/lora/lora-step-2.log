@@ -1,0 +1,107 @@
+[{"stream_name":"stderr","time":7.230840109,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.230879825,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.230883716,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.230885748,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":7.825219218,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.825242618,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.825245446,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.825247679,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":9.680336608,"data":"Attached inputs:\n"}
+,{"stream_name":"stdout","time":9.680359492000001,"data":"   competitions/gemma-4-developer-agent/HARNESS_README.md\n"}
+,{"stream_name":"stdout","time":9.680362214,"data":"   competitions/gemma-4-developer-agent/docker\n"}
+,{"stream_name":"stdout","time":9.680364242,"data":"   competitions/gemma-4-developer-agent/embeddings\n"}
+,{"stream_name":"stdout","time":9.680366171,"data":"   competitions/gemma-4-developer-agent/graphs\n"}
+,{"stream_name":"stdout","time":9.680368076,"data":"   competitions/gemma-4-developer-agent/sample_submission\n"}
+,{"stream_name":"stdout","time":9.68037001,"data":"   competitions/gemma-4-developer-agent/sandbox\n"}
+,{"stream_name":"stdout","time":9.680371768,"data":"   competitions/gemma-4-developer-agent/snapshots\n"}
+,{"stream_name":"stdout","time":9.680373522,"data":"   competitions/gemma-4-developer-agent/tasks.jsonl\n"}
+,{"stream_name":"stdout","time":9.680375265,"data":"   competitions/gemma-4-developer-agent/wheels\n"}
+,{"stream_name":"stdout","time":9.680377135,"data":"   datasets/dmitriigluzdov/gemma-4-serving-and-lora-verification-kit\n"}
+,{"stream_name":"stdout","time":9.680379035,"data":"   datasets/metric/gemma-4-developer-agent-wheelhouse\n"}
+,{"stream_name":"stdout","time":9.680380855,"data":"   models/google/gemma-4\n"}
+,{"stream_name":"stdout","time":21.361808751,"data":"installed 3 pinned wheels on 4 GPUs\n"}
+,{"stream_name":"stdout","time":30.369107804,"data":"pre-installed bitsandbytes: does not work | ModuleNotFoundError: No module named 'bitsandbytes'\n"}
+,{"stream_name":"stdout","time":40.787993928,"data":"bitsandbytes wheel bitsandbytes-0.46.1-py3-none-manylinux_2_24_x86_64.whl: does not work | Native code method attempted to call: lib.cquantize_blockwise_bf16_nf4()\n"}
+,{"stream_name":"stdout","time":40.788013508,"data":"4-bit loading: OFF. The model will load in bf16 (about 62 GB over the 4 GPUs); MAX_CONTEXT is now 8192\n"}
+,{"stream_name":"stdout","time":547.200746513,"data":"model loaded in 8.1 minutes on 4 GPUs\n"}
+,{"stream_name":"stdout","time":564.824049967,"data":"train: 52 examples (49 Gemma, 3 Qwen), 331,220 tokens; held out: 8; skipped: {'too long': 1085, 'not an edit of a source file': 26168}\n"}
+,{"stream_name":"stdout","time":564.824104931,"data":"supervised tokens (only the edit calls): 6,790\n"}
+,{"stream_name":"stdout","time":564.909339458,"data":"LoRA on 90 modules, 27,238,400 trainable values\n"}
+,{"stream_name":"stderr","time":565.203103053,"data":"[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.\n"}
+,{"stream_name":"stderr","time":565.203142433,"data":"\n"}
+,{"stream_name":"stderr","time":565.203145618,"data":"[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.\n"}
+,{"stream_name":"stdout","time":689.562628822,"data":"held-out loss before training: 0.0150\n"}
+,{"stream_name":"stdout","time":1005.109378446,"data":"   4.5 min | update 1 | 4 examples | loss 0.0561 | 9.3 ms per token\n"}
+,{"stream_name":"stdout","time":1227.896641632,"data":"   8.1 min | update 2 | 8 examples | loss 0.0168 | 9.4 ms per token\n"}
+,{"stream_name":"stdout","time":1526.92800396,"data":"  13.1 min | update 3 | 12 examples | loss 0.0026 | 9.9 ms per token\n"}
+,{"stream_name":"stdout","time":1803.754904709,"data":"  17.7 min | update 4 | 16 examples | loss 0.0241 | 10.0 ms per token\n"}
+,{"stream_name":"stdout","time":2119.967613631,"data":"  22.4 min | update 5 | 20 examples | loss 0.0052 | 10.0 ms per token\n"}
+,{"stream_name":"stdout","time":2344.997770261,"data":"  26.1 min | update 6 | 24 examples | loss 0.0217 | 10.0 ms per token\n"}
+,{"stream_name":"stdout","time":2621.771261608,"data":"  31.2 min | update 7 | 28 examples | loss 0.0123 | 10.2 ms per token\n"}
+,{"stream_name":"stdout","time":2847.702067787,"data":"  34.9 min | update 8 | 32 examples | loss 0.0092 | 10.1 ms per token\n"}
+,{"stream_name":"stdout","time":3115.474119273,"data":"  39.5 min | update 9 | 36 examples | loss 0.0342 | 10.2 ms per token\n"}
+,{"stream_name":"stdout","time":3348.579965148,"data":"  43.5 min | update 10 | 40 examples | loss 0.0401 | 10.2 ms per token\n"}
+,{"stream_name":"stdout","time":3645.633472672,"data":"  47.8 min | update 11 | 44 examples | loss 0.0138 | 10.1 ms per token\n"}
+,{"stream_name":"stdout","time":3916.031881977,"data":"  52.9 min | update 12 | 48 examples | loss 0.0103 | 10.2 ms per token\n"}
+,{"stream_name":"stdout","time":4120.820301033,"data":"  55.8 min | update 13 | 52 examples | loss 0.0171 | 10.1 ms per token\n"}
+,{"stream_name":"stdout","time":4436.115516014,"data":"  61.7 min | update 14 | 56 examples | loss 0.0126 | 10.3 ms per token\n"}
+,{"stream_name":"stdout","time":4658.65596012,"data":"  65.2 min | update 15 | 60 examples | loss 0.0047 | 10.2 ms per token\n"}
+,{"stream_name":"stdout","time":4957.704788155,"data":"  70.2 min | update 16 | 64 examples | loss 0.0048 | 10.3 ms per token\n"}
+,{"stream_name":"stdout","time":5234.524646463,"data":"  74.8 min | update 17 | 68 examples | loss 0.0062 | 10.3 ms per token\n"}
+,{"stream_name":"stdout","time":5550.733233624,"data":"  79.6 min | update 18 | 72 examples | loss 0.0040 | 10.2 ms per token\n"}
+,{"stream_name":"stdout","time":5775.802546056,"data":"  83.3 min | update 19 | 76 examples | loss 0.0112 | 10.2 ms per token\n"}
+,{"stream_name":"stdout","time":6052.468406169,"data":"  88.4 min | update 20 | 80 examples | loss 0.0026 | 10.3 ms per token\n"}
+,{"stream_name":"stdout","time":6278.559482195,"data":"  92.0 min | update 21 | 84 examples | loss 0.0063 | 10.3 ms per token\n"}
+,{"stream_name":"stdout","time":6546.452926922,"data":"  96.7 min | update 22 | 88 examples | loss 0.0652 | 10.3 ms per token\n"}
+,{"stream_name":"stdout","time":6779.393677359,"data":" 100.7 min | update 23 | 92 examples | loss 0.0478 | 10.3 ms per token\n"}
+,{"stream_name":"stdout","time":7076.297448316,"data":" 105.0 min | update 24 | 96 examples | loss 0.0166 | 10.2 ms per token\n"}
+,{"stream_name":"stdout","time":7346.701110048,"data":" 110.1 min | update 25 | 100 examples | loss 0.0244 | 10.3 ms per token\n"}
+,{"stream_name":"stdout","time":7551.591566391,"data":" 113.0 min | update 26 | 104 examples | loss 0.0071 | 10.2 ms per token\n"}
+,{"stream_name":"stdout","time":7866.732768034,"data":" 118.8 min | update 27 | 108 examples | loss 0.0089 | 10.3 ms per token\n"}
+,{"stream_name":"stdout","time":8089.253579249,"data":" 122.4 min | update 28 | 112 examples | loss 0.0072 | 10.3 ms per token\n"}
+,{"stream_name":"stdout","time":8388.202030289,"data":" 127.4 min | update 29 | 116 examples | loss 0.0041 | 10.3 ms per token\n"}
+,{"stream_name":"stdout","time":8664.970611137,"data":" 132.0 min | update 30 | 120 examples | loss 0.0026 | 10.3 ms per token\n"}
+,{"stream_name":"stdout","time":8981.147661614,"data":" 136.7 min | update 31 | 124 examples | loss 0.0069 | 10.3 ms per token\n"}
+,{"stream_name":"stdout","time":9206.316549342,"data":" 140.5 min | update 32 | 128 examples | loss 0.0128 | 10.3 ms per token\n"}
+,{"stream_name":"stdout","time":9482.823076598,"data":" 145.6 min | update 33 | 132 examples | loss 0.0103 | 10.3 ms per token\n"}
+,{"stream_name":"stdout","time":9708.886986261,"data":" 149.2 min | update 34 | 136 examples | loss 0.0100 | 10.3 ms per token\n"}
+,{"stream_name":"stdout","time":9976.929088969,"data":" 153.9 min | update 35 | 140 examples | loss 0.0059 | 10.3 ms per token\n"}
+,{"stream_name":"stdout","time":10209.868233918,"data":" 157.8 min | update 36 | 144 examples | loss 0.0033 | 10.3 ms per token\n"}
+,{"stream_name":"stdout","time":10506.770528104,"data":" 162.1 min | update 37 | 148 examples | loss 0.0017 | 10.3 ms per token\n"}
+,{"stream_name":"stdout","time":10777.159561163,"data":" 167.3 min | update 38 | 152 examples | loss 0.0072 | 10.3 ms per token\n"}
+,{"stream_name":"stdout","time":10981.915132123,"data":" 170.2 min | update 39 | 156 examples | loss 0.0010 | 10.3 ms per token\n"}
+,{"stream_name":"stdout","time":11297.109795842,"data":" 176.0 min | update 40 | 160 examples | loss 0.0092 | 10.3 ms per token\n"}
+,{"stream_name":"stdout","time":11519.59569404,"data":" 179.6 min | update 41 | 164 examples | loss 0.0021 | 10.3 ms per token\n"}
+,{"stream_name":"stdout","time":11818.497894103,"data":" 184.6 min | update 42 | 168 examples | loss 0.0027 | 10.3 ms per token\n"}
+,{"stream_name":"stdout","time":12095.350155041,"data":" 189.2 min | update 43 | 172 examples | loss 0.0058 | 10.3 ms per token\n"}
+,{"stream_name":"stdout","time":12411.634494406,"data":" 193.9 min | update 44 | 176 examples | loss 0.0028 | 10.3 ms per token\n"}
+,{"stream_name":"stdout","time":12636.594015037,"data":" 197.7 min | update 45 | 180 examples | loss 0.0062 | 10.3 ms per token\n"}
+,{"stream_name":"stdout","time":12913.360360766,"data":" 202.8 min | update 46 | 184 examples | loss 0.0033 | 10.3 ms per token\n"}
+,{"stream_name":"stdout","time":13139.391416327,"data":" 206.4 min | update 47 | 188 examples | loss 0.0053 | 10.3 ms per token\n"}
+,{"stream_name":"stdout","time":13407.184735601,"data":" 211.1 min | update 48 | 192 examples | loss 0.0041 | 10.3 ms per token\n"}
+,{"stream_name":"stdout","time":13640.004897637,"data":" 215.0 min | update 49 | 196 examples | loss 0.0023 | 10.3 ms per token\n"}
+,{"stream_name":"stdout","time":13936.80766895,"data":" 219.3 min | update 50 | 200 examples | loss 0.0012 | 10.3 ms per token\n"}
+,{"stream_name":"stdout","time":14207.136512704,"data":" 224.4 min | update 51 | 204 examples | loss 0.0048 | 10.3 ms per token\n"}
+,{"stream_name":"stdout","time":14412.022848986,"data":" 227.3 min | update 52 | 208 examples | loss 0.0006 | 10.3 ms per token\n"}
+,{"stream_name":"stdout","time":14727.185386293,"data":" 233.2 min | update 53 | 212 examples | loss 0.0075 | 10.3 ms per token\n"}
+,{"stream_name":"stdout","time":14949.538768055,"data":" 236.8 min | update 54 | 216 examples | loss 0.0014 | 10.3 ms per token\n"}
+,{"stream_name":"stdout","time":15239.777860153,"data":"{\n"}
+,{"stream_name":"stdout","time":15239.777907781,"data":" \"examples_seen\": 218,\n"}
+,{"stream_name":"stdout","time":15239.777912032,"data":" \"of\": 52,\n"}
+,{"stream_name":"stdout","time":15239.777923366,"data":" \"updates\": 54,\n"}
+,{"stream_name":"stdout","time":15239.777925677,"data":" \"out_of_memory_skips\": 0,\n"}
+,{"stream_name":"stdout","time":15239.77792766,"data":" \"tokens\": 1391536,\n"}
+,{"stream_name":"stdout","time":15239.777929457,"data":" \"ms_per_token\": 10.5,\n"}
+,{"stream_name":"stdout","time":15239.777931318,"data":" \"held_out_loss_before\": 0.015,\n"}
+,{"stream_name":"stdout","time":15239.77793326,"data":" \"held_out_loss_after\": 0.0034\n"}
+,{"stream_name":"stdout","time":15239.777935012,"data":"}\n"}
+,{"stream_name":"stdout","time":15239.7779367,"data":"OK: adapter saved, 180 tensors, 52 MB\n"}
+,{"stream_name":"stderr","time":15244.591127072,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":15244.591151783,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":15244.756640341,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":15244.756662545,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":15245.586306439,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":15245.674815865,"data":"[NbConvertApp] Writing 44343 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":15248.296465914,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":15248.899204266,"data":"[NbConvertApp] Writing 384308 bytes to __results__.html\n"}
+]

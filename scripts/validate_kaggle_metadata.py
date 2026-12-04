@@ -152,6 +152,26 @@ def _compare_bytes(
         errors.append(f"prepared package is stale; {label} differs from {current_path}")
 
 
+def _bootstrap_dependency_sources(config: dict[str, Any], kind: str) -> dict[str, Path]:
+    dependencies = get_nested(config, f"runtime.kaggle.{kind}.bootstrap_dependency_files")
+    if dependencies is None:
+        dependencies = get_nested(config, "runtime.kaggle.bootstrap_dependency_files")
+    sources: dict[str, Path] = {}
+    for item in dependencies if isinstance(dependencies, list) else []:
+        if not isinstance(item, dict):
+            raise ValueError("invalid bootstrap dependency mapping")
+        source, destination = item.get("source"), item.get("destination")
+        if not isinstance(source, str) or not isinstance(destination, str):
+            raise ValueError("invalid bootstrap dependency mapping")
+        if any(
+            Path(value).is_absolute() or ".." in Path(value).parts
+            for value in (source, destination)
+        ):
+            raise ValueError("unsafe bootstrap dependency mapping")
+        sources[destination] = ROOT / source
+    return sources
+
+
 def _repository_consistency_errors(
     package_dir: Path,
     notebook_path: Path,
@@ -252,28 +272,13 @@ def _repository_consistency_errors(
                     f"generated notebook bootstrap is missing experiment source: {source_path.name}"
                 )
 
-    dependency_files = get_nested(
-        experiment_config,
-        f"runtime.kaggle.{notebook_kind}.bootstrap_dependency_files",
-    )
-    if dependency_files is None:
-        dependency_files = get_nested(
-            experiment_config,
-            "runtime.kaggle.bootstrap_dependency_files",
-        )
-    dependency_sources: dict[str, Path] = {}
-    if isinstance(dependency_files, list):
-        for item in dependency_files:
-            if not isinstance(item, dict):
-                continue
-            source_value = item.get("source")
-            destination_value = item.get("destination")
-            if isinstance(source_value, str) and isinstance(destination_value, str):
-                dependency_sources[destination_value] = ROOT / source_value
+    dependency_sources = _bootstrap_dependency_sources(experiment_config, notebook_kind)
 
     for relative_path, contents in bootstrap_files.items():
         relative = Path(relative_path)
         dependency_source = dependency_sources.get(relative_path)
+        if dependency_source is not None and not dependency_source.is_file():
+            errors.append(f"configured bootstrap dependency missing: {dependency_source}")
         source_candidates = (
             [dependency_source]
             if dependency_source is not None
@@ -372,8 +377,19 @@ def validate_package(package_dir: Path) -> dict[str, Any]:
         else:
             if "project.yml" not in embedded_files:
                 errors.append("generated notebook bootstrap is missing project.yml")
+            # Explicit mappings override same-named experiment files in the embedded
+            # bundle. The package's config.yaml still records current prepare settings.
+            # Only repository packages can resolve these sources; consistency checks
+            # below also require the packaged settings to equal the current repository.
+            dependency_sources = (
+                _bootstrap_dependency_sources(experiment_config, package_dir.name)
+                if _repository_package_context(package_dir) is not None
+                else {}
+            )
             for relative_path, contents in embedded_files.items():
-                packaged_support = package_dir / relative_path
+                packaged_support = dependency_sources.get(
+                    relative_path, package_dir / relative_path
+                )
                 if packaged_support.is_file() and packaged_support.read_bytes() != contents:
                     errors.append(
                         f"bootstrap support file does not match prepared package: {relative_path}"

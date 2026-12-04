@@ -1,0 +1,23 @@
+Warning: Looks like you're using an outdated `kaggle` version (installed: 2.2.4), please consider upgrading to the latest version (2.2.5)
+id,title,authorName,commentCount,votes,postDate
+749585,Clarification on Using Claude/GPT-Generated Trajectories for Training,,1,0,2026-10-15 14:05:50.858000
+749505,Getting Started notebook fails: wheelhouse is cp312 but environment is Python 3.13 / torch 2.11,,1,1,2026-10-15 06:43:00.228000
+749528,"LoRA adapter loads and is served, but has no effect on outputs (current wheelhouse, 4×L4) – repro inside",,1,1,2026-10-15 08:52:16.521000
+749510,It's been 3 days since i started i am still doing the pre prep.,,1,0,2026-10-15 07:08:10.776000
+749501,Notebook threw exception error - LoRa,,0,0,2026-10-15 05:44:27.791000
+749439,Reference patches failing in the starter notebook — is this expected?,,0,1,2026-10-14 22:03:09.752000
+744692,"Compaction can't trigger at token_threshold 32,768, and overflow then discards the patch (follow-up to #743456)",,5,3,2026-09-30 19:34:01.136000
+749200,"Constantly facing ""Notebook threw Exception""",,4,1,2026-10-14 09:26:37.271000
+748482,Some training tasks can't be solved from the task text alone,,2,3,2026-10-12 08:49:19.171000
+749224,Does hosted ZIP scoring use our weekly GPU quota?,,1,0,2026-10-14 11:30:31.677000
+749205,Hugginface LoRA Adapters or Datasets,,0,0,2026-10-14 09:43:38.771000
+749198,"Found, not fixed: 38% of default-prompt tasks never edit a source file; an edit deadline turns most into wrong edits",,0,2,2026-10-14 09:03:40.617000
+748051,The top of the leaderboard is dominated by those who trained LoRA's.,,12,11,2026-10-10 11:43:33.268000
+745942,Submissions stuck in queue for a long time,,2,2,2026-10-05 11:30:59.040000
+748323,"Same 314 code-graph queries, four wheelhouse builds: results 82 → 11 → 270 → 270 (a CPU replay)",,3,5,2026-10-11 14:49:45.894000
+749139,"Again, my second submission is at 17hr.. no result..",,1,-1,2026-10-14 02:45:15.831000
+748890,[Fixed] Unable to download data.,,3,0,2026-10-13 13:31:53.561000
+749114,Question on the public Docker grading path: wheel selection for older base commits,,0,1,2026-10-14 00:55:57.440000
+748919,Problem statements with PR descriptions without issue detail,,1,0,2026-10-13 15:19:05.242000
+748999,Looking for a team or team mates,,0,0,2026-10-13 18:39:49.531000
+Next Page Token = 6

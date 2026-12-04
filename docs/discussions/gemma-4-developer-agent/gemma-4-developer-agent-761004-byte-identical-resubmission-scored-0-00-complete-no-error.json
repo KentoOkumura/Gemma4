@@ -1,0 +1,135 @@
+{
+  "topic": {
+    "id": 761004,
+    "title": "Byte-identical resubmission scored 0.00 (COMPLETE, no error)",
+    "url": "/competitions/gemma-4-developer-agent/discussion/761004",
+    "postDate": "2026-11-22T07:22:58.352Z",
+    "lastCommentDate": null,
+    "authorName": "Jiatian Zhang2",
+    "authorUrl": "https://www.kaggle.com/jiatianzhang2",
+    "votes": 4,
+    "commentCount": 12,
+    "forumName": "Google - The Gemma 4 Developer Agent Competition",
+    "forumId": 11630393,
+    "content": "<p>Hi <a href=\"/ashleyoldacre\" target=\"_blank\">@ashleyoldacre</a> and everyone,</p>\n<p>Has anyone else recently seen a byte-identical resubmission finish with <code>SubmissionStatus.COMPLETE</code>, <strong>no error message</strong>, and score <strong><code>0.00</code></strong>?</p>\n<p>We submitted the exact same single-agent 31B submission zip (no LoRA) three times to measure variance. I verified via the Kaggle submission download API that the uploaded archive stored on Kaggle for the <code>0.00</code> run is <strong>byte-for-byte identical</strong> (<code>3,908</code> bytes, identical SHA-256 <code>959e349b...</code>) to our earlier runs:</p>\n<table>\n<thead>\n<tr>\n<th>Submission ID</th>\n<th>Date (UTC)</th>\n<th>Status</th>\n<th>Public Score</th>\n<th><code>total_bytes</code> (API)</th>\n<th>Error</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><code>58372206</code></td>\n<td>2026-11-15</td>\n<td>COMPLETE</td>\n<td><code>0.20</code></td>\n<td><code>90,587</code></td>\n<td>(none)</td>\n</tr>\n<tr>\n<td><code>58451698</code></td>\n<td>2026-11-17</td>\n<td>COMPLETE</td>\n<td><code>0.18</code></td>\n<td><code>90,951</code></td>\n<td>(none)</td>\n</tr>\n<tr>\n<td><code>58656904</code></td>\n<td>2026-11-21</td>\n<td>COMPLETE</td>\n<td><strong><code>0.00</code></strong></td>\n<td><strong><code>3,230</code></strong></td>\n<td>(none)</td>\n</tr>\n</tbody>\n</table>\n<p>The huge drop in <code>total_bytes</code> (from ~91 KB down to <code>3,230</code> bytes, while all other recent 31B runs are ~84–103 KB) strongly suggests that virtually every task produced an empty patch, yet the evaluation notebook exited cleanly with <code>0.00</code> instead of reporting <code>Kaggle Error</code> / <code>Notebook Threw Exception</code>.</p>\n<p>Two questions:</p>\n<ol>\n<li><strong>@ashleyoldacre / Kaggle team</strong>: Could you check what happened on the backend for submission <code>58656904</code> (e.g., vLLM startup failure, mid-run server crash, or the <code>vLLM 0.19.1</code> <code>gemma4_tool_parser</code> infinite-loop stall reported in <a href=\"https://www.kaggle.com/competitions/gemma-4-developer-agent/discussion/760830\" target=\"_blank\">topic 760830</a>)?</li>\n<li><strong>To other teams</strong>: Have you experienced similar silent <code>0.00</code> (<code>COMPLETE</code>) runs recently, and is checking <code>total_bytes</code> via the API reliable for spotting a partially/fully crashed scoring run?</li>\n</ol>\n<p>Thanks!</p>"
+  },
+  "comment_pages": [
+    {
+      "page_token": null,
+      "next_page_token": null,
+      "comments": [
+        {
+          "id": 3558966,
+          "authorName": "Ryan Holbrook",
+          "authorUrl": "",
+          "postDate": "2026-11-24T14:19:18.533Z",
+          "content": "<p>Hi everyone,</p>\n<p>The failures were caused by a faulty GPU in our pool, going back to October 12. About 125 submissions were affected. We have quarantined the GPU, and we will rerun the affected submissions.</p>",
+          "votes": 2,
+          "replies": []
+        },
+        {
+          "id": 3558594,
+          "authorName": "Ryan Holbrook",
+          "authorUrl": "",
+          "postDate": "2026-11-23T17:53:50.693Z",
+          "content": "<p>Hi <a href=\"/jiatianzhang2\" target=\"_blank\">@jiatianzhang2</a> </p>\n<p>Thank you for the report. We are investigating now.</p>",
+          "votes": 3,
+          "replies": []
+        },
+        {
+          "id": 3558988,
+          "authorName": "AddyLifeapp",
+          "authorUrl": "",
+          "postDate": "2026-11-24T15:20:59.437Z",
+          "content": "<p>This is a strong catch, Jiatian. Running the same byte-identical zip three times and getting 0.20, 0.18, then 0.00 with a COMPLETE status is exactly the kind of evidence that turns a mystery into a fix.</p>\n<p>Ryan's update about the faulty GPU going back to Oct 12 and about 125 submissions affected explains a lot, and the rerun is the right call.</p>\n<p>For the rest of us, your total_bytes signal is worth keeping an eye on. Did anyone else who saw that same 3,230-byte pattern get their rerun back yet?</p>",
+          "votes": -1,
+          "replies": [
+            {
+              "id": 3559109,
+              "authorName": "AddyLifeapp",
+              "authorUrl": "",
+              "postDate": "2026-11-24T19:36:44.453Z",
+              "content": "<p>noted. fastest way to get downvoted is to be the person who connects the dots. i posted the exact proof, named the 3,230-byte tell, and praised the guy who found the bad GPU first. staff confirmed it. same zip, three runs, scores 0.20 → 0.18 → 0.00, COMPLETE, no error. \neveryone else who just dumped their own submission ID and total_bytes got the ups. so yeah, it looks like the only way to get voted up is to be slightly wrong or just restate the obvious. it truly is a great feeling to see where the kaggle community stands before i invest more time</p>",
+              "votes": 0,
+              "replies": []
+            }
+          ]
+        },
+        {
+          "id": 3560256,
+          "authorName": "Alvaro Camacho De Pass",
+          "authorUrl": "",
+          "postDate": "2026-11-27T14:23:08.253Z",
+          "content": "<p>Same signature here: submission 58109421 (31B), submitted 2026-11-08 00:33 UTC, finished COMPLETE with no error and scored 0.00, with total_bytes from the API at exactly 3,230. Our other 31B runs from that period are roughly 57–123 KB. Adding the ID in case it isn't already on the rerun list. Thanks!</p>",
+          "votes": 0,
+          "replies": []
+        },
+        {
+          "id": 3559309,
+          "authorName": "tonyflam",
+          "authorUrl": "",
+          "postDate": "2026-11-25T06:54:15.470Z",
+          "content": "<p>Possibly the same issue: submission 58797807 (E4B, single agent) finished COMPLETE with no error and scored 0.03, total_bytes 73,826. Our 31B run's total_bytes (111,700) matches its expected patch volume, but this E4B run is about a third smaller than the patch volume we measure for the same deck on the same harness, and it scored far below our test runs. Could you check whether it ran on the faulty GPU and include it in the rerun if so? Thanks!</p>",
+          "votes": 0,
+          "replies": []
+        },
+        {
+          "id": 3559257,
+          "authorName": "jazivxt",
+          "authorUrl": "",
+          "postDate": "2026-11-25T02:41:46.780Z",
+          "content": "<p>Scary that in a single submission competition that many probably good submissions were derailed because of a faulty GPU along with the long response times and reruns this has been a challenge all along</p>",
+          "votes": 0,
+          "replies": []
+        },
+        {
+          "id": 3559003,
+          "authorName": "Md Tanjil Islam",
+          "authorUrl": "",
+          "postDate": "2026-11-24T15:51:48.577Z",
+          "content": "<p>Same signature here. Submission 58766616 (31B, byte-identical to our earlier runs 58152338 = 0.17 and 58330404 = 0.18) finished COMPLETE with no error and scored 0.03. total_bytes from the API is 34,149, vs 79,641-109,602 on our other 31B runs. Please include it in the rerun. Thanks!</p>",
+          "votes": 0,
+          "replies": []
+        },
+        {
+          "id": 3558780,
+          "authorName": "Yike Xu",
+          "authorUrl": "",
+          "postDate": "2026-11-24T03:09:59.707Z",
+          "content": "<p>Same here. Submission 58735226 finished COMPLETE with no error and scored 0.00, with total_bytes from the API at exactly 3,230.\n<a href=\"/ashleyoldacre\" target=\"_blank\">@ashleyoldacre</a> adding our submission ID (58735226) to the investigation in case affected 3,230-byte runs can be checked/rescored. Thanks!</p>",
+          "votes": 0,
+          "replies": []
+        },
+        {
+          "id": 3558360,
+          "authorName": "Mehmet Sait OĞUZ",
+          "authorUrl": "",
+          "postDate": "2026-11-23T04:52:34.907Z",
+          "content": "<p>Same here. Submission 58742555 (31B single agent, no LoRA, submitted 2026-11-22 21:08 UTC) finished COMPLETE with no error and scored 0.00. total_bytes from the API is exactly 3,230, the same as your 58656904. Our normal runs are 67–132 KB. The bundle differs from a public 0.22 config only in small change, so this looks like the same backend crash rather than a config issue.</p>\n<p><a href=\"/ashleyoldacre\" target=\"_blank\">@ashleyoldacre</a> could the team check these 3,230-byte runs and rescore them, or restore the daily submission slot they used? Thanks!</p>",
+          "votes": 0,
+          "replies": []
+        },
+        {
+          "id": 3558259,
+          "authorName": "Chan Kha Vu",
+          "authorUrl": "",
+          "postDate": "2026-11-22T20:11:19.670Z",
+          "content": "<p>We have the same on November 21st, score 0.00 and total bytes 3KB instead of larger number (our usual submission is 96+ kb)</p>",
+          "votes": 0,
+          "replies": []
+        },
+        {
+          "id": 3558178,
+          "authorName": "William Wu Chengyuan",
+          "authorUrl": "",
+          "postDate": "2026-11-22T15:22:02.903Z",
+          "content": "<p>We saw a similar pattern. One of our runs scored abnormally low (0.03), its total_bytes was 30k, around 1/3 the size of the usual 90k.</p>",
+          "votes": 0,
+          "replies": []
+        }
+      ]
+    }
+  ],
+  "source": "https://www.kaggle.com/competitions/gemma-4-developer-agent/discussion/761004",
+  "retrieved_at": "2026-11-28T02:28:16.159712+00:00"
+}

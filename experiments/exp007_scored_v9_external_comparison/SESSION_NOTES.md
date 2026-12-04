@@ -6,7 +6,7 @@
 
 ## 現在の作業
 
-重複監査、非重複38課題の初回採点、Kaggle 出力の照合を終え、ユーザーの完了判断を記録した。[比較結果と判断](result.md#ユーザー判断)
+公式提出の3回目（ref `59201526`）の最終状態を確認し、提出別の結果を記録した。[公式提出の結果](result.md#公式提出の結果)・[提出履歴](../../SUBMISSIONS.md)
 
 ## コマンドログ
 
@@ -23,6 +23,22 @@
 
 - 2026-11-28 JST　ユーザーが V9 を次の評価候補に残し、exp007 を完了と判断した。[判断の記録](result.md#ユーザー判断)
 
+- 2026-11-28 17:26 JST　ユーザーが公開 V9 の評価済み ZIP の公式提出を1回承認。事前のチーム提出一覧に exp007 はなく、ZIP の SHA-256 は設定と一致し、`make submit-check` に合格した。提出用 Notebook は非公開、CPU、GPU/TPU/internet 無効、接続先は本コンペと参照用データセットだけであることを配備前に確認。入力と出力を同じ SHA-256 で照合する。
+- 2026-11-28 17:27 JST　[提出用 Notebook V1](https://www.kaggle.com/code/kentookumura/exp007-scored-v9-submission) の完了とルート出力名を確認。Kaggle 出力を取得し、`cmp` で外部38課題に使った ZIP と全42,542,592バイトの一致を確認した。
+- 2026-11-28 17:28:00.110 JST　`make submit-code COMPETITION=gemma-4-developer-agent KERNEL=kentookumura/exp007-scored-v9-submission KERNEL_VERSION=1 OUTPUT_FILE=submission.zip MESSAGE="exp007 Ayush Barai public V9 unchanged 76fa9c00e6d6 CPU v1"` を1回実行。提出前後の一覧で新規 ref `59043745` を特定。同分の ref 指定照会でも `pending`、Public・Private ともスコア未発表だった。
+
+- 2026-11-30 10:00:27 JST　Kaggle API を提出 ref `59043745` に固定して照会し、`complete`、Public 0.17、Private は空欄、エラー本文なしを確認した。11月28日17:28:30 JST の初回監視開始から今回の完了確認まで2,431.95分。照会は連続しておらず、この値は観測間隔の上限である。採点完了の正確な時刻と実時間は未取得。
+
+- 2026-11-30 10:07:45.260 JST　ユーザーが同一 ZIP の再提出を1回依頼した。公開 V9 の ZIP、前回の提出用 Notebook V1 の出力、今回の対象の SHA-256 が一致し、`make submit-check` に合格。前回と同じ `kentookumura/exp007-scored-v9-submission` の V1 と `submission.zip` を指定し、`make submit-code` を1回実行した。前後の一覧の差分と提出メッセージで、新規 ref `59131659` を特定した。
+- 2026-11-30 10:08:18 JST　ref `59131659` を指定して監視を開始。10:08:19 JST に `pending`、Public・Private とも未発表を確認した。
+
+- 2026-12-01 19:03:08 JST　ref `59131659` の採点完了と Public 0.17 を確認。Private スコアは未公表。同日05:09:33 JST の照会ではまだ `pending` だった。初回監視開始から完了を確認するまでの 1,974.83 分は観測上の上限で、正確な完了時刻は未取得。
+
+- 2026-12-01 19:38:12.747 JST　ユーザーの再提出依頼を受け、評価済み ZIP と提出用 Notebook V1 の出力のバイト一致、SHA-256、提出形式を確認。前の2回と同じ `kentookumura/exp007-scored-v9-submission` の V1 と `submission.zip` を指定し、`make submit-code` で1回提出した。提出前後の差分とメッセージで新規 ref `59201526` を照合した。
+- 2026-12-01 19:38:45 JST　ref `59201526` の監視を開始。19:38:46 JST の状態は `pending` で、Public・Private とも未発表だった。
+
+- 2026-12-02 22:16:33 JST　ref `59201526` の採点結果を確認。状態は `complete`、Public 0.17。初回監視開始から確定状態の観測まで 1597.80 分（観測上の上限）。
+
 ## 次のアクション
 
-次の評価では、候補に残した採点済み公開 V9 と、今回の[課題別の得失](result.md#課題ごとの得失)を参照する。
+公式提出3回の比較と今後の照合には[提出別記録](metrics.json)を使う。

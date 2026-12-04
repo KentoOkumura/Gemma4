@@ -1,0 +1,15 @@
+{
+  "ref": "rodrigospalma/ood45-evaluate-your-agent",
+  "url": "https://www.kaggle.com/code/rodrigospalma/ood45-evaluate-your-agent",
+  "retrieved_at": "2026-10-26T10:24:27.912980+00:00",
+  "listing": {
+    "ref": "rodrigospalma/ood45-evaluate-your-agent",
+    "title": "ood45-evaluate-your-agent",
+    "author": "Rodrigo Stachlewski Palma",
+    "lastRunTime": "2026-10-18 22:18:55.033000",
+    "totalVotes": "4"
+  },
+  "result": "pulled rodrigospalma/ood45-evaluate-your-agent -> /home/kento/work/kaggle/Gemma4/docs/notebooks/gemma-4-developer-agent/rodrigospalma__ood45-evaluate-your-agent",
+  "path": "docs/notebooks/gemma-4-developer-agent/rodrigospalma__ood45-evaluate-your-agent/ood45-evaluate-your-agent.ipynb",
+  "sha256": "c8744acafa9d58515ea3d933b6ab3cf078a48146aa46179f376d0e1ecfeece5d"
+}

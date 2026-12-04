@@ -1,0 +1,682 @@
+{
+  "retrieved_at": "2026-10-14T06:51:11.865577+00:00",
+  "topics_listed": 196,
+  "topics_read": 34,
+  "errors": [
+    {
+      "id": 746250,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/ListComments"
+    },
+    {
+      "id": 747961,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 748044,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 747980,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 747740,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 747928,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 744259,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 747923,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 747906,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 747857,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 747791,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 745775,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 747763,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 747752,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 747750,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 745975,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 747732,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 747718,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 747714,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 747708,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 747704,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 747696,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 747641,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 745882,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 747168,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 747635,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 746480,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 747101,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 747369,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 745138,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 743508,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 745143,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 744807,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 746541,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 746944,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 747186,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 745766,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 745942,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 747066,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 747118,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 745364,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 746502,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 746658,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 745805,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 743063,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 742911,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 746008,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 746469,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 746523,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 746503,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 742807,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 744370,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 746252,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 746336,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 746251,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 746235,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 746219,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 746220,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 746212,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 746169,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 745904,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 745059,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 746046,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 743213,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 745774,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 745855,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 745850,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 745980,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 745977,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 745961,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 743162,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 745320,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 745274,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 745818,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 745800,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 745796,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 745792,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 745625,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 744331,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 745780,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 745691,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 744951,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 745748,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 745731,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 745699,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 743140,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 745695,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 742882,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 745601,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 745575,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 745543,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 745028,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 745269,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 745267,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 745249,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 745220,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 745154,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 745151,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 744272,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 744794,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 744354,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 745027,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 745003,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 744825,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 744924,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 744678,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 744965,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 744941,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 744813,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 744861,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 743531,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 744889,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 744805,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 744802,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 744611,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 744153,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 744692,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 744566,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 744577,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 743186,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 744319,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 744589,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 744133,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 744355,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 744258,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 744020,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 744256,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 744040,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 743973,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 743964,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 744054,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 743297,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 744099,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 744078,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 744070,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 744029,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 743957,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 743901,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 743600,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 743800,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 743817,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 743275,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 743316,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 743752,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 743751,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 743715,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 743743,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 743308,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 743687,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 743383,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 743573,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 743663,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 743661,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 743566,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 743457,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 743506,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 743456,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 743365,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 743263,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 743056,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 743241,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    },
+    {
+      "id": 743106,
+      "error": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/discussions.DiscussionApiService/GetTopic"
+    }
+  ],
+  "matches": [
+    {
+      "id": 743007,
+      "title": "Welcome to the Gemma 4 Developer Agent Competition",
+      "matches": [
+        "per-agent/data?select=embeddings\\\" target=\\\"_blank\\\">pre-computed embeddings for repository-level retrieval.\\nWhether you explore parameter-efficient fine-tuning, novel reinforcement learning approaches, or graph-based code reasoning, we want to see how far you can take local, open models. \\nWe can't wait to see the agents you build and the solutions you invent!\\nGoogle Research and The Gemma Team\"}, \"comment_pages\": [{\"page_token\": null, \"next_page_token\": null, \"comments\": [{\"id\": 3529562, \"authorName\": \"RISHAV KUMAR\", \"authorUrl\": \"\", \"postDate\": \"2026-09"
+      ]
+    },
+    {
+      "id": 748756,
+      "title": "How are you generating high-quality training data",
+      "matches": [
+        "rajectories: Using stronger models as teachers.\\nProgrammatic supervision: Deriving training signals from reference patches, repository graphs, and tests.\\nGraph RL: Learning navigation policies through exploration, rewards, or expert feedback.\\n\\nI’d really appreciate any insights.\\nThanks!\"}, \"comment_pages\": [{\"page_token\": null, \"next_page_token\": null, \"comments\": [{\"id\": 3538342, \"authorName\": \"hsiaosuan\", \"authorUrl\": \"\", \"postDate\": \"2026-10-14T02:13:42.907Z\", \"content\": \"I think both rejection-sampled traces from the Gemma",
+        "Programmatic supervision: Deriving training signals from reference patches, repository graphs, and tests.\\nGraph RL: Learning navigation policies through exploration, rewards, or expert feedback.\\n\\nI’d really appreciate any insights.\\nThanks!\"}, \"comment_pages\": [{\"page_token\": null, \"next_page_token\": null, \"comments\": [{\"id\": 3538342, \"authorName\": \"hsiaosuan\", \"authorUrl\": \"\", \"postDate\": \"2026-10-14T02:13:42.907Z\", \"content\": \"I think both rejection-sampled traces from the Gemma model + a few stronger teacher distills can make the mode",
+        "42.907Z\", \"content\": \"I think both rejection-sampled traces from the Gemma model + a few stronger teacher distills can make the model less verbose and self-doubting. Then we do RL on the SFT checkpoint to improve solving accuracy that's our team's plan. \", \"votes\": 0, \"replies\": []}, {\"id\": 3538190, \"authorName\": \"Aneesh Lade\", \"authorUrl\": \"\", \"postDate\": \"2026-10-13T20:10:51.693Z\", \"content\": \"I am also trying to understand this. One thing i thought about is using gemma 31 B  model in the harness and generate the data and obvio for fine tuning i am planing to do a",
+        "o do all my initial exp on smaller model  but the issue over here is i am unable to get what to do if 31B model doesn't solve a lot of task which is actually possible, also online rl in the provided env is i dont think so possible so afaik there is only one way that is generate trajectories, the rejection and then fine tuning. PLZ enlighten me if I am wrong. \", \"votes\": 0, \"replies\": []}]}]}"
+      ]
+    },
+    {
+      "id": 748051,
+      "title": "The top of the leaderboard is dominated by those who trained LoRA's.",
+      "matches": [
+        " almost certainly have access to GPU outside of the Kaggle free tier. I believe the ceiling for a submission without LoRA is 0.20, so I am trying to reach it. But this competition rewards post training more than it rewards harness engineering (as another user shared).\", \"votes\": 0, \"replies\": []}]}, {\"id\": 3537872, \"authorName\": \"Ayush Thakur\", \"authorUrl\": \"\", \"postDate\": \"2026-10-13T07:45:17.937Z\", \"content\": \"yes this competition is about post training and not harness engineering. no matter the setup you try the competition model has a output distribution that cannot be",
+        "U outside of the Kaggle free tier. I believe the ceiling for a submission without LoRA is 0.20, so I am trying to reach it. But this competition rewards post training more than it rewards harness engineering (as another user shared).\", \"votes\": 0, \"replies\": []}]}, {\"id\": 3537872, \"authorName\": \"Ayush Thakur\", \"authorUrl\": \"\", \"postDate\": \"2026-10-13T07:45:17.937Z\", \"content\": \"yes this competition is about post training and not harness engineering. no matter the setup you try the competition model has a output distribution that cannot be changed much. the harness itself i"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "id": "denpugovkin/gemma-4-offline-qlora-train-verify-submit",
+  "id_no": 138794218,
+  "title": "Gemma 4 Offline QLoRA | Train Verify Submit",
+  "code_file": "gemma-4-offline-qlora-train-verify-submit.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "gpu"
+  ],
+  "dataset_sources": [
+    "metric/gemma-4-developer-agent-wheelhouse",
+    "mitahi1810/gemma-4-31b-it-unsloth-bnb-4bit"
+  ],
+  "kernel_sources": [
+    "",
+    "packagemanager/pm-138794218-at-10-16-2026-07-02-17"
+  ],
+  "competition_sources": [
+    "gemma-4-developer-agent"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-private-byod/python@sha256:2757e0c7d1e0a9cb43da657b97e223c321a98f5014bdf64f44f2f6b083ad2b2f",
+  "machine_shape": "NvidiaTeslaT4"
+}

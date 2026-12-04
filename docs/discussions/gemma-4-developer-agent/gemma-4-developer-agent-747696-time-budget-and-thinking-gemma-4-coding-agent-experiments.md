@@ -1,11 +1,11 @@
 # Time, Budget, and Thinking: Gemma 4 Coding-Agent Experiments
 
-- archived_at: 2026-10-09T11:32:03Z
+- archived_at: 2026-10-26T10:25:20Z
 - source: https://www.kaggle.com/competitions/gemma-4-developer-agent/discussion/747696
 
 - Author: yiyu0716
 - Posted: 2026-10-09T11:03:18.444Z
-- Votes: 0
+- Votes: 7
 
 <p>My local setup uses four Alibaba PPU cards. I am sharing experiments on time limits, tool-call budgets, thinking, and coding-task resolution.</p>
 <p>The frozen-version Gemma experiments use the competition base model without LoRA; older, unrecovered configurations are flagged separately. Resolved counts are raw local test passes; Public LB is reported separately. Historical runs used different card counts and concurrency. Time limits are configured/charged local minutes with simulated competition timing.</p>

@@ -1,0 +1,77 @@
+{
+  "retrieved_at": "2026-10-17T09:26:59.397433+00:00",
+  "request": {
+    "kernelIds": [
+      135611567
+    ],
+    "wantOutputFiles": false,
+    "unauthorizedAccessBehavior": "RETURN_NOTHING",
+    "deletedAccessBehavior": "RETURN_NOTHING",
+    "excludeResultsFilesOutputs": true,
+    "includeInvalidDataSources": false,
+    "outputFileTypes": []
+  },
+  "data": {
+    "kernels": [
+      {
+        "author": {
+          "id": 6082025,
+          "displayName": "Oleksii Zhukov",
+          "userName": "zhukovoleksiy",
+          "thumbnailUrl": "https://storage.googleapis.com/kaggle-avatars/thumbnails/6082025-kg.png?t=2026-08-01-19-49-46",
+          "profileUrl": "/zhukovoleksiy",
+          "performanceTier": "MASTER",
+          "thumbnailName": "6082025-kg.png?t=2026-08-01-19-49-46"
+        },
+        "dataSources": [
+          {
+            "reference": {
+              "sourceType": "DATA_SOURCE_TYPE_DATASET_VERSION",
+              "sourceId": 20645374
+            },
+            "name": "Gemma 4 Developer Agent Wheelhouse",
+            "dataSourceUrl": "/datasets/metric/gemma-4-developer-agent-wheelhouse",
+            "thumbnailUrl": "https://storage.googleapis.com/kaggle-datasets-images/new-version-temp-images/default-backgrounds-42.png-13166197/dataset-thumbnail.png"
+          },
+          {
+            "reference": {
+              "sourceId": 149921
+            },
+            "name": "Google - The Gemma 4 Developer Agent Competition",
+            "dataSourceUrl": "/competitions/gemma-4-developer-agent",
+            "thumbnailUrl": "https://storage.googleapis.com/kaggle-competitions/kaggle/149921/logos/thumb76_76.png?GoogleAccessId=web-data@kaggle-161607.iam.gserviceaccount.com&Expires=1792274994&Signature=kCXmQMMwDRjwRg2LFawEQLNXvfzacHnrUlWc2QTK%2F1cCRV%2FBjNdoHs3Rtt9txjewZhNtdwYgvI8lH07L6pmFuUKEBfphdXS0ZUgbPI%2ByGhWpckIUMyDf9P5hVbEiUhE0Ts5jggNLtjzbbxcRJB624eeBQ3CX4h1%2FWlFe%2BnOT12r1RafwoX3DQ%2B8%2Fy6Cg5u3tSg9zAYLp5pl5rmUAzWIeTErleQ%2Fpr0Ht0iIURuVjPMfVftczFbRR%2Bmaai0xwX%2Fjd0eOqzhqFidxBy3TYGPJgnaJrfnmUwYh9A1jaacP3M3qQWhZgvd55jHCEDtcmxOgMZMN5F28v7UgcsNq9fipiLA%3D%3D&t=2026-08-07-17-13-03"
+          }
+        ],
+        "forkDiffLinesDeleted": 57,
+        "forkDiffLinesInserted": 625,
+        "id": 135611567,
+        "scriptVersionId": 358823022,
+        "isFork": true,
+        "languageName": "Python",
+        "aceLanguageName": "python",
+        "isNotebook": true,
+        "bestPublicScore": 0.15,
+        "lastRunExecutionTimeSeconds": 109,
+        "medal": "SILVER",
+        "title": "Gemma 4 | Walkthrough, Findings & Submission",
+        "totalViews": 1888,
+        "totalVotes": 91,
+        "totalLines": 832,
+        "currentUrlSlug": "gemma-4-walkthrough-findings-submission",
+        "scriptVersionDateCreated": "2026-10-15T22:31:55.730Z",
+        "dateEvaluated": "2026-10-15T22:31:57.447Z",
+        "hasLinkedSubmission": true,
+        "forkParentInfo": {
+          "kernelId": 135607524
+        },
+        "lastRunTime": "2026-10-15T22:31:57.447Z",
+        "scriptUrl": "/code/zhukovoleksiy/gemma-4-walkthrough-findings-submission",
+        "scriptCommentsUrl": "/code/zhukovoleksiy/gemma-4-walkthrough-findings-submission/comments",
+        "scriptInputUrl": "/code/zhukovoleksiy/gemma-4-walkthrough-findings-submission/input",
+        "scriptEditUrl": "/code/zhukovoleksiy/gemma-4-walkthrough-findings-submission/edit",
+        "hasDataOutputFiles": true,
+        "dateCreated": "2026-09-24T04:18:55.801271500Z"
+      }
+    ]
+  }
+}

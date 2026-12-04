@@ -1,0 +1,73 @@
+Warning: Looks like you're using an outdated `kaggle` version (installed: 2.2.4), please consider upgrading to the latest version (2.2.5)
+ref,title,author,lastRunTime,totalVotes
+vinay0005/graphforge-digest,graphforge-digest,Vinay0005,2026-09-30 11:30:42.067000,1
+phmtin1306/notebook703cae6987,notebook703cae6987,Phạm Tiến 1306,2026-09-30 10:04:01.700000,0
+eeshsaxena/gemma4-candidate-v7-compile,Gemma4 Candidate v7 Compile,Eesh,2026-09-30 09:51:38.090000,2
+ahmadalalony/gemma-4-starter-inside-the-harness-e-63dd0e,🔬 Gemma 4 Starter | Inside the Harness + E 63dd0e,Ahmad Alalony,2026-09-30 08:56:43.883000,0
+dedquoc/google-gemma4-multi-agent-graph-rag-base,Google-Gemma4: Multi-Agent + Graph-RAG  Base,De DQ,2026-09-30 08:55:33.183000,2
+eeshsaxena/gemma4-baseline-agent-v2-compile-fixed,Gemma4 Baseline Agent v2 Compile Fixed,Eesh,2026-09-30 08:21:30.717000,1
+eeshsaxena/gemma4-baseline-agent-v2-packaging,Gemma4 Baseline Agent v2 Packaging,Eesh,2026-09-30 08:14:17.837000,3
+eeshsaxena/gemma4-baseline-agent,Gemma4 Baseline Agent,Eesh,2026-09-30 07:27:14.697000,1
+ipgleg/harness-gold,harness-gold,Олег Витальевич Вдовин,2026-09-30 07:25:00.270000,0
+manuelgagofernandez/notebook13918923cc,notebook13918923cc,Manuel Gago Fernandez,2026-09-30 00:43:14.870000,2
+sambitpadhan/rank-don-t-link-sandbox-bm25-localizer,"Rank, Don't Link: Sandbox BM25 Localizer",Sambit Padhan,2026-09-29 20:13:11.183000,0
+ckskaggle/g4ca-basv1-0,G4CA_Basv1.0,Chandan Kumar Barada,2026-09-29 17:34:14.367000,4
+sambitpadhan/rank-don-t-link-swe-bench-verified-gemma-4,"Rank, Don't Link: SWE-bench Verified Gemma 4",Sambit Padhan,2026-09-29 14:39:47.880000,0
+officialabhinavsingh/gemma-4-swe-task-map-12-hour-budget,Gemma 4 SWE: Task Map & 12-Hour Budget,Abhinav Singh,2026-09-29 13:21:36.277000,2
+sambitpadhan/rank-don-t-link-swe-bench-verified-retrieval,"Rank, Don't Link: SWE-bench Verified Retrieval",Sambit Padhan,2026-09-29 12:19:23.557000,0
+murtadhaabdabbas/hidden-interfaces-audit-and-execution,Hidden Interfaces – audit and execution.,Murtadha A. Sultan,2026-09-28 23:58:57.940000,0
+sambitpadhan/rank-don-t-link-gemma-4-graph-walk,"Rank, Don't Link: Gemma 4 Graph Walk",Sambit Padhan,2026-09-28 19:13:23.137000,0
+rifat2022/google-thegemma4developeragentcompetition,Google-TheGemma4DeveloperAgentCompetition,RIFAT2022,2026-09-28 14:17:18.440000,0
+norikazuhaji/gtua-stability-augmented-graph-tool-utility-audi,GTUA - Stability-Augmented Graph-Tool Utility Audi,Norikazu　Haji,2026-09-28 11:52:22.613000,0
+tharunkumar369/gemma-4-developer-agent-top-1-master-baseline,Gemma 4 Developer Agent Top 1 Master Baseline,K.THARUN KUMAR,2026-09-28 10:33:37.260000,0
+bharat0/eval-errors-gemma-4-developer-agent,Eval errors - Gemma 4 Developer Agent,Bharat,2026-09-28 05:57:55.800000,0
+osama133/gemma-4-dev-agent-task-anatomy-survival-kit,Gemma 4 Dev Agent: task anatomy + survival kit,Osama Abdelaal,2026-09-28 00:00:52.637000,18
+ahmadagbaria/gemma-4-baseline-reproduction,Gemma 4 Baseline Reproduction,Ahmad Agbaria,2026-09-27 19:36:03.370000,0
+sambitpadhan/rank-don-t-link-graph-and-embedding-baselines,"Rank, Don't Link: Graph and Embedding Baselines",Sambit Padhan,2026-09-27 18:38:54.170000,0
+tomaszszyrowski/gemma4-day1-baseline,Gemma4 Day1 Baseline,tomasz szyrowski,2026-09-27 14:39:27.153000,2
+cocoyachi/gemma-4-dev-agent-zero-to-first-valid-submission,Gemma 4 Dev Agent: Zero to First Valid Submission,TildAlice,2026-09-27 12:44:00.570000,8
+norikazuhaji/gtua-graph-tool-utility-audit,GTUA - Graph-Tool Utility Audit,Norikazu　Haji,2026-09-27 12:24:00.177000,0
+zzgtylors/graphloc-end-to-end-failure-analysis-resource,GraphLoc end-to-end: failure analysis + resource,zzgtylors,2026-09-27 04:57:59.730000,0
+chaitanyajamble/google-the-gemma-4-developer-5,  Google - The Gemma 4 Developer 5,Chaitanya Jamble,2026-09-27 03:29:20.643000,1
+zzgtylors/graphloc-end-to-end-repeat-run-3,GraphLoc end-to-end: repeat run 3,zzgtylors,2026-09-26 21:59:41.897000,0
+zzgtylors/graphloc-end-to-end-repeat-run-2,GraphLoc end-to-end: repeat run 2,zzgtylors,2026-09-26 21:43:58.803000,0
+denpugovkin/can-gemma-4-fix-an-unseen-repo-31b-qlora-study,Can Gemma 4 Fix an Unseen Repo? | 31B QLoRA Study,Den Pugovkin,2026-09-26 17:43:39.070000,3
+avikdas567/gemma-4-ast-graph-augmented-swe-multi-agent-system,Gemma 4 AST Graph-Augmented SWE Multi-Agent System,Avik Das,2026-09-26 15:46:26.540000,26
+busyaprime/119-of-129-sound-the-gemma-4-grader-rebuilt,"119 of 129 sound: the Gemma 4 grader, rebuilt",Akmal Xodarev (Busya PRIME),2026-09-26 15:40:46.413000,6
+msama01/gemma-4-developer-agent-eda,GEMMA 4 developer agent EDA,Maram Ali,2026-09-26 13:57:42.033000,10
+nitish5236goel/gemma-4-developer-agent-cpu-audit-tables,Gemma 4 Developer Agent CPU Audit Tables,NITISH5236GOEL,2026-09-26 13:37:07.177000,2
+harishyadav0506/black-cat-swe-agent,Black Cat SWE Agent ,Harish Yadav,2026-09-26 07:48:14.240000,1
+koushikkumardinda/gemma-4-developer-agent-end-to-end-adk-starter,Gemma 4 Developer Agent: End-to-End ADK Starter,KOUSHIK KUMAR DINDA,2026-09-26 04:36:21.523000,3
+zzgtylors/graphloc-end-to-end-gemma-4-agent-skill,GraphLoc end-to-end: Gemma 4 agent + skill,zzgtylors,2026-09-26 02:14:50.627000,1
+tuyennguyen21pt/mainmainmain,mainmainmain,Tuyên Nguyễn,2026-09-26 01:13:07.857000,8
+nursrijan/gemma-4-devagent-kerashub-lora-training-on-tpu,Gemma 4 DevAgent - KerasHub LoRA Training on TPU,Nur Srijan,2026-09-25 19:53:36.197000,6
+mizeroluckygall/pathfinder-gemma-4-agent-eda-baseline,Pathfinder  | Gemma 4 Agent: EDA + Baseline+,Mizero Lucky Gall,2026-09-25 19:41:46.330000,54
+nihilisticneuralnet/0-10-gemma-4-developer-agent-submission,[0.10]: Gemma 4 Developer Agent Submission,parthenos,2026-09-25 14:51:49.003000,26
+zzgtylors/graphloc-can-gemma-4-pick-the-code-to-change,GraphLoc: can Gemma 4 pick the code to change?,zzgtylors,2026-09-25 14:19:52.043000,1
+salvapiol/gemmaforge-agent,GemmaForge Agent,Salva Piol,2026-09-25 13:58:08.040000,2
+bang1850/notebook67dada2eb5,notebook67dada2eb5,ธนากร หาญวงค์,2026-09-25 13:13:28.087000,1
+chaitanyajamble/google-the-gemma-4-developer-11,Google - The Gemma 4 Developer -11,Chaitanya Jamble,2026-09-25 10:34:59.827000,6
+harishyadav0506/gemma-4-developer-agent,Gemma 4 Developer Agent,Harish Yadav,2026-09-25 09:28:20.970000,2
+nilanjansaha123/gemma-4-agent-eda-adk-starter,🐈‍⬛ Gemma 4 Agent: EDA & ADK Starter,Nilanjan_Saha123,2026-09-25 09:23:42.003000,3
+zzgtylors/graphloc-auditing-gemma-4-agent-code-graphs,GraphLoc: auditing Gemma 4 agent code graphs,zzgtylors,2026-09-25 07:34:30.767000,2
+mizeroluckygall/gemma-4-agent-eda-agent-validator,Gemma 4 Agent 🌟EDA + Agent + Validator,Mizero Lucky Gall,2026-09-25 06:24:30.270000,3
+chaitanyajamble/google-the-gemma-4-developer,Google - The Gemma 4 Developer/,Chaitanya Jamble,2026-09-25 03:31:22.240000,4
+proamari/anatomy-of-a-fix,🧬 Anatomy of a Fix,Marina Afanaseva,2026-09-25 02:25:34.260000,17
+manuelgagofernandez/google-the-gemma-4-developer-agent-competition,Google - The Gemma 4 Developer Agent Competition,Manuel Gago Fernandez,2026-09-24 23:08:43.890000,45
+sayandeepghosh/gemma-4-paper-track-async-codegraph-resource,Gemma 4 Paper Track Async Codegraph Resource,Sayandeep Ghosh,2026-09-24 19:08:21.560000,2
+woldywei/gemma4-rq4-query-encoding,Gemma4 RQ4 Query Encoding,woldy,2026-09-24 16:47:45.510000,2
+twangygarlic449/gemma-super-basic,Gemma | Super Basic,TwangyGarlic449,2026-09-24 16:46:32.393000,9
+woldywei/gemma4-localization-repaired,Gemma4 Localization Repaired,woldy,2026-09-24 16:10:12.040000,3
+nursrijan/gemma-4-devagent-graph-reasoning-and-swe-engine,Gemma 4 DevAgent - Graph Reasoning and SWE Engine,Nur Srijan,2026-09-24 16:07:13.263000,3
+woldywei/gemma4-repaired-graphs-regen,Gemma4 Repaired Graphs Regen,woldy,2026-09-24 15:14:07.853000,2
+woldywei/gemma4-graph-localization-bench,Gemma4 Graph Localization Bench,woldy,2026-09-24 14:59:36.310000,2
+woldywei/gemma4-graph-coverage-audit,Gemma4 Graph Coverage Audit,woldy,2026-09-24 14:53:33.253000,2
+chaitanyajamble/the-gemma-4-developer-agent-google,The Gemma 4 Developer Agent- Google,Chaitanya Jamble,2026-09-24 12:17:05.513000,6
+tuynnguynee/notebook057a67b5a8,notebook057a67b5a8,Tuyên Nguyễn ,2026-09-24 11:21:40.967000,2
+avikdas567/dual-space-spectral-graph-swe-agent-for-gemma-4,Dual-Space Spectral Graph SWE Agent for Gemma 4,Avik Das,2026-09-24 09:04:08.407000,22
+chaitanyajamble/google-the-gemma-4-developer-agent-2,Google - The Gemma 4 Developer Agent 2,Chaitanya Jamble,2026-09-24 06:56:02.227000,4
+rishavae/gemma4,Gemma4,Rishav Yadav,2026-09-24 06:26:53.450000,3
+yuki16/gemma4-devagent-graphtools-submission-v2,Gemma4_DevAgent_GraphTools_Submission_v2,yuki16,2026-09-24 02:46:54.463000,2
+romanrozen/gemma-eda-baseline-for-a-start-lb-top-1,"GEMMA: EDA, Baseline for a start | LB TOP 1",Roman Rozen,2026-09-23 19:14:08.027000,235
+foysalemonshanto/gemma4-agent-advanced-eda,Gemma4 Agent Advanced EDA,FOYSAL,2026-09-23 17:22:12.210000,3
+nursrijan/gemma-4-swe-agent-complete-eda-adk-starter-kit,Gemma 4 SWE Agent: Complete EDA & ADK Starter Kit,Nur Srijan,2026-09-23 16:47:59.803000,53

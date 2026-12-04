@@ -1,0 +1,15 @@
+{
+  "ref": "hitarthjain0/gemma-4-agent-what-took-lb-0-12-0-24",
+  "url": "https://www.kaggle.com/code/hitarthjain0/gemma-4-agent-what-took-lb-0-12-0-24",
+  "retrieved_at": "2026-10-17T09:07:25.274979+00:00",
+  "listing": {
+    "ref": "hitarthjain0/gemma-4-agent-what-took-lb-0-12-0-24",
+    "title": "Gemma 4 Agent 🧠 What Took LB 0.12 → 0.24",
+    "author": "Hitarth Jain",
+    "lastRunTime": "2026-10-14 18:12:50.057000",
+    "totalVotes": "19"
+  },
+  "result": "pulled hitarthjain0/gemma-4-agent-what-took-lb-0-12-0-24 -> /home/kento/work/kaggle/Gemma4/docs/notebooks/gemma-4-developer-agent/hitarthjain0__gemma-4-agent-what-took-lb-0-12-0-24",
+  "path": "docs/notebooks/gemma-4-developer-agent/hitarthjain0__gemma-4-agent-what-took-lb-0-12-0-24/gemma-4-agent-what-took-lb-0-12-0-24.ipynb",
+  "sha256": "32c11ef211d7cbea367fa3af9f3a8542014f6441dfe219ca1480739ffca0dc20"
+}

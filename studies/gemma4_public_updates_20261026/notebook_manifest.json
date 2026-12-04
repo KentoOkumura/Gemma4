@@ -1,0 +1,317 @@
+[
+  {
+    "ref": "prvsiyan/gemma-and-the-shape-of-doubt",
+    "url": "https://www.kaggle.com/code/prvsiyan/gemma-and-the-shape-of-doubt",
+    "retrieved_at": "2026-10-26T10:23:09.171126+00:00",
+    "listing": {
+      "ref": "prvsiyan/gemma-and-the-shape-of-doubt",
+      "title": "Gemma and the Shape of Doubt",
+      "author": "prvsiyan",
+      "lastRunTime": "2026-10-25 22:46:25.043000",
+      "totalVotes": "84"
+    },
+    "result": "pulled prvsiyan/gemma-and-the-shape-of-doubt",
+    "path": "docs/notebooks/gemma-4-developer-agent/prvsiyan__gemma-and-the-shape-of-doubt/snapshots/20261026/gemma-and-the-shape-of-doubt.ipynb",
+    "sha256": "de2269b665ee25efb2e5a1880f13f4a67e876d660bb72e526f087067e77b479f"
+  },
+  {
+    "ref": "evgendvorkin/can-gemma-4-become-a-software-engineer",
+    "url": "https://www.kaggle.com/code/evgendvorkin/can-gemma-4-become-a-software-engineer",
+    "retrieved_at": "2026-10-26T10:23:14.264936+00:00",
+    "listing": {
+      "ref": "evgendvorkin/can-gemma-4-become-a-software-engineer",
+      "title": "🐈‍⬛ Can Gemma 4 Become a Software Engineer?",
+      "author": "Дворкин Евгений Владимирович",
+      "lastRunTime": "2026-10-25 20:49:01.993000",
+      "totalVotes": "22"
+    },
+    "result": "pulled evgendvorkin/can-gemma-4-become-a-software-engineer -> /home/kento/work/kaggle/Gemma4/docs/notebooks/gemma-4-developer-agent/evgendvorkin__can-gemma-4-become-a-software-engineer",
+    "path": "docs/notebooks/gemma-4-developer-agent/evgendvorkin__can-gemma-4-become-a-software-engineer/can-gemma-4-become-a-software-engineer.ipynb",
+    "sha256": "88fa9dc2f0fc5c497e03dd0d47648f45812c00414ae5b848293cd8717104ac11"
+  },
+  {
+    "ref": "honghanhhh/gemma-4-baseline-lb-0-24",
+    "url": "https://www.kaggle.com/code/honghanhhh/gemma-4-baseline-lb-0-24",
+    "retrieved_at": "2026-10-26T10:23:19.437936+00:00",
+    "listing": {
+      "ref": "honghanhhh/gemma-4-baseline-lb-0-24",
+      "title": "Gemma 4 Baseline | LB 0.24",
+      "author": "Hanh Tran",
+      "lastRunTime": "2026-10-23 08:11:35.553000",
+      "totalVotes": "63"
+    },
+    "result": "pulled honghanhhh/gemma-4-baseline-lb-0-24",
+    "path": "docs/notebooks/gemma-4-developer-agent/honghanhhh__gemma-4-baseline-lb-0-24/snapshots/20261026/gemma-4-baseline-lb-0-24.ipynb",
+    "sha256": "17cb26fcc95ce9b587b7a7bf98a0321882c4f4deb0cfa7a02445a05740b5f60f"
+  },
+  {
+    "ref": "dmitriigluzdov/gemma-4-public-agent-ideas-and-evidence",
+    "url": "https://www.kaggle.com/code/dmitriigluzdov/gemma-4-public-agent-ideas-and-evidence",
+    "retrieved_at": "2026-10-26T10:23:24.912675+00:00",
+    "listing": {
+      "ref": "dmitriigluzdov/gemma-4-public-agent-ideas-and-evidence",
+      "title": "Gemma 4: Public Agent Ideas and Evidence",
+      "author": "Dmitrii Gluzdov",
+      "lastRunTime": "2026-10-25 14:05:20.980000",
+      "totalVotes": "32"
+    },
+    "result": "pulled dmitriigluzdov/gemma-4-public-agent-ideas-and-evidence",
+    "path": "docs/notebooks/gemma-4-developer-agent/dmitriigluzdov__gemma-4-public-agent-ideas-and-evidence/snapshots/20261026/gemma-4-public-agent-ideas-and-evidence.ipynb",
+    "sha256": "09dedb331bbe2edd2e8f4f66f6a4319d2afdd8a7ca532196829523bc5959ad95"
+  },
+  {
+    "ref": "dmitriigluzdov/gemma-4-task-soundness-serving-and-evaluation",
+    "url": "https://www.kaggle.com/code/dmitriigluzdov/gemma-4-task-soundness-serving-and-evaluation",
+    "retrieved_at": "2026-10-26T10:23:30.258939+00:00",
+    "listing": {
+      "ref": "dmitriigluzdov/gemma-4-task-soundness-serving-and-evaluation",
+      "title": "Gemma 4: Task Soundness, Serving and Evaluation",
+      "author": "Dmitrii Gluzdov",
+      "lastRunTime": "2026-10-20 17:38:51.047000",
+      "totalVotes": "113"
+    },
+    "result": "pulled dmitriigluzdov/gemma-4-task-soundness-serving-and-evaluation",
+    "path": "docs/notebooks/gemma-4-developer-agent/dmitriigluzdov__gemma-4-task-soundness-serving-and-evaluation/snapshots/20261026/gemma-4-task-soundness-serving-and-evaluation.ipynb",
+    "sha256": "65396be8f5f62a703b93d109a7d80e73f0d713450a797fbcc74f9120b2ca2073"
+  },
+  {
+    "ref": "leoprovorov/single-agent-anytime-patch",
+    "url": "https://www.kaggle.com/code/leoprovorov/single-agent-anytime-patch",
+    "retrieved_at": "2026-10-26T10:23:35.566644+00:00",
+    "listing": {
+      "ref": "leoprovorov/single-agent-anytime-patch",
+      "title": "♫ Single Agent Anytime Patch ",
+      "author": "AlekseiProvorov",
+      "lastRunTime": "2026-10-22 23:05:26.757000",
+      "totalVotes": "17"
+    },
+    "result": "pulled leoprovorov/single-agent-anytime-patch",
+    "path": "docs/notebooks/gemma-4-developer-agent/leoprovorov__single-agent-anytime-patch/snapshots/20261026/single-agent-anytime-patch.ipynb",
+    "sha256": "9689224fbc5ac465f9c425944ec264d65e520ab574c007625da8ec939610db8c"
+  },
+  {
+    "ref": "lynnsakurai/gemma-4-budget-fit-agent-w-bounded-rescue",
+    "url": "https://www.kaggle.com/code/lynnsakurai/gemma-4-budget-fit-agent-w-bounded-rescue",
+    "retrieved_at": "2026-10-26T10:23:40.868325+00:00",
+    "listing": {
+      "ref": "lynnsakurai/gemma-4-budget-fit-agent-w-bounded-rescue",
+      "title": "Gemma 4: Budget-Fit Agent w/ Bounded Rescue",
+      "author": "Arlene",
+      "lastRunTime": "2026-10-24 08:36:08.807000",
+      "totalVotes": "24"
+    },
+    "result": "pulled lynnsakurai/gemma-4-budget-fit-agent-w-bounded-rescue",
+    "path": "docs/notebooks/gemma-4-developer-agent/lynnsakurai__gemma-4-budget-fit-agent-w-bounded-rescue/snapshots/20261026/gemma-4-budget-fit-agent-w-bounded-rescue.ipynb",
+    "sha256": "f02e646fea6d534eeb996776ec20dc458acd07bd2ae42028d54a91ed4103f7d8"
+  },
+  {
+    "ref": "davis0178/gemma-4-agent-baseline",
+    "url": "https://www.kaggle.com/code/davis0178/gemma-4-agent-baseline",
+    "retrieved_at": "2026-10-26T10:23:46.212838+00:00",
+    "listing": {
+      "ref": "davis0178/gemma-4-agent-baseline",
+      "title": "Gemma 4 Agent Baseline",
+      "author": "Davis",
+      "lastRunTime": "2026-10-19 14:02:58.577000",
+      "totalVotes": "15"
+    },
+    "result": "pulled davis0178/gemma-4-agent-baseline -> /home/kento/work/kaggle/Gemma4/docs/notebooks/gemma-4-developer-agent/davis0178__gemma-4-agent-baseline",
+    "path": "docs/notebooks/gemma-4-developer-agent/davis0178__gemma-4-agent-baseline/gemma-4-agent-baseline.ipynb",
+    "sha256": "91b83d11f66a7e386173eee5d127efbbd1fdfbc006b5760bc89ce8ad8d9c53f6"
+  },
+  {
+    "ref": "shorooghahmadi/gemma-4-budget-aware-agent-v10-v2",
+    "url": "https://www.kaggle.com/code/shorooghahmadi/gemma-4-budget-aware-agent-v10-v2",
+    "retrieved_at": "2026-10-26T10:23:54.616699+00:00",
+    "listing": {
+      "ref": "shorooghahmadi/gemma-4-budget-aware-agent-v10-v2",
+      "title": "Gemma 4 Budget-Aware Agent V10-V2",
+      "author": "Shoroogh Ahmadi",
+      "lastRunTime": "2026-10-25 07:20:26.190000",
+      "totalVotes": "1"
+    },
+    "result": "pulled shorooghahmadi/gemma-4-budget-aware-agent-v10-v2 -> /home/kento/work/kaggle/Gemma4/docs/notebooks/gemma-4-developer-agent/shorooghahmadi__gemma-4-budget-aware-agent-v10-v2",
+    "path": "docs/notebooks/gemma-4-developer-agent/shorooghahmadi__gemma-4-budget-aware-agent-v10-v2/gemma-4-budget-aware-agent-v10-v2.ipynb",
+    "sha256": "7e5083e680b3741540dce56bdf704ba423445621e0cdd59b9b9a343991ad34c7"
+  },
+  {
+    "ref": "shorooghahmadi/budget-aware-v10-heredoc-edits",
+    "url": "https://www.kaggle.com/code/shorooghahmadi/budget-aware-v10-heredoc-edits",
+    "retrieved_at": "2026-10-26T10:24:00.096023+00:00",
+    "listing": {
+      "ref": "shorooghahmadi/budget-aware-v10-heredoc-edits",
+      "title": "Budget-Aware V10 + Heredoc Edits",
+      "author": "Shoroogh Ahmadi",
+      "lastRunTime": "2026-10-23 07:34:34.813000",
+      "totalVotes": "0"
+    },
+    "result": "pulled shorooghahmadi/budget-aware-v10-heredoc-edits -> /home/kento/work/kaggle/Gemma4/docs/notebooks/gemma-4-developer-agent/shorooghahmadi__budget-aware-v10-heredoc-edits",
+    "path": "docs/notebooks/gemma-4-developer-agent/shorooghahmadi__budget-aware-v10-heredoc-edits/budget-aware-v10-heredoc-edits.ipynb",
+    "sha256": "37372e1b23daccdf2cb74dce91443118944ec005173a9e808d68084f82a17fd4"
+  },
+  {
+    "ref": "denpugovkin/gemma-4-same-check-before-and-after",
+    "url": "https://www.kaggle.com/code/denpugovkin/gemma-4-same-check-before-and-after",
+    "retrieved_at": "2026-10-26T10:24:06.577600+00:00",
+    "listing": {
+      "ref": "denpugovkin/gemma-4-same-check-before-and-after",
+      "title": "Gemma 4 | Same Check, Before and After",
+      "author": "Den Pugovkin",
+      "lastRunTime": "2026-10-23 19:52:40.647000",
+      "totalVotes": "4"
+    },
+    "result": "pulled denpugovkin/gemma-4-same-check-before-and-after -> /home/kento/work/kaggle/Gemma4/docs/notebooks/gemma-4-developer-agent/denpugovkin__gemma-4-same-check-before-and-after",
+    "path": "docs/notebooks/gemma-4-developer-agent/denpugovkin__gemma-4-same-check-before-and-after/gemma-4-same-check-before-and-after.ipynb",
+    "sha256": "0715b251c55f4935cbc89927f890acdfe289357250cb6edbaf560e388c7d6a52"
+  },
+  {
+    "ref": "ryanholbrook/gemma-4-developer-agent-small-model-leaderboard",
+    "url": "https://www.kaggle.com/code/ryanholbrook/gemma-4-developer-agent-small-model-leaderboard",
+    "retrieved_at": "2026-10-26T10:24:11.850788+00:00",
+    "listing": {
+      "ref": "ryanholbrook/gemma-4-developer-agent-small-model-leaderboard",
+      "title": "Gemma 4 Developer Agent Small Model Leaderboard",
+      "author": "Ryan Holbrook",
+      "lastRunTime": "2026-10-25 23:58:15.970000",
+      "totalVotes": "41"
+    },
+    "result": "pulled ryanholbrook/gemma-4-developer-agent-small-model-leaderboard -> /home/kento/work/kaggle/Gemma4/docs/notebooks/gemma-4-developer-agent/ryanholbrook__gemma-4-developer-agent-small-model-leaderboard",
+    "path": "docs/notebooks/gemma-4-developer-agent/ryanholbrook__gemma-4-developer-agent-small-model-leaderboard/gemma-4-developer-agent-small-model-leaderboard.ipynb",
+    "sha256": "f2feb34cb3c9d50ad3683524a5ce10a80098b7f617ebb108d96236ca785af917"
+  },
+  {
+    "ref": "karandeepsinghsodhi/sfd-state-filtered-deliberation-agent-gemma-4",
+    "url": "https://www.kaggle.com/code/karandeepsinghsodhi/sfd-state-filtered-deliberation-agent-gemma-4",
+    "retrieved_at": "2026-10-26T10:24:16.953535+00:00",
+    "listing": {
+      "ref": "karandeepsinghsodhi/sfd-state-filtered-deliberation-agent-gemma-4",
+      "title": "SFD: State-Filtered Deliberation Agent (Gemma 4)",
+      "author": "Karandeep Singh Sodhi",
+      "lastRunTime": "2026-10-26 03:54:54.183000",
+      "totalVotes": "0"
+    },
+    "result": "pulled karandeepsinghsodhi/sfd-state-filtered-deliberation-agent-gemma-4 -> /home/kento/work/kaggle/Gemma4/docs/notebooks/gemma-4-developer-agent/karandeepsinghsodhi__sfd-state-filtered-deliberation-agent-gemma-4",
+    "path": "docs/notebooks/gemma-4-developer-agent/karandeepsinghsodhi__sfd-state-filtered-deliberation-agent-gemma-4/sfd-state-filtered-deliberation-agent-gemma-4.ipynb",
+    "sha256": "b64b77205f7aedb306fa97c9662cf492675f765b679670d3fdce61e946ba11e3"
+  },
+  {
+    "ref": "dariushafshar/gemma-4-most-run-public-config-averages-10-58",
+    "url": "https://www.kaggle.com/code/dariushafshar/gemma-4-most-run-public-config-averages-10-58",
+    "retrieved_at": "2026-10-26T10:24:22.146735+00:00",
+    "listing": {
+      "ref": "dariushafshar/gemma-4-most-run-public-config-averages-10-58",
+      "title": "Gemma 4: Most-Run Public Config Averages 10/58",
+      "author": "Dariush Afshar",
+      "lastRunTime": "2026-10-22 12:40:36.737000",
+      "totalVotes": "1"
+    },
+    "result": "pulled dariushafshar/gemma-4-most-run-public-config-averages-10-58 -> /home/kento/work/kaggle/Gemma4/docs/notebooks/gemma-4-developer-agent/dariushafshar__gemma-4-most-run-public-config-averages-10-58",
+    "path": "docs/notebooks/gemma-4-developer-agent/dariushafshar__gemma-4-most-run-public-config-averages-10-58/gemma-4-most-run-public-config-averages-10-58.ipynb",
+    "sha256": "5f76d4e02f64cd883ba38164ac66ed7e52e653ab168d04f8faea688692c45fa8"
+  },
+  {
+    "ref": "rodrigospalma/ood45-evaluate-your-agent",
+    "url": "https://www.kaggle.com/code/rodrigospalma/ood45-evaluate-your-agent",
+    "retrieved_at": "2026-10-26T10:24:27.912980+00:00",
+    "listing": {
+      "ref": "rodrigospalma/ood45-evaluate-your-agent",
+      "title": "ood45-evaluate-your-agent",
+      "author": "Rodrigo Stachlewski Palma",
+      "lastRunTime": "2026-10-18 22:18:55.033000",
+      "totalVotes": "4"
+    },
+    "result": "pulled rodrigospalma/ood45-evaluate-your-agent -> /home/kento/work/kaggle/Gemma4/docs/notebooks/gemma-4-developer-agent/rodrigospalma__ood45-evaluate-your-agent",
+    "path": "docs/notebooks/gemma-4-developer-agent/rodrigospalma__ood45-evaluate-your-agent/ood45-evaluate-your-agent.ipynb",
+    "sha256": "c8744acafa9d58515ea3d933b6ab3cf078a48146aa46179f376d0e1ecfeece5d"
+  },
+  {
+    "ref": "cosmorin/why-1-is-1-gemma-4-agent-gap-analysis",
+    "url": "https://www.kaggle.com/code/cosmorin/why-1-is-1-gemma-4-agent-gap-analysis",
+    "retrieved_at": "2026-10-26T10:24:33.064400+00:00",
+    "listing": {
+      "ref": "cosmorin/why-1-is-1-gemma-4-agent-gap-analysis",
+      "title": "Why #1 Is #1 — Gemma 4 Agent Gap Analysis",
+      "author": "cosmorin",
+      "lastRunTime": "2026-10-25 14:02:54.013000",
+      "totalVotes": "0"
+    },
+    "result": "pulled cosmorin/why-1-is-1-gemma-4-agent-gap-analysis -> /home/kento/work/kaggle/Gemma4/docs/notebooks/gemma-4-developer-agent/cosmorin__why-1-is-1-gemma-4-agent-gap-analysis",
+    "path": "docs/notebooks/gemma-4-developer-agent/cosmorin__why-1-is-1-gemma-4-agent-gap-analysis/why-1-is-1-gemma-4-agent-gap-analysis.ipynb",
+    "sha256": "8bd2a9fcbbbc73537802058a6d89e130d7cb12b621b7b56214424a922e8d9fa3"
+  },
+  {
+    "ref": "cosmorin/gemma-4-v32-e06-davis-diffs-validated",
+    "url": "https://www.kaggle.com/code/cosmorin/gemma-4-v32-e06-davis-diffs-validated",
+    "retrieved_at": "2026-10-26T10:24:38.672431+00:00",
+    "listing": {
+      "ref": "cosmorin/gemma-4-v32-e06-davis-diffs-validated",
+      "title": "Gemma 4 V32 E06 Davis Diffs Validated",
+      "author": "cosmorin",
+      "lastRunTime": "2026-10-26 07:56:45",
+      "totalVotes": "1"
+    },
+    "result": "pulled cosmorin/gemma-4-v32-e06-davis-diffs-validated -> /home/kento/work/kaggle/Gemma4/docs/notebooks/gemma-4-developer-agent/cosmorin__gemma-4-v32-e06-davis-diffs-validated",
+    "path": "docs/notebooks/gemma-4-developer-agent/cosmorin__gemma-4-v32-e06-davis-diffs-validated/gemma-4-v32-e06-davis-diffs-validated.ipynb",
+    "sha256": "8761bbbc79a837865ca7f272aed69a0fa970cc6befc0e1415d217a44d6bbda64"
+  },
+  {
+    "ref": "cosmorin/gemma-4-idris-v24-e07-faithful-replica",
+    "url": "https://www.kaggle.com/code/cosmorin/gemma-4-idris-v24-e07-faithful-replica",
+    "retrieved_at": "2026-10-26T10:24:44.391192+00:00",
+    "listing": {
+      "ref": "cosmorin/gemma-4-idris-v24-e07-faithful-replica",
+      "title": "Gemma 4 Idris v24 E07 Faithful Replica",
+      "author": "cosmorin",
+      "lastRunTime": "2026-10-26 07:56:32.097000",
+      "totalVotes": "1"
+    },
+    "result": "pulled cosmorin/gemma-4-idris-v24-e07-faithful-replica -> /home/kento/work/kaggle/Gemma4/docs/notebooks/gemma-4-developer-agent/cosmorin__gemma-4-idris-v24-e07-faithful-replica",
+    "path": "docs/notebooks/gemma-4-developer-agent/cosmorin__gemma-4-idris-v24-e07-faithful-replica/gemma-4-idris-v24-e07-faithful-replica.ipynb",
+    "sha256": "bcc12f7bfc36acf4af4072d37faafb52992f0d5e457055c2bea6d1e7dc0a7fbc"
+  },
+  {
+    "ref": "averywright/gemma-4-caveman-thinking-0-20",
+    "url": "https://www.kaggle.com/code/averywright/gemma-4-caveman-thinking-0-20",
+    "retrieved_at": "2026-10-26T10:24:49.986547+00:00",
+    "listing": {
+      "ref": "averywright/gemma-4-caveman-thinking-0-20",
+      "title": "Gemma 4: Caveman Thinking (0.20)",
+      "author": "Avery Wright",
+      "lastRunTime": "2026-10-17 20:51:25.443000",
+      "totalVotes": "2"
+    },
+    "result": "pulled averywright/gemma-4-caveman-thinking-0-20 -> /home/kento/work/kaggle/Gemma4/docs/notebooks/gemma-4-developer-agent/averywright__gemma-4-caveman-thinking-0-20",
+    "path": "docs/notebooks/gemma-4-developer-agent/averywright__gemma-4-caveman-thinking-0-20/gemma-4-caveman-thinking-0-20.ipynb",
+    "sha256": "e9b910476f849cd824028618d007477fc3d2d5469956bb0d5f1528eba3352413"
+  },
+  {
+    "ref": "giuseppecastelluccio/gemmaloc-edit-site-labels-and-a-gemma-4-rerank",
+    "url": "https://www.kaggle.com/code/giuseppecastelluccio/gemmaloc-edit-site-labels-and-a-gemma-4-rerank",
+    "retrieved_at": "2026-10-26T10:24:55.465454+00:00",
+    "listing": {
+      "ref": "giuseppecastelluccio/gemmaloc-edit-site-labels-and-a-gemma-4-rerank",
+      "title": "GemmaLoc: edit-site labels and a Gemma 4 rerank",
+      "author": "Giuseppe Castelluccio",
+      "lastRunTime": "2026-10-25 07:17:11.317000",
+      "totalVotes": "0"
+    },
+    "result": "pulled giuseppecastelluccio/gemmaloc-edit-site-labels-and-a-gemma-4-rerank -> /home/kento/work/kaggle/Gemma4/docs/notebooks/gemma-4-developer-agent/giuseppecastelluccio__gemmaloc-edit-site-labels-and-a-gemma-4-rerank",
+    "path": "docs/notebooks/gemma-4-developer-agent/giuseppecastelluccio__gemmaloc-edit-site-labels-and-a-gemma-4-rerank/gemmaloc-edit-site-labels-and-a-gemma-4-rerank.ipynb",
+    "sha256": "35e2a43519de058ce4e367e6739a705ea7275ca2b108e128a4c16dccdf5af24d"
+  },
+  {
+    "ref": "prena0808/where-is-the-bug-localization-with-gemma-4-e4b",
+    "url": "https://www.kaggle.com/code/prena0808/where-is-the-bug-localization-with-gemma-4-e4b",
+    "retrieved_at": "2026-10-26T10:25:00.771881+00:00",
+    "listing": {
+      "ref": "prena0808/where-is-the-bug-localization-with-gemma-4-e4b",
+      "title": "Where Is the Bug? Localization with Gemma 4 E4B",
+      "author": "PRERNA TYAGI",
+      "lastRunTime": "2026-10-26 08:29:11.697000",
+      "totalVotes": "0"
+    },
+    "result": "pulled prena0808/where-is-the-bug-localization-with-gemma-4-e4b -> /home/kento/work/kaggle/Gemma4/docs/notebooks/gemma-4-developer-agent/prena0808__where-is-the-bug-localization-with-gemma-4-e4b",
+    "path": "docs/notebooks/gemma-4-developer-agent/prena0808__where-is-the-bug-localization-with-gemma-4-e4b/where-is-the-bug-localization-with-gemma-4-e4b.ipynb",
+    "sha256": "83d8ca43d28d1530abb50c11c642b33ffaebe0cacee2f12065f262dda6727365"
+  }
+]

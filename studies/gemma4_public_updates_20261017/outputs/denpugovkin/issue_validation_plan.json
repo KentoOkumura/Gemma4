@@ -1,0 +1,30 @@
+{
+  "version": "rich_first_sixteen_ids_v1",
+  "fold_version": "repo_holdout_v1",
+  "selection": "first 16 sorted Rich instance_id values; patch-independent",
+  "data_sha256": "532229b84e079383ad6a67893492c6ee2942e7287b269fa65319cf08876e236d",
+  "smoke_ids": [
+    "rich_2725",
+    "rich_2943",
+    "rich_3006",
+    "rich_3043"
+  ],
+  "ids": [
+    "rich_2725",
+    "rich_2943",
+    "rich_3006",
+    "rich_3043",
+    "rich_3052",
+    "rich_3061",
+    "rich_3063",
+    "rich_3064",
+    "rich_3067",
+    "rich_3105",
+    "rich_3130",
+    "rich_3180",
+    "rich_3278",
+    "rich_3296",
+    "rich_3454",
+    "rich_3468"
+  ]
+}

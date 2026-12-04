@@ -1,0 +1,40 @@
+{
+  "before_eval_loss": 0.8420207500457764,
+  "after_eval_loss": 0.6127855181694031,
+  "training_loss": 0.7150930166244507,
+  "train_examples": 56,
+  "eval_examples": 12,
+  "train_seconds": 804.7,
+  "peak_gpu_gib": [
+    9.34,
+    11.91
+  ],
+  "parameters": {
+    "rank": 8,
+    "lora_alpha": 8,
+    "epochs": 1,
+    "max_length": 1024,
+    "batch_size": 1,
+    "gradient_accumulation": 4,
+    "learning_rate": 8e-05,
+    "optimizer": "adamw_8bit",
+    "seed": 3407
+  },
+  "versions": {
+    "torch": "2.11.0+cu128",
+    "transformers": "5.5.0",
+    "trl": "0.24.0",
+    "unsloth": "2026.9.11",
+    "peft": "0.20.0",
+    "bitsandbytes": "0.50.2",
+    "unsloth_zoo": "2026.9.7",
+    "pydantic": "2.13.5",
+    "PyYAML": "6.0.3"
+  },
+  "model_origin": "attached frozen model Input; config hash only, weight shards and upstream revision not independently verified",
+  "archive_audit": "Official ADK schema, manifest, CRC, tensors and size passed; official vLLM loading not tested.",
+  "validation_note": "Offline same-notebook route: no post-export 31B generation; Rich loss is the local proxy.",
+  "upstream_experiment_label": "exp006",
+  "local_experiment_warning": "Labels exp004/exp005/exp006 in this source belong to the notebook author, not this repository.",
+  "source": "studies/gemma4_public_updates_20261017/outputs/denpugovkin/qlora_result.json"
+}

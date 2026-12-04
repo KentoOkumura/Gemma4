@@ -1,0 +1,13 @@
+adapter weights: /kaggle/input/notebooks/ayush04barai/lora-step-2/trained_adapter/main_lora/adapter_model.safetensors
+adapter config : /kaggle/input/notebooks/ayush04barai/lora-step-2/trained_adapter/main_lora/adapter_config.json
+training result: {'examples_seen': 217, 'of': 52, 'updates': 54, 'out_of_memory_skips': 0, 'tokens': 1383643, 'ms_per_token': 10.5, 'held_out_loss_before': 0.015, 'held_out_loss_after': 0.0035}
+modules: 90 | largest |lora_B| value: 0.004395 | first tensor: base_model.model.model.language_model.layers.30.mlp.down_proj.lora_A.weight
+adapter config: {'base_model_name_or_path': 'google/gemma-4-31b-it-qat-w4a16-ct', 'r': 16, 'lora_alpha': 16, 'target_modules': ['down_proj', 'o_proj', 'q_proj']}
+  agent.yaml  333 bytes
+  configs/sampling.yaml  119 bytes
+  eval_config.yaml  94 bytes
+  prompts/system.md  4,950 bytes
+  adapters/main_lora/adapter_config.json  691 bytes
+  adapters/main_lora/adapter_model.safetensors  54,503,808 bytes
+
+OK: submission.zip is ready (40.6 MB, limit 3 GiB), 90 trained LoRA modules inside

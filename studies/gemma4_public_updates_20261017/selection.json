@@ -1,0 +1,24 @@
+{
+  "selection_reason": "Latest updates since the previous survey plus official runtime notices, training, repair-policy comparisons and localization measurements; high-vote listing cross-check.",
+  "topics": [748287,749528,749191,749585,749597,749198,749505,749743,747519,749259,749501,749439,748756,749801,748801,749114,748919,749953,750175,749438,749224,747696],
+  "notebooks": [
+    "dmitriigluzdov/gemma-4-public-agent-ideas-and-evidence",
+    "dmitriigluzdov/gemma-4-task-soundness-serving-and-evaluation",
+    "flexonafft/gemma-4-budget-aware-coding-agent-v2",
+    "zhukovoleksiy/gemma-4-walkthrough-findings-submission",
+    "denpugovkin/gemma-4-offline-qlora-train-verify-submit",
+    "hitarthjain0/gemma-4-agent-what-took-lb-0-12-0-24",
+    "honghanhhh/gemma-4-baseline-lb-0-24",
+    "leoprovorov/single-agent-anytime-patch",
+    "lynnsakurai/gemma-4-budget-fit-agent-w-bounded-rescue",
+    "lambdaderta/single-agent-tuning",
+    "ianaldenjones/gemma-agent-localization-repro",
+    "monishmagesh/bm25-retrieval-audit-gemma4",
+    "muhammedidris28/where-to-edit-reproduce-every-number",
+    "fatayomichael/gemma4-code-graph-audit-and-localization-benchmark",
+    "nihilisticneuralnet/gemma-4-developer-agent-direct-code-verifier",
+    "prvsiyan/gemma-and-the-shape-of-doubt",
+    "ryanholbrook/getting-started-gemma-4-developer-agent",
+    "sauravbellam/tpu-t2-more-lora-training-data-b2-on-the-56-res"
+  ]
+}

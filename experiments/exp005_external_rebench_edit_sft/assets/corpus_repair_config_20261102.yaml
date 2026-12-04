@@ -1,0 +1,40 @@
+corpus_repair:
+  plan:
+    authorization: "2026-11-02 user: Kaggle\u4E0A\u3067\u6559\u5E2B2,148\u4F8B\u3092\
+      \u518D\u69CB\u7BC9\u30FB\u5168\u4EF6\u691C\u8A3C\u3057\u3066\u304F\u3060\u3055\
+      \u3044"
+    source:
+      kernel: kentookumura/exp005-corpus-training-input
+      version: 1
+      manifest_sha256: 1de2872ed703b946d9385af775e31a597a43ff59141acfbfc085f043e9c26d78
+      input_dirs:
+      - /kaggle/input/notebooks/kentookumura/exp005-corpus-training-input/artifacts/training_corpus
+      - /kaggle/input/exp005-corpus-training-input/artifacts/training_corpus
+    tokenizer:
+      dataset: kentookumura/exp005-teacher-tokenizers-v2
+      dataset_version: 1
+      serving_model: google/gemma-4/Other/gemma-4-31b-it-qat-w4a16-ct/2
+      manifest_sha256: 9708f143892ddbea1ec3b482b7a7a911f4327d5534389e09047b51f3446f7e03
+      input_dirs:
+      - /kaggle/input/datasets/kentookumura/exp005-teacher-tokenizers-v2
+      - /kaggle/input/exp005-teacher-tokenizers-v2
+    training_model: google/gemma-4/transformers/gemma-4-31b-it-qat-q4_0-unquantized/2
+    revision: 10483de0f50fe5da545942705a76c6150171af7f
+    issues: 5219
+    example_counts:
+      train: 2047
+      dev: 101
+    max_tokens: 8192
+    progress_every: 100
+    dependencies:
+      tokenizers: 0.23.1
+      Jinja2: 3.1.6
+    output_path: artifacts/training_corpus
+    training_started: false
+    implementation_sha256:
+      corpus_repair.py: 1ea9d1df0b9a32357244504c4c92ce462dd0a0b0241e40fae62f6ae18a7f1274
+      data_pipeline.py: 0d4835122a7fe62253ff5f090b82fefe71795c4be8c5fc1de200e0ce0e1dd9c3
+      corpus_training_input.py: 3c35804dc6cac69dcf01863182cfc05ddb2ff07eb8dab2edb1bd32c5917c3fba
+      training.py: 146945be711a20f2493283b0f4f55a877f53f09c70eaebec49f66c35e3d6edc5
+      tokenizer_input.py: d6ad89de76823609fddb6d943495342e3cc0a2e901427ad8c6699b5107a0e46e
+  plan_sha256: ec04a9f27edaf6af07c63ca009394d7cba35303f48092b3fd507bdda7178a97b

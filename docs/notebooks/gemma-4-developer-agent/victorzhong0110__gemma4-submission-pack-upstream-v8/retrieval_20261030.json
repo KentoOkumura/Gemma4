@@ -1,0 +1,15 @@
+{
+  "ref": "victorzhong0110/gemma4-submission-pack-upstream-v8",
+  "url": "https://www.kaggle.com/code/victorzhong0110/gemma4-submission-pack-upstream-v8",
+  "retrieved_at": "2026-10-29T22:02:02.881005+00:00",
+  "listing": {
+    "ref": "victorzhong0110/gemma4-submission-pack-upstream-v8",
+    "title": "gemma4-submission-pack-upstream-v8",
+    "author": "Victor Zhong",
+    "lastRunTime": "2026-10-25 13:08:57.947000",
+    "totalVotes": "0"
+  },
+  "result": "pulled victorzhong0110/gemma4-submission-pack-upstream-v8 -> /home/kento/work/kaggle/Gemma4/docs/notebooks/gemma-4-developer-agent/victorzhong0110__gemma4-submission-pack-upstream-v8",
+  "path": "docs/notebooks/gemma-4-developer-agent/victorzhong0110__gemma4-submission-pack-upstream-v8/gemma4-submission-pack-upstream-v8.ipynb",
+  "sha256": "31dace1f744ac4d4e2143d587c5dfc0fca6782c282401a1ea32b953956a98596"
+}

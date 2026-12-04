@@ -1,0 +1,23 @@
+Warning: Looks like you're using an outdated `kaggle` version (installed: 2.2.4), please consider upgrading to the latest version (2.2.5)
+id,title,authorName,commentCount,votes,postDate
+748584,Regarding the Compaction threshold,,2,2,2026-10-12 16:12:15.611000
+751264,ServerStartupError: Inference server did not become healthy within 1200s.,,3,2,2026-10-21 06:47:07.753000
+749191,Question about LoRA,,7,0,2026-10-14 08:12:06.062000
+750887,Submission with a skill scored 0.00 with no error,,4,2,2026-10-20 02:07:21.938000
+744844,Updating the Gemma 4 template to have July 15th fixes,,6,5,2026-10-01 06:52:10.496000
+750905,Submission stuck in judging,,1,-1,2026-10-20 04:32:39.634000
+750350,Submission with a skill scored 0.00 with no error: do skills still work on the scorer?,,6,1,2026-10-17 21:45:13.070000
+750933,Day 1 of doing this competition on 4090 ,,0,-3,2026-10-20 07:04:28.582000
+750907,Looking for 1–2 teammates — TPU eval engine that matches the scorer + LoRA pipeline (0.17),,0,-4,2026-10-20 04:39:28.259000
+744272,Tool results reach the model double-JSON-encoded: a line of code with quotes turns into a wall of backslashes,,7,9,2026-09-29 07:18:38.207000
+750753,Bug Report with 5 Issues,,3,-1,2026-10-19 18:17:43.880000
+742807,Clarification on distillation from external LLMs,,12,49,2026-09-23 15:38:32.632000
+750270,How to format the training data for SFT ?,,4,0,2026-10-17 14:31:04.351000
+750597,"If training Gemma4 31b, which checkpoint are people using: unquantized or the competition checkpoint? ",,2,2,2026-10-19 05:47:26.902000
+750496,Architectural Questions for 0.22 - 0.24+ Single-Agent Configurations,,3,5,2026-10-18 15:14:35.615000
+750670,Submission 57367196: Notebook Threw Exception - request for failing stage,,0,-1,2026-10-19 12:58:43.179000
+750622,Submission 57361964 got “Submission Scoring Error” — is it covered by the queue recovery?,,0,-1,2026-10-19 07:53:22.006000
+744354,Thinking mode drops the model's thoughts between tool calls (vLLM ignores `reasoning_content`). Will the scoring environment be patched?,,7,11,2026-09-29 14:05:56.996000
+749259,Notebook threw Exception with 12B model varient?,,7,4,2026-10-14 14:34:08.359000
+750521,Different public scores from an identical submission ZIP - reproducibility question,,5,5,2026-10-18 17:28:24.746000
+Next Page Token = 5

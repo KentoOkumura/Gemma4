@@ -1,0 +1,4689 @@
+{
+  "provenance": {
+    "manifest": {
+      "seed": 20261008,
+      "scope": "development only; no confirmation tasks",
+      "candidate_preparation": "offline and excluded from both arm budgets",
+      "sources": {
+        "gemma4-paper/data/tasks.jsonl": "e4b3fd60f69dbc2b9213e54eeb9636db78aefe92c1d06269d73d9f5f8f3c8ad6",
+        "gemma4-paper/data/outside/tasks.jsonl": "72030e380097c7cae28adf8f27dd27828eded6e1bedf3e7bd6523d589c55afc7",
+        "gemma4-agent/results/ab-2026-10-04/measure-ab.json": "ec9524711e9f03523413230eff6b7be0619ca6c1c3aec0bd45901b6926df18eb",
+        "gemma4-agent/results/ab-2026-10-06/measure-ab.json": "8ea908473e88200727d7b1eacf7ca95f1bf0bd211e231d3c9bc84902d5ae0fd2",
+        "gemma4-agent/results/ab-2026-10-07/measure-ab.json": "b1a3a059037ff4282e29b2660f3ebfdf71e58773f022026153a0b78e67fb1279",
+        "gemma4-agent/results/measure-2026-10-04/measure.json": "a6f072308401e38bc21b56b959021b356e622289d5f68d2a1d4df521cab3380b",
+        "gemma4-paper/out/labels.jsonl": "2ad58d5601bc8e3e2bbbe270581210f8e96d564956482dde4940e8c0e587583b"
+      },
+      "exposure": {
+        "fastapi_15661": [
+          {
+            "source": "gemma4-paper/data/tasks.jsonl",
+            "reason": "localisation development"
+          }
+        ],
+        "fastapi_15588": [
+          {
+            "source": "gemma4-paper/data/tasks.jsonl",
+            "reason": "localisation development"
+          }
+        ],
+        "fastapi_15589": [
+          {
+            "source": "gemma4-paper/data/tasks.jsonl",
+            "reason": "localisation development"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-04/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-04/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/measure-2026-10-04/measure.json",
+            "reason": "prior repair evaluation"
+          }
+        ],
+        "fastapi_15030": [
+          {
+            "source": "gemma4-paper/data/tasks.jsonl",
+            "reason": "localisation development"
+          }
+        ],
+        "fastapi_14962": [
+          {
+            "source": "gemma4-paper/data/tasks.jsonl",
+            "reason": "localisation development"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-04/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-04/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/measure-2026-10-04/measure.json",
+            "reason": "prior repair evaluation"
+          }
+        ],
+        "fastapi_15280": [
+          {
+            "source": "gemma4-paper/data/tasks.jsonl",
+            "reason": "localisation development"
+          }
+        ],
+        "fastapi_14964": [
+          {
+            "source": "gemma4-paper/data/tasks.jsonl",
+            "reason": "localisation development"
+          }
+        ],
+        "fastapi_15023": [
+          {
+            "source": "gemma4-paper/data/tasks.jsonl",
+            "reason": "localisation development"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-04/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-04/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/measure-2026-10-04/measure.json",
+            "reason": "prior repair evaluation"
+          }
+        ],
+        "fastapi_14986": [
+          {
+            "source": "gemma4-paper/data/tasks.jsonl",
+            "reason": "localisation development"
+          }
+        ],
+        "fastapi_14978": [
+          {
+            "source": "gemma4-paper/data/tasks.jsonl",
+            "reason": "localisation development"
+          }
+        ],
+        "requests_7505": [
+          {
+            "source": "gemma4-paper/data/tasks.jsonl",
+            "reason": "localisation development"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-04/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-04/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/measure-2026-10-04/measure.json",
+            "reason": "prior repair evaluation"
+          }
+        ],
+        "requests_7502": [
+          {
+            "source": "gemma4-paper/data/tasks.jsonl",
+            "reason": "localisation development"
+          }
+        ],
+        "requests_7433": [
+          {
+            "source": "gemma4-paper/data/tasks.jsonl",
+            "reason": "localisation development"
+          }
+        ],
+        "requests_7427": [
+          {
+            "source": "gemma4-paper/data/tasks.jsonl",
+            "reason": "localisation development"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-06/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-06/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-06/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-06/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-07/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-07/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-07/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-07/measure-ab.json",
+            "reason": "prior repair evaluation"
+          }
+        ],
+        "requests_7315": [
+          {
+            "source": "gemma4-paper/data/tasks.jsonl",
+            "reason": "localisation development"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-06/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-06/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-06/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-06/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-07/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-07/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-07/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-07/measure-ab.json",
+            "reason": "prior repair evaluation"
+          }
+        ],
+        "requests_7328": [
+          {
+            "source": "gemma4-paper/data/tasks.jsonl",
+            "reason": "localisation development"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-04/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-04/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-06/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-06/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-06/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-06/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-07/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-07/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-07/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-07/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/measure-2026-10-04/measure.json",
+            "reason": "prior repair evaluation"
+          }
+        ],
+        "requests_7309": [
+          {
+            "source": "gemma4-paper/data/tasks.jsonl",
+            "reason": "localisation development"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-06/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-06/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-06/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-06/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-07/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-07/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-07/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-07/measure-ab.json",
+            "reason": "prior repair evaluation"
+          }
+        ],
+        "requests_7205": [
+          {
+            "source": "gemma4-paper/data/tasks.jsonl",
+            "reason": "localisation development"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-06/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-06/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-06/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-06/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-07/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-07/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-07/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-07/measure-ab.json",
+            "reason": "prior repair evaluation"
+          }
+        ],
+        "rich_4070": [
+          {
+            "source": "gemma4-paper/data/tasks.jsonl",
+            "reason": "localisation development"
+          }
+        ],
+        "rich_4077": [
+          {
+            "source": "gemma4-paper/data/tasks.jsonl",
+            "reason": "localisation development"
+          }
+        ],
+        "rich_4079": [
+          {
+            "source": "gemma4-paper/data/tasks.jsonl",
+            "reason": "localisation development"
+          }
+        ],
+        "rich_4076": [
+          {
+            "source": "gemma4-paper/data/tasks.jsonl",
+            "reason": "localisation development"
+          }
+        ],
+        "rich_4075": [
+          {
+            "source": "gemma4-paper/data/tasks.jsonl",
+            "reason": "localisation development"
+          }
+        ],
+        "rich_4006": [
+          {
+            "source": "gemma4-paper/data/tasks.jsonl",
+            "reason": "localisation development"
+          }
+        ],
+        "fastapi_14258": [
+          {
+            "source": "gemma4-paper/data/tasks.jsonl",
+            "reason": "localisation development"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-04/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-04/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/measure-2026-10-04/measure.json",
+            "reason": "prior repair evaluation"
+          }
+        ],
+        "fastapi_14851": [
+          {
+            "source": "gemma4-paper/data/tasks.jsonl",
+            "reason": "localisation development"
+          }
+        ],
+        "fastapi_14873": [
+          {
+            "source": "gemma4-paper/data/tasks.jsonl",
+            "reason": "localisation development"
+          }
+        ],
+        "fastapi_13920": [
+          {
+            "source": "gemma4-paper/data/tasks.jsonl",
+            "reason": "localisation development"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-06/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-06/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-06/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-06/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-07/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-07/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-07/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-07/measure-ab.json",
+            "reason": "prior repair evaluation"
+          }
+        ],
+        "fastapi_14794": [
+          {
+            "source": "gemma4-paper/data/tasks.jsonl",
+            "reason": "localisation development"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-04/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-04/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/measure-2026-10-04/measure.json",
+            "reason": "prior repair evaluation"
+          }
+        ],
+        "fastapi_14786": [
+          {
+            "source": "gemma4-paper/data/tasks.jsonl",
+            "reason": "localisation development"
+          }
+        ],
+        "fastapi_14492": [
+          {
+            "source": "gemma4-paper/data/tasks.jsonl",
+            "reason": "localisation development"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-04/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-04/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/measure-2026-10-04/measure.json",
+            "reason": "prior repair evaluation"
+          }
+        ],
+        "fastapi_14479": [
+          {
+            "source": "gemma4-paper/data/tasks.jsonl",
+            "reason": "localisation development"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-04/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-04/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/measure-2026-10-04/measure.json",
+            "reason": "prior repair evaluation"
+          }
+        ],
+        "fastapi_14463": [
+          {
+            "source": "gemma4-paper/data/tasks.jsonl",
+            "reason": "localisation development"
+          }
+        ],
+        "fastapi_12942": [
+          {
+            "source": "gemma4-paper/data/tasks.jsonl",
+            "reason": "localisation development"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-06/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-06/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-06/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-06/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-07/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-07/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-07/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-07/measure-ab.json",
+            "reason": "prior repair evaluation"
+          }
+        ],
+        "fastapi_14099": [
+          {
+            "source": "gemma4-paper/data/tasks.jsonl",
+            "reason": "localisation development"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-06/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-06/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-06/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-06/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-07/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-07/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-07/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-07/measure-ab.json",
+            "reason": "prior repair evaluation"
+          }
+        ],
+        "fastapi_14609": [
+          {
+            "source": "gemma4-paper/data/tasks.jsonl",
+            "reason": "localisation development"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-04/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-04/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/measure-2026-10-04/measure.json",
+            "reason": "prior repair evaluation"
+          }
+        ],
+        "fastapi_14372": [
+          {
+            "source": "gemma4-paper/data/tasks.jsonl",
+            "reason": "localisation development"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-04/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-04/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/measure-2026-10-04/measure.json",
+            "reason": "prior repair evaluation"
+          }
+        ],
+        "fastapi_14349": [
+          {
+            "source": "gemma4-paper/data/tasks.jsonl",
+            "reason": "localisation development"
+          }
+        ],
+        "fastapi_14512": [
+          {
+            "source": "gemma4-paper/data/tasks.jsonl",
+            "reason": "localisation development"
+          }
+        ],
+        "fastapi_14487": [
+          {
+            "source": "gemma4-paper/data/tasks.jsonl",
+            "reason": "localisation development"
+          }
+        ],
+        "fastapi_11355": [
+          {
+            "source": "gemma4-paper/data/tasks.jsonl",
+            "reason": "localisation development"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-06/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-06/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-06/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-06/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-07/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-07/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-07/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-07/measure-ab.json",
+            "reason": "prior repair evaluation"
+          }
+        ],
+        "fastapi_14485": [
+          {
+            "source": "gemma4-paper/data/tasks.jsonl",
+            "reason": "localisation development"
+          }
+        ],
+        "fastapi_14482": [
+          {
+            "source": "gemma4-paper/data/tasks.jsonl",
+            "reason": "localisation development"
+          }
+        ],
+        "fastapi_14306": [
+          {
+            "source": "gemma4-paper/data/tasks.jsonl",
+            "reason": "localisation development"
+          }
+        ],
+        "fastapi_14458": [
+          {
+            "source": "gemma4-paper/data/tasks.jsonl",
+            "reason": "localisation development"
+          }
+        ],
+        "fastapi_14459": [
+          {
+            "source": "gemma4-paper/data/tasks.jsonl",
+            "reason": "localisation development"
+          }
+        ],
+        "fastapi_14448": [
+          {
+            "source": "gemma4-paper/data/tasks.jsonl",
+            "reason": "localisation development"
+          }
+        ],
+        "fastapi_14455": [
+          {
+            "source": "gemma4-paper/data/tasks.jsonl",
+            "reason": "localisation development"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-04/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-04/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/measure-2026-10-04/measure.json",
+            "reason": "prior repair evaluation"
+          }
+        ],
+        "fastapi_9753": [
+          {
+            "source": "gemma4-paper/data/tasks.jsonl",
+            "reason": "localisation development"
+          }
+        ],
+        "fastapi_14430": [
+          {
+            "source": "gemma4-paper/data/tasks.jsonl",
+            "reason": "localisation development"
+          }
+        ],
+        "fastapi_5077": [
+          {
+            "source": "gemma4-paper/data/tasks.jsonl",
+            "reason": "localisation development"
+          }
+        ],
+        "fastapi_9555": [
+          {
+            "source": "gemma4-paper/data/tasks.jsonl",
+            "reason": "localisation development"
+          }
+        ],
+        "fastapi_14361": [
+          {
+            "source": "gemma4-paper/data/tasks.jsonl",
+            "reason": "localisation development"
+          }
+        ],
+        "fastapi_13207": [
+          {
+            "source": "gemma4-paper/data/tasks.jsonl",
+            "reason": "localisation development"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-06/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-06/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-06/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-06/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-07/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-07/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-07/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-07/measure-ab.json",
+            "reason": "prior repair evaluation"
+          }
+        ],
+        "fastapi_14360": [
+          {
+            "source": "gemma4-paper/data/tasks.jsonl",
+            "reason": "localisation development"
+          }
+        ],
+        "fastapi_14356": [
+          {
+            "source": "gemma4-paper/data/tasks.jsonl",
+            "reason": "localisation development"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-04/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-04/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/measure-2026-10-04/measure.json",
+            "reason": "prior repair evaluation"
+          }
+        ],
+        "fastapi_5624": [
+          {
+            "source": "gemma4-paper/data/tasks.jsonl",
+            "reason": "localisation development"
+          }
+        ],
+        "fastapi_14419": [
+          {
+            "source": "gemma4-paper/data/tasks.jsonl",
+            "reason": "localisation development"
+          }
+        ],
+        "fastapi_14301": [
+          {
+            "source": "gemma4-paper/data/tasks.jsonl",
+            "reason": "localisation development"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-04/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-04/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/measure-2026-10-04/measure.json",
+            "reason": "prior repair evaluation"
+          }
+        ],
+        "fastapi_14262": [
+          {
+            "source": "gemma4-paper/data/tasks.jsonl",
+            "reason": "localisation development"
+          }
+        ],
+        "fastapi_14266": [
+          {
+            "source": "gemma4-paper/data/tasks.jsonl",
+            "reason": "localisation development"
+          }
+        ],
+        "fastapi_14246": [
+          {
+            "source": "gemma4-paper/data/tasks.jsonl",
+            "reason": "localisation development"
+          }
+        ],
+        "fastapi_14186": [
+          {
+            "source": "gemma4-paper/data/tasks.jsonl",
+            "reason": "localisation development"
+          }
+        ],
+        "fastapi_9425": [
+          {
+            "source": "gemma4-paper/data/tasks.jsonl",
+            "reason": "localisation development"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-04/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-04/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/measure-2026-10-04/measure.json",
+            "reason": "prior repair evaluation"
+          }
+        ],
+        "fastapi_13713": [
+          {
+            "source": "gemma4-paper/data/tasks.jsonl",
+            "reason": "localisation development"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-06/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-06/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-06/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-06/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-07/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-07/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-07/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-07/measure-ab.json",
+            "reason": "prior repair evaluation"
+          }
+        ],
+        "fastapi_14077": [
+          {
+            "source": "gemma4-paper/data/tasks.jsonl",
+            "reason": "localisation development"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-04/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-04/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-06/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-06/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-06/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-06/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-07/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-07/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-07/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-07/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/measure-2026-10-04/measure.json",
+            "reason": "prior repair evaluation"
+          }
+        ],
+        "rich_3718": [
+          {
+            "source": "gemma4-paper/data/tasks.jsonl",
+            "reason": "localisation development"
+          }
+        ],
+        "rich_3934": [
+          {
+            "source": "gemma4-paper/data/tasks.jsonl",
+            "reason": "localisation development"
+          }
+        ],
+        "rich_3953": [
+          {
+            "source": "gemma4-paper/data/tasks.jsonl",
+            "reason": "localisation development"
+          }
+        ],
+        "rich_3944": [
+          {
+            "source": "gemma4-paper/data/tasks.jsonl",
+            "reason": "localisation development"
+          }
+        ],
+        "rich_3942": [
+          {
+            "source": "gemma4-paper/data/tasks.jsonl",
+            "reason": "localisation development"
+          }
+        ],
+        "rich_3938": [
+          {
+            "source": "gemma4-paper/data/tasks.jsonl",
+            "reason": "localisation development"
+          }
+        ],
+        "rich_3882": [
+          {
+            "source": "gemma4-paper/data/tasks.jsonl",
+            "reason": "localisation development"
+          }
+        ],
+        "rich_3894": [
+          {
+            "source": "gemma4-paper/data/tasks.jsonl",
+            "reason": "localisation development"
+          }
+        ],
+        "rich_3935": [
+          {
+            "source": "gemma4-paper/data/tasks.jsonl",
+            "reason": "localisation development"
+          }
+        ],
+        "rich_3905": [
+          {
+            "source": "gemma4-paper/data/tasks.jsonl",
+            "reason": "localisation development"
+          }
+        ],
+        "rich_3930": [
+          {
+            "source": "gemma4-paper/data/tasks.jsonl",
+            "reason": "localisation development"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-04/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-04/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/measure-2026-10-04/measure.json",
+            "reason": "prior repair evaluation"
+          }
+        ],
+        "httpx_3672": [
+          {
+            "source": "gemma4-paper/data/tasks.jsonl",
+            "reason": "localisation development"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-06/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-06/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-06/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-06/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-07/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-07/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-07/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-07/measure-ab.json",
+            "reason": "prior repair evaluation"
+          }
+        ],
+        "fastapi_14791": [
+          {
+            "source": "gemma4-paper/data/tasks.jsonl",
+            "reason": "localisation development"
+          }
+        ],
+        "fastapi_15800": [
+          {
+            "source": "gemma4-paper/data/tasks.jsonl",
+            "reason": "localisation development"
+          }
+        ],
+        "fastapi_15785": [
+          {
+            "source": "gemma4-paper/data/tasks.jsonl",
+            "reason": "localisation development"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-04/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-04/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/measure-2026-10-04/measure.json",
+            "reason": "prior repair evaluation"
+          }
+        ],
+        "fastapi_14371": [
+          {
+            "source": "gemma4-paper/data/tasks.jsonl",
+            "reason": "localisation development"
+          }
+        ],
+        "fastapi_14605": [
+          {
+            "source": "gemma4-paper/data/tasks.jsonl",
+            "reason": "localisation development"
+          }
+        ],
+        "fastapi_15763": [
+          {
+            "source": "gemma4-paper/data/tasks.jsonl",
+            "reason": "localisation development"
+          }
+        ],
+        "fastapi_14583": [
+          {
+            "source": "gemma4-paper/data/tasks.jsonl",
+            "reason": "localisation development"
+          }
+        ],
+        "fastapi_15745": [
+          {
+            "source": "gemma4-paper/data/tasks.jsonl",
+            "reason": "localisation development"
+          }
+        ],
+        "fastapi_14297": [
+          {
+            "source": "gemma4-paper/data/tasks.jsonl",
+            "reason": "localisation development"
+          }
+        ],
+        "fastapi_14303": [
+          {
+            "source": "gemma4-paper/data/tasks.jsonl",
+            "reason": "localisation development"
+          }
+        ],
+        "fastapi_13537": [
+          {
+            "source": "gemma4-paper/data/tasks.jsonl",
+            "reason": "localisation development"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-04/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-04/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-06/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-06/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-06/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-06/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-07/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-07/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-07/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-07/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/measure-2026-10-04/measure.json",
+            "reason": "prior repair evaluation"
+          }
+        ],
+        "fastapi_14953": [
+          {
+            "source": "gemma4-paper/data/tasks.jsonl",
+            "reason": "localisation development"
+          }
+        ],
+        "fastapi_13786": [
+          {
+            "source": "gemma4-paper/data/tasks.jsonl",
+            "reason": "localisation development"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-06/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-06/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-06/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-06/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-07/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-07/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-07/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-07/measure-ab.json",
+            "reason": "prior repair evaluation"
+          }
+        ],
+        "fastapi_14616": [
+          {
+            "source": "gemma4-paper/data/tasks.jsonl",
+            "reason": "localisation development"
+          }
+        ],
+        "fastapi_11194": [
+          {
+            "source": "gemma4-paper/data/tasks.jsonl",
+            "reason": "localisation development"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-04/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-04/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-06/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-06/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-06/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-06/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-07/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-07/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-07/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-07/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/measure-2026-10-04/measure.json",
+            "reason": "prior repair evaluation"
+          }
+        ],
+        "requests_6757": [
+          {
+            "source": "gemma4-paper/data/tasks.jsonl",
+            "reason": "localisation development"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-04/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-04/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-06/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-06/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-06/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-06/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-07/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-07/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-07/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-07/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/measure-2026-10-04/measure.json",
+            "reason": "prior repair evaluation"
+          }
+        ],
+        "requests_6629": [
+          {
+            "source": "gemma4-paper/data/tasks.jsonl",
+            "reason": "localisation development"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-06/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-06/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-06/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-06/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-07/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-07/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-07/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-07/measure-ab.json",
+            "reason": "prior repair evaluation"
+          }
+        ],
+        "requests_6644": [
+          {
+            "source": "gemma4-paper/data/tasks.jsonl",
+            "reason": "localisation development"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-06/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-06/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-06/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-06/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-07/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-07/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-07/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-07/measure-ab.json",
+            "reason": "prior repair evaluation"
+          }
+        ],
+        "requests_6589": [
+          {
+            "source": "gemma4-paper/data/tasks.jsonl",
+            "reason": "localisation development"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-04/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-04/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-06/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-06/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-06/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-06/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-07/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-07/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-07/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-07/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/measure-2026-10-04/measure.json",
+            "reason": "prior repair evaluation"
+          }
+        ],
+        "requests_6592": [
+          {
+            "source": "gemma4-paper/data/tasks.jsonl",
+            "reason": "localisation development"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-06/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-06/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-06/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-06/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-07/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-07/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-07/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-07/measure-ab.json",
+            "reason": "prior repair evaluation"
+          }
+        ],
+        "rich_3180": [
+          {
+            "source": "gemma4-paper/data/tasks.jsonl",
+            "reason": "localisation development"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-04/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-04/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/measure-2026-10-04/measure.json",
+            "reason": "prior repair evaluation"
+          }
+        ],
+        "rich_3486": [
+          {
+            "source": "gemma4-paper/data/tasks.jsonl",
+            "reason": "localisation development"
+          }
+        ],
+        "rich_3777": [
+          {
+            "source": "gemma4-paper/data/tasks.jsonl",
+            "reason": "localisation development"
+          }
+        ],
+        "rich_3468": [
+          {
+            "source": "gemma4-paper/data/tasks.jsonl",
+            "reason": "localisation development"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-04/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-04/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/measure-2026-10-04/measure.json",
+            "reason": "prior repair evaluation"
+          }
+        ],
+        "rich_3782": [
+          {
+            "source": "gemma4-paper/data/tasks.jsonl",
+            "reason": "localisation development"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-04/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-04/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/measure-2026-10-04/measure.json",
+            "reason": "prior repair evaluation"
+          }
+        ],
+        "rich_3772": [
+          {
+            "source": "gemma4-paper/data/tasks.jsonl",
+            "reason": "localisation development"
+          }
+        ],
+        "rich_3296": [
+          {
+            "source": "gemma4-paper/data/tasks.jsonl",
+            "reason": "localisation development"
+          }
+        ],
+        "rich_3675": [
+          {
+            "source": "gemma4-paper/data/tasks.jsonl",
+            "reason": "localisation development"
+          }
+        ],
+        "rich_3676": [
+          {
+            "source": "gemma4-paper/data/tasks.jsonl",
+            "reason": "localisation development"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-04/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-04/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/measure-2026-10-04/measure.json",
+            "reason": "prior repair evaluation"
+          }
+        ],
+        "rich_3518": [
+          {
+            "source": "gemma4-paper/data/tasks.jsonl",
+            "reason": "localisation development"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-04/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-04/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/measure-2026-10-04/measure.json",
+            "reason": "prior repair evaluation"
+          }
+        ],
+        "rich_3535": [
+          {
+            "source": "gemma4-paper/data/tasks.jsonl",
+            "reason": "localisation development"
+          }
+        ],
+        "rich_3521": [
+          {
+            "source": "gemma4-paper/data/tasks.jsonl",
+            "reason": "localisation development"
+          }
+        ],
+        "rich_3506": [
+          {
+            "source": "gemma4-paper/data/tasks.jsonl",
+            "reason": "localisation development"
+          }
+        ],
+        "rich_3480": [
+          {
+            "source": "gemma4-paper/data/tasks.jsonl",
+            "reason": "localisation development"
+          }
+        ],
+        "rich_3472": [
+          {
+            "source": "gemma4-paper/data/tasks.jsonl",
+            "reason": "localisation development"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-04/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-04/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/measure-2026-10-04/measure.json",
+            "reason": "prior repair evaluation"
+          }
+        ],
+        "rich_3454": [
+          {
+            "source": "gemma4-paper/data/tasks.jsonl",
+            "reason": "localisation development"
+          }
+        ],
+        "rich_3471": [
+          {
+            "source": "gemma4-paper/data/tasks.jsonl",
+            "reason": "localisation development"
+          }
+        ],
+        "rich_3470": [
+          {
+            "source": "gemma4-paper/data/tasks.jsonl",
+            "reason": "localisation development"
+          }
+        ],
+        "rich_3469": [
+          {
+            "source": "gemma4-paper/data/tasks.jsonl",
+            "reason": "localisation development"
+          }
+        ],
+        "rich_3052": [
+          {
+            "source": "gemma4-paper/data/tasks.jsonl",
+            "reason": "localisation development"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-06/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-06/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-06/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-06/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-07/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-07/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-07/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-07/measure-ab.json",
+            "reason": "prior repair evaluation"
+          }
+        ],
+        "rich_3278": [
+          {
+            "source": "gemma4-paper/data/tasks.jsonl",
+            "reason": "localisation development"
+          }
+        ],
+        "rich_2943": [
+          {
+            "source": "gemma4-paper/data/tasks.jsonl",
+            "reason": "localisation development"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-06/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-06/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-06/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-06/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-07/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-07/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-07/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-07/measure-ab.json",
+            "reason": "prior repair evaluation"
+          }
+        ],
+        "rich_2725": [
+          {
+            "source": "gemma4-paper/data/tasks.jsonl",
+            "reason": "localisation development"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-06/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-06/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-06/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-06/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-07/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-07/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-07/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-07/measure-ab.json",
+            "reason": "prior repair evaluation"
+          }
+        ],
+        "rich_3105": [
+          {
+            "source": "gemma4-paper/data/tasks.jsonl",
+            "reason": "localisation development"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-06/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-06/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-06/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-06/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-07/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-07/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-07/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-07/measure-ab.json",
+            "reason": "prior repair evaluation"
+          }
+        ],
+        "rich_3130": [
+          {
+            "source": "gemma4-paper/data/tasks.jsonl",
+            "reason": "localisation development"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-06/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-06/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-06/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-06/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-07/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-07/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-07/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-07/measure-ab.json",
+            "reason": "prior repair evaluation"
+          }
+        ],
+        "rich_3043": [
+          {
+            "source": "gemma4-paper/data/tasks.jsonl",
+            "reason": "localisation development"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-04/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-04/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-06/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-06/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-06/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-06/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-07/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-07/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-07/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-07/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/measure-2026-10-04/measure.json",
+            "reason": "prior repair evaluation"
+          }
+        ],
+        "rich_3067": [
+          {
+            "source": "gemma4-paper/data/tasks.jsonl",
+            "reason": "localisation development"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-06/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-06/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-06/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-06/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-07/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-07/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-07/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-07/measure-ab.json",
+            "reason": "prior repair evaluation"
+          }
+        ],
+        "rich_3006": [
+          {
+            "source": "gemma4-paper/data/tasks.jsonl",
+            "reason": "localisation development"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-06/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-06/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-06/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-06/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-07/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-07/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-07/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-07/measure-ab.json",
+            "reason": "prior repair evaluation"
+          }
+        ],
+        "rich_3064": [
+          {
+            "source": "gemma4-paper/data/tasks.jsonl",
+            "reason": "localisation development"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-04/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-04/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-06/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-06/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-06/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-06/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-07/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-07/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-07/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-07/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/measure-2026-10-04/measure.json",
+            "reason": "prior repair evaluation"
+          }
+        ],
+        "rich_3063": [
+          {
+            "source": "gemma4-paper/data/tasks.jsonl",
+            "reason": "localisation development"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-06/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-06/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-06/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-06/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-07/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-07/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-07/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-07/measure-ab.json",
+            "reason": "prior repair evaluation"
+          }
+        ],
+        "rich_3061": [
+          {
+            "source": "gemma4-paper/data/tasks.jsonl",
+            "reason": "localisation development"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-06/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-06/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-06/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-06/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-07/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-07/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-07/measure-ab.json",
+            "reason": "prior repair evaluation"
+          },
+          {
+            "source": "gemma4-agent/results/ab-2026-10-07/measure-ab.json",
+            "reason": "prior repair evaluation"
+          }
+        ],
+        "astropy__astropy-12907": [
+          {
+            "source": "gemma4-paper/data/outside/tasks.jsonl",
+            "reason": "outside localisation analysis"
+          }
+        ],
+        "astropy__astropy-14182": [
+          {
+            "source": "gemma4-paper/data/outside/tasks.jsonl",
+            "reason": "outside localisation analysis"
+          }
+        ],
+        "astropy__astropy-14365": [
+          {
+            "source": "gemma4-paper/data/outside/tasks.jsonl",
+            "reason": "outside localisation analysis"
+          }
+        ],
+        "astropy__astropy-14995": [
+          {
+            "source": "gemma4-paper/data/outside/tasks.jsonl",
+            "reason": "outside localisation analysis"
+          }
+        ],
+        "astropy__astropy-6938": [
+          {
+            "source": "gemma4-paper/data/outside/tasks.jsonl",
+            "reason": "outside localisation analysis"
+          }
+        ],
+        "astropy__astropy-7746": [
+          {
+            "source": "gemma4-paper/data/outside/tasks.jsonl",
+            "reason": "outside localisation analysis"
+          }
+        ],
+        "mwaskom__seaborn-2848": [
+          {
+            "source": "gemma4-paper/data/outside/tasks.jsonl",
+            "reason": "outside localisation analysis"
+          }
+        ],
+        "mwaskom__seaborn-3010": [
+          {
+            "source": "gemma4-paper/data/outside/tasks.jsonl",
+            "reason": "outside localisation analysis"
+          }
+        ],
+        "mwaskom__seaborn-3190": [
+          {
+            "source": "gemma4-paper/data/outside/tasks.jsonl",
+            "reason": "outside localisation analysis"
+          }
+        ],
+        "mwaskom__seaborn-3407": [
+          {
+            "source": "gemma4-paper/data/outside/tasks.jsonl",
+            "reason": "outside localisation analysis"
+          }
+        ],
+        "pallets__flask-4045": [
+          {
+            "source": "gemma4-paper/data/outside/tasks.jsonl",
+            "reason": "outside localisation analysis"
+          }
+        ],
+        "pallets__flask-4992": [
+          {
+            "source": "gemma4-paper/data/outside/tasks.jsonl",
+            "reason": "outside localisation analysis"
+          }
+        ],
+        "pallets__flask-5063": [
+          {
+            "source": "gemma4-paper/data/outside/tasks.jsonl",
+            "reason": "outside localisation analysis"
+          }
+        ],
+        "pydata__xarray-3364": [
+          {
+            "source": "gemma4-paper/data/outside/tasks.jsonl",
+            "reason": "outside localisation analysis"
+          }
+        ],
+        "pydata__xarray-4094": [
+          {
+            "source": "gemma4-paper/data/outside/tasks.jsonl",
+            "reason": "outside localisation analysis"
+          }
+        ],
+        "pydata__xarray-4248": [
+          {
+            "source": "gemma4-paper/data/outside/tasks.jsonl",
+            "reason": "outside localisation analysis"
+          }
+        ],
+        "pydata__xarray-4493": [
+          {
+            "source": "gemma4-paper/data/outside/tasks.jsonl",
+            "reason": "outside localisation analysis"
+          }
+        ],
+        "pydata__xarray-5131": [
+          {
+            "source": "gemma4-paper/data/outside/tasks.jsonl",
+            "reason": "outside localisation analysis"
+          }
+        ],
+        "pylint-dev__pylint-5859": [
+          {
+            "source": "gemma4-paper/data/outside/tasks.jsonl",
+            "reason": "outside localisation analysis"
+          }
+        ],
+        "pylint-dev__pylint-6506": [
+          {
+            "source": "gemma4-paper/data/outside/tasks.jsonl",
+            "reason": "outside localisation analysis"
+          }
+        ],
+        "pylint-dev__pylint-7080": [
+          {
+            "source": "gemma4-paper/data/outside/tasks.jsonl",
+            "reason": "outside localisation analysis"
+          }
+        ],
+        "pylint-dev__pylint-7114": [
+          {
+            "source": "gemma4-paper/data/outside/tasks.jsonl",
+            "reason": "outside localisation analysis"
+          }
+        ],
+        "pylint-dev__pylint-7228": [
+          {
+            "source": "gemma4-paper/data/outside/tasks.jsonl",
+            "reason": "outside localisation analysis"
+          }
+        ],
+        "pylint-dev__pylint-7993": [
+          {
+            "source": "gemma4-paper/data/outside/tasks.jsonl",
+            "reason": "outside localisation analysis"
+          }
+        ],
+        "pytest-dev__pytest-11143": [
+          {
+            "source": "gemma4-paper/data/outside/tasks.jsonl",
+            "reason": "outside localisation analysis"
+          }
+        ],
+        "pytest-dev__pytest-11148": [
+          {
+            "source": "gemma4-paper/data/outside/tasks.jsonl",
+            "reason": "outside localisation analysis"
+          }
+        ],
+        "pytest-dev__pytest-5103": [
+          {
+            "source": "gemma4-paper/data/outside/tasks.jsonl",
+            "reason": "outside localisation analysis"
+          }
+        ],
+        "pytest-dev__pytest-5221": [
+          {
+            "source": "gemma4-paper/data/outside/tasks.jsonl",
+            "reason": "outside localisation analysis"
+          }
+        ],
+        "pytest-dev__pytest-5227": [
+          {
+            "source": "gemma4-paper/data/outside/tasks.jsonl",
+            "reason": "outside localisation analysis"
+          }
+        ],
+        "pytest-dev__pytest-5413": [
+          {
+            "source": "gemma4-paper/data/outside/tasks.jsonl",
+            "reason": "outside localisation analysis"
+          }
+        ],
+        "pytest-dev__pytest-5495": [
+          {
+            "source": "gemma4-paper/data/outside/tasks.jsonl",
+            "reason": "outside localisation analysis"
+          }
+        ],
+        "pytest-dev__pytest-5692": [
+          {
+            "source": "gemma4-paper/data/outside/tasks.jsonl",
+            "reason": "outside localisation analysis"
+          }
+        ],
+        "pytest-dev__pytest-6116": [
+          {
+            "source": "gemma4-paper/data/outside/tasks.jsonl",
+            "reason": "outside localisation analysis"
+          }
+        ],
+        "pytest-dev__pytest-7168": [
+          {
+            "source": "gemma4-paper/data/outside/tasks.jsonl",
+            "reason": "outside localisation analysis"
+          }
+        ],
+        "pytest-dev__pytest-7220": [
+          {
+            "source": "gemma4-paper/data/outside/tasks.jsonl",
+            "reason": "outside localisation analysis"
+          }
+        ],
+        "pytest-dev__pytest-7373": [
+          {
+            "source": "gemma4-paper/data/outside/tasks.jsonl",
+            "reason": "outside localisation analysis"
+          }
+        ],
+        "pytest-dev__pytest-7432": [
+          {
+            "source": "gemma4-paper/data/outside/tasks.jsonl",
+            "reason": "outside localisation analysis"
+          }
+        ],
+        "pytest-dev__pytest-7490": [
+          {
+            "source": "gemma4-paper/data/outside/tasks.jsonl",
+            "reason": "outside localisation analysis"
+          }
+        ],
+        "pytest-dev__pytest-8365": [
+          {
+            "source": "gemma4-paper/data/outside/tasks.jsonl",
+            "reason": "outside localisation analysis"
+          }
+        ],
+        "pytest-dev__pytest-8906": [
+          {
+            "source": "gemma4-paper/data/outside/tasks.jsonl",
+            "reason": "outside localisation analysis"
+          }
+        ],
+        "pytest-dev__pytest-9359": [
+          {
+            "source": "gemma4-paper/data/outside/tasks.jsonl",
+            "reason": "outside localisation analysis"
+          }
+        ],
+        "sphinx-doc__sphinx-10325": [
+          {
+            "source": "gemma4-paper/data/outside/tasks.jsonl",
+            "reason": "outside localisation analysis"
+          }
+        ],
+        "sphinx-doc__sphinx-10451": [
+          {
+            "source": "gemma4-paper/data/outside/tasks.jsonl",
+            "reason": "outside localisation analysis"
+          }
+        ],
+        "sphinx-doc__sphinx-11445": [
+          {
+            "source": "gemma4-paper/data/outside/tasks.jsonl",
+            "reason": "outside localisation analysis"
+          }
+        ],
+        "sphinx-doc__sphinx-7686": [
+          {
+            "source": "gemma4-paper/data/outside/tasks.jsonl",
+            "reason": "outside localisation analysis"
+          }
+        ],
+        "sphinx-doc__sphinx-7738": [
+          {
+            "source": "gemma4-paper/data/outside/tasks.jsonl",
+            "reason": "outside localisation analysis"
+          }
+        ],
+        "sphinx-doc__sphinx-7975": [
+          {
+            "source": "gemma4-paper/data/outside/tasks.jsonl",
+            "reason": "outside localisation analysis"
+          }
+        ],
+        "sphinx-doc__sphinx-8273": [
+          {
+            "source": "gemma4-paper/data/outside/tasks.jsonl",
+            "reason": "outside localisation analysis"
+          }
+        ],
+        "sphinx-doc__sphinx-8282": [
+          {
+            "source": "gemma4-paper/data/outside/tasks.jsonl",
+            "reason": "outside localisation analysis"
+          }
+        ],
+        "sphinx-doc__sphinx-8435": [
+          {
+            "source": "gemma4-paper/data/outside/tasks.jsonl",
+            "reason": "outside localisation analysis"
+          }
+        ],
+        "sphinx-doc__sphinx-8474": [
+          {
+            "source": "gemma4-paper/data/outside/tasks.jsonl",
+            "reason": "outside localisation analysis"
+          }
+        ],
+        "sphinx-doc__sphinx-8506": [
+          {
+            "source": "gemma4-paper/data/outside/tasks.jsonl",
+            "reason": "outside localisation analysis"
+          }
+        ],
+        "sphinx-doc__sphinx-8595": [
+          {
+            "source": "gemma4-paper/data/outside/tasks.jsonl",
+            "reason": "outside localisation analysis"
+          }
+        ],
+        "sphinx-doc__sphinx-8627": [
+          {
+            "source": "gemma4-paper/data/outside/tasks.jsonl",
+            "reason": "outside localisation analysis"
+          }
+        ],
+        "sphinx-doc__sphinx-8713": [
+          {
+            "source": "gemma4-paper/data/outside/tasks.jsonl",
+            "reason": "outside localisation analysis"
+          }
+        ],
+        "sphinx-doc__sphinx-8721": [
+          {
+            "source": "gemma4-paper/data/outside/tasks.jsonl",
+            "reason": "outside localisation analysis"
+          }
+        ],
+        "sphinx-doc__sphinx-8801": [
+          {
+            "source": "gemma4-paper/data/outside/tasks.jsonl",
+            "reason": "outside localisation analysis"
+          }
+        ]
+      },
+      "stages": {
+        "discordant": [
+          "rich_4077",
+          "fastapi_14258",
+          "rich_3935",
+          "fastapi_15800",
+          "rich_3468",
+          "rich_3675",
+          "rich_3535",
+          "rich_3454",
+          "rich_3052",
+          "rich_2943",
+          "rich_2725",
+          "rich_3006",
+          "rich_3938"
+        ]
+      },
+      "payload_sha256": "2172f55605a77eef166b476b880e58c47f4e96c6968e6668a0f383e5fc47c933"
+    },
+    "build": {
+      "model_source": "google/gemma-4/Other/gemma-4-31b-it-qat-w4a16-ct/2",
+      "model_revision": 2,
+      "model_path": "/kaggle/input/models/google/gemma-4/other/gemma-4-31b-it-qat-w4a16-ct/2",
+      "adapter_manifest": {},
+      "template_sha256": "3d1bd75aaabe3694fd84fac2d5558173de85518637e8a4f64d23af66bfd36ea4",
+      "server_cell_sha256": "36127c87d837e985f733ab318177126a2173d561a0ed2966714dea5277e420c0"
+    },
+    "model": "/kaggle/input/models/google/gemma-4/other/gemma-4-31b-it-qat-w4a16-ct/2",
+    "versions": {
+      "swegemma": "0.2.11",
+      "google-adk": "1.36.1",
+      "vllm": "0.19.1"
+    }
+  },
+  "rows": [
+    {
+      "id": "rich_4077",
+      "repo": "Textualize/rich",
+      "arm": "lexical",
+      "resolved": true,
+      "infrastructure_error": "",
+      "fallback": false,
+      "rank_s": 0.0,
+      "rank_usage": {},
+      "candidate_sha256": "cd594284ea37c67a71bce6de4975ab177511840681361f17ad4186ede85305d5",
+      "coder_budget_s": 479.999940092,
+      "input_sha256": "ff1a9fde4f8b811dcabec0383002dc571ad10e4f688d973c8454f99808e4eb1c",
+      "ordered_ids": [
+        "rich.highlighter.ISO8601Highlighter",
+        "rich.progress._Reader.isatty",
+        "rich.progress.TimeRemainingColumn.render",
+        "rich.file_proxy.FileProxy.fileno",
+        "rich.file_proxy.FileProxy.rich_proxied_file",
+        "rich.file_proxy.FileProxy.__getattr__",
+        "rich._null_file.NullFile.isatty",
+        "rich.file_proxy.FileProxy.flush",
+        "rich.file_proxy.FileProxy",
+        "rich.console.Console.is_terminal",
+        "rich.file_proxy.FileProxy.__init__",
+        "rich.live.Live._enable_redirect_io",
+        "rich.console.Console._write_buffer",
+        "rich.jupyter.print",
+        "rich.file_proxy.FileProxy.write",
+        "rich._win32_console.GetConsoleMode",
+        "rich._null_file.NullFile",
+        "rich.box.Box.substitute",
+        "rich._fileno.get_fileno",
+        "rich.console.Console.on_broken_pipe",
+        "rich.progress._Reader",
+        "rich.markdown.Markdown",
+        "rich.syntax.Syntax",
+        "rich.syntax.Syntax.from_path",
+        "rich.console.RichCast.__rich__",
+        "rich.console.RichCast",
+        "rich.abc.RichRenderable.__subclasshook__",
+        "rich.json.JSON.__rich__",
+        "rich.status.Status.__rich__",
+        "rich.protocol.rich_cast"
+      ],
+      "evaluator_s": 200.19336182100005,
+      "tool_calls": 24,
+      "patch_chars": 396,
+      "agent_error": "",
+      "test_exit_code": 0,
+      "trace_path": "/kaggle/working/repair-experiment/repair-discordant/rich_4077-lexical/traces/trace_rich_4077.json",
+      "wall_s": 200.22317391
+    },
+    {
+      "id": "rich_4077",
+      "repo": "Textualize/rich",
+      "arm": "rerank",
+      "resolved": true,
+      "infrastructure_error": "",
+      "fallback": false,
+      "rank_s": 3.4527750559999504,
+      "rank_usage": {
+        "prompt_tokens": 3126,
+        "total_tokens": 3136,
+        "completion_tokens": 10,
+        "prompt_tokens_details": null
+      },
+      "candidate_sha256": "cd594284ea37c67a71bce6de4975ab177511840681361f17ad4186ede85305d5",
+      "rank_answer": "{\"candidates\": [9, 6]}",
+      "rank_prompt_sha256": "f965ff70f7c19b6a853bc7e87879d4c1bc5636b9aa3e87c50cf92e8c3ce936f3",
+      "coder_budget_s": 476.547156526,
+      "input_sha256": "fd3783a29ac318eebe2293792ea6c3a24d9fd469e10ef1291728a514a949c213",
+      "ordered_ids": [
+        "rich.file_proxy.FileProxy",
+        "rich.file_proxy.FileProxy.__getattr__",
+        "rich.highlighter.ISO8601Highlighter",
+        "rich.progress._Reader.isatty",
+        "rich.progress.TimeRemainingColumn.render",
+        "rich.file_proxy.FileProxy.fileno",
+        "rich.file_proxy.FileProxy.rich_proxied_file",
+        "rich._null_file.NullFile.isatty",
+        "rich.file_proxy.FileProxy.flush",
+        "rich.console.Console.is_terminal",
+        "rich.file_proxy.FileProxy.__init__",
+        "rich.live.Live._enable_redirect_io",
+        "rich.console.Console._write_buffer",
+        "rich.jupyter.print",
+        "rich.file_proxy.FileProxy.write",
+        "rich._win32_console.GetConsoleMode",
+        "rich._null_file.NullFile",
+        "rich.box.Box.substitute",
+        "rich._fileno.get_fileno",
+        "rich.console.Console.on_broken_pipe",
+        "rich.progress._Reader",
+        "rich.markdown.Markdown",
+        "rich.syntax.Syntax",
+        "rich.syntax.Syntax.from_path",
+        "rich.console.RichCast.__rich__",
+        "rich.console.RichCast",
+        "rich.abc.RichRenderable.__subclasshook__",
+        "rich.json.JSON.__rich__",
+        "rich.status.Status.__rich__",
+        "rich.protocol.rich_cast"
+      ],
+      "evaluator_s": 244.65231361299993,
+      "tool_calls": 21,
+      "patch_chars": 423,
+      "agent_error": "",
+      "test_exit_code": 0,
+      "trace_path": "/kaggle/working/repair-experiment/repair-discordant/rich_4077-rerank/traces/trace_rich_4077.json",
+      "wall_s": 248.13377328500007
+    },
+    {
+      "id": "rich_4077",
+      "repo": "Textualize/rich",
+      "arm": "oracle",
+      "resolved": true,
+      "infrastructure_error": "",
+      "fallback": false,
+      "rank_s": 0.0,
+      "rank_usage": {},
+      "candidate_sha256": "cd594284ea37c67a71bce6de4975ab177511840681361f17ad4186ede85305d5",
+      "coder_budget_s": 479.9999327139999,
+      "input_sha256": "52e9ae0c5d3798b9411eb0b4460bd340bce933b639b693658d10646e44a726db",
+      "ordered_ids": [
+        "rich.file_proxy.FileProxy",
+        "rich.highlighter.ISO8601Highlighter",
+        "rich.progress._Reader.isatty",
+        "rich.progress.TimeRemainingColumn.render",
+        "rich.file_proxy.FileProxy.fileno",
+        "rich.file_proxy.FileProxy.rich_proxied_file",
+        "rich.file_proxy.FileProxy.__getattr__",
+        "rich._null_file.NullFile.isatty",
+        "rich.file_proxy.FileProxy.flush",
+        "rich.console.Console.is_terminal",
+        "rich.file_proxy.FileProxy.__init__",
+        "rich.live.Live._enable_redirect_io",
+        "rich.console.Console._write_buffer",
+        "rich.jupyter.print",
+        "rich.file_proxy.FileProxy.write",
+        "rich._win32_console.GetConsoleMode",
+        "rich._null_file.NullFile",
+        "rich.box.Box.substitute",
+        "rich._fileno.get_fileno",
+        "rich.console.Console.on_broken_pipe",
+        "rich.progress._Reader",
+        "rich.markdown.Markdown",
+        "rich.syntax.Syntax",
+        "rich.syntax.Syntax.from_path",
+        "rich.console.RichCast.__rich__",
+        "rich.console.RichCast",
+        "rich.abc.RichRenderable.__subclasshook__",
+        "rich.json.JSON.__rich__",
+        "rich.status.Status.__rich__",
+        "rich.protocol.rich_cast"
+      ],
+      "evaluator_s": 100.5465857019999,
+      "tool_calls": 14,
+      "patch_chars": 324,
+      "agent_error": "",
+      "test_exit_code": 0,
+      "trace_path": "/kaggle/working/repair-experiment/repair-discordant/rich_4077-oracle/traces/trace_rich_4077.json",
+      "wall_s": 100.57446214400011
+    },
+    {
+      "id": "fastapi_14258",
+      "repo": "fastapi/fastapi",
+      "arm": "rerank",
+      "resolved": false,
+      "infrastructure_error": "",
+      "fallback": false,
+      "rank_s": 2.604389310999977,
+      "rank_usage": {
+        "prompt_tokens": 3607,
+        "total_tokens": 3617,
+        "completion_tokens": 10,
+        "prompt_tokens_details": null
+      },
+      "candidate_sha256": "6845836a51a66f53c359eb45841412754f8b829e4ff23be4f40993fce29f721e",
+      "rank_answer": "{\"candidates\": [5, 3]}",
+      "rank_prompt_sha256": "75d209bc926e1977ad8422232cd20c6fe358564a5e105ec42c7ce90bef821fae",
+      "coder_budget_s": 477.395540689,
+      "input_sha256": "2c5f8665c48524e987116944cfe347bfba5b067aa25f26c4418eb4338d1dd57c",
+      "ordered_ids": [
+        "fastapi.routing.APIRouter.include_router",
+        "fastapi.applications.FastAPI.include_router",
+        "fastapi.routing._DefaultLifespan",
+        "fastapi.routing.APIRouter.__init__",
+        "fastapi.routing.APIRouter.add_event_handler",
+        "fastapi.applications.FastAPI.__init__",
+        "fastapi.routing.APIRouter",
+        "fastapi.routing.APIRouter.get",
+        "fastapi.routing.APIRouter.options",
+        "fastapi.routing.APIRouter.delete",
+        "fastapi.routing.APIRouter.patch",
+        "fastapi.routing.APIRouter.post",
+        "fastapi.routing.APIRouter.trace",
+        "fastapi.applications.FastAPI",
+        "fastapi.routing.APIRouter.head",
+        "fastapi.routing.APIRouter.put",
+        "fastapi.applications.FastAPI.get",
+        "fastapi.applications.FastAPI.options",
+        "fastapi.applications.FastAPI.trace",
+        "fastapi.applications.FastAPI.delete",
+        "fastapi.applications.FastAPI.head",
+        "fastapi.applications.FastAPI.patch",
+        "fastapi.applications.FastAPI.post",
+        "fastapi.applications.FastAPI.put",
+        "fastapi.routing.APIRouter.websocket",
+        "fastapi.security.oauth2.OAuth2PasswordBearer",
+        "fastapi.routing.APIRouter.on_event",
+        "fastapi.applications.FastAPI.on_event",
+        "fastapi.applications.FastAPI.build_middleware_stack",
+        "fastapi.param_functions.Security"
+      ],
+      "evaluator_s": 235.40692957299984,
+      "tool_calls": 40,
+      "patch_chars": 1477,
+      "agent_error": "",
+      "test_exit_code": 1,
+      "trace_path": "/kaggle/working/repair-experiment/repair-discordant/fastapi_14258-rerank/traces/trace_fastapi_14258.json",
+      "wall_s": 238.10802395299993
+    },
+    {
+      "id": "fastapi_14258",
+      "repo": "fastapi/fastapi",
+      "arm": "lexical",
+      "resolved": false,
+      "infrastructure_error": "",
+      "fallback": false,
+      "rank_s": 0.0,
+      "rank_usage": {},
+      "candidate_sha256": "6845836a51a66f53c359eb45841412754f8b829e4ff23be4f40993fce29f721e",
+      "coder_budget_s": 479.99993233199984,
+      "input_sha256": "ce35c6d8a6773b2135c4409ee0f652db23e2890fdc0f2012cd4309ae9edf267e",
+      "ordered_ids": [
+        "fastapi.routing._DefaultLifespan",
+        "fastapi.routing.APIRouter.__init__",
+        "fastapi.applications.FastAPI.include_router",
+        "fastapi.routing.APIRouter.add_event_handler",
+        "fastapi.routing.APIRouter.include_router",
+        "fastapi.applications.FastAPI.__init__",
+        "fastapi.routing.APIRouter",
+        "fastapi.routing.APIRouter.get",
+        "fastapi.routing.APIRouter.options",
+        "fastapi.routing.APIRouter.delete",
+        "fastapi.routing.APIRouter.patch",
+        "fastapi.routing.APIRouter.post",
+        "fastapi.routing.APIRouter.trace",
+        "fastapi.applications.FastAPI",
+        "fastapi.routing.APIRouter.head",
+        "fastapi.routing.APIRouter.put",
+        "fastapi.applications.FastAPI.get",
+        "fastapi.applications.FastAPI.options",
+        "fastapi.applications.FastAPI.trace",
+        "fastapi.applications.FastAPI.delete",
+        "fastapi.applications.FastAPI.head",
+        "fastapi.applications.FastAPI.patch",
+        "fastapi.applications.FastAPI.post",
+        "fastapi.applications.FastAPI.put",
+        "fastapi.routing.APIRouter.websocket",
+        "fastapi.security.oauth2.OAuth2PasswordBearer",
+        "fastapi.routing.APIRouter.on_event",
+        "fastapi.applications.FastAPI.on_event",
+        "fastapi.applications.FastAPI.build_middleware_stack",
+        "fastapi.param_functions.Security"
+      ],
+      "evaluator_s": 153.05346285199994,
+      "tool_calls": 24,
+      "patch_chars": 509,
+      "agent_error": "",
+      "test_exit_code": 1,
+      "trace_path": "/kaggle/working/repair-experiment/repair-discordant/fastapi_14258-lexical/traces/trace_fastapi_14258.json",
+      "wall_s": 153.1494415650002
+    },
+    {
+      "id": "fastapi_14258",
+      "repo": "fastapi/fastapi",
+      "arm": "oracle",
+      "resolved": false,
+      "infrastructure_error": "",
+      "fallback": false,
+      "rank_s": 0.0,
+      "rank_usage": {},
+      "candidate_sha256": "6845836a51a66f53c359eb45841412754f8b829e4ff23be4f40993fce29f721e",
+      "coder_budget_s": 479.999933799,
+      "input_sha256": "b4f5351bde5694f9e3ec662d5e6c7a66e3a8f5c238a9d49c41f18ae1c47b196a",
+      "ordered_ids": [
+        "fastapi.routing.APIRouter.include_router",
+        "fastapi.routing._DefaultLifespan",
+        "fastapi.routing.APIRouter.__init__",
+        "fastapi.applications.FastAPI.include_router",
+        "fastapi.routing.APIRouter.add_event_handler",
+        "fastapi.applications.FastAPI.__init__",
+        "fastapi.routing.APIRouter",
+        "fastapi.routing.APIRouter.get",
+        "fastapi.routing.APIRouter.options",
+        "fastapi.routing.APIRouter.delete",
+        "fastapi.routing.APIRouter.patch",
+        "fastapi.routing.APIRouter.post",
+        "fastapi.routing.APIRouter.trace",
+        "fastapi.applications.FastAPI",
+        "fastapi.routing.APIRouter.head",
+        "fastapi.routing.APIRouter.put",
+        "fastapi.applications.FastAPI.get",
+        "fastapi.applications.FastAPI.options",
+        "fastapi.applications.FastAPI.trace",
+        "fastapi.applications.FastAPI.delete",
+        "fastapi.applications.FastAPI.head",
+        "fastapi.applications.FastAPI.patch",
+        "fastapi.applications.FastAPI.post",
+        "fastapi.applications.FastAPI.put",
+        "fastapi.routing.APIRouter.websocket",
+        "fastapi.security.oauth2.OAuth2PasswordBearer",
+        "fastapi.routing.APIRouter.on_event",
+        "fastapi.applications.FastAPI.on_event",
+        "fastapi.applications.FastAPI.build_middleware_stack",
+        "fastapi.param_functions.Security"
+      ],
+      "evaluator_s": 219.0936505080001,
+      "tool_calls": 23,
+      "patch_chars": 508,
+      "agent_error": "",
+      "test_exit_code": 1,
+      "trace_path": "/kaggle/working/repair-experiment/repair-discordant/fastapi_14258-oracle/traces/trace_fastapi_14258.json",
+      "wall_s": 219.18988155099987
+    },
+    {
+      "id": "rich_3935",
+      "repo": "Textualize/rich",
+      "arm": "lexical",
+      "resolved": false,
+      "infrastructure_error": "",
+      "fallback": false,
+      "rank_s": 0.0,
+      "rank_usage": {},
+      "candidate_sha256": "1d0823869f1ecfa3370de7db0b3cb7c0052fe2400bd625c3b4f23b61db12d995",
+      "coder_budget_s": 479.99992494799994,
+      "input_sha256": "4001fed205a393f6e44038e8c7d8a71ccff96f4197200ce156f00e58ba8923a0",
+      "ordered_ids": [
+        "rich.highlighter.ISO8601Highlighter",
+        "rich.syntax.Syntax.__rich_measure__",
+        "rich.progress.TimeRemainingColumn.render",
+        "rich.panel.Panel.__rich_measure__",
+        "rich.columns.Columns.__rich_console__",
+        "rich.markdown.BlockQuote.__rich_console__",
+        "rich.table.Table._measure_column",
+        "rich.table.Table._get_padding_width",
+        "rich.padding.Padding",
+        "rich.table.Table._calculate_column_widths",
+        "rich.console.Console._write_buffer",
+        "rich.markdown.ListItem.render_number",
+        "rich.columns.Columns",
+        "rich.padding.Padding.__rich_measure__",
+        "rich.syntax.Syntax.from_path",
+        "rich.markdown.ListItem.render_bullet",
+        "rich.columns.Columns.__init__",
+        "rich.syntax.Syntax",
+        "rich.console.Console.export_svg",
+        "rich.table.Table",
+        "rich.padding.Padding.__rich_console__",
+        "rich.table.Table.__init__",
+        "rich.panel.Panel.fit",
+        "rich.table.Table.grid",
+        "rich.panel.Panel.__rich_console__",
+        "rich.panel.Panel.__init__",
+        "rich.table.Table._get_cells",
+        "rich.padding.Padding.unpack",
+        "rich.table.Column",
+        "rich.syntax.Syntax.__init__"
+      ],
+      "evaluator_s": 484.16901036700006,
+      "tool_calls": 14,
+      "patch_chars": 0,
+      "agent_error": "Agent exceeded session timeout (7.999998749133332 min)",
+      "test_exit_code": -1,
+      "trace_path": "/kaggle/working/repair-experiment/repair-discordant/rich_3935-lexical/traces/trace_rich_3935.json",
+      "wall_s": 484.16992589699976
+    },
+    {
+      "id": "rich_3935",
+      "repo": "Textualize/rich",
+      "arm": "rerank",
+      "resolved": false,
+      "infrastructure_error": "",
+      "fallback": false,
+      "rank_s": 3.7475240369999483,
+      "rank_usage": {
+        "prompt_tokens": 4687,
+        "total_tokens": 4712,
+        "completion_tokens": 25,
+        "prompt_tokens_details": null
+      },
+      "candidate_sha256": "1d0823869f1ecfa3370de7db0b3cb7c0052fe2400bd625c3b4f23b61db12d995",
+      "rank_answer": "{\"candidates\": [2, 4, 8, 10, 14, 21]}",
+      "rank_prompt_sha256": "aef1eb3b7571f2ea261f4a81d600f71554fd2504d9e52cb6adf001429ea44ec2",
+      "coder_budget_s": 476.25237758799994,
+      "input_sha256": "0a3f38bc5bee49d77feb42d392b5298df0ef9178d22e667c0bb0710697c1a1bd",
+      "ordered_ids": [
+        "rich.syntax.Syntax.__rich_measure__",
+        "rich.panel.Panel.__rich_measure__",
+        "rich.table.Table._get_padding_width",
+        "rich.table.Table._calculate_column_widths",
+        "rich.padding.Padding.__rich_measure__",
+        "rich.padding.Padding.__rich_console__",
+        "rich.highlighter.ISO8601Highlighter",
+        "rich.progress.TimeRemainingColumn.render",
+        "rich.columns.Columns.__rich_console__",
+        "rich.markdown.BlockQuote.__rich_console__",
+        "rich.table.Table._measure_column",
+        "rich.padding.Padding",
+        "rich.console.Console._write_buffer",
+        "rich.markdown.ListItem.render_number",
+        "rich.columns.Columns",
+        "rich.syntax.Syntax.from_path",
+        "rich.markdown.ListItem.render_bullet",
+        "rich.columns.Columns.__init__",
+        "rich.syntax.Syntax",
+        "rich.console.Console.export_svg",
+        "rich.table.Table",
+        "rich.table.Table.__init__",
+        "rich.panel.Panel.fit",
+        "rich.table.Table.grid",
+        "rich.panel.Panel.__rich_console__",
+        "rich.panel.Panel.__init__",
+        "rich.table.Table._get_cells",
+        "rich.padding.Padding.unpack",
+        "rich.table.Column",
+        "rich.syntax.Syntax.__init__"
+      ],
+      "evaluator_s": 479.626092211,
+      "tool_calls": 15,
+      "patch_chars": 4318,
+      "agent_error": "Agent exceeded session timeout (7.937539626466665 min)",
+      "test_exit_code": 1,
+      "trace_path": "/kaggle/working/repair-experiment/repair-discordant/rich_3935-rerank/traces/trace_rich_3935.json",
+      "wall_s": 483.40331939399994
+    },
+    {
+      "id": "rich_3935",
+      "repo": "Textualize/rich",
+      "arm": "oracle",
+      "resolved": false,
+      "infrastructure_error": "",
+      "fallback": false,
+      "rank_s": 0.0,
+      "rank_usage": {},
+      "candidate_sha256": "1d0823869f1ecfa3370de7db0b3cb7c0052fe2400bd625c3b4f23b61db12d995",
+      "coder_budget_s": 479.99992605499983,
+      "input_sha256": "33f7f468a29c15ac1c4a10dd0b39ea5cf2397e26fd58b13254ee63d886bda4aa",
+      "ordered_ids": [
+        "rich.table.Table._get_padding_width",
+        "rich.table.Table._measure_column",
+        "rich.highlighter.ISO8601Highlighter",
+        "rich.syntax.Syntax.__rich_measure__",
+        "rich.progress.TimeRemainingColumn.render",
+        "rich.panel.Panel.__rich_measure__",
+        "rich.columns.Columns.__rich_console__",
+        "rich.markdown.BlockQuote.__rich_console__",
+        "rich.padding.Padding",
+        "rich.table.Table._calculate_column_widths",
+        "rich.console.Console._write_buffer",
+        "rich.markdown.ListItem.render_number",
+        "rich.columns.Columns",
+        "rich.padding.Padding.__rich_measure__",
+        "rich.syntax.Syntax.from_path",
+        "rich.markdown.ListItem.render_bullet",
+        "rich.columns.Columns.__init__",
+        "rich.syntax.Syntax",
+        "rich.console.Console.export_svg",
+        "rich.table.Table",
+        "rich.padding.Padding.__rich_console__",
+        "rich.table.Table.__init__",
+        "rich.panel.Panel.fit",
+        "rich.table.Table.grid",
+        "rich.panel.Panel.__rich_console__",
+        "rich.panel.Panel.__init__",
+        "rich.table.Table._get_cells",
+        "rich.padding.Padding.unpack",
+        "rich.table.Column",
+        "rich.syntax.Syntax.__init__"
+      ],
+      "evaluator_s": 480.927514301,
+      "tool_calls": 38,
+      "patch_chars": 0,
+      "agent_error": "Agent exceeded session timeout (7.999998767583331 min)",
+      "test_exit_code": -1,
+      "trace_path": "/kaggle/working/repair-experiment/repair-discordant/rich_3935-oracle/traces/trace_rich_3935.json",
+      "wall_s": 480.92837783000004
+    },
+    {
+      "id": "fastapi_15800",
+      "repo": "fastapi/fastapi",
+      "arm": "lexical",
+      "resolved": false,
+      "infrastructure_error": "",
+      "fallback": false,
+      "rank_s": 0.0,
+      "rank_usage": {},
+      "candidate_sha256": "166227eea9eb33f15fbe310a4dec88c984952f462c2436db6f5dc5b551f1c2b6",
+      "coder_budget_s": 479.9999250669998,
+      "input_sha256": "ff8645a3ab074793dc1acbc4fedcf03456da54a31ce10ef66d75d811155b95e0",
+      "ordered_ids": [
+        "fastapi.applications.FastAPI.__init__",
+        "fastapi.security.oauth2.OAuth2",
+        "fastapi.routing.APIRouter.__init__",
+        "fastapi.security.open_id_connect_url.OpenIdConnect",
+        "fastapi.applications.FastAPI",
+        "fastapi.routing.APIRouter.patch",
+        "fastapi.routing.APIRouter.post",
+        "fastapi.routing.APIRouter",
+        "fastapi.routing.APIRouter.get",
+        "fastapi.routing.APIRouter.options",
+        "fastapi.routing.APIRouter.delete",
+        "fastapi.security.oauth2.OAuth2AuthorizationCodeBearer",
+        "fastapi.routing.APIRouter.trace",
+        "fastapi.routing.APIRouter.head",
+        "fastapi.routing.APIRouter.put",
+        "fastapi.applications.FastAPI.patch",
+        "fastapi.applications.FastAPI.post",
+        "fastapi.applications.FastAPI.get",
+        "fastapi.applications.FastAPI.options",
+        "fastapi.applications.FastAPI.trace",
+        "fastapi.applications.FastAPI.delete",
+        "fastapi.applications.FastAPI.head",
+        "fastapi.applications.FastAPI.put",
+        "fastapi.routing.APIRouter.include_router",
+        "fastapi.security.oauth2.OAuth2PasswordBearer",
+        "fastapi.security.api_key.APIKeyHeader",
+        "fastapi.security.api_key.APIKeyCookie",
+        "fastapi.applications.FastAPI.include_router",
+        "fastapi.security.http.HTTPDigest",
+        "fastapi.security.api_key.APIKeyQuery"
+      ],
+      "evaluator_s": 407.8036679459997,
+      "tool_calls": 40,
+      "patch_chars": 3213,
+      "agent_error": "",
+      "test_exit_code": 1,
+      "trace_path": "/kaggle/working/repair-experiment/repair-discordant/fastapi_15800-lexical/traces/trace_fastapi_15800.json",
+      "wall_s": 407.9248679940001
+    },
+    {
+      "id": "fastapi_15800",
+      "repo": "fastapi/fastapi",
+      "arm": "rerank",
+      "resolved": false,
+      "infrastructure_error": "",
+      "fallback": false,
+      "rank_s": 3.4743022600000586,
+      "rank_usage": {
+        "prompt_tokens": 4881,
+        "total_tokens": 4891,
+        "completion_tokens": 10,
+        "prompt_tokens_details": null
+      },
+      "candidate_sha256": "166227eea9eb33f15fbe310a4dec88c984952f462c2436db6f5dc5b551f1c2b6",
+      "rank_answer": "{\"candidates\": [5, 8]}",
+      "rank_prompt_sha256": "278ccb46bcdd23298caed0324098683f8755263e45734914a47a1c8b5c1adbef",
+      "coder_budget_s": 476.5256058140003,
+      "input_sha256": "b1ab5264373de61ea297e8caae433610364826bfa822e14f85eea85de5ed1368",
+      "ordered_ids": [
+        "fastapi.applications.FastAPI",
+        "fastapi.routing.APIRouter",
+        "fastapi.applications.FastAPI.__init__",
+        "fastapi.security.oauth2.OAuth2",
+        "fastapi.routing.APIRouter.__init__",
+        "fastapi.security.open_id_connect_url.OpenIdConnect",
+        "fastapi.routing.APIRouter.patch",
+        "fastapi.routing.APIRouter.post",
+        "fastapi.routing.APIRouter.get",
+        "fastapi.routing.APIRouter.options",
+        "fastapi.routing.APIRouter.delete",
+        "fastapi.security.oauth2.OAuth2AuthorizationCodeBearer",
+        "fastapi.routing.APIRouter.trace",
+        "fastapi.routing.APIRouter.head",
+        "fastapi.routing.APIRouter.put",
+        "fastapi.applications.FastAPI.patch",
+        "fastapi.applications.FastAPI.post",
+        "fastapi.applications.FastAPI.get",
+        "fastapi.applications.FastAPI.options",
+        "fastapi.applications.FastAPI.trace",
+        "fastapi.applications.FastAPI.delete",
+        "fastapi.applications.FastAPI.head",
+        "fastapi.applications.FastAPI.put",
+        "fastapi.routing.APIRouter.include_router",
+        "fastapi.security.oauth2.OAuth2PasswordBearer",
+        "fastapi.security.api_key.APIKeyHeader",
+        "fastapi.security.api_key.APIKeyCookie",
+        "fastapi.applications.FastAPI.include_router",
+        "fastapi.security.http.HTTPDigest",
+        "fastapi.security.api_key.APIKeyQuery"
+      ],
+      "evaluator_s": 291.7956870850003,
+      "tool_calls": 40,
+      "patch_chars": 0,
+      "agent_error": "",
+      "test_exit_code": 1,
+      "trace_path": "/kaggle/working/repair-experiment/repair-discordant/fastapi_15800-rerank/traces/trace_fastapi_15800.json",
+      "wall_s": 295.3914563219996
+    },
+    {
+      "id": "fastapi_15800",
+      "repo": "fastapi/fastapi",
+      "arm": "oracle",
+      "resolved": false,
+      "infrastructure_error": "",
+      "fallback": false,
+      "rank_s": 0.0,
+      "rank_usage": {},
+      "candidate_sha256": "166227eea9eb33f15fbe310a4dec88c984952f462c2436db6f5dc5b551f1c2b6",
+      "coder_budget_s": 479.99991938899984,
+      "input_sha256": "95ce838c10f64d609c862cc872f269933302c04131d07f899828ba450e222b82",
+      "ordered_ids": [
+        "fastapi.applications.FastAPI",
+        "fastapi.routing.APIRouter",
+        "fastapi.routing.APIRouter.__init__",
+        "fastapi.routing._IncludedRouter",
+        "fastapi.routing._IncludedRouter._build_effective_context",
+        "fastapi.routing._RouterIncludeContext.path_for",
+        "fastapi.applications.FastAPI.__init__",
+        "fastapi.security.oauth2.OAuth2",
+        "fastapi.security.open_id_connect_url.OpenIdConnect",
+        "fastapi.routing.APIRouter.patch",
+        "fastapi.routing.APIRouter.post",
+        "fastapi.routing.APIRouter.get",
+        "fastapi.routing.APIRouter.options",
+        "fastapi.routing.APIRouter.delete",
+        "fastapi.security.oauth2.OAuth2AuthorizationCodeBearer",
+        "fastapi.routing.APIRouter.trace",
+        "fastapi.routing.APIRouter.head",
+        "fastapi.routing.APIRouter.put",
+        "fastapi.applications.FastAPI.patch",
+        "fastapi.applications.FastAPI.post",
+        "fastapi.applications.FastAPI.get",
+        "fastapi.applications.FastAPI.options",
+        "fastapi.applications.FastAPI.trace",
+        "fastapi.applications.FastAPI.delete",
+        "fastapi.applications.FastAPI.head",
+        "fastapi.applications.FastAPI.put",
+        "fastapi.routing.APIRouter.include_router",
+        "fastapi.security.oauth2.OAuth2PasswordBearer",
+        "fastapi.security.api_key.APIKeyHeader",
+        "fastapi.security.api_key.APIKeyCookie"
+      ],
+      "evaluator_s": 485.88766019000013,
+      "tool_calls": 32,
+      "patch_chars": 1576,
+      "agent_error": "Agent exceeded session timeout (7.9999986564833305 min)",
+      "test_exit_code": 1,
+      "trace_path": "/kaggle/working/repair-experiment/repair-discordant/fastapi_15800-oracle/traces/trace_fastapi_15800.json",
+      "wall_s": 486.00908730299943
+    },
+    {
+      "id": "rich_3468",
+      "repo": "Textualize/rich",
+      "arm": "rerank",
+      "resolved": false,
+      "infrastructure_error": "",
+      "fallback": false,
+      "rank_s": 2.809439965999445,
+      "rank_usage": {
+        "prompt_tokens": 4018,
+        "total_tokens": 4025,
+        "completion_tokens": 7,
+        "prompt_tokens_details": null
+      },
+      "candidate_sha256": "bd44f07be21bd440e734d4d05ac53c67ddc8281295d6e35fb56624ec56360603",
+      "rank_answer": "{\"candidates\": [4]}",
+      "rank_prompt_sha256": "c33389260be95b80feaed6ac14f6db0db4e77f4b63ea4a6b2c7bf9fc01d6bb67",
+      "coder_budget_s": 477.1904985840001,
+      "input_sha256": "6f6fdee2baa405cccd1ae54ca7b8cb44374d036a34de05022af0366ed705c094",
+      "ordered_ids": [
+        "rich.console.Console._check_buffer",
+        "rich._win32_console.GetConsoleMode",
+        "rich.highlighter.ISO8601Highlighter",
+        "rich._win32_console.GetStdHandle",
+        "rich._win32_console.SetConsoleCursorInfo",
+        "rich._win32_console.SetConsoleTextAttribute",
+        "rich._win32_console.SetConsoleCursorPosition",
+        "rich.traceback.Traceback.safe_str",
+        "rich.progress.TimeRemainingColumn.render",
+        "rich._win32_console.FillConsoleOutputAttribute",
+        "rich._win32_console.GetConsoleCursorInfo",
+        "rich._win32_console.FillConsoleOutputCharacter",
+        "rich.pretty._is_dataclass_repr",
+        "rich.box.Box.substitute",
+        "rich._win32_console.GetConsoleScreenBufferInfo",
+        "rich._win32_console.LegacyWindowsTerm.erase_end_of_line",
+        "rich._win32_console.LegacyWindowsTerm.move_cursor_to_column",
+        "rich._win32_console.LegacyWindowsTerm.erase_line",
+        "rich._win32_console.LegacyWindowsTerm.move_cursor_to",
+        "rich._win32_console.LegacyWindowsTerm.erase_start_of_line",
+        "rich.prompt.PromptBase.on_validate_error",
+        "rich.progress.Progress.open",
+        "rich.pretty.BrokenRepr",
+        "rich.markdown.Markdown",
+        "rich.console.Console.is_terminal",
+        "rich._win32_console.LegacyWindowsTerm.write_styled",
+        "rich._win32_console.LegacyWindowsTerm.move_cursor_forward",
+        "rich._win32_console.LegacyWindowsTerm.move_cursor_backward",
+        "rich.progress.open",
+        "rich._fileno.get_fileno"
+      ],
+      "evaluator_s": 484.1801124350004,
+      "tool_calls": 27,
+      "patch_chars": 6966,
+      "agent_error": "Agent exceeded session timeout (7.953174976400002 min)",
+      "test_exit_code": 1,
+      "trace_path": "/kaggle/working/repair-experiment/repair-discordant/rich_3468-rerank/traces/trace_rich_3468.json",
+      "wall_s": 487.01857186899997
+    },
+    {
+      "id": "rich_3468",
+      "repo": "Textualize/rich",
+      "arm": "lexical",
+      "resolved": false,
+      "infrastructure_error": "",
+      "fallback": false,
+      "rank_s": 0.0,
+      "rank_usage": {},
+      "candidate_sha256": "bd44f07be21bd440e734d4d05ac53c67ddc8281295d6e35fb56624ec56360603",
+      "coder_budget_s": 479.9999360010006,
+      "input_sha256": "c337b967fd22e582259995df23c752a0aac46c332a963a4012df88eea70637df",
+      "ordered_ids": [
+        "rich._win32_console.GetConsoleMode",
+        "rich.highlighter.ISO8601Highlighter",
+        "rich._win32_console.GetStdHandle",
+        "rich.console.Console._check_buffer",
+        "rich._win32_console.SetConsoleCursorInfo",
+        "rich._win32_console.SetConsoleTextAttribute",
+        "rich._win32_console.SetConsoleCursorPosition",
+        "rich.traceback.Traceback.safe_str",
+        "rich.progress.TimeRemainingColumn.render",
+        "rich._win32_console.FillConsoleOutputAttribute",
+        "rich._win32_console.GetConsoleCursorInfo",
+        "rich._win32_console.FillConsoleOutputCharacter",
+        "rich.pretty._is_dataclass_repr",
+        "rich.box.Box.substitute",
+        "rich._win32_console.GetConsoleScreenBufferInfo",
+        "rich._win32_console.LegacyWindowsTerm.erase_end_of_line",
+        "rich._win32_console.LegacyWindowsTerm.move_cursor_to_column",
+        "rich._win32_console.LegacyWindowsTerm.erase_line",
+        "rich._win32_console.LegacyWindowsTerm.move_cursor_to",
+        "rich._win32_console.LegacyWindowsTerm.erase_start_of_line",
+        "rich.prompt.PromptBase.on_validate_error",
+        "rich.progress.Progress.open",
+        "rich.pretty.BrokenRepr",
+        "rich.markdown.Markdown",
+        "rich.console.Console.is_terminal",
+        "rich._win32_console.LegacyWindowsTerm.write_styled",
+        "rich._win32_console.LegacyWindowsTerm.move_cursor_forward",
+        "rich._win32_console.LegacyWindowsTerm.move_cursor_backward",
+        "rich.progress.open",
+        "rich._fileno.get_fileno"
+      ],
+      "evaluator_s": 373.8787364919999,
+      "tool_calls": 15,
+      "patch_chars": 6966,
+      "agent_error": "",
+      "test_exit_code": 1,
+      "trace_path": "/kaggle/working/repair-experiment/repair-discordant/rich_3468-lexical/traces/trace_rich_3468.json",
+      "wall_s": 373.9071543909995
+    },
+    {
+      "id": "rich_3468",
+      "repo": "Textualize/rich",
+      "arm": "oracle",
+      "resolved": false,
+      "infrastructure_error": "",
+      "fallback": false,
+      "rank_s": 0.0,
+      "rank_usage": {},
+      "candidate_sha256": "bd44f07be21bd440e734d4d05ac53c67ddc8281295d6e35fb56624ec56360603",
+      "coder_budget_s": 479.99992762700003,
+      "input_sha256": "a985542fdbc8a6aca16e8c0689ab3d7454808dc3dcc70ca367ade0247cd65de9",
+      "ordered_ids": [
+        "rich.console.Console",
+        "rich.console.Console._check_buffer",
+        "rich.console.Console.render_lines",
+        "rich.console.Console.render_str",
+        "rich._win32_console.GetConsoleMode",
+        "rich.highlighter.ISO8601Highlighter",
+        "rich._win32_console.GetStdHandle",
+        "rich._win32_console.SetConsoleCursorInfo",
+        "rich._win32_console.SetConsoleTextAttribute",
+        "rich._win32_console.SetConsoleCursorPosition",
+        "rich.traceback.Traceback.safe_str",
+        "rich.progress.TimeRemainingColumn.render",
+        "rich._win32_console.FillConsoleOutputAttribute",
+        "rich._win32_console.GetConsoleCursorInfo",
+        "rich._win32_console.FillConsoleOutputCharacter",
+        "rich.pretty._is_dataclass_repr",
+        "rich.box.Box.substitute",
+        "rich._win32_console.GetConsoleScreenBufferInfo",
+        "rich._win32_console.LegacyWindowsTerm.erase_end_of_line",
+        "rich._win32_console.LegacyWindowsTerm.move_cursor_to_column",
+        "rich._win32_console.LegacyWindowsTerm.erase_line",
+        "rich._win32_console.LegacyWindowsTerm.move_cursor_to",
+        "rich._win32_console.LegacyWindowsTerm.erase_start_of_line",
+        "rich.prompt.PromptBase.on_validate_error",
+        "rich.progress.Progress.open",
+        "rich.pretty.BrokenRepr",
+        "rich.markdown.Markdown",
+        "rich.console.Console.is_terminal",
+        "rich._win32_console.LegacyWindowsTerm.write_styled",
+        "rich._win32_console.LegacyWindowsTerm.move_cursor_forward"
+      ],
+      "evaluator_s": 335.5597886079995,
+      "tool_calls": 8,
+      "patch_chars": 7123,
+      "agent_error": "",
+      "test_exit_code": 1,
+      "trace_path": "/kaggle/working/repair-experiment/repair-discordant/rich_3468-oracle/traces/trace_rich_3468.json",
+      "wall_s": 335.5955839620001
+    },
+    {
+      "id": "rich_3675",
+      "repo": "Textualize/rich",
+      "arm": "rerank",
+      "resolved": false,
+      "infrastructure_error": "",
+      "fallback": false,
+      "rank_s": 2.545467744999769,
+      "rank_usage": {
+        "prompt_tokens": 3456,
+        "total_tokens": 3468,
+        "completion_tokens": 12,
+        "prompt_tokens_details": null
+      },
+      "candidate_sha256": "fb078781da2d94028a32a9da8fb6964d54e587488b0a05f8c60314a6d6815a80",
+      "rank_answer": "{\n    \"candidates\": [6]\n}",
+      "rank_prompt_sha256": "441e62653ac173250bbc0da89ed0b11db3b7b8950bcc9057d72fe39b8dc6ede9",
+      "coder_budget_s": 477.454459347,
+      "input_sha256": "f9b61d70d44e529a35045cd0eba90250459a2ea4516abe8c6b24da7b145d27fc",
+      "ordered_ids": [
+        "rich.diagnose.report",
+        "rich.console.Console._write_buffer",
+        "rich.highlighter.ISO8601Highlighter",
+        "rich.box.Box.substitute",
+        "rich.progress.TimeRemainingColumn.render",
+        "rich.console.Console.on_broken_pipe",
+        "rich._win32_console.GetConsoleMode",
+        "rich.text.Text.__getitem__",
+        "rich.console.Console.file",
+        "rich.console.Console.size",
+        "rich.text.Text.set_length",
+        "rich.console.NewLine",
+        "rich._win32_console.LegacyWindowsTerm",
+        "rich.segment.Segments.__init__",
+        "rich._win32_console.LegacyWindowsTerm.move_cursor_to",
+        "rich.style.Style._add",
+        "rich.segment.SegmentLines.__rich_console__",
+        "rich.console.Console.line",
+        "rich.text.Text.plain",
+        "rich.segment.SegmentLines.__init__",
+        "rich.text.Text.with_indent_guides",
+        "rich.segment.Segments",
+        "rich.style.StyleStack.push",
+        "rich.text.Text.join",
+        "rich.console.ConsoleOptions.update_dimensions",
+        "rich.segment.Segment.line",
+        "rich.console.NewLine.__init__",
+        "rich.reconfigure",
+        "rich.console.ConsoleOptions.update_height",
+        "rich.markdown.BlockQuote.__rich_console__"
+      ],
+      "evaluator_s": 290.65412860700053,
+      "tool_calls": 32,
+      "patch_chars": 723,
+      "agent_error": "",
+      "test_exit_code": 1,
+      "trace_path": "/kaggle/working/repair-experiment/repair-discordant/rich_3675-rerank/traces/trace_rich_3675.json",
+      "wall_s": 293.23027265200017
+    },
+    {
+      "id": "rich_3675",
+      "repo": "Textualize/rich",
+      "arm": "lexical",
+      "resolved": false,
+      "infrastructure_error": "",
+      "fallback": false,
+      "rank_s": 0.0,
+      "rank_usage": {},
+      "candidate_sha256": "fb078781da2d94028a32a9da8fb6964d54e587488b0a05f8c60314a6d6815a80",
+      "coder_budget_s": 479.99993071300014,
+      "input_sha256": "8228e95187bbf14c452a8c228a476353c835a73ce3dd440432bfac65b3c6ba10",
+      "ordered_ids": [
+        "rich.console.Console._write_buffer",
+        "rich.highlighter.ISO8601Highlighter",
+        "rich.box.Box.substitute",
+        "rich.progress.TimeRemainingColumn.render",
+        "rich.console.Console.on_broken_pipe",
+        "rich.diagnose.report",
+        "rich._win32_console.GetConsoleMode",
+        "rich.text.Text.__getitem__",
+        "rich.console.Console.file",
+        "rich.console.Console.size",
+        "rich.text.Text.set_length",
+        "rich.console.NewLine",
+        "rich._win32_console.LegacyWindowsTerm",
+        "rich.segment.Segments.__init__",
+        "rich._win32_console.LegacyWindowsTerm.move_cursor_to",
+        "rich.style.Style._add",
+        "rich.segment.SegmentLines.__rich_console__",
+        "rich.console.Console.line",
+        "rich.text.Text.plain",
+        "rich.segment.SegmentLines.__init__",
+        "rich.text.Text.with_indent_guides",
+        "rich.segment.Segments",
+        "rich.style.StyleStack.push",
+        "rich.text.Text.join",
+        "rich.console.ConsoleOptions.update_dimensions",
+        "rich.segment.Segment.line",
+        "rich.console.NewLine.__init__",
+        "rich.reconfigure",
+        "rich.console.ConsoleOptions.update_height",
+        "rich.markdown.BlockQuote.__rich_console__"
+      ],
+      "evaluator_s": 119.26664251500006,
+      "tool_calls": 12,
+      "patch_chars": 723,
+      "agent_error": "",
+      "test_exit_code": 1,
+      "trace_path": "/kaggle/working/repair-experiment/repair-discordant/rich_3675-lexical/traces/trace_rich_3675.json",
+      "wall_s": 119.29599218800013
+    },
+    {
+      "id": "rich_3675",
+      "repo": "Textualize/rich",
+      "arm": "oracle",
+      "resolved": false,
+      "infrastructure_error": "",
+      "fallback": false,
+      "rank_s": 0.0,
+      "rank_usage": {},
+      "candidate_sha256": "fb078781da2d94028a32a9da8fb6964d54e587488b0a05f8c60314a6d6815a80",
+      "coder_budget_s": 479.999929521,
+      "input_sha256": "ec984cab19556fa5be5592336e018e4af9ab6362e7d5f5ba09c10937d224da91",
+      "ordered_ids": [
+        "rich.console.Console.__init__",
+        "rich.console.Console.is_terminal",
+        "rich.console.decorator",
+        "rich.diagnose.report",
+        "rich.console.Console._write_buffer",
+        "rich.highlighter.ISO8601Highlighter",
+        "rich.box.Box.substitute",
+        "rich.progress.TimeRemainingColumn.render",
+        "rich.console.Console.on_broken_pipe",
+        "rich._win32_console.GetConsoleMode",
+        "rich.text.Text.__getitem__",
+        "rich.console.Console.file",
+        "rich.console.Console.size",
+        "rich.text.Text.set_length",
+        "rich.console.NewLine",
+        "rich._win32_console.LegacyWindowsTerm",
+        "rich.segment.Segments.__init__",
+        "rich._win32_console.LegacyWindowsTerm.move_cursor_to",
+        "rich.style.Style._add",
+        "rich.segment.SegmentLines.__rich_console__",
+        "rich.console.Console.line",
+        "rich.text.Text.plain",
+        "rich.segment.SegmentLines.__init__",
+        "rich.text.Text.with_indent_guides",
+        "rich.segment.Segments",
+        "rich.style.StyleStack.push",
+        "rich.text.Text.join",
+        "rich.console.ConsoleOptions.update_dimensions",
+        "rich.segment.Segment.line",
+        "rich.console.NewLine.__init__"
+      ],
+      "evaluator_s": 134.0854151579997,
+      "tool_calls": 14,
+      "patch_chars": 1064,
+      "agent_error": "",
+      "test_exit_code": 1,
+      "trace_path": "/kaggle/working/repair-experiment/repair-discordant/rich_3675-oracle/traces/trace_rich_3675.json",
+      "wall_s": 134.11483001799934
+    },
+    {
+      "id": "rich_3535",
+      "repo": "Textualize/rich",
+      "arm": "lexical",
+      "resolved": false,
+      "infrastructure_error": "",
+      "fallback": false,
+      "rank_s": 0.0,
+      "rank_usage": {},
+      "candidate_sha256": "d1c3c14e9d5ac193b532cbb497868537ae33d63742f1889b5aa0692122634026",
+      "coder_budget_s": 479.9999290450005,
+      "input_sha256": "72346d6660270c64cb769a7799a2231cae45b82437dcb44211c499576bc3851f",
+      "ordered_ids": [
+        "rich.console.Console.set_window_title",
+        "rich.segment.Segment.split_cells",
+        "rich.console.Console.save_svg",
+        "rich.console.Console.render",
+        "rich.syntax.Syntax.guess_lexer",
+        "rich.highlighter._combine_regex",
+        "rich.style.Style.normalize",
+        "rich.console.Console.is_terminal",
+        "rich.logging.RichHandler",
+        "rich.progress.Progress.open",
+        "rich.console.Console.set_live",
+        "rich.rule.Rule.__init__",
+        "rich.console.Console.on_broken_pipe",
+        "rich.measure.Measurement.get",
+        "rich.highlighter.ISO8601Highlighter",
+        "rich.syntax.Syntax._numbers_column_width",
+        "rich.console.Console._check_buffer",
+        "rich.box.Box.substitute",
+        "rich.text.Text.on",
+        "rich.print",
+        "rich.progress.Progress.start_task",
+        "rich._wrap.divide_line",
+        "rich.measure.Measurement",
+        "rich.progress.Progress.get_default_columns",
+        "rich.segment.Segment.adjust_line_length",
+        "rich.traceback.Traceback",
+        "rich._inspect.get_object_types_mro_as_strings",
+        "rich.prompt.InvalidResponse",
+        "rich.console.Console._write_buffer",
+        "rich.traceback.Traceback.from_exception"
+      ],
+      "evaluator_s": 339.0404031620001,
+      "tool_calls": 13,
+      "patch_chars": 465,
+      "agent_error": "",
+      "test_exit_code": 1,
+      "trace_path": "/kaggle/working/repair-experiment/repair-discordant/rich_3535-lexical/traces/trace_rich_3535.json",
+      "wall_s": 339.06859479800005
+    },
+    {
+      "id": "rich_3535",
+      "repo": "Textualize/rich",
+      "arm": "rerank",
+      "resolved": false,
+      "infrastructure_error": "",
+      "fallback": false,
+      "rank_s": 2.9641060260000813,
+      "rank_usage": {
+        "prompt_tokens": 4216,
+        "total_tokens": 4223,
+        "completion_tokens": 7,
+        "prompt_tokens_details": null
+      },
+      "candidate_sha256": "d1c3c14e9d5ac193b532cbb497868537ae33d63742f1889b5aa0692122634026",
+      "rank_answer": "{\"candidates\": [2]}",
+      "rank_prompt_sha256": "ae327a1756fc8fa1154e477b8a8206191f73a441865928dbd09963a07bdc0248",
+      "coder_budget_s": 477.035825164,
+      "input_sha256": "468f7401c59c46bb120f406ad00c2451df45649155e8e72f2814822e10f89144",
+      "ordered_ids": [
+        "rich.segment.Segment.split_cells",
+        "rich.console.Console.set_window_title",
+        "rich.console.Console.save_svg",
+        "rich.console.Console.render",
+        "rich.syntax.Syntax.guess_lexer",
+        "rich.highlighter._combine_regex",
+        "rich.style.Style.normalize",
+        "rich.console.Console.is_terminal",
+        "rich.logging.RichHandler",
+        "rich.progress.Progress.open",
+        "rich.console.Console.set_live",
+        "rich.rule.Rule.__init__",
+        "rich.console.Console.on_broken_pipe",
+        "rich.measure.Measurement.get",
+        "rich.highlighter.ISO8601Highlighter",
+        "rich.syntax.Syntax._numbers_column_width",
+        "rich.console.Console._check_buffer",
+        "rich.box.Box.substitute",
+        "rich.text.Text.on",
+        "rich.print",
+        "rich.progress.Progress.start_task",
+        "rich._wrap.divide_line",
+        "rich.measure.Measurement",
+        "rich.progress.Progress.get_default_columns",
+        "rich.segment.Segment.adjust_line_length",
+        "rich.traceback.Traceback",
+        "rich._inspect.get_object_types_mro_as_strings",
+        "rich.prompt.InvalidResponse",
+        "rich.console.Console._write_buffer",
+        "rich.traceback.Traceback.from_exception"
+      ],
+      "evaluator_s": 152.43728566699974,
+      "tool_calls": 10,
+      "patch_chars": 465,
+      "agent_error": "",
+      "test_exit_code": 1,
+      "trace_path": "/kaggle/working/repair-experiment/repair-discordant/rich_3535-rerank/traces/trace_rich_3535.json",
+      "wall_s": 155.42986190800002
+    },
+    {
+      "id": "rich_3535",
+      "repo": "Textualize/rich",
+      "arm": "oracle",
+      "resolved": false,
+      "infrastructure_error": "",
+      "fallback": false,
+      "rank_s": 0.0,
+      "rank_usage": {},
+      "candidate_sha256": "d1c3c14e9d5ac193b532cbb497868537ae33d63742f1889b5aa0692122634026",
+      "coder_budget_s": 479.99991641999986,
+      "input_sha256": "468f7401c59c46bb120f406ad00c2451df45649155e8e72f2814822e10f89144",
+      "ordered_ids": [
+        "rich.segment.Segment.split_cells",
+        "rich.console.Console.set_window_title",
+        "rich.console.Console.save_svg",
+        "rich.console.Console.render",
+        "rich.syntax.Syntax.guess_lexer",
+        "rich.highlighter._combine_regex",
+        "rich.style.Style.normalize",
+        "rich.console.Console.is_terminal",
+        "rich.logging.RichHandler",
+        "rich.progress.Progress.open",
+        "rich.console.Console.set_live",
+        "rich.rule.Rule.__init__",
+        "rich.console.Console.on_broken_pipe",
+        "rich.measure.Measurement.get",
+        "rich.highlighter.ISO8601Highlighter",
+        "rich.syntax.Syntax._numbers_column_width",
+        "rich.console.Console._check_buffer",
+        "rich.box.Box.substitute",
+        "rich.text.Text.on",
+        "rich.print",
+        "rich.progress.Progress.start_task",
+        "rich._wrap.divide_line",
+        "rich.measure.Measurement",
+        "rich.progress.Progress.get_default_columns",
+        "rich.segment.Segment.adjust_line_length",
+        "rich.traceback.Traceback",
+        "rich._inspect.get_object_types_mro_as_strings",
+        "rich.prompt.InvalidResponse",
+        "rich.console.Console._write_buffer",
+        "rich.traceback.Traceback.from_exception"
+      ],
+      "evaluator_s": 140.81582056600018,
+      "tool_calls": 8,
+      "patch_chars": 465,
+      "agent_error": "",
+      "test_exit_code": 1,
+      "trace_path": "/kaggle/working/repair-experiment/repair-discordant/rich_3535-oracle/traces/trace_rich_3535.json",
+      "wall_s": 140.84426367200012
+    },
+    {
+      "id": "rich_3454",
+      "repo": "Textualize/rich",
+      "arm": "lexical",
+      "resolved": true,
+      "infrastructure_error": "",
+      "fallback": false,
+      "rank_s": 0.0,
+      "rank_usage": {},
+      "candidate_sha256": "49a1363ab573948d043f1b2dfffd4535c02a6da03020e0bf37d6374e2e1630b0",
+      "coder_budget_s": 479.99993188200006,
+      "input_sha256": "f43c114ef91ac6c56e9a48571e16f487e592ff324f8a9e058bc5ec5f9b9dd320",
+      "ordered_ids": [
+        "rich.highlighter.Highlighter",
+        "rich.highlighter.ReprHighlighter",
+        "rich.console.Console.set_window_title",
+        "rich.json.JSON.from_data",
+        "rich.console.Console._check_buffer",
+        "rich.markdown.Markdown.__rich_console__",
+        "rich._inspect.Inspect._get_formatted_doc",
+        "rich.traceback.install",
+        "rich.logging.RichHandler",
+        "rich.syntax.Syntax.guess_lexer",
+        "rich.traceback.Traceback._guess_lexer",
+        "rich.highlighter.NullHighlighter",
+        "rich.highlighter.ISO8601Highlighter",
+        "rich.prompt.PromptBase.ask",
+        "rich.pretty._has_default_namedtuple_repr",
+        "rich._wrap.divide_line",
+        "rich.highlighter.RegexHighlighter",
+        "rich.progress.Progress.get_default_columns",
+        "rich.pretty._is_dataclass_repr",
+        "rich.align.VerticalCenter",
+        "rich.highlighter._combine_regex",
+        "rich._ratio.ratio_resolve",
+        "rich.syntax.Syntax.stylize_range",
+        "rich.live_render.LiveRender.restore_cursor",
+        "rich.progress.Progress.track",
+        "rich.syntax._get_code_index_for_syntax_position",
+        "rich.progress.Progress.wrap_file",
+        "rich.console.Console.status",
+        "rich.console.Console.render",
+        "rich.live_render.LiveRender"
+      ],
+      "evaluator_s": 132.26037801300026,
+      "tool_calls": 6,
+      "patch_chars": 1507,
+      "agent_error": "",
+      "test_exit_code": 0,
+      "trace_path": "/kaggle/working/repair-experiment/repair-discordant/rich_3454-lexical/traces/trace_rich_3454.json",
+      "wall_s": 132.28901571400002
+    },
+    {
+      "id": "rich_3454",
+      "repo": "Textualize/rich",
+      "arm": "rerank",
+      "resolved": false,
+      "infrastructure_error": "",
+      "fallback": false,
+      "rank_s": 3.0233066579994556,
+      "rank_usage": {
+        "prompt_tokens": 4315,
+        "total_tokens": 4322,
+        "completion_tokens": 7,
+        "prompt_tokens_details": null
+      },
+      "candidate_sha256": "49a1363ab573948d043f1b2dfffd4535c02a6da03020e0bf37d6374e2e1630b0",
+      "rank_answer": "{\"candidates\": [2]}",
+      "rank_prompt_sha256": "b25b9665868ec70f969e9e660eee8db560816ac4e041deb32ce9e417ee7e866a",
+      "coder_budget_s": 476.9766109940001,
+      "input_sha256": "ad0a7678ddf10c08e227e3dbf635c8a39d3f46ebb8116fbd4de1a24fffd43946",
+      "ordered_ids": [
+        "rich.highlighter.ReprHighlighter",
+        "rich.highlighter.Highlighter",
+        "rich.console.Console.set_window_title",
+        "rich.json.JSON.from_data",
+        "rich.console.Console._check_buffer",
+        "rich.markdown.Markdown.__rich_console__",
+        "rich._inspect.Inspect._get_formatted_doc",
+        "rich.traceback.install",
+        "rich.logging.RichHandler",
+        "rich.syntax.Syntax.guess_lexer",
+        "rich.traceback.Traceback._guess_lexer",
+        "rich.highlighter.NullHighlighter",
+        "rich.highlighter.ISO8601Highlighter",
+        "rich.prompt.PromptBase.ask",
+        "rich.pretty._has_default_namedtuple_repr",
+        "rich._wrap.divide_line",
+        "rich.highlighter.RegexHighlighter",
+        "rich.progress.Progress.get_default_columns",
+        "rich.pretty._is_dataclass_repr",
+        "rich.align.VerticalCenter",
+        "rich.highlighter._combine_regex",
+        "rich._ratio.ratio_resolve",
+        "rich.syntax.Syntax.stylize_range",
+        "rich.live_render.LiveRender.restore_cursor",
+        "rich.progress.Progress.track",
+        "rich.syntax._get_code_index_for_syntax_position",
+        "rich.progress.Progress.wrap_file",
+        "rich.console.Console.status",
+        "rich.console.Console.render",
+        "rich.live_render.LiveRender"
+      ],
+      "evaluator_s": 480.29303820899986,
+      "tool_calls": 5,
+      "patch_chars": 708,
+      "agent_error": "Agent exceeded session timeout (7.949610183233335 min)",
+      "test_exit_code": 1,
+      "trace_path": "/kaggle/working/repair-experiment/repair-discordant/rich_3454-rerank/traces/trace_rich_3454.json",
+      "wall_s": 483.3523283000004
+    },
+    {
+      "id": "rich_3454",
+      "repo": "Textualize/rich",
+      "arm": "oracle",
+      "resolved": true,
+      "infrastructure_error": "",
+      "fallback": false,
+      "rank_s": 0.0,
+      "rank_usage": {},
+      "candidate_sha256": "49a1363ab573948d043f1b2dfffd4535c02a6da03020e0bf37d6374e2e1630b0",
+      "coder_budget_s": 479.9999100219993,
+      "input_sha256": "ad0a7678ddf10c08e227e3dbf635c8a39d3f46ebb8116fbd4de1a24fffd43946",
+      "ordered_ids": [
+        "rich.highlighter.ReprHighlighter",
+        "rich.highlighter.Highlighter",
+        "rich.console.Console.set_window_title",
+        "rich.json.JSON.from_data",
+        "rich.console.Console._check_buffer",
+        "rich.markdown.Markdown.__rich_console__",
+        "rich._inspect.Inspect._get_formatted_doc",
+        "rich.traceback.install",
+        "rich.logging.RichHandler",
+        "rich.syntax.Syntax.guess_lexer",
+        "rich.traceback.Traceback._guess_lexer",
+        "rich.highlighter.NullHighlighter",
+        "rich.highlighter.ISO8601Highlighter",
+        "rich.prompt.PromptBase.ask",
+        "rich.pretty._has_default_namedtuple_repr",
+        "rich._wrap.divide_line",
+        "rich.highlighter.RegexHighlighter",
+        "rich.progress.Progress.get_default_columns",
+        "rich.pretty._is_dataclass_repr",
+        "rich.align.VerticalCenter",
+        "rich.highlighter._combine_regex",
+        "rich._ratio.ratio_resolve",
+        "rich.syntax.Syntax.stylize_range",
+        "rich.live_render.LiveRender.restore_cursor",
+        "rich.progress.Progress.track",
+        "rich.syntax._get_code_index_for_syntax_position",
+        "rich.progress.Progress.wrap_file",
+        "rich.console.Console.status",
+        "rich.console.Console.render",
+        "rich.live_render.LiveRender"
+      ],
+      "evaluator_s": 125.20555043200056,
+      "tool_calls": 7,
+      "patch_chars": 657,
+      "agent_error": "",
+      "test_exit_code": 0,
+      "trace_path": "/kaggle/working/repair-experiment/repair-discordant/rich_3454-oracle/traces/trace_rich_3454.json",
+      "wall_s": 125.23500331000014
+    },
+    {
+      "id": "rich_3052",
+      "repo": "Textualize/rich",
+      "arm": "rerank",
+      "resolved": false,
+      "infrastructure_error": "",
+      "fallback": false,
+      "rank_s": 3.370392928000001,
+      "rank_usage": {
+        "prompt_tokens": 4406,
+        "total_tokens": 4424,
+        "completion_tokens": 18,
+        "prompt_tokens_details": null
+      },
+      "candidate_sha256": "52e7d7fe5de3a7e8cc97f7de7447323291cfbb7f47e6cda408eb8988c496e4e7",
+      "rank_answer": "{\"candidates\": [2, 13, 25, 4]}",
+      "rank_prompt_sha256": "b1106124475d40554fbd8b3e1eddde9d0039749fabfb6eb5a606ee63e1b5914f",
+      "coder_budget_s": 476.6295394260005,
+      "input_sha256": "3eb48aefcd7a6adb0bd518dc83fb7409a10768b9e0e45767551b90026334dabd",
+      "ordered_ids": [
+        "rich.prompt.PromptBase.ask",
+        "rich.prompt.PromptBase.check_choice",
+        "rich.prompt.PromptBase.__init__",
+        "rich.prompt.PromptBase",
+        "rich.prompt.Prompt",
+        "rich.console.Console.set_window_title",
+        "rich.console.Console._check_buffer",
+        "rich.console.Console.input",
+        "rich.json.JSON.from_data",
+        "rich.syntax.Syntax.guess_lexer",
+        "rich.tree.Tree.add",
+        "rich.console.Console.screen",
+        "rich.traceback.install",
+        "rich.console.Console.status",
+        "rich.progress.Progress.track",
+        "rich._ratio.ratio_resolve",
+        "rich.text.Text.highlight_words",
+        "rich.console.Console.save_svg",
+        "rich.console.Console.render_lines",
+        "rich.console.Console.print_json",
+        "rich.console.Console.render",
+        "rich.spinner.Spinner",
+        "rich.markdown.Markdown.__rich_console__",
+        "rich.logging.RichHandler",
+        "rich.inspect",
+        "rich.table.Table.add_row",
+        "rich.console.Console.print",
+        "rich.traceback.Traceback._guess_lexer",
+        "rich.print_json",
+        "rich.progress.Progress.wrap_file"
+      ],
+      "evaluator_s": 192.02444801100046,
+      "tool_calls": 6,
+      "patch_chars": 3401,
+      "agent_error": "",
+      "test_exit_code": 1,
+      "trace_path": "/kaggle/working/repair-experiment/repair-discordant/rich_3052-rerank/traces/trace_rich_3052.json",
+      "wall_s": 195.4232616019999
+    },
+    {
+      "id": "rich_3052",
+      "repo": "Textualize/rich",
+      "arm": "lexical",
+      "resolved": false,
+      "infrastructure_error": "",
+      "fallback": false,
+      "rank_s": 0.0,
+      "rank_usage": {},
+      "candidate_sha256": "52e7d7fe5de3a7e8cc97f7de7447323291cfbb7f47e6cda408eb8988c496e4e7",
+      "coder_budget_s": 479.9999320630004,
+      "input_sha256": "90a89daf0a01ad6cc90fd08c54623cdcb74224ca460e00366716fee142117781",
+      "ordered_ids": [
+        "rich.prompt.Prompt",
+        "rich.prompt.PromptBase.ask",
+        "rich.console.Console.set_window_title",
+        "rich.prompt.PromptBase",
+        "rich.console.Console._check_buffer",
+        "rich.console.Console.input",
+        "rich.json.JSON.from_data",
+        "rich.syntax.Syntax.guess_lexer",
+        "rich.tree.Tree.add",
+        "rich.console.Console.screen",
+        "rich.traceback.install",
+        "rich.console.Console.status",
+        "rich.prompt.PromptBase.check_choice",
+        "rich.progress.Progress.track",
+        "rich._ratio.ratio_resolve",
+        "rich.text.Text.highlight_words",
+        "rich.console.Console.save_svg",
+        "rich.console.Console.render_lines",
+        "rich.console.Console.print_json",
+        "rich.console.Console.render",
+        "rich.spinner.Spinner",
+        "rich.markdown.Markdown.__rich_console__",
+        "rich.logging.RichHandler",
+        "rich.inspect",
+        "rich.prompt.PromptBase.__init__",
+        "rich.table.Table.add_row",
+        "rich.console.Console.print",
+        "rich.traceback.Traceback._guess_lexer",
+        "rich.print_json",
+        "rich.progress.Progress.wrap_file"
+      ],
+      "evaluator_s": 284.56788085399967,
+      "tool_calls": 15,
+      "patch_chars": 3401,
+      "agent_error": "",
+      "test_exit_code": 1,
+      "trace_path": "/kaggle/working/repair-experiment/repair-discordant/rich_3052-lexical/traces/trace_rich_3052.json",
+      "wall_s": 284.5971104049995
+    },
+    {
+      "id": "rich_3052",
+      "repo": "Textualize/rich",
+      "arm": "oracle",
+      "resolved": false,
+      "infrastructure_error": "",
+      "fallback": false,
+      "rank_s": 0.0,
+      "rank_usage": {},
+      "candidate_sha256": "52e7d7fe5de3a7e8cc97f7de7447323291cfbb7f47e6cda408eb8988c496e4e7",
+      "coder_budget_s": 479.99992938800006,
+      "input_sha256": "88a483e3d18a7319a758b3f558c9e317ab2ca65cfeef7cfc517b381af8d0973a",
+      "ordered_ids": [
+        "rich.prompt.PromptBase",
+        "rich.prompt.PromptBase.__init__",
+        "rich.prompt.PromptBase.ask",
+        "rich.prompt.PromptBase.check_choice",
+        "rich.prompt.PromptBase.process_response",
+        "rich.prompt.Prompt",
+        "rich.console.Console.set_window_title",
+        "rich.console.Console._check_buffer",
+        "rich.console.Console.input",
+        "rich.json.JSON.from_data",
+        "rich.syntax.Syntax.guess_lexer",
+        "rich.tree.Tree.add",
+        "rich.console.Console.screen",
+        "rich.traceback.install",
+        "rich.console.Console.status",
+        "rich.progress.Progress.track",
+        "rich._ratio.ratio_resolve",
+        "rich.text.Text.highlight_words",
+        "rich.console.Console.save_svg",
+        "rich.console.Console.render_lines",
+        "rich.console.Console.print_json",
+        "rich.console.Console.render",
+        "rich.spinner.Spinner",
+        "rich.markdown.Markdown.__rich_console__",
+        "rich.logging.RichHandler",
+        "rich.inspect",
+        "rich.table.Table.add_row",
+        "rich.console.Console.print",
+        "rich.traceback.Traceback._guess_lexer",
+        "rich.print_json"
+      ],
+      "evaluator_s": 173.89544013900013,
+      "tool_calls": 12,
+      "patch_chars": 3401,
+      "agent_error": "",
+      "test_exit_code": 1,
+      "trace_path": "/kaggle/working/repair-experiment/repair-discordant/rich_3052-oracle/traces/trace_rich_3052.json",
+      "wall_s": 173.92401776099905
+    },
+    {
+      "id": "rich_2943",
+      "repo": "Textualize/rich",
+      "arm": "rerank",
+      "resolved": false,
+      "infrastructure_error": "",
+      "fallback": false,
+      "rank_s": 3.144368826000573,
+      "rank_usage": {
+        "prompt_tokens": 4505,
+        "total_tokens": 4512,
+        "completion_tokens": 7,
+        "prompt_tokens_details": null
+      },
+      "candidate_sha256": "4edaec010a150b0a7199c6b6ea06f6e5205a79a144c9663e421ec3b8fa5aa493",
+      "rank_answer": "{\"candidates\": [6]}",
+      "rank_prompt_sha256": "ba7c778873733abd38c3deed5078488a2154e0b9602cf6585313096d71ef344e",
+      "coder_budget_s": 476.8555646250006,
+      "input_sha256": "b839103353204666780f8fdc053022669577ed20ed4928334fe80bece86a047f",
+      "ordered_ids": [
+        "rich.style.Style.clear_meta_and_links",
+        "rich.console.Console.set_window_title",
+        "rich.console.Console.save_svg",
+        "rich.text.Text.on",
+        "rich.console.Console._check_buffer",
+        "rich.syntax.Syntax.guess_lexer",
+        "rich.syntax.Syntax.stylize_range",
+        "rich.progress.Progress.get_default_columns",
+        "rich.traceback.install",
+        "rich.json.JSON.from_data",
+        "rich.live_render.LiveRender.restore_cursor",
+        "rich.live_render.LiveRender",
+        "rich.layout.Layout.split_column",
+        "rich.style.Style.on",
+        "rich._ratio.ratio_resolve",
+        "rich.console.Console.render",
+        "rich.traceback.ipy_excepthook_closure",
+        "rich.markdown.Markdown.__rich_console__",
+        "rich.traceback.Traceback._guess_lexer",
+        "rich.traceback.Traceback.read_code",
+        "rich.text.Text.assemble",
+        "rich.console.Console.save_html",
+        "rich._win32_console.WindowsCoordinates",
+        "rich._wrap.divide_line",
+        "rich.syntax.Syntax.highlight",
+        "rich._windows_renderer.legacy_windows_render",
+        "rich.console.Console.export_svg",
+        "rich.progress.Progress.wrap_file",
+        "rich.align.VerticalCenter",
+        "rich.syntax._get_code_index_for_syntax_position"
+      ],
+      "evaluator_s": 480.6164000339995,
+      "tool_calls": 21,
+      "patch_chars": 0,
+      "agent_error": "Agent exceeded session timeout (7.94759274375001 min)",
+      "test_exit_code": -1,
+      "trace_path": "/kaggle/working/repair-experiment/repair-discordant/rich_2943-rerank/traces/trace_rich_2943.json",
+      "wall_s": 483.76152235599875
+    },
+    {
+      "id": "rich_2943",
+      "repo": "Textualize/rich",
+      "arm": "lexical",
+      "resolved": true,
+      "infrastructure_error": "",
+      "fallback": false,
+      "rank_s": 0.0,
+      "rank_usage": {},
+      "candidate_sha256": "4edaec010a150b0a7199c6b6ea06f6e5205a79a144c9663e421ec3b8fa5aa493",
+      "coder_budget_s": 479.99992160700094,
+      "input_sha256": "e0a410b7fb86b4658a1bc665e394cfeb4e1dca2b1f12d46c293c9f185f474c15",
+      "ordered_ids": [
+        "rich.console.Console.set_window_title",
+        "rich.console.Console.save_svg",
+        "rich.text.Text.on",
+        "rich.console.Console._check_buffer",
+        "rich.syntax.Syntax.guess_lexer",
+        "rich.style.Style.clear_meta_and_links",
+        "rich.syntax.Syntax.stylize_range",
+        "rich.progress.Progress.get_default_columns",
+        "rich.traceback.install",
+        "rich.json.JSON.from_data",
+        "rich.live_render.LiveRender.restore_cursor",
+        "rich.live_render.LiveRender",
+        "rich.layout.Layout.split_column",
+        "rich.style.Style.on",
+        "rich._ratio.ratio_resolve",
+        "rich.console.Console.render",
+        "rich.traceback.ipy_excepthook_closure",
+        "rich.markdown.Markdown.__rich_console__",
+        "rich.traceback.Traceback._guess_lexer",
+        "rich.traceback.Traceback.read_code",
+        "rich.text.Text.assemble",
+        "rich.console.Console.save_html",
+        "rich._win32_console.WindowsCoordinates",
+        "rich._wrap.divide_line",
+        "rich.syntax.Syntax.highlight",
+        "rich._windows_renderer.legacy_windows_render",
+        "rich.console.Console.export_svg",
+        "rich.progress.Progress.wrap_file",
+        "rich.align.VerticalCenter",
+        "rich.syntax._get_code_index_for_syntax_position"
+      ],
+      "evaluator_s": 162.02974979100145,
+      "tool_calls": 16,
+      "patch_chars": 400,
+      "agent_error": "",
+      "test_exit_code": 0,
+      "trace_path": "/kaggle/working/repair-experiment/repair-discordant/rich_2943-lexical/traces/trace_rich_2943.json",
+      "wall_s": 162.05761681699914
+    },
+    {
+      "id": "rich_2943",
+      "repo": "Textualize/rich",
+      "arm": "oracle",
+      "resolved": true,
+      "infrastructure_error": "",
+      "fallback": false,
+      "rank_s": 0.0,
+      "rank_usage": {},
+      "candidate_sha256": "4edaec010a150b0a7199c6b6ea06f6e5205a79a144c9663e421ec3b8fa5aa493",
+      "coder_budget_s": 479.99991904499984,
+      "input_sha256": "b839103353204666780f8fdc053022669577ed20ed4928334fe80bece86a047f",
+      "ordered_ids": [
+        "rich.style.Style.clear_meta_and_links",
+        "rich.console.Console.set_window_title",
+        "rich.console.Console.save_svg",
+        "rich.text.Text.on",
+        "rich.console.Console._check_buffer",
+        "rich.syntax.Syntax.guess_lexer",
+        "rich.syntax.Syntax.stylize_range",
+        "rich.progress.Progress.get_default_columns",
+        "rich.traceback.install",
+        "rich.json.JSON.from_data",
+        "rich.live_render.LiveRender.restore_cursor",
+        "rich.live_render.LiveRender",
+        "rich.layout.Layout.split_column",
+        "rich.style.Style.on",
+        "rich._ratio.ratio_resolve",
+        "rich.console.Console.render",
+        "rich.traceback.ipy_excepthook_closure",
+        "rich.markdown.Markdown.__rich_console__",
+        "rich.traceback.Traceback._guess_lexer",
+        "rich.traceback.Traceback.read_code",
+        "rich.text.Text.assemble",
+        "rich.console.Console.save_html",
+        "rich._win32_console.WindowsCoordinates",
+        "rich._wrap.divide_line",
+        "rich.syntax.Syntax.highlight",
+        "rich._windows_renderer.legacy_windows_render",
+        "rich.console.Console.export_svg",
+        "rich.progress.Progress.wrap_file",
+        "rich.align.VerticalCenter",
+        "rich.syntax._get_code_index_for_syntax_position"
+      ],
+      "evaluator_s": 176.55635868000172,
+      "tool_calls": 14,
+      "patch_chars": 1040,
+      "agent_error": "",
+      "test_exit_code": 0,
+      "trace_path": "/kaggle/working/repair-experiment/repair-discordant/rich_2943-oracle/traces/trace_rich_2943.json",
+      "wall_s": 176.58480518599936
+    },
+    {
+      "id": "rich_2725",
+      "repo": "Textualize/rich",
+      "arm": "lexical",
+      "resolved": false,
+      "infrastructure_error": "",
+      "fallback": false,
+      "rank_s": 0.0,
+      "rank_usage": {},
+      "candidate_sha256": "301d0af420f728480512642bd90ec1be0568d801ab319e6299ce5f3ac2f48ed2",
+      "coder_budget_s": 479.99985321799977,
+      "input_sha256": "f18025ac65117c52a188b9f5e1a9c0f3fada0f7351f64ca6580e138c0b31f65a",
+      "ordered_ids": [
+        "rich.__main__.make_test_card",
+        "rich.box.Box.get_row",
+        "rich.console.Console.set_window_title",
+        "rich.table.Table._render",
+        "rich.box.Box.__init__",
+        "rich._ratio.ratio_resolve",
+        "rich.table.Table.add_column",
+        "rich.table.Column",
+        "rich.console.Console.save_svg",
+        "rich.table.Table",
+        "rich.progress.Progress.reset",
+        "rich.console.Console.export_svg",
+        "rich.table.Table._get_cells",
+        "rich.box.Box",
+        "rich.syntax.Syntax.guess_lexer",
+        "rich.console.Console._check_buffer",
+        "rich.progress.Progress.get_default_columns",
+        "rich.panel.Panel.__rich_console__",
+        "rich._wrap.divide_line",
+        "rich.progress.Progress.track",
+        "rich.pretty._is_dataclass_repr",
+        "rich.markdown.TableElement.__rich_console__",
+        "rich.syntax.Syntax.highlight",
+        "rich.progress.Progress.wrap_file",
+        "rich.progress.Progress.add_task",
+        "rich.align.Align.generate_segments",
+        "rich.segment.SegmentLines.__init__",
+        "rich.align.Align.__rich_console__",
+        "rich.syntax._get_code_index_for_syntax_position",
+        "rich.progress.Progress.update"
+      ],
+      "evaluator_s": 485.8662422029993,
+      "tool_calls": 31,
+      "patch_chars": 2730,
+      "agent_error": "Agent exceeded session timeout (7.99999755363333 min)",
+      "test_exit_code": 1,
+      "trace_path": "/kaggle/working/repair-experiment/repair-discordant/rich_2725-lexical/traces/trace_rich_2725.json",
+      "wall_s": 485.89680862099885
+    },
+    {
+      "id": "rich_2725",
+      "repo": "Textualize/rich",
+      "arm": "rerank",
+      "resolved": true,
+      "infrastructure_error": "",
+      "fallback": false,
+      "rank_s": 3.6081790909993288,
+      "rank_usage": {
+        "prompt_tokens": 5085,
+        "total_tokens": 5095,
+        "completion_tokens": 10,
+        "prompt_tokens_details": null
+      },
+      "candidate_sha256": "301d0af420f728480512642bd90ec1be0568d801ab319e6299ce5f3ac2f48ed2",
+      "rank_answer": "{\"candidates\": [4, 2]}",
+      "rank_prompt_sha256": "bbd71a3972a7dce55d7da9f4c82c66df8c510ce51d65a73cd7e1436f484d7bea",
+      "coder_budget_s": 476.3917424050014,
+      "input_sha256": "90b2a0f333a4c4dba75ddd93e257a65918825eb229e71d1deed9d827eb71499e",
+      "ordered_ids": [
+        "rich.table.Table._render",
+        "rich.box.Box.get_row",
+        "rich.__main__.make_test_card",
+        "rich.console.Console.set_window_title",
+        "rich.box.Box.__init__",
+        "rich._ratio.ratio_resolve",
+        "rich.table.Table.add_column",
+        "rich.table.Column",
+        "rich.console.Console.save_svg",
+        "rich.table.Table",
+        "rich.progress.Progress.reset",
+        "rich.console.Console.export_svg",
+        "rich.table.Table._get_cells",
+        "rich.box.Box",
+        "rich.syntax.Syntax.guess_lexer",
+        "rich.console.Console._check_buffer",
+        "rich.progress.Progress.get_default_columns",
+        "rich.panel.Panel.__rich_console__",
+        "rich._wrap.divide_line",
+        "rich.progress.Progress.track",
+        "rich.pretty._is_dataclass_repr",
+        "rich.markdown.TableElement.__rich_console__",
+        "rich.syntax.Syntax.highlight",
+        "rich.progress.Progress.wrap_file",
+        "rich.progress.Progress.add_task",
+        "rich.align.Align.generate_segments",
+        "rich.segment.SegmentLines.__init__",
+        "rich.align.Align.__rich_console__",
+        "rich.syntax._get_code_index_for_syntax_position",
+        "rich.progress.Progress.update"
+      ],
+      "evaluator_s": 188.03310328100088,
+      "tool_calls": 9,
+      "patch_chars": 1895,
+      "agent_error": "",
+      "test_exit_code": 0,
+      "trace_path": "/kaggle/working/repair-experiment/repair-discordant/rich_2725-rerank/traces/trace_rich_2725.json",
+      "wall_s": 191.66969950099883
+    },
+    {
+      "id": "rich_2725",
+      "repo": "Textualize/rich",
+      "arm": "oracle",
+      "resolved": true,
+      "infrastructure_error": "",
+      "fallback": false,
+      "rank_s": 0.0,
+      "rank_usage": {},
+      "candidate_sha256": "301d0af420f728480512642bd90ec1be0568d801ab319e6299ce5f3ac2f48ed2",
+      "coder_budget_s": 479.99991090799995,
+      "input_sha256": "48ef420488d4c849f96bc99d2d194fa80109cf415f78e6bb0431c1b3d6550237",
+      "ordered_ids": [
+        "rich.table.Table._render",
+        "rich.__main__.make_test_card",
+        "rich.box.Box.get_row",
+        "rich.console.Console.set_window_title",
+        "rich.box.Box.__init__",
+        "rich._ratio.ratio_resolve",
+        "rich.table.Table.add_column",
+        "rich.table.Column",
+        "rich.console.Console.save_svg",
+        "rich.table.Table",
+        "rich.progress.Progress.reset",
+        "rich.console.Console.export_svg",
+        "rich.table.Table._get_cells",
+        "rich.box.Box",
+        "rich.syntax.Syntax.guess_lexer",
+        "rich.console.Console._check_buffer",
+        "rich.progress.Progress.get_default_columns",
+        "rich.panel.Panel.__rich_console__",
+        "rich._wrap.divide_line",
+        "rich.progress.Progress.track",
+        "rich.pretty._is_dataclass_repr",
+        "rich.markdown.TableElement.__rich_console__",
+        "rich.syntax.Syntax.highlight",
+        "rich.progress.Progress.wrap_file",
+        "rich.progress.Progress.add_task",
+        "rich.align.Align.generate_segments",
+        "rich.segment.SegmentLines.__init__",
+        "rich.align.Align.__rich_console__",
+        "rich.syntax._get_code_index_for_syntax_position",
+        "rich.progress.Progress.update"
+      ],
+      "evaluator_s": 203.88887554400026,
+      "tool_calls": 10,
+      "patch_chars": 609,
+      "agent_error": "",
+      "test_exit_code": 0,
+      "trace_path": "/kaggle/working/repair-experiment/repair-discordant/rich_2725-oracle/traces/trace_rich_2725.json",
+      "wall_s": 203.91713118500047
+    },
+    {
+      "id": "rich_3006",
+      "repo": "Textualize/rich",
+      "arm": "rerank",
+      "resolved": true,
+      "infrastructure_error": "",
+      "fallback": false,
+      "rank_s": 3.070623577999868,
+      "rank_usage": {
+        "prompt_tokens": 4333,
+        "total_tokens": 4341,
+        "completion_tokens": 8,
+        "prompt_tokens_details": null
+      },
+      "candidate_sha256": "293eafd489c0f099004951dcc42952af2933fbddb9190910dfe1b4a7dab6f870",
+      "rank_answer": "{\"candidates\": [19]}",
+      "rank_prompt_sha256": "bca355bf8f4a821a15087c281922c9d0431330ee0881e2bfd47387093311bda2",
+      "coder_budget_s": 476.9292902699999,
+      "input_sha256": "f36848ced718812439e602a899668fdb56a3cc01a18f3d0b862dbf2309257f66",
+      "ordered_ids": [
+        "rich.repr.auto_rich_repr",
+        "rich.repr.Foo",
+        "rich.text.Text.__eq__",
+        "rich.console.Console.set_window_title",
+        "rich.progress.Progress.get_default_columns",
+        "rich.json.JSON.from_data",
+        "rich.pretty._has_default_namedtuple_repr",
+        "rich.pretty._is_dataclass_repr",
+        "rich.console.Console._check_buffer",
+        "rich.syntax.Syntax.stylize_range",
+        "rich.console.Console.is_terminal",
+        "rich.progress.Progress.wrap_file",
+        "rich.print_json",
+        "rich.syntax.Syntax.guess_lexer",
+        "rich.console.Console.save_svg",
+        "rich.json.JSON",
+        "rich.console.Console.print_json",
+        "rich.progress.Progress.open",
+        "rich.progress.Progress.track",
+        "rich.progress.Progress.add_task",
+        "rich.text.Text.extend_style",
+        "rich._ratio.ratio_resolve",
+        "rich.traceback.install",
+        "rich.pretty.Node.check_length",
+        "rich.progress.track",
+        "rich.progress.Progress.reset",
+        "rich.prompt.PromptBase.__call__",
+        "rich.progress.Progress.update",
+        "rich.traceback.ipy_excepthook_closure",
+        "rich.layout.Layout.split_column"
+      ],
+      "evaluator_s": 116.38110352700096,
+      "tool_calls": 9,
+      "patch_chars": 558,
+      "agent_error": "",
+      "test_exit_code": 0,
+      "trace_path": "/kaggle/working/repair-experiment/repair-discordant/rich_3006-rerank/traces/trace_rich_3006.json",
+      "wall_s": 119.47969628700048
+    },
+    {
+      "id": "rich_3006",
+      "repo": "Textualize/rich",
+      "arm": "lexical",
+      "resolved": true,
+      "infrastructure_error": "",
+      "fallback": false,
+      "rank_s": 0.0,
+      "rank_usage": {},
+      "candidate_sha256": "293eafd489c0f099004951dcc42952af2933fbddb9190910dfe1b4a7dab6f870",
+      "coder_budget_s": 479.9999334639997,
+      "input_sha256": "f38e73129cce45dbc16b8d41544da519651a3ece83cef9511573e5dff863453e",
+      "ordered_ids": [
+        "rich.repr.Foo",
+        "rich.text.Text.__eq__",
+        "rich.console.Console.set_window_title",
+        "rich.progress.Progress.get_default_columns",
+        "rich.json.JSON.from_data",
+        "rich.pretty._has_default_namedtuple_repr",
+        "rich.pretty._is_dataclass_repr",
+        "rich.console.Console._check_buffer",
+        "rich.syntax.Syntax.stylize_range",
+        "rich.console.Console.is_terminal",
+        "rich.progress.Progress.wrap_file",
+        "rich.print_json",
+        "rich.syntax.Syntax.guess_lexer",
+        "rich.console.Console.save_svg",
+        "rich.json.JSON",
+        "rich.console.Console.print_json",
+        "rich.progress.Progress.open",
+        "rich.progress.Progress.track",
+        "rich.repr.auto_rich_repr",
+        "rich.progress.Progress.add_task",
+        "rich.text.Text.extend_style",
+        "rich._ratio.ratio_resolve",
+        "rich.traceback.install",
+        "rich.pretty.Node.check_length",
+        "rich.progress.track",
+        "rich.progress.Progress.reset",
+        "rich.prompt.PromptBase.__call__",
+        "rich.progress.Progress.update",
+        "rich.traceback.ipy_excepthook_closure",
+        "rich.layout.Layout.split_column"
+      ],
+      "evaluator_s": 138.58186661200125,
+      "tool_calls": 11,
+      "patch_chars": 558,
+      "agent_error": "",
+      "test_exit_code": 0,
+      "trace_path": "/kaggle/working/repair-experiment/repair-discordant/rich_3006-lexical/traces/trace_rich_3006.json",
+      "wall_s": 138.6097509760002
+    },
+    {
+      "id": "rich_3006",
+      "repo": "Textualize/rich",
+      "arm": "oracle",
+      "resolved": false,
+      "infrastructure_error": "",
+      "fallback": false,
+      "rank_s": 0.0,
+      "rank_usage": {},
+      "candidate_sha256": "293eafd489c0f099004951dcc42952af2933fbddb9190910dfe1b4a7dab6f870",
+      "coder_budget_s": 479.99993374100086,
+      "input_sha256": "f36848ced718812439e602a899668fdb56a3cc01a18f3d0b862dbf2309257f66",
+      "ordered_ids": [
+        "rich.repr.auto_rich_repr",
+        "rich.repr.Foo",
+        "rich.text.Text.__eq__",
+        "rich.console.Console.set_window_title",
+        "rich.progress.Progress.get_default_columns",
+        "rich.json.JSON.from_data",
+        "rich.pretty._has_default_namedtuple_repr",
+        "rich.pretty._is_dataclass_repr",
+        "rich.console.Console._check_buffer",
+        "rich.syntax.Syntax.stylize_range",
+        "rich.console.Console.is_terminal",
+        "rich.progress.Progress.wrap_file",
+        "rich.print_json",
+        "rich.syntax.Syntax.guess_lexer",
+        "rich.console.Console.save_svg",
+        "rich.json.JSON",
+        "rich.console.Console.print_json",
+        "rich.progress.Progress.open",
+        "rich.progress.Progress.track",
+        "rich.progress.Progress.add_task",
+        "rich.text.Text.extend_style",
+        "rich._ratio.ratio_resolve",
+        "rich.traceback.install",
+        "rich.pretty.Node.check_length",
+        "rich.progress.track",
+        "rich.progress.Progress.reset",
+        "rich.prompt.PromptBase.__call__",
+        "rich.progress.Progress.update",
+        "rich.traceback.ipy_excepthook_closure",
+        "rich.layout.Layout.split_column"
+      ],
+      "evaluator_s": 483.2756183620004,
+      "tool_calls": 3,
+      "patch_chars": 547,
+      "agent_error": "Agent exceeded session timeout (7.999998895683348 min)",
+      "test_exit_code": 1,
+      "trace_path": "/kaggle/working/repair-experiment/repair-discordant/rich_3006-oracle/traces/trace_rich_3006.json",
+      "wall_s": 483.3046150689988
+    },
+    {
+      "id": "rich_3938",
+      "repo": "Textualize/rich",
+      "arm": "rerank",
+      "resolved": false,
+      "infrastructure_error": "",
+      "fallback": false,
+      "rank_s": 2.714118972000506,
+      "rank_usage": {
+        "prompt_tokens": 3578,
+        "total_tokens": 3593,
+        "completion_tokens": 15,
+        "prompt_tokens_details": null
+      },
+      "candidate_sha256": "5424621920750e2415456c0bed51215b9603af6a3a6b1983783174f79064a2f4",
+      "rank_answer": "{\"candidates\": [6, 18, 30]}",
+      "rank_prompt_sha256": "e11045335afef70ae97bfc333c97790e00f9c817b934e739d67de0e6d57dd191",
+      "coder_budget_s": 477.28581352499896,
+      "input_sha256": "9908da0d5a391b2ad03e2c6ec0ac0d53c0472c2a3b37eb6eb18ea9b5fd838f0a",
+      "ordered_ids": [
+        "rich.syntax.Syntax._get_syntax",
+        "rich.syntax.Syntax",
+        "rich.syntax.Syntax.highlight",
+        "rich.console.Console.print",
+        "rich.style.Style.background_style",
+        "rich.progress.TimeRemainingColumn.render",
+        "rich.syntax.Syntax.__init__",
+        "rich.highlighter.ISO8601Highlighter",
+        "rich.syntax.ANSISyntaxTheme.get_background_style",
+        "rich.syntax.PygmentsSyntaxTheme.get_background_style",
+        "rich.syntax.Syntax._get_number_styles",
+        "rich.syntax.SyntaxTheme.get_background_style",
+        "rich.style.Style.transparent_background",
+        "rich.syntax.Syntax._get_base_style",
+        "rich.console.Console._write_buffer",
+        "rich.syntax.Syntax._get_line_numbers_color",
+        "rich.syntax.PygmentsSyntaxTheme.__init__",
+        "rich.text.Text.blank_copy",
+        "rich.syntax.Syntax.from_path",
+        "rich.align.VerticalCenter",
+        "rich.style.Style.from_color",
+        "rich.style.Style.bgcolor",
+        "rich.syntax.ANSISyntaxTheme.__init__",
+        "rich.syntax.SyntaxTheme",
+        "rich.text.Text.assemble",
+        "rich.text.Text.from_ansi",
+        "rich.syntax.ANSISyntaxTheme",
+        "rich.pretty.Pretty.__rich_console__",
+        "rich.traceback.Traceback.__rich_console__",
+        "rich.syntax.PygmentsSyntaxTheme"
+      ],
+      "evaluator_s": 459.6432963070001,
+      "tool_calls": 40,
+      "patch_chars": 0,
+      "agent_error": "",
+      "test_exit_code": 1,
+      "trace_path": "/kaggle/working/repair-experiment/repair-discordant/rich_3938-rerank/traces/trace_rich_3938.json",
+      "wall_s": 462.3910114120008
+    },
+    {
+      "id": "rich_3938",
+      "repo": "Textualize/rich",
+      "arm": "lexical",
+      "resolved": false,
+      "infrastructure_error": "",
+      "fallback": false,
+      "rank_s": 0.0,
+      "rank_usage": {},
+      "candidate_sha256": "5424621920750e2415456c0bed51215b9603af6a3a6b1983783174f79064a2f4",
+      "coder_budget_s": 479.99992509599906,
+      "input_sha256": "a3fba82ab7dd986480077d3cf1fa334dd23c054dc218c6de03357a77a3e2c547",
+      "ordered_ids": [
+        "rich.console.Console.print",
+        "rich.style.Style.background_style",
+        "rich.progress.TimeRemainingColumn.render",
+        "rich.syntax.Syntax.__init__",
+        "rich.highlighter.ISO8601Highlighter",
+        "rich.syntax.Syntax._get_syntax",
+        "rich.syntax.ANSISyntaxTheme.get_background_style",
+        "rich.syntax.PygmentsSyntaxTheme.get_background_style",
+        "rich.syntax.Syntax._get_number_styles",
+        "rich.syntax.SyntaxTheme.get_background_style",
+        "rich.style.Style.transparent_background",
+        "rich.syntax.Syntax._get_base_style",
+        "rich.console.Console._write_buffer",
+        "rich.syntax.Syntax._get_line_numbers_color",
+        "rich.syntax.PygmentsSyntaxTheme.__init__",
+        "rich.text.Text.blank_copy",
+        "rich.syntax.Syntax.from_path",
+        "rich.syntax.Syntax",
+        "rich.align.VerticalCenter",
+        "rich.style.Style.from_color",
+        "rich.style.Style.bgcolor",
+        "rich.syntax.ANSISyntaxTheme.__init__",
+        "rich.syntax.SyntaxTheme",
+        "rich.text.Text.assemble",
+        "rich.text.Text.from_ansi",
+        "rich.syntax.ANSISyntaxTheme",
+        "rich.pretty.Pretty.__rich_console__",
+        "rich.traceback.Traceback.__rich_console__",
+        "rich.syntax.PygmentsSyntaxTheme",
+        "rich.syntax.Syntax.highlight"
+      ],
+      "evaluator_s": 483.665637823,
+      "tool_calls": 27,
+      "patch_chars": 480,
+      "agent_error": "Agent exceeded session timeout (7.999998751599985 min)",
+      "test_exit_code": 1,
+      "trace_path": "/kaggle/working/repair-experiment/repair-discordant/rich_3938-lexical/traces/trace_rich_3938.json",
+      "wall_s": 483.69649625700004
+    },
+    {
+      "id": "rich_3938",
+      "repo": "Textualize/rich",
+      "arm": "oracle",
+      "resolved": false,
+      "infrastructure_error": "",
+      "fallback": false,
+      "rank_s": 0.0,
+      "rank_usage": {},
+      "candidate_sha256": "5424621920750e2415456c0bed51215b9603af6a3a6b1983783174f79064a2f4",
+      "coder_budget_s": 479.9999217100012,
+      "input_sha256": "5dc98dfd0acebb9fd1e7cc98a4b22e3d7a23395d7b539a79b3c08f64401de81f",
+      "ordered_ids": [
+        "rich.console.Console.print",
+        "rich.segment.Segment",
+        "rich.style.Style.background_style",
+        "rich.progress.TimeRemainingColumn.render",
+        "rich.syntax.Syntax.__init__",
+        "rich.highlighter.ISO8601Highlighter",
+        "rich.syntax.Syntax._get_syntax",
+        "rich.syntax.ANSISyntaxTheme.get_background_style",
+        "rich.syntax.PygmentsSyntaxTheme.get_background_style",
+        "rich.syntax.Syntax._get_number_styles",
+        "rich.syntax.SyntaxTheme.get_background_style",
+        "rich.style.Style.transparent_background",
+        "rich.syntax.Syntax._get_base_style",
+        "rich.console.Console._write_buffer",
+        "rich.syntax.Syntax._get_line_numbers_color",
+        "rich.syntax.PygmentsSyntaxTheme.__init__",
+        "rich.text.Text.blank_copy",
+        "rich.syntax.Syntax.from_path",
+        "rich.syntax.Syntax",
+        "rich.align.VerticalCenter",
+        "rich.style.Style.from_color",
+        "rich.style.Style.bgcolor",
+        "rich.syntax.ANSISyntaxTheme.__init__",
+        "rich.syntax.SyntaxTheme",
+        "rich.text.Text.assemble",
+        "rich.text.Text.from_ansi",
+        "rich.syntax.ANSISyntaxTheme",
+        "rich.pretty.Pretty.__rich_console__",
+        "rich.traceback.Traceback.__rich_console__",
+        "rich.syntax.PygmentsSyntaxTheme"
+      ],
+      "evaluator_s": 393.76925998299885,
+      "tool_calls": 40,
+      "patch_chars": 390,
+      "agent_error": "",
+      "test_exit_code": 1,
+      "trace_path": "/kaggle/working/repair-experiment/repair-discordant/rich_3938-oracle/traces/trace_rich_3938.json",
+      "wall_s": 393.80168253599913
+    }
+  ],
+  "summary": {
+    "counts": {
+      "both": 2,
+      "neither": 8,
+      "lexical_only": 2,
+      "rerank_only": 1
+    },
+    "incomplete_or_infrastructure_pairs": [],
+    "valid_pairs": 13,
+    "oracle": {
+      "runs": 13,
+      "resolved": 4
+    },
+    "expected_pairs": 13,
+    "complete": true
+  }
+}

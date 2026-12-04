@@ -1,0 +1,15 @@
+{
+  "ref": "evgendvorkin/can-gemma-4-become-a-software-engineer",
+  "url": "https://www.kaggle.com/code/evgendvorkin/can-gemma-4-become-a-software-engineer",
+  "retrieved_at": "2026-10-29T22:02:07.834848+00:00",
+  "listing": {
+    "ref": "evgendvorkin/can-gemma-4-become-a-software-engineer",
+    "title": "🐈‍⬛ Can Gemma 4 Become a Software Engineer?",
+    "author": "Дворкин Евгений Владимирович",
+    "lastRunTime": "2026-10-29 16:58:50.033000",
+    "totalVotes": "26"
+  },
+  "result": "pulled evgendvorkin/can-gemma-4-become-a-software-engineer",
+  "path": "docs/notebooks/gemma-4-developer-agent/evgendvorkin__can-gemma-4-become-a-software-engineer/snapshots/20261030/can-gemma-4-become-a-software-engineer.ipynb",
+  "sha256": "d56aa8a20f8cc1389a06468378795d424c7ab1b8a0a47631299aca9b023be97d"
+}

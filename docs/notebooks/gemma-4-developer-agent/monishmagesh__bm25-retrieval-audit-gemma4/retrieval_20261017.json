@@ -1,0 +1,15 @@
+{
+  "ref": "monishmagesh/bm25-retrieval-audit-gemma4",
+  "url": "https://www.kaggle.com/code/monishmagesh/bm25-retrieval-audit-gemma4",
+  "retrieved_at": "2026-10-17T09:07:56.975127+00:00",
+  "listing": {
+    "ref": "monishmagesh/bm25-retrieval-audit-gemma4",
+    "title": "bm25-retrieval-audit-gemma4",
+    "author": "Monish Magesh",
+    "lastRunTime": "2026-10-16 12:19:42.127000",
+    "totalVotes": "0"
+  },
+  "result": "pulled monishmagesh/bm25-retrieval-audit-gemma4 -> /home/kento/work/kaggle/Gemma4/docs/notebooks/gemma-4-developer-agent/monishmagesh__bm25-retrieval-audit-gemma4",
+  "path": "docs/notebooks/gemma-4-developer-agent/monishmagesh__bm25-retrieval-audit-gemma4/bm25-retrieval-audit-gemma4.ipynb",
+  "sha256": "e80fe4d0002406ce22e5f76e55d30a9260c5d1c06ea420d79e213ec535ae40cd"
+}

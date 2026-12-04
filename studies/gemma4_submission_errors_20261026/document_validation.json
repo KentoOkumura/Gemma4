@@ -1,0 +1,14 @@
+{
+  "files": [
+    "docs/surveys/gemma4-submission-system-errors_20261026.md",
+    "docs/surveys/README.md",
+    "docs/discussions/README.md",
+    "experiments/exp006_budget_aware_official_tools/README.md",
+    "experiments/exp006_budget_aware_official_tools/result.md",
+    "experiments/exp006_budget_aware_official_tools/SESSION_NOTES.md",
+    "experiments/exp006_budget_aware_official_tools/requirements.md"
+  ],
+  "report_metadata_valid": true,
+  "local_link_errors": [],
+  "unverified_local_links": []
+}

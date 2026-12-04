@@ -1,0 +1,10 @@
+{
+ "examples_seen": 218,
+ "of": 52,
+ "updates": 54,
+ "out_of_memory_skips": 0,
+ "tokens": 1391536,
+ "ms_per_token": 10.5,
+ "held_out_loss_before": 0.015,
+ "held_out_loss_after": 0.0034
+}

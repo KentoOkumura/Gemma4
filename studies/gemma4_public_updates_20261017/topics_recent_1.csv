@@ -1,0 +1,22 @@
+id,title,authorName,commentCount,votes,postDate
+748287,"New Gemma 4 Models Available: 12B, E4B, and E2B",,30,28,2026-10-11 11:48:20.757000
+747519,"Update on ""Kaggle Error"" Submissions & Queue Delays",,82,34,2026-10-08 22:09:44.425000
+743007,Welcome to the Gemma 4 Developer Agent Competition,,9,10,2026-09-24 15:59:36.202000
+745998,Note on Code Graphs for Async Functions,,0,6,2026-10-05 17:37:49.016000
+742815,How to get started + Competition's Official Discord,,2,7,2026-09-23 16:34:50.717000
+750175, Does patch verification include existing regression tests outside test_patch?,,0,0,2026-10-17 04:50:05.912000
+750169,Notebook Timeout,,0,0,2026-10-17 04:02:24.959000
+745699,vLLM Startup Fails with Python 3.13 Binary Incompatibility,,1,4,2026-10-03 19:03:06.431000
+743573,How to package and resolve custom Python tools in submission.zip given adk-submission's closed ToolRegistry?,,3,1,2026-09-26 08:40:56.274000
+748756,How are you generating high-quality training data,,7,4,2026-10-13 01:22:53.425000
+749953,Request: publish top-agent episode/replay datasets (as in Orbit Wars / Pokémon TCG),,1,0,2026-10-16 14:43:45.825000
+749955,"Distribution of best public score per team, teams that submitted in the last 7 days (n = 1,860)",,1,0,2026-10-16 14:46:55.076000
+749801,Kaggle Gemma vs Openrouter Gemma,,1,2,2026-10-16 02:13:33.735000
+749597,"Could the 12 h be one budget for the whole run, instead of a per-task cap?",,3,1,2026-10-15 14:59:35.612000
+747248, fastapi tasks can't pass even with the gold patch,,10,11,2026-10-08 12:29:23.347000
+749743,Supported isolation backend for Kaggle notebook development,,1,0,2026-10-15 21:53:51.805000
+749191,Question about LoRA,,6,0,2026-10-14 08:12:06.062000
+749585,Clarification on Using Claude/GPT-Generated Trajectories for Training,,1,0,2026-10-15 14:05:50.858000
+749505,Getting Started notebook fails: wheelhouse is cp312 but environment is Python 3.13 / torch 2.11,,1,1,2026-10-15 06:43:00.228000
+749528,"LoRA adapter loads and is served, but has no effect on outputs (current wheelhouse, 4×L4) – repro inside",,1,1,2026-10-15 08:52:16.521000
+Next Page Token = 2

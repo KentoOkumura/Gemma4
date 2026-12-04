@@ -1,0 +1,22 @@
+id,title,authorName,commentCount,votes,postDate
+748044,"Submission stuck in Pending for 35+ hours, which blocks the next submission",,4,-1,2026-10-10 10:55:11.373000
+747980,How often does the first grep hit find the file the fix touches? (all 129 public tasks),,0,1,2026-10-10 05:01:42.266000
+747740,"Submission stuck in ""Pending/Running"" for 26+ hours, blocking new submissions (pending limit)",,9,7,2026-10-09 13:25:02.098000
+747928,When the wheel will be stable and the reference patches of  the train data will be corrected ?,,0,1,2026-10-10 00:46:41.538000
+744259,Reference patches fail for most FastAPI tasks in the public sandbox: are hidden tasks filtered?,,2,2,2026-09-29 05:51:35.093000
+747923,robust-edit: a drop-in skill that makes file edits reliable on Gemma 4 31B (and keeps edited tests out of your patch),,0,0,2026-10-10 00:15:16.705000
+747906,Do we have to lose a day because of Kaggle problems?,,0,1,2026-10-09 22:28:04.179000
+747857,"Gemma 4 follow-up: Kaggle runtime calibration, command timeouts, and empty-prompt ablations",,0,6,2026-10-09 19:19:46.557000
+747791,Can the harness compact and retry on context-window overflow?,,0,2,2026-10-09 16:27:28.674000
+745775,Missing FastAPI test dependencies in the evaluation sandbox,,6,6,2026-10-04 10:32:37.239000
+747763,Titre : Request for evaluation logs and clarification of low submission score (0.05),,0,-2,2026-10-09 14:46:19.592000
+747752,Submission Scoring Going on for 24+ hours,,0,3,2026-10-09 14:02:01.094000
+747750,Time questionTime problem😅 ,,0,1,2026-10-09 13:56:49.404000
+745975," Is anything kept between tasks in the scorer's sandbox, and may a submission rely on it?",,1,-1,2026-10-05 15:41:41.512000
+747732,Submission stuck for over a day,,0,0,2026-10-09 12:56:00.268000
+747718,submission stuck since a day,,2,2,2026-10-09 12:13:16.973000
+747714,stuck submission,,1,1,2026-10-09 12:07:26.936000
+747708,"Submission stuck in ""Running"" for 30+ hours, blocking new submissions (pending limit)",,0,3,2026-10-09 11:53:57.771000
+747704,Questions on sandbox/competition setup,,0,1,2026-10-09 11:33:53.153000
+747696,"Time, Budget, and Thinking: Gemma 4 Coding-Agent Experiments",,0,3,2026-10-09 11:03:18.444000
+Next Page Token = 5

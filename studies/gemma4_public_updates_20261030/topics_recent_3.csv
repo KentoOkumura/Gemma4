@@ -1,0 +1,23 @@
+Warning: Looks like you're using an outdated `kaggle` version (installed: 2.2.4), please consider upgrading to the latest version (2.2.5)
+id,title,authorName,commentCount,votes,postDate
+752282,The submission with directory entries fails,,0,2,2026-10-24 08:09:46.638000
+747168,Stronger models barely beat Gemma 4 31B in this harness — teacher comparison on 124 public tasks,,4,33,2026-10-08 08:34:09.033000
+746250,"Gemma 4 agent experiments: sampling, thinking, time limits, and tool ablations",,11,40,2026-10-06 16:00:14.547000
+752239,LoRA adapters on smaller variants (12B / E4B / E2B): confirmed on the scorer’s vLLM 0.19.1?,,0,0,2026-10-24 03:12:20.575000
+752220,Two Final Submissions: is the private score the better of the two?,,1,0,2026-10-24 00:37:25.436000
+751973,"Our whole entry is public: configs, local runs, hidden scores (Apache-2.0)",,3,1,2026-10-23 09:15:01.183000
+751986,Ay update on the search_similar_code tool ?,,0,2,2026-10-23 10:34:56.680000
+751959,"[Open Benchmark Suite - 10.0 Usability] Trap-25 Bug Traps, 300 SWE Loop Pairs & W4A16 <|think|> Budget Sweep for Gemma 4 Agents",,0,3,2026-10-23 07:44:58.697000
+751944,training datasets for SWE agents,,0,1,2026-10-23 06:05:23.483000
+747248, fastapi tasks can't pass even with the gold patch,,12,14,2026-10-08 12:29:23.347000
+751872,"Two consecutive ""unhandled error"" submissions with a prompt-only bundle that is byte-identical to a public 0.17–0.24 recipe — could a host share the traceback?",,0,0,2026-10-23 00:05:56.258000
+750974,31B vs 12B vs E4B with the same agent files: a local comparison,,2,17,2026-10-20 11:01:52.730000
+743683,Rerunning Failed Submissions,,102,21,2026-09-26 12:01:49.976000
+751596,"SFT / distillation LoRAs on Gemma 4 31B: loss falls a lot, solve rate doesn’t move. What would you try next?",,2,3,2026-10-22 05:40:02.089000
+751560,Request: let skill scripts reach the code-graph data,,0,0,2026-10-22 01:16:43.894000
+745775,Missing FastAPI test dependencies in the evaluation sandbox,,8,7,2026-10-04 10:32:37.239000
+744370,"FastApi tasks fail even with the gold patch, typing_inspection seems to be missing",,5,4,2026-09-29 15:39:00.921000
+750345,Calibrating in a notebook? About a third of the fastapi tasks cannot pass there (missing test dependencies),,1,-1,2026-10-17 21:01:41.218000
+750713,"Fine-tuning Gemma 4 31B on 1,500 agent trajectories: LoRA scaling, budgets, and why my adapter lost to the base model",,10,6,2026-10-19 16:32:03.309000
+750961,Has anyone achieved reliable gains from LoRA trajectory SFT on Gemma 4 coding agents?,,11,7,2026-10-20 09:47:41.170000
+Next Page Token = 4

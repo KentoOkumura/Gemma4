@@ -1,0 +1,22 @@
+id,title,authorName,commentCount,votes,postDate
+745805,Aggregated questions from what has generally been asked on the forum : HOSTS ANSWER PLEASE,,2,2,2026-10-04 14:19:41.162000
+743063,"Scoring-run questions: task concurrency, eval_config keys, and the 12 h limit ",,9,7,2026-09-24 19:22:17.197000
+742911,"Two data issues: half the graph/embedding files download empty, and the graphs contain no async functions",,6,10,2026-09-24 03:08:51.350000
+746008,60 tasks or 120 tasks,,11,2,2026-10-05 18:05:58.273000
+746469,"What timeout per task does not give the notebook timeout issue? 8 min, 6min or 5 min",,1,0,2026-10-07 07:27:55.942000
+746523,How are you guys dealing with infinite agentic loops?,,3,0,2026-10-07 13:09:13.762000
+746503,lora adapter oom in vllm warmup with scorer settings?,,0,1,2026-10-07 11:01:13.029000
+742807,Clarification on distillation from external LLMs,,11,47,2026-09-23 15:38:32.632000
+744370,"FastApi tasks fail even with the gold patch, typing_inspection seems to be missing",,4,3,2026-09-29 15:39:00.921000
+746252,Solutions to the tasks,,2,0,2026-10-06 16:25:45.842000
+746336,Possible server hang in vLLM 0.19.1’s Gemma 4 tool parser,,0,1,2026-10-06 20:39:34.194000
+746251,Can we send released task data to DeepSeek's API for training? (Rule 2.4(b)),,0,0,2026-10-06 16:12:51.878000
+746235,Can I Omit Unused Tools from `agent.yaml`?,,1,0,2026-10-06 14:46:20.923000
+746219,Max sampling/eval configs folks have been able to use,,1,0,2026-10-06 13:42:29.778000
+746220,notebook exception,,0,-1,2026-10-06 13:52:13.421000
+746212,Clarification on wheelhouse v28 dependency conflicts,,0,0,2026-10-06 13:06:28.193000
+746169,Waiting 12 hours just for notebook timeout -> maybe they should show a bit more logs? Also 60 or 120 Tasks?,,6,2,2026-10-06 09:21:06.324000
+745904,LoRA Adapters,,4,-1,2026-10-05 07:06:08.508000
+745059,include_thoughts currently disables reasoning instead of only hiding it [adk_submission 0.2.12],,2,4,2026-10-02 00:48:44.099000
+746046,Allowed training data for LoRA adapters: trajectories from other open models?,,1,0,2026-10-05 20:30:08.001000
+Next Page Token = 7

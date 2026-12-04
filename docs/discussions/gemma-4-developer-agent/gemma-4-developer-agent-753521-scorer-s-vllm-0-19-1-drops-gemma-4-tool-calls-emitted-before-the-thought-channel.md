@@ -1,0 +1,20 @@
+# Scorer's vLLM 0.19.1 drops Gemma 4 tool calls emitted before the thought channel closes (MRE)
+
+- archived_at: 2026-10-29T22:02:13Z
+- source: https://www.kaggle.com/competitions/gemma-4-developer-agent/discussion/753521
+
+- Author: Smart Manoj
+- Posted: 2026-10-28T12:38:01.418Z
+- Votes: -3
+
+<p>MRE notebook (CPU only, ~3 min): <a href="https://www.kaggle.com/code/smartmanoj/gemma-4-toolcall-in-thought-mre" target="_blank">https://www.kaggle.com/code/smartmanoj/gemma-4-toolcall-in-thought-mre</a></p>
+<p>The scorer serves Gemma 4 with <code>--reasoning-parser gemma4 --tool-call-parser gemma4</code>, and the harness calls it non-streaming. In that path, vLLM 0.19.1 extracts tool calls only from <code>content</code>, and the reasoning parser returns <code>content=None</code> when <code>&lt;channel|&gt;</code> is missing. So an output like</p>
+<pre><code>&lt;|channel&gt;thought
+I will run the tests now.&lt;|tool_call&gt;call:run_command{...}&lt;tool_call|&gt;
+</code></pre>
+<p>is returned entirely as reasoning: the tool call never runs, and the agent spends a continuation nudge. The streaming path handles the same text correctly (a tool call ends reasoning there).</p>
+<p>The notebook uses the real vLLM 0.19.1 wheel, the real Gemma 4 tokenizer, and the server's own parsing code. It shows the dropped call, then shows it parsed correctly with a small patch (end reasoning at <code>&lt;|tool_call&gt;</code> when <code>&lt;channel|&gt;</code> is missing).</p>
+<p>Upstream: fixed by the Gemma 4 parser rewrite in vLLM 0.24.0 (<a href="https://github.com/vllm-project/vllm/pull/45588" target="_blank">PR #45588</a>). Versions 0.19 through 0.23 have the bug.</p>
+<p>Impact in our local runs is small (~1% of runs, all on 31B), but it silently costs agents a nudge, and occasionally a run.</p>
+<p><a href="/ryanholbrook" target="_blank">@ryanholbrook</a>, would the scorer pick up the fix (a vLLM upgrade, or the small patch in the notebook)?</p>
+

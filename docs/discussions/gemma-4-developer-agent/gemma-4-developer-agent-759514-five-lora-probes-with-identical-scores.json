@@ -1,0 +1,139 @@
+{
+  "topic": {
+    "id": 759514,
+    "title": "five LoRA probes with identical scores ",
+    "url": "/competitions/gemma-4-developer-agent/discussion/759514",
+    "postDate": "2026-11-16T02:20:29.262Z",
+    "lastCommentDate": null,
+    "authorName": "xz",
+    "authorUrl": "https://www.kaggle.com/xiaoz259",
+    "votes": 9,
+    "commentCount": 12,
+    "forumName": "Google - The Gemma 4 Developer Agent Competition",
+    "forumId": 11630393,
+    "content": "<p><img src=\"https://www.googleapis.com/download/storage/v1/b/kaggle-forum-message-attachments/o/inbox%2F17460940%2F2059df27f1f0cfc135102d74cb395be3%2FScreenshot%202026-11-15%20at%209.14.45PM.png?generation=1794795370565838&amp;alt=media\" alt=\"\"></p>\n<p>So I did nothing except submitting the public notebook using LoRA adapter with weights zeros to test and see if it is working. I submitted 5 times and every time I get 0.15. This seems a bit odd. What is your variance like with the public notebook?</p>"
+  },
+  "comment_pages": [
+    {
+      "page_token": null,
+      "next_page_token": null,
+      "comments": [
+        {
+          "id": 3558859,
+          "authorName": "pomcho555",
+          "authorUrl": "",
+          "postDate": "2026-11-24T08:11:42.543Z",
+          "content": "<p><a href=\"/xiaoz259\" target=\"_blank\">@xiaoz259</a> Thanks for starting this thread. Could you share a few more details about your zero-weight LoRA probe? We are trying to find which setting makes repeated LoRA submissions return exactly the same score.</p>\n<p>What we have seen so far:</p>\n<ul>\n<li>Our team's LoRA submission with two rank-16 adapters (--max-loras 2): 0.15 three times in a row. A single-adapter variant scored 0.13 (one run).</li>\n<li>On the other hand, Ayush's LoRA notebook (<a href=\"https://www.kaggle.com/code/ayush04barai/version-1-added-adaptor\" target=\"_blank\">https://www.kaggle.com/code/ayush04barai/version-1-added-adaptor</a>) scored 0.22 with an adapter, and its description mentions a usual range of 0.12 to 0.22. So LoRA submissions do not always land on 0.15, and some combination of settings may be involved.</li>\n</ul>\n<p>Could you share the notebook you submitted? If you can't share it, your adapter_config.json alone would already help a lot.</p>",
+          "votes": 2,
+          "replies": [
+            {
+              "id": 3559269,
+              "authorName": "xz",
+              "authorUrl": "",
+              "postDate": "2026-11-25T03:19:55.563Z",
+              "content": "<p>It is just the starter notebook with a rank 16 LoRA where A and B are both zero.</p>",
+              "votes": 3,
+              "replies": [
+                {
+                  "id": 3559755,
+                  "authorName": "Ankith Savio",
+                  "authorUrl": "",
+                  "postDate": "2026-11-26T08:43:37.087Z",
+                  "content": "<p>Can you share what budget you used in the config for max turns and max calls?</p>",
+                  "votes": 0,
+                  "replies": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": 3556794,
+          "authorName": "pomcho555",
+          "authorUrl": "",
+          "postDate": "2026-11-19T05:38:46.973Z",
+          "content": "<p><a href=\"/ryanholbrook\" target=\"_blank\">@ryanholbrook</a> </p>\n<p>Could you look into this issue? Given the bug affecting the highest score (0.29), I suspect another bug may be causing scores to get stuck at the same value when LoRA is used under certain conditions.</p>\n<p>Reference: <a href=\"https://www.kaggle.com/competitions/gemma-4-developer-agent/discussion/760126#3556508\" target=\"_blank\">https://www.kaggle.com/competitions/gemma-4-developer-agent/discussion/760126#3556508</a></p>\n<p>We also encountered this issue with our LoRA submissions (N=2).</p>\n<p>Based on the launch logic in adk-submission, our two 0.15 runs used two rank-16 adapters (vLLM --enable-lora --max-loras 2 --max-lora-rank 16). Our other LoRA submission used a single rank-16 adapter (--max-loras 1 --max-lora-rank 16) and scored 0.13. On 4x L4, vLLM also logs \"Using default LoRA kernel configs\". Could you check whether the scorer behaves differently with multiple adapters, or changes anything else when LoRA is enabled?</p>",
+          "votes": 1,
+          "replies": []
+        },
+        {
+          "id": 3555899,
+          "authorName": "tammamalasha",
+          "authorUrl": "",
+          "postDate": "2026-11-17T00:58:30.423Z",
+          "content": "<p>what temperature ?”</p>",
+          "votes": 1,
+          "replies": [
+            {
+              "id": 3556218,
+              "authorName": "xz",
+              "authorUrl": "",
+              "postDate": "2026-11-17T20:02:47.100Z",
+              "content": "<p>0.2, the same as in the public notebook.</p>",
+              "votes": 0,
+              "replies": []
+            }
+          ]
+        },
+        {
+          "id": 3556822,
+          "authorName": "pardival",
+          "authorUrl": "",
+          "postDate": "2026-11-19T07:41:27.210Z",
+          "content": "<p>try evaluating locally and observing performance with a fixed seed, LB scores fluctuate too much to be reliable.</p>",
+          "votes": 0,
+          "replies": []
+        },
+        {
+          "id": 3556121,
+          "authorName": "VELVRIN",
+          "authorUrl": "",
+          "postDate": "2026-11-17T16:23:54.437Z",
+          "content": "<p>same here i tried with different different and same score 0.15</p>",
+          "votes": 0,
+          "replies": [
+            {
+              "id": 3556217,
+              "authorName": "xz",
+              "authorUrl": "",
+              "postDate": "2026-11-17T20:02:17.620Z",
+              "content": "<p>May I ask how many submissions scored 0.15?</p>",
+              "votes": 0,
+              "replies": [
+                {
+                  "id": 3557786,
+                  "authorName": "VELVRIN",
+                  "authorUrl": "",
+                  "postDate": "2026-11-21T12:43:41.697Z",
+                  "content": "<p>Around 10 submissions on my side—though mine were all base 31B (no LoRA), with different prompt/config tweaks, and my overall variance across similar public-lineage runs has been roughly [0.15–0.18].</p>\n<p>Getting 0.15 five times straight on a zero-weight LoRA while Budget-Aware v2 swung 0.13 → 0.18 is really interesting. Quick check: did LoRA Probe use temperature: 0.0 (while Budget-Aware v2 used &gt; 0), and did the LoRA runs take noticeably longer to evaluate? Even zero-weight LoRA adds vLLM overhead, so if runtime didn't increase at all—or if temp was 0.0—that might explain why it locked onto 0.15.</p>",
+                  "votes": 2,
+                  "replies": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": 3555844,
+          "authorName": "Son Pham",
+          "authorUrl": "",
+          "postDate": "2026-11-16T20:53:58.620Z",
+          "content": "<p>Maybe they learn from ARC-AGI 3 and decided to implement a hash table to return the same results for same notebook submission? 😄</p>",
+          "votes": 0,
+          "replies": []
+        },
+        {
+          "id": 3555598,
+          "authorName": "Ankith Savio",
+          "authorUrl": "",
+          "postDate": "2026-11-16T09:14:22.957Z",
+          "content": "<p>Same public notebook : 0.13 - 0.20\nThe variance is quite high.</p>",
+          "votes": 0,
+          "replies": []
+        }
+      ]
+    }
+  ],
+  "source": "https://www.kaggle.com/competitions/gemma-4-developer-agent/discussion/759514",
+  "retrieved_at": "2026-11-28T02:28:20.895167+00:00"
+}

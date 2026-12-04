@@ -1,0 +1,23 @@
+Warning: Looks like you're using an outdated `kaggle` version (installed: 2.2.4), please consider upgrading to the latest version (2.2.5)
+id,title,authorName,commentCount,votes,postDate
+744577,ONLY ONE search_similar_code call can blow your context up,,2,1,2026-09-30 11:02:21.025000
+743186,"Suggestions on infra for post training, SFT, and RL?",,2,4,2026-09-25 06:08:35.794000
+744319,How well do your CV and LB correlate?,,4,11,2026-09-29 11:32:01.507000
+744589,is the harness compatible with TPU build ?,,0,1,2026-09-30 12:25:27.615000
+744133,We can submit skills correct ?,,3,0,2026-09-28 18:58:01.396000
+744355,Official images per task?,,0,2,2026-09-29 14:13:47.549000
+744258,Does one scoring run cover both hidden partitions (~240 tasks) in the 12-hour window?,,1,0,2026-09-29 05:46:51.416000
+744020,Is this a python only competition for bug fixes and feature requests?,,2,1,2026-09-28 09:39:15.805000
+744256,Request to Organizers to provide GPU access to fine-tune model,,2,2,2026-09-29 05:45:26.156000
+744040,Embeddings for search_similar_code appear near-collapsed,,1,2,2026-09-28 11:39:35.773000
+743973,Gold patches fail offline for most FastAPI and requests tasks (missing test dependencies in the grading environment?,,3,7,2026-09-28 04:02:52.478000
+743964,"Clarifications on 12h overrun, ParallelAgent concurrency, LoRA loading, and self-generated training data",,3,1,2026-09-28 01:37:16.643000
+744054,L4 ×4 session queued for 13 hours—still hasn’t started,,9,5,2026-09-28 13:02:11.083000
+743297,Prize payout eligibility for participants residing in Russia,,1,1,2026-09-25 14:50:34.506000
+744099,Does the time between submitting and the scoring include queue time?,,0,1,2026-09-28 16:59:09.757000
+744078,Possible mismatch between published task base commits and snapshots,,0,0,2026-09-28 15:16:06.011000
+744070,Can the scoring server load Gemma 4 LoRA adapters?,,1,1,2026-09-28 14:36:22.378000
+744029,"swegemma 0.2.7: unpacked-wheel cache ignores the wheel set, so added wheels have no effect locally",,0,0,2026-09-28 10:23:54.893000
+743957,Onboarding notebook: what the 129 public fixes look like (+ a Kaggle survival kit),,0,4,2026-09-28 00:22:55.385000
+743901,"L4 x4 sessions stuck in ""Queued"" for 8+ hours",,1,6,2026-09-27 16:14:21.372000
+Next Page Token = 13

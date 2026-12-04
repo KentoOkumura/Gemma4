@@ -1,0 +1,15 @@
+{
+  "ref": "robinamirbahar/gemma-4-loop-breaker-adk-agent",
+  "url": "https://www.kaggle.com/code/robinamirbahar/gemma-4-loop-breaker-adk-agent",
+  "retrieved_at": "2026-10-29T22:02:24.250694+00:00",
+  "listing": {
+    "ref": "robinamirbahar/gemma-4-loop-breaker-adk-agent",
+    "title": "Gemma 4 Loop-Breaker ADK Agent",
+    "author": "Robina Mirbahar",
+    "lastRunTime": "2026-10-28 09:20:23.067000",
+    "totalVotes": "14"
+  },
+  "result": "pulled robinamirbahar/gemma-4-loop-breaker-adk-agent -> /home/kento/work/kaggle/Gemma4/docs/notebooks/gemma-4-developer-agent/robinamirbahar__gemma-4-loop-breaker-adk-agent",
+  "path": "docs/notebooks/gemma-4-developer-agent/robinamirbahar__gemma-4-loop-breaker-adk-agent/gemma-4-loop-breaker-adk-agent.ipynb",
+  "sha256": "45ad79cb8d56af7e9f653acc6993dd3beb3f64ecfeaab75ce74d53dd4a821f19"
+}

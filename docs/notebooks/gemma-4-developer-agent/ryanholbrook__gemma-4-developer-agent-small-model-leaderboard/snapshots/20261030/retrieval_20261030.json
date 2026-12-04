@@ -1,0 +1,15 @@
+{
+  "ref": "ryanholbrook/gemma-4-developer-agent-small-model-leaderboard",
+  "url": "https://www.kaggle.com/code/ryanholbrook/gemma-4-developer-agent-small-model-leaderboard",
+  "retrieved_at": "2026-10-29T22:02:39.803659+00:00",
+  "listing": {
+    "ref": "ryanholbrook/gemma-4-developer-agent-small-model-leaderboard",
+    "title": "Gemma 4 Developer Agent Small Model Leaderboard",
+    "author": "Ryan Holbrook",
+    "lastRunTime": "2026-10-28 23:57:00.847000",
+    "totalVotes": "50"
+  },
+  "result": "pulled ryanholbrook/gemma-4-developer-agent-small-model-leaderboard",
+  "path": "docs/notebooks/gemma-4-developer-agent/ryanholbrook__gemma-4-developer-agent-small-model-leaderboard/snapshots/20261030/gemma-4-developer-agent-small-model-leaderboard.ipynb",
+  "sha256": "f2feb34cb3c9d50ad3683524a5ce10a80098b7f617ebb108d96236ca785af917"
+}

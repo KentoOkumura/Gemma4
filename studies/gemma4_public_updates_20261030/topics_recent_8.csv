@@ -1,0 +1,23 @@
+Warning: Looks like you're using an outdated `kaggle` version (installed: 2.2.4), please consider upgrading to the latest version (2.2.5)
+id,title,authorName,commentCount,votes,postDate
+747763,Titre : Request for evaluation logs and clarification of low submission score (0.05),,0,-2,2026-10-09 14:46:19.592000
+747752,Submission Scoring Going on for 24+ hours,,0,3,2026-10-09 14:02:01.094000
+747750,Time questionTime problem😅 ,,0,1,2026-10-09 13:56:49.404000
+745975," Is anything kept between tasks in the scorer's sandbox, and may a submission rely on it?",,1,-1,2026-10-05 15:41:41.512000
+747732,Submission stuck for over a day,,0,0,2026-10-09 12:56:00.268000
+747718,submission stuck since a day,,2,2,2026-10-09 12:13:16.973000
+747714,stuck submission,,1,1,2026-10-09 12:07:26.936000
+747708,"Submission stuck in ""Running"" for 30+ hours, blocking new submissions (pending limit)",,0,3,2026-10-09 11:53:57.771000
+747704,Questions on sandbox/competition setup,,0,1,2026-10-09 11:33:53.153000
+747696,"Time, Budget, and Thinking: Gemma 4 Coding-Agent Experiments",,0,7,2026-10-09 11:03:18.444000
+747641, Submission 56947406 stuck in PENDING for 20+ hours and previous submissions throw kaggle error.,,1,6,2026-10-09 07:14:57.739000
+745882,Local evaluation failure report: Gemma 4 baseline,,2,2,2026-10-05 04:17:21.662000
+747635,Submission PENDING for over 27 hours,,2,2,2026-10-09 06:53:55.642000
+746480,submission is running for 15h. is this due to evaluation ?,,37,21,2026-10-07 08:06:07.867000
+747101,Kaggle Error — submission ID 56913370,,5,0,2026-10-08 05:37:54.413000
+747369,HELP: Infra ERROR Kaggle,,6,2,2026-10-08 16:57:51.002000
+745138,vLLM's Gemma 4 tool-argument parser can loop forever on some malformed array arguments,,2,0,2026-10-02 13:30:50.604000
+743508,LoRA adapters are silently wiped in the patched vLLM 0.19.1 (Gemma4 decoder layers registered twice),,6,5,2026-09-26 06:03:03.949000
+745143,gemma4-swe-kit: open-source local evaluation tools that behave like the scorer's vLLM,,1,2,2026-10-02 13:56:44.297000
+744807,Submission errors after the Sep 30 wheelhouse update,,22,21,2026-10-01 02:01:14.842000
+Next Page Token = 9

@@ -1,0 +1,30 @@
+{
+  "sphinx_pyproject.toml": {
+    "url": "https://raw.githubusercontent.com/tox-dev/sphinx-autodoc-typehints/c8be42f9036fd87219fbd56d00689cd372f2465a/pyproject.toml",
+    "sha256": "164d50b89e47f318f2bdda400835179ff40a4f6b29d7efc2b43f9e9ab21dbb73"
+  },
+  "sphinx_conftest.py": {
+    "url": "https://raw.githubusercontent.com/tox-dev/sphinx-autodoc-typehints/c8be42f9036fd87219fbd56d00689cd372f2465a/tests/conftest.py",
+    "sha256": "bfe9e8d4481cd2ab3ea5a6945e735dcafa9293013943219f11e2984102776f61"
+  },
+  "sphinx_test.py": {
+    "url": "https://raw.githubusercontent.com/tox-dev/sphinx-autodoc-typehints/c8be42f9036fd87219fbd56d00689cd372f2465a/tests/test_sphinx_autodoc_typehints.py",
+    "sha256": "b6c5bddfa823dab5bef3baa5afd5999e736883f748820c2aaac294d9f5b73b5d"
+  },
+  "qiskit_requirements-dev.txt": {
+    "url": "https://raw.githubusercontent.com/Qiskit/qiskit-terra/3accb1bbbd11d3af1e92893f68493fc9fb3c5717/requirements-dev.txt",
+    "sha256": "f61a98893429a49cfb436785835032e2182f12f99fbfad82a426533eb6136bb4"
+  },
+  "qiskit_setup.py": {
+    "url": "https://raw.githubusercontent.com/Qiskit/qiskit-terra/3accb1bbbd11d3af1e92893f68493fc9fb3c5717/setup.py",
+    "sha256": "187ece144d5a6b92bbfe353e41a0360de3e1d9ae93f6f05eef02c03c888026a6"
+  },
+  "pytest_8.4.2.json": {
+    "url": "https://pypi.org/pypi/pytest/8.4.2/json",
+    "sha256": "2f40ec2365ea48c00bbd2688bb1bbc0d7eabbb9e377b2d09e7fe276778abc494"
+  },
+  "numpy_1.26.4.json": {
+    "url": "https://pypi.org/pypi/numpy/1.26.4/json",
+    "sha256": "002438c3d838b619bcf65c154e9de59e546ae819d5819fc74dc1a34926446be2"
+  }
+}

@@ -1,0 +1,236 @@
+{
+  "retrieved_at": "2026-10-17T09:28:14.760927+00:00",
+  "request": {
+    "authorUserName": "lambdaderta",
+    "kernelSlug": "single-agent-tuning",
+    "kernelVersionId": 0,
+    "tab": "code"
+  },
+  "data": {
+    "kernel": {
+      "id": 137943956,
+      "title": "Single-Agent tuning",
+      "currentRunId": 359129363,
+      "mostRecentRunId": 359129363,
+      "url": "/code/lambdaderta/single-agent-tuning",
+      "upvoteCount": 3,
+      "viewCount": 85,
+      "forkCount": 1,
+      "bestPublicScore": 0.17,
+      "author": {
+        "id": 18445667,
+        "displayName": "lyambdadelta",
+        "userName": "lambdaderta",
+        "thumbnailUrl": "https://storage.googleapis.com/kaggle-avatars/thumbnails/18445667-kg.jpg?t=2026-09-28-01-14-06",
+        "profileUrl": "/lambdaderta",
+        "performanceTier": "CONTRIBUTOR",
+        "progressionOptOut": false
+      },
+      "updatedTime": "2026-10-16T20:00:31.633333300Z",
+      "selfLink": "/kernels/137943956",
+      "dockerImagePinningType": "DOCKER_IMAGE_PINNING_TYPE_ORIGINAL",
+      "originalDockerImageId": 31480,
+      "slug": "single-agent-tuning",
+      "hasLinkedSubmission": true,
+      "canToggleVisibility": true
+    },
+    "kernelRun": {
+      "id": 359129363,
+      "kernelId": 137943956,
+      "status": "COMPLETE",
+      "kernelVersionType": "BATCH",
+      "sourceType": "EDITOR_TYPE_NOTEBOOK",
+      "language": "LANGUAGE_PYTHON",
+      "title": "Single-Agent tuning",
+      "dateCreated": "2026-10-16T20:00:29.357Z",
+      "dateEvaluated": "2026-10-16T20:00:31.633Z",
+      "workerUptimeSeconds": 302,
+      "workerIpAddress": "172.23.1.103   ",
+      "workerIpAddressExternal": "34.141.149.125 ",
+      "scriptLanguageId": 9,
+      "scriptLanguageName": "IPython Notebook HTML",
+      "renderedOutputUrl": "https://www.kaggleusercontent.com/kf/359129363/eyJhbGciOiJkaXIiLCJlbmMiOiJBMTI4Q0JDLUhTMjU2In0..bayottWXvClxvZgwdyNMPg.ReN4hxk33jeBtHPktXhUwq_i_biKeXayzpMcytHVm7Sx5kkJ6FXEnrr7HqlFZxUGH8eFdN2bGjULcRAxUWOpHRt17c7af0bxgVgrfFuTbS298J-VBXRxgd9X5zMK6S8yJv7Uhd5cqXDwOFbozsFEgrN699HjQkYcuRcBWZmoDNz2-1IZgHJtte0JVO-qHqF1jfuajinf3PpTAPniEoqZl9V0LU9VqNsVehtOrET384OkMD6fbe8h37sbiQWK4l5m94o-SfJ0GjU9gZUAopoBBs-NsGd0Zr_6lJHr-KIe3KPUS8agjIYQcDfajWnMp8ljHgHmst75y4VNUdsS9UZVuJXAIwsY74609m8G4iVIYClzxXvJ9OlBSyWX4TB-QPUNz71FBRhK5JGVhjT3x9k9mFJcWBhqz8AE90Vdyy6D2ncBFeS6r0Je2dW9pbfkq4DEaapwFeD_MHs1z83H5w2_itGJz3BeJw5-P5eGbXW7tJWoXwgrU37tJKZHyqqLaUPVjWqBbmQedb8SZ24MqQwq4BvOOO0-7DU23eaa8XvCEsjppJsaGrqZ6fxhJYHnXcygmWm-3E3WISSBeIk7RNJ8PCIYtLKH5kGh7M97P23_nBWqPMYVsJ-vda2PV8e2EIEg.kVlxVe_tmBR0RqECnMRKBw/__results__.html?sharingControls=true",
+      "isolatorResults": "<results><dockerfile_url>gcr.io/kaggle-images/python@sha256:81b1e7c4b4f0f2a7e0a33943c95754b1b7af6b30d65221633a284b6b601cd84a</dockerfile_url><docker_image_digest>81b1e7c4b4f0f2a7e0a33943c95754b1b7af6b30d65221633a284b6b601cd84a</docker_image_digest><docker_image_id>sha256:d0e14871a98b53b7f7c9422e687599b80d4c7ada8df408fcd66dc9918811bbf4</docker_image_id><docker_image_name>gcr.io/kaggle-images/python@sha256:81b1e7c4b4f0f2a7e0a33943c95754b1b7af6b30d65221633a284b6b601cd84a</docker_image_name><exit_code>0</exit_code><output_size_bytes>10809</output_size_bytes><run_time_seconds>24.650074</run_time_seconds><used_all_space>false</used_all_space><timeout_exceeded>false</timeout_exceeded><out_of_memory>false</out_of_memory><invalid_path_errors>false</invalid_path_errors><succeeded>true</succeeded><was_killed>false</was_killed><infra_container_error>false</infra_container_error></results>",
+      "runInfo": {
+        "dockerfileUrl": "https://github.com/Kaggle/docker-python/blob/main/Dockerfile.tmpl",
+        "dockerHubUrl": "https://gcr.io/kaggle-images/python@sha256:81b1e7c4b4f0f2a7e0a33943c95754b1b7af6b30d65221633a284b6b601cd84a",
+        "dockerImageDigest": "81b1e7c4b4f0f2a7e0a33943c95754b1b7af6b30d65221633a284b6b601cd84a",
+        "dockerImageId": "sha256:d0e14871a98b53b7f7c9422e687599b80d4c7ada8df408fcd66dc9918811bbf4",
+        "dockerImageName": "gcr.io/kaggle-images/python@sha256:81b1e7c4b4f0f2a7e0a33943c95754b1b7af6b30d65221633a284b6b601cd84a",
+        "outputSizeBytes": 10809,
+        "runTimeSeconds": 24.650074,
+        "succeeded": true
+      },
+      "dockerImageVersionId": 31480,
+      "dataSources": [
+        {
+          "sourceId": 149921,
+          "databundleVersionId": 21830830,
+          "mountSlug": "competitions/gemma-4-developer-agent"
+        }
+      ],
+      "useNewKernelsBackend": true,
+      "authorUserId": 18445667,
+      "kernelVersionNumber": 3
+    },
+    "author": {
+      "id": 18445667,
+      "displayName": "lyambdadelta",
+      "userName": "lambdaderta",
+      "thumbnailUrl": "https://storage.googleapis.com/kaggle-avatars/thumbnails/18445667-kg.jpg?t=2026-09-28-01-14-06",
+      "profileUrl": "/lambdaderta",
+      "performanceTier": "CONTRIBUTOR",
+      "progressionOptOut": false
+    },
+    "baseUrl": "/code/lambdaderta/single-agent-tuning",
+    "collaborators": {
+      "owner": {
+        "userId": 18445667,
+        "profileUrl": "/lambdaderta",
+        "thumbnailUrl": "https://storage.googleapis.com/kaggle-avatars/thumbnails/18445667-kg.jpg?t=2026-09-28-01-14-06",
+        "name": "lyambdadelta",
+        "slug": "lambdaderta",
+        "userTier": "CONTRIBUTOR",
+        "type": "OWNER",
+        "progressionOptOut": false
+      }
+    },
+    "initialTab": "code",
+    "outputFiles": [
+      {
+        "kernelSessionId": 359129363,
+        "kernelId": 137943956,
+        "name": "agent.yaml",
+        "contentLength": 6302,
+        "fullPath": "gemma_single_agent_v12/agent.yaml",
+        "downloadUrl": "https://www.kaggleusercontent.com/kf/359129363/eyJhbGciOiJkaXIiLCJlbmMiOiJBMTI4Q0JDLUhTMjU2In0..nsb6qunhg08SGROwHdvNoA.CtHtbPDJnbhCE2SDGvXcaZzWq8VetKG0P7tW6jccOLBBD5tm87fOUVRNMzKsKYwW-C0f2424vFy5olJlvXSvGFdcZeYmOWR0Ale2cmmXbDLwARv2eDAsqntalL9GWL2qK7HEk4Hq3sTephqoDwdRzsLXyva7snE9TtiYZbPUc710Fz-VaVT4UspCvZdER3fhvTTgKVD6caVs3P4QUZlRudvXclJH70gIOyY2UQanUAtWLQ_DHaiDt-QATwSOMQYDkoh1f1X1B4f4UVVB49FUONXMHWiOa8qOWsWSuoU5PbmPNyjh2oslwv3eboXsk8cK9hSj48ulFwpxPV11rK0LZGTrejUcvmY04zvNO9UpjzzCGa9T1RrYTv9pIn59otlh3_8zgC7Coy9uNyPxoSgBWtV46AZZRa6NPcxhn0NFZHTTqAVGgRHFWzxO0B6NGSNvNYyLX-7Z_L_We71geQ8E05uO2mB6dmCLRaFgFh2F2q8C_d94wCGspCjqEnHYIMTOnUG9MSDXVKLucQzmNdgQh3nMRm0BsOcvVJQwymwjSvmdTFkKxGiimh8tUtuaX7FZBP-x0oY-7Dpm_B7WJJ2oK4vEHEvR7oJp5mjwtCFTHIXjbaLrXTRT-yqazP0A3I4N.zvrKQKWR7bYoyl9HFp0aZA/gemma_single_agent_v12/agent.yaml",
+        "fileType": ".yaml"
+      },
+      {
+        "kernelSessionId": 359129363,
+        "kernelId": 137943956,
+        "name": "eval_config.yaml",
+        "contentLength": 129,
+        "fullPath": "gemma_single_agent_v12/eval_config.yaml",
+        "downloadUrl": "https://www.kaggleusercontent.com/kf/359129363/eyJhbGciOiJkaXIiLCJlbmMiOiJBMTI4Q0JDLUhTMjU2In0..9I1qQw7vPy05A3K7D0MjSg.ewGSAvI1iAQ1sDkopKstIkyQFa77OxCLVZw88uGft8n-aGijGJhil17Ptc87j4corgJOpEvo2BOSk63gBThPH7GJREVPhviUE5YK36K9FMOjY77pKThmanAAaQJ7zTXV8JIRMzRLdxmMnx3RgNWl6gZnK4mOWly0smyD-8UAZhAe3mWtRODZBVK_iT6-CbH6HMhA6Lkoj-ovWteAKhzj5hJf7Ci75IKuqCiAtR4D-e6YGDhmy-EjpXXrCZjQ27rZdrEBTyUOV1ocWZ-5zZ09y4NHipWSk8Kbox9iKvZBdi-bjnnjt--9B7hN4e02DjBl1t2XWYeYjs0akMqwU5w-U_OPXbkAoPlk1taH2FweKJPneWxaqGsNQYVczqOpP_BEebbqBolInNkXYkIsnbBbxS___2Dkud4wzubr87bEACJZiOD10zsMr7xUV4z1MIflOvhHR7wKgLK2fi6pheAGuabDV6EFS01QXKA8KC48I-yt4BtYCeFUYLqhjgnOHGZAlYtIciRWyLrl1ESDssBVnhLs6yg0QdStmwMA0iC6l7Km3sSX1tGx88McG9Z1cp2W7RY2tmfOSQrB-Ru7BNcsR-o3mv8bAOAlpbC3PUquoxmwuQdEz1qcB_8ZiC6bfV1Q.qZyNRi421kst_ukn8tzQLg/gemma_single_agent_v12/eval_config.yaml",
+        "fileType": ".yaml"
+      },
+      {
+        "kernelSessionId": 359129363,
+        "kernelId": 137943956,
+        "name": "submission.zip",
+        "contentLength": 3108,
+        "fullPath": "submission.zip",
+        "downloadUrl": "https://www.kaggleusercontent.com/kf/359129363/eyJhbGciOiJkaXIiLCJlbmMiOiJBMTI4Q0JDLUhTMjU2In0..9WiHS7P2Zyq3JlvblBZdsg.QOclwFWLDaCtqdO6ZZcXCBIPZZ2K2HmC39cxfZ7mHuImR6bTRaTIldwQyoe49hEGPyXnEfnyTIvNS9fuMeDvDAHoKOhG054hsSVWEUfVee--k0hV54kj8A1q4HJYOFn79Py9OdtZHNWztdq-2HAQKFmysQih1DJPlzEHfYMg4-8jJnCCF4KCsMujyKNZQ6hi2UFPRgdafCwj1mF_gsXK1eQPYECVmtN3cE_xg6e4Rs12h2fqAkiFMOwaBCvMh2VReRhJrkTeacgQ0DFcyC0EtCo9r2bMS_ds6rxbR2W8W38blMlAULISH4aAkbU8PD3eOAitao8ajm-iRxW8EwZ9YSJTXUM-5a6vTM4qkVP2dYPiH40ZlHHRvRNMy9a99v-n8q_ZLWKblU4GFmnTXjxFLveo0YwMKfFiZEhx88tFRkopNvGvOLEHVk7Qs5SUCUXAIDL2doptOIDdwRKyxcyBtasXlhs2PYfN5B9kSpJ1w-rxiswALUDHV8szI8I5PPmSJBJ1B0LxT7kUrX1A8OzDYa_AAhLUSuwK4HogyKd_8hmjO6jiX2cPYeRsv9c1MoQbea_oKf7T40uq3dFbTrbd99phOh_69HmkNOTDfhofcAXeE1UfIjFtiSus0uQ-7uzE.wWBki7dQE0rna9NnbaTeHg/submission.zip",
+        "fileType": ""
+      },
+      {
+        "kernelSessionId": 359129363,
+        "kernelId": 137943956,
+        "name": "v12_manifest.json",
+        "contentLength": 1270,
+        "fullPath": "v12_manifest.json",
+        "downloadUrl": "https://www.kaggleusercontent.com/kf/359129363/eyJhbGciOiJkaXIiLCJlbmMiOiJBMTI4Q0JDLUhTMjU2In0..iYN08-HdlrS3Mwp-fqxnMg.m5iZ6s0TMOZ4aK-ndgCZUkFhiuo60LvcxUkCM1Rip09S6EmP4643epVE6Xpku9M_mGLCAbf8YLNT9lM9EDBmb5GnvBgHYr_PtZji-QwJZsMN0s0HByyFcGQ6GsO-O8b_LGJ_cy7WncBNzotpxXV6lo5xIQwawyXCYRawiJFK1BDl_1gX2tDUCSNICW2kb9fceSn2k0ytdYkn8bpKLKYGPbtOKnfOdXRry1Vr-n83ZnBrxTmaO2hxuOnO50y7N8qHb0xilwVmqWpUODhhTM0vFzbK-Sm4qNEdTMfriGuf3IWlqNx1DkBI6oM7qJZzeCHhdpE60bfmZNQQyHNzQXaE7wOS4fcESp9FZZW_KwbqHJbi6NcGWR3UDh__YIz6gvhZoippQiTxA1_IzVi5DpMZFNhpExYiMWEk4MQcyCA-q5mcqhsrdUAvABcxxFlSZHF56qO8x6Caswl4WVfIIr_alR9aSqDLEfVwS80dZcAgkwK9uQuzd1FC42IzHPecM8PgBvGy8FxxI6h9jZAbmLlh5LlnFcqTo8ygc-OiSMtfDeMvVp91WOJVTA_mbGUYcRIH7vARAWuJSSd4HjbLzYmeT38SjZCMT7jNPU7aihWLr0G2qjZqt5KMm9Z48kwifiA4.0ZvQlr5r6FNIPKvAceIXWw/v12_manifest.json",
+        "fileType": ".json"
+      }
+    ],
+    "dataSources": [
+      {
+        "sourceId": 149921,
+        "databundleVersionId": 21830830,
+        "mountSlug": "competitions/gemma-4-developer-agent"
+      }
+    ],
+    "renderableDataSources": [
+      {
+        "reference": {
+          "sourceId": 149921
+        },
+        "name": "Google - The Gemma 4 Developer Agent Competition",
+        "dataSourceUrl": "/competitions/gemma-4-developer-agent",
+        "thumbnailUrl": "https://storage.googleapis.com/kaggle-competitions/kaggle/149921/logos/thumb76_76.png?GoogleAccessId=web-data@kaggle-161607.iam.gserviceaccount.com&Expires=1792274994&Signature=kCXmQMMwDRjwRg2LFawEQLNXvfzacHnrUlWc2QTK%2F1cCRV%2FBjNdoHs3Rtt9txjewZhNtdwYgvI8lH07L6pmFuUKEBfphdXS0ZUgbPI%2ByGhWpckIUMyDf9P5hVbEiUhE0Ts5jggNLtjzbbxcRJB624eeBQ3CX4h1%2FWlFe%2BnOT12r1RafwoX3DQ%2B8%2Fy6Cg5u3tSg9zAYLp5pl5rmUAzWIeTErleQ%2Fpr0Ht0iIURuVjPMfVftczFbRR%2Bmaai0xwX%2Fjd0eOqzhqFidxBy3TYGPJgnaJrfnmUwYh9A1jaacP3M3qQWhZgvd55jHCEDtcmxOgMZMN5F28v7UgcsNq9fipiLA%3D%3D&t=2026-08-07-17-13-03"
+      }
+    ],
+    "downloadAllFilesUrl": "/code/svzip/359129363",
+    "submission": {
+      "id": 57281809,
+      "sourceScriptVersionId": 359129363
+    },
+    "bestSubmissionScore": {
+      "scoreFormatted": "0.17",
+      "kernelVersionNumber": 2,
+      "kernelSessionUrl": "/code/lambdaderta/single-agent-tuning?scriptVersionId=358766411"
+    },
+    "menuLinks": [
+      {
+        "href": "/code/lambdaderta/single-agent-tuning/code",
+        "tab": "code",
+        "text": "Code",
+        "title": "Code"
+      },
+      {
+        "href": "/code/lambdaderta/single-agent-tuning/notebook",
+        "tab": "notebook",
+        "text": "Notebook",
+        "title": "Notebook"
+      },
+      {
+        "href": "/code/lambdaderta/single-agent-tuning/execution",
+        "showOnMobile": false,
+        "tab": "execution",
+        "text": "Execution Info",
+        "title": "Execution Info"
+      },
+      {
+        "href": "/code/lambdaderta/single-agent-tuning/log",
+        "showOnMobile": false,
+        "tab": "log",
+        "text": "Log",
+        "title": "Log"
+      },
+      {
+        "count": 0,
+        "href": "/code/lambdaderta/single-agent-tuning/data",
+        "tab": "data",
+        "text": "Input",
+        "title": "Input"
+      },
+      {
+        "href": "/code/lambdaderta/single-agent-tuning/output",
+        "showOnMobile": false,
+        "tab": "output",
+        "text": "Output",
+        "title": "Output"
+      },
+      {
+        "count": 0,
+        "href": "/code/lambdaderta/single-agent-tuning/comments",
+        "showZeroCountExplicitly": true,
+        "tab": "comments",
+        "text": "Comments",
+        "title": "Comments"
+      }
+    ],
+    "voteButton": {
+      "totalVotes": 3,
+      "medalVotes": 1,
+      "canUpvote": true,
+      "currentUserInfo": {
+        "id": 2374911,
+        "displayName": "scratchpad",
+        "userName": "scratchpad",
+        "thumbnailUrl": "https://storage.googleapis.com/kaggle-avatars/thumbnails/default-thumb.png",
+        "profileUrl": "/scratchpad",
+        "performanceTier": "CONTRIBUTOR"
+      },
+      "showVoters": true,
+      "alwaysShowVoters": true,
+      "kernelId": 137943956
+    },
+    "showSharingControls": true,
+    "moderationStatus": "PRIVATED_MODERATION_STATUS_NO_ABUSE",
+    "description": "",
+    "totalVersionCount": 3,
+    "currentVersionNumber": 3
+  }
+}

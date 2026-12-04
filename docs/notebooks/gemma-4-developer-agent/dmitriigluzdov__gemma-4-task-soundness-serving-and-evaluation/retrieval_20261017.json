@@ -1,0 +1,15 @@
+{
+  "ref": "dmitriigluzdov/gemma-4-task-soundness-serving-and-evaluation",
+  "url": "https://www.kaggle.com/code/dmitriigluzdov/gemma-4-task-soundness-serving-and-evaluation",
+  "retrieved_at": "2026-10-17T09:07:02.023334+00:00",
+  "listing": {
+    "ref": "dmitriigluzdov/gemma-4-task-soundness-serving-and-evaluation",
+    "title": "Gemma 4: Task Soundness, Serving and Evaluation",
+    "author": "Dmitrii Gluzdov",
+    "lastRunTime": "2026-10-13 08:20:42.807000",
+    "totalVotes": "104"
+  },
+  "result": "pulled dmitriigluzdov/gemma-4-task-soundness-serving-and-evaluation -> /home/kento/work/kaggle/Gemma4/docs/notebooks/gemma-4-developer-agent/dmitriigluzdov__gemma-4-task-soundness-serving-and-evaluation",
+  "path": "docs/notebooks/gemma-4-developer-agent/dmitriigluzdov__gemma-4-task-soundness-serving-and-evaluation/gemma-4-task-soundness-serving-and-evaluation.ipynb",
+  "sha256": "41fdcb1113f349a3a101526e5d4a28e483305362f7cf9e0047bb06cc65867cd8"
+}

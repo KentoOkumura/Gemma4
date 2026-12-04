@@ -1,0 +1,207 @@
+{
+  "retrieved_at": "2026-10-17T09:28:11.874685+00:00",
+  "request": {
+    "authorUserName": "honghanhhh",
+    "kernelSlug": "gemma-4-baseline-lb-0-24",
+    "kernelVersionId": 0,
+    "tab": "code"
+  },
+  "data": {
+    "kernel": {
+      "id": 137377463,
+      "title": "Gemma 4 Baseline | LB 0.24",
+      "currentRunId": 358348855,
+      "mostRecentRunId": 358348855,
+      "url": "/code/honghanhhh/gemma-4-baseline-lb-0-24",
+      "upvoteCount": 34,
+      "viewCount": 1029,
+      "forkCount": 30,
+      "bestPublicScore": 0.18,
+      "author": {
+        "id": 20179670,
+        "displayName": "Hanh Tran",
+        "userName": "honghanhhh",
+        "thumbnailUrl": "https://storage.googleapis.com/kaggle-avatars/thumbnails/20179670-kg.jpg?t=2026-03-13-10-25-50",
+        "profileUrl": "/honghanhhh",
+        "performanceTier": "EXPERT",
+        "progressionOptOut": false
+      },
+      "updatedTime": "2026-10-14T13:22:55.820Z",
+      "selfLink": "/kernels/137377463",
+      "dockerImagePinningType": "DOCKER_IMAGE_PINNING_TYPE_ORIGINAL",
+      "originalDockerImageId": 31480,
+      "medal": "BRONZE",
+      "topicId": 749142,
+      "slug": "gemma-4-baseline-lb-0-24",
+      "hasLinkedSubmission": true,
+      "canToggleVisibility": true
+    },
+    "kernelRun": {
+      "id": 358348855,
+      "kernelId": 137377463,
+      "status": "COMPLETE",
+      "kernelVersionType": "BATCH",
+      "sourceType": "EDITOR_TYPE_NOTEBOOK",
+      "language": "LANGUAGE_PYTHON",
+      "title": "Gemma 4 Baseline | LB 0.24",
+      "dateCreated": "2026-10-14T13:22:53.887Z",
+      "dateEvaluated": "2026-10-14T13:22:55.820Z",
+      "workerUptimeSeconds": 504,
+      "workerIpAddress": "172.21.193.117 ",
+      "workerIpAddressExternal": "34.78.34.206   ",
+      "scriptLanguageId": 9,
+      "scriptLanguageName": "IPython Notebook HTML",
+      "renderedOutputUrl": "https://www.kaggleusercontent.com/kf/358348855/eyJhbGciOiJkaXIiLCJlbmMiOiJBMTI4Q0JDLUhTMjU2In0..zJj0qvgiaW5UpGhDL-4lyQ.BP8ne1lSKQeglekVjsSSPI5uKnaiNfRh-XUU1TddR-UjkF-tWLSzJxrQkM5GJo4kHynurYSANR9ixuUvSGh7A4qsQZtpuGDuEuQoLgygVxsj1D2WtCsXWPuJU4xsItRWeOEvz45Tu5mJdPeamznEYeMc209tN08w89XI1LrrK7zq2dbcfBUvLKBQD2wMfXbS9ieTQYz0hR0TXsTq9JNPKai6IFgmONzjF-ebNZOYMeIrZ5EN98pd4d1LSFRB8KEbNmKkTnxd10xpar25AUT2dVMFjrlqBfvT1evrK1YxOiFUPiAj1c7y_7FlEP7bko2ioAVJ9f_8Bdns2ayUtzdt0GgTyqjCKLfDkTRZI_f__5v9FfcoOYBUR2cE3lkH_bw0LMGFk94ZbK0765dI5FaNZ-F1QqDJeVwLkpEE7PKvTzkhHLjshx5Q3ro3idRRi4SrEcSt2RBkXxRIAViOvxuabBLUtsg-xi8E6CrJ03GrvZ0LgjQ0uM4qG1crNLEdDJbUO8ub5YXUq-_E8UypV8-KFi23gpbDlvNVlYz6YPnmQVwGVj2zZ4bbfSlMaQrl3u6SxLmXKlyKEoVX-r2LP9zPNLrbQtVKN7BvrPKXzF60ftRrf-kOCAMJTAetuq2pc4h0.DgqS0Ml2jTiz6_4G7qnY2Q/__results__.html?sharingControls=true",
+      "isolatorResults": "<results><dockerfile_url>gcr.io/kaggle-images/python@sha256:81b1e7c4b4f0f2a7e0a33943c95754b1b7af6b30d65221633a284b6b601cd84a</dockerfile_url><docker_image_digest>81b1e7c4b4f0f2a7e0a33943c95754b1b7af6b30d65221633a284b6b601cd84a</docker_image_digest><docker_image_id>sha256:d0e14871a98b53b7f7c9422e687599b80d4c7ada8df408fcd66dc9918811bbf4</docker_image_id><docker_image_name>gcr.io/kaggle-images/python@sha256:81b1e7c4b4f0f2a7e0a33943c95754b1b7af6b30d65221633a284b6b601cd84a</docker_image_name><exit_code>0</exit_code><output_size_bytes>3987</output_size_bytes><run_time_seconds>23.6563534</run_time_seconds><used_all_space>false</used_all_space><timeout_exceeded>false</timeout_exceeded><out_of_memory>false</out_of_memory><invalid_path_errors>false</invalid_path_errors><succeeded>true</succeeded><was_killed>false</was_killed><infra_container_error>false</infra_container_error></results>",
+      "runInfo": {
+        "dockerfileUrl": "https://github.com/Kaggle/docker-python/blob/main/Dockerfile.tmpl",
+        "dockerHubUrl": "https://gcr.io/kaggle-images/python@sha256:81b1e7c4b4f0f2a7e0a33943c95754b1b7af6b30d65221633a284b6b601cd84a",
+        "dockerImageDigest": "81b1e7c4b4f0f2a7e0a33943c95754b1b7af6b30d65221633a284b6b601cd84a",
+        "dockerImageId": "sha256:d0e14871a98b53b7f7c9422e687599b80d4c7ada8df408fcd66dc9918811bbf4",
+        "dockerImageName": "gcr.io/kaggle-images/python@sha256:81b1e7c4b4f0f2a7e0a33943c95754b1b7af6b30d65221633a284b6b601cd84a",
+        "outputSizeBytes": 3987,
+        "runTimeSeconds": 23.6563534,
+        "succeeded": true
+      },
+      "dockerImageVersionId": 31480,
+      "dataSources": [
+        {
+          "sourceId": 149921,
+          "databundleVersionId": 21830830,
+          "mountSlug": "competitions/gemma-4-developer-agent"
+        }
+      ],
+      "useNewKernelsBackend": true,
+      "authorUserId": 20179670,
+      "kernelVersionNumber": 5
+    },
+    "author": {
+      "id": 20179670,
+      "displayName": "Hanh Tran",
+      "userName": "honghanhhh",
+      "thumbnailUrl": "https://storage.googleapis.com/kaggle-avatars/thumbnails/20179670-kg.jpg?t=2026-03-13-10-25-50",
+      "profileUrl": "/honghanhhh",
+      "performanceTier": "EXPERT",
+      "progressionOptOut": false
+    },
+    "baseUrl": "/code/honghanhhh/gemma-4-baseline-lb-0-24",
+    "collaborators": {
+      "owner": {
+        "userId": 20179670,
+        "profileUrl": "/honghanhhh",
+        "thumbnailUrl": "https://storage.googleapis.com/kaggle-avatars/thumbnails/20179670-kg.jpg?t=2026-03-13-10-25-50",
+        "name": "Hanh Tran",
+        "slug": "honghanhhh",
+        "userTier": "EXPERT",
+        "type": "OWNER",
+        "progressionOptOut": false
+      }
+    },
+    "initialTab": "code",
+    "outputFiles": [
+      {
+        "kernelSessionId": 358348855,
+        "kernelId": 137377463,
+        "name": "submission.zip",
+        "contentLength": 3987,
+        "fullPath": "submission.zip",
+        "downloadUrl": "https://www.kaggleusercontent.com/kf/358348855/eyJhbGciOiJkaXIiLCJlbmMiOiJBMTI4Q0JDLUhTMjU2In0..DkG0rHO7FljFM2N8pi5ESg.-_qCtZynDVqiZrPIghXh_v94KJ3vtBSElyN-6lKjXnROs7xGgPVrMaDUn-_kx0LO10reYtLZ1MA-hUQgzz1_9g2xXD1YkyNlgmwqqTgFHNNZBv_k3-tvVWbf9rc_-yg-dhRhAUUzzWgTqcDzEp-SEny4QNsSCXWTjCP5lZYa1FcsS5lAOCgeVyVeuftBY4g0PpOJXdIAtBBOn1yo-p_WC99dSsqxja7LUn9zmJykyzx1husBN3NBIYT5Xhhxwo1OR9BqxMiHBlpY7vwscKQ2i8yFnp4eNcnfmlqePyjihfgeQTe0wduD35tzzyFimx--lao9p-7g52LWo3RMNCzc_iKpj6Nn65Sucx8h1Ge_thJhrORTMhpszpY9WB9YNX5pKOfl_QLRXleiJ0o3bjdXZVHj6aKvbdr0zerTc3mg2H4Zwos6a06ew71211WmjJjqEbjf3Tg7FpjeKXKWp4-zb4meZq97qTIWb8crkt2cvSVDwt52e2OTID6qkVX13qztn8lr9SsGQWN-Mwl6LkiV-n-GYNTSjkW_iAliIvFpua3UTJ-ZQ5gnOwYMezPaXS8wkk9-0S7CTzw40vHGNNpj-XgWJ_ed6JgwtTdRXOIPfv26cKC8QtxcMUDHhVS1pnVS.uOdvDSKbCZBsP8oJm19Aqw/submission.zip",
+        "fileType": ""
+      }
+    ],
+    "dataSources": [
+      {
+        "sourceId": 149921,
+        "databundleVersionId": 21830830,
+        "mountSlug": "competitions/gemma-4-developer-agent"
+      }
+    ],
+    "renderableDataSources": [
+      {
+        "reference": {
+          "sourceId": 149921
+        },
+        "name": "Google - The Gemma 4 Developer Agent Competition",
+        "dataSourceUrl": "/competitions/gemma-4-developer-agent",
+        "thumbnailUrl": "https://storage.googleapis.com/kaggle-competitions/kaggle/149921/logos/thumb76_76.png?GoogleAccessId=web-data@kaggle-161607.iam.gserviceaccount.com&Expires=1792274994&Signature=kCXmQMMwDRjwRg2LFawEQLNXvfzacHnrUlWc2QTK%2F1cCRV%2FBjNdoHs3Rtt9txjewZhNtdwYgvI8lH07L6pmFuUKEBfphdXS0ZUgbPI%2ByGhWpckIUMyDf9P5hVbEiUhE0Ts5jggNLtjzbbxcRJB624eeBQ3CX4h1%2FWlFe%2BnOT12r1RafwoX3DQ%2B8%2Fy6Cg5u3tSg9zAYLp5pl5rmUAzWIeTErleQ%2Fpr0Ht0iIURuVjPMfVftczFbRR%2Bmaai0xwX%2Fjd0eOqzhqFidxBy3TYGPJgnaJrfnmUwYh9A1jaacP3M3qQWhZgvd55jHCEDtcmxOgMZMN5F28v7UgcsNq9fipiLA%3D%3D&t=2026-08-07-17-13-03"
+      }
+    ],
+    "downloadAllFilesUrl": "/code/svzip/358348855",
+    "bestSubmissionScore": {
+      "scoreFormatted": "0.18",
+      "kernelVersionNumber": 3,
+      "kernelSessionUrl": "/code/honghanhhh/gemma-4-baseline-lb-0-24?scriptVersionId=355856877"
+    },
+    "menuLinks": [
+      {
+        "href": "/code/honghanhhh/gemma-4-baseline-lb-0-24/code",
+        "tab": "code",
+        "text": "Code",
+        "title": "Code"
+      },
+      {
+        "href": "/code/honghanhhh/gemma-4-baseline-lb-0-24/notebook",
+        "tab": "notebook",
+        "text": "Notebook",
+        "title": "Notebook"
+      },
+      {
+        "href": "/code/honghanhhh/gemma-4-baseline-lb-0-24/execution",
+        "showOnMobile": false,
+        "tab": "execution",
+        "text": "Execution Info",
+        "title": "Execution Info"
+      },
+      {
+        "href": "/code/honghanhhh/gemma-4-baseline-lb-0-24/log",
+        "showOnMobile": false,
+        "tab": "log",
+        "text": "Log",
+        "title": "Log"
+      },
+      {
+        "count": 0,
+        "href": "/code/honghanhhh/gemma-4-baseline-lb-0-24/data",
+        "tab": "data",
+        "text": "Input",
+        "title": "Input"
+      },
+      {
+        "href": "/code/honghanhhh/gemma-4-baseline-lb-0-24/output",
+        "showOnMobile": false,
+        "tab": "output",
+        "text": "Output",
+        "title": "Output"
+      },
+      {
+        "count": 3,
+        "href": "/code/honghanhhh/gemma-4-baseline-lb-0-24/comments",
+        "showZeroCountExplicitly": true,
+        "tab": "comments",
+        "text": "Comments",
+        "title": "Comments"
+      }
+    ],
+    "voteButton": {
+      "totalVotes": 34,
+      "medalVotes": 17,
+      "canUpvote": true,
+      "currentUserInfo": {
+        "id": 2374911,
+        "displayName": "scratchpad",
+        "userName": "scratchpad",
+        "thumbnailUrl": "https://storage.googleapis.com/kaggle-avatars/thumbnails/default-thumb.png",
+        "profileUrl": "/scratchpad",
+        "performanceTier": "CONTRIBUTOR"
+      },
+      "showVoters": true,
+      "alwaysShowVoters": true,
+      "kernelId": 137377463
+    },
+    "showSharingControls": true,
+    "moderationStatus": "PRIVATED_MODERATION_STATUS_NO_ABUSE",
+    "description": "",
+    "totalVersionCount": 5,
+    "currentVersionNumber": 5
+  }
+}

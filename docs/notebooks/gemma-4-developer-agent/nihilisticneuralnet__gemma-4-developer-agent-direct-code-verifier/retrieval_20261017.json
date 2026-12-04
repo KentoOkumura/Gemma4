@@ -1,0 +1,15 @@
+{
+  "ref": "nihilisticneuralnet/gemma-4-developer-agent-direct-code-verifier",
+  "url": "https://www.kaggle.com/code/nihilisticneuralnet/gemma-4-developer-agent-direct-code-verifier",
+  "retrieved_at": "2026-10-17T09:08:14.028564+00:00",
+  "listing": {
+    "ref": "nihilisticneuralnet/gemma-4-developer-agent-direct-code-verifier",
+    "title": "Gemma 4 Developer Agent: Direct Code Verifier",
+    "author": "parthenos",
+    "lastRunTime": "2026-10-15 01:21:32.187000",
+    "totalVotes": "15"
+  },
+  "result": "pulled nihilisticneuralnet/gemma-4-developer-agent-direct-code-verifier -> /home/kento/work/kaggle/Gemma4/docs/notebooks/gemma-4-developer-agent/nihilisticneuralnet__gemma-4-developer-agent-direct-code-verifier",
+  "path": "docs/notebooks/gemma-4-developer-agent/nihilisticneuralnet__gemma-4-developer-agent-direct-code-verifier/gemma-4-developer-agent-direct-code-verifier.ipynb",
+  "sha256": "0621af61a2c3658a29ce6020381b3d51c1ba62273b6b740db66b3dfffad0f6ac"
+}

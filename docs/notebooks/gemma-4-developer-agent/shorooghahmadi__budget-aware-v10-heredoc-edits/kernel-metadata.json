@@ -1,0 +1,21 @@
+{
+  "id": "shorooghahmadi/budget-aware-v10-heredoc-edits",
+  "id_no": 140348660,
+  "title": "Budget-Aware V10 + Heredoc Edits",
+  "code_file": "budget-aware-v10-heredoc-edits.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "gemma-4-developer-agent"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:17b2fc7f27c25c6c2fd4230ec8e66097ab2b89fc88e1e4d6f338b72e1ee0bc3e",
+  "machine_shape": "None"
+}

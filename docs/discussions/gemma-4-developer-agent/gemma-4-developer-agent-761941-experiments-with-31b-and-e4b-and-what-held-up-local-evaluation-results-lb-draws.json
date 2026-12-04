@@ -1,0 +1,25 @@
+{
+  "topic": {
+    "id": 761941,
+    "title": "Experiments with 31B and E4B, and what held up (local evaluation results + LB draws)",
+    "url": "/competitions/gemma-4-developer-agent/discussion/761941",
+    "postDate": "2026-11-26T03:35:33.601Z",
+    "lastCommentDate": null,
+    "authorName": "Deepak Thanam",
+    "authorUrl": "https://www.kaggle.com/deepakthanam",
+    "votes": 3,
+    "commentCount": 0,
+    "forumName": "Google - The Gemma 4 Developer Agent Competition",
+    "forumId": 11630393,
+    "content": "<p>Sharing my notes from about three weeks on this competition, in case they save someone GPU hours. All local numbers are from the official harness on Kaggle 4×L4, concurrency 1, on a fixed 40-task holdout drawn from the public tasks. Public LB numbers are in tasks out of 58 (0.017 per task).</p>\n<p><strong>1. Noise dominates everything</strong></p>\n<ul>\n<li>The same zip (my 31B baseline) scored 0.15 and then 0.20: 9 and 12 tasks. That matches what the most popular and highest-ranked public notebooks report from re-submitting identical configs: a single draw moves by about ±3 tasks, and a config's best draw usually comes back down on re-runs.</li>\n<li>On my 40-task holdout, two runs of the same E4B config gave 7 and 8.</li>\n<li>Practical rule: I don't believe any difference under 2 tasks from one draw, local or LB.</li>\n</ul>\n<p><strong>2. 31B: prompt changes mostly tie</strong></p>\n<ul>\n<li>Baseline: a public single-agent config (T 1.0, 28 calls, 8 min). Holdout 18/40.</li>\n<li>Adding edit-failure protocol, budget discipline and command hygiene: 18/40.</li>\n<li>Adding a heredoc fallback for edits with quotes/backslashes: 18/40.</li>\n<li>40 tool calls instead of 28 (with a shorter thinking budget): tie on the holdout, and many more tasks ran into the 8-minute cap.</li>\n<li>Takeaway: on 31B, the public single-agent prompts are already near what prompt work alone gives.</li>\n</ul>\n<p><strong>3. E4B: architecture did not beat the model's ceiling</strong></p>\n<ul>\n<li>LB: baseline 0.05, fixer+reviewer pipeline 0.05, a shorter-cap variant 0.03, the same pipeline at T 0.0 0.03.</li>\n<li>Holdout (40): fixer+reviewer 7 and 8; a \"locate first\" agent before the fixer 7; a \"write a reproduction script first\" agent 4; two attempts + judge: the judge never switched from its default choice.</li>\n<li>Where E4B fails: it finds the right file in about 27–29 of 40 tasks, but about 40% of its edit_file calls fail because old_string is not in the file. Location is not the bottleneck; writing a correct edit is.</li>\n<li>Best-of-2 is capped even with a perfect judge: on 58 tasks, pass@1 was 13% and oracle pass@2 16.7%, about +2 tasks.</li>\n<li>T 0.0 did not help E4B; it seems to repeat the same failed edit.</li>\n</ul>\n<p><strong>4. Harness facts worth knowing (checked in the swegemma/adk_submission wheels)</strong></p>\n<ul>\n<li><code>submit_patch</code> can be called many times; the last one counts.</li>\n<li>After <code>submit_patch</code>, any final text reply from any agent ends the whole run. In a SequentialAgent, a later agent never runs. So only the last agent should hold <code>submit_patch</code>.</li>\n<li>If the run hits the time/call/turn limit without a submit, the working-tree diff is still graded. A run scores zero only if it errors AND has no diff.</li>\n<li>The patch is <code>git add -N .</code> + <code>git diff</code> against a baseline commit, so new untracked files are included (test files are stripped). Put scratch files in /tmp.</li>\n<li>/tmp persists across tool calls and sub-agents within one task; the shell working directory does not, so start commands with <code>cd /workspace &amp;&amp;</code>.</li>\n<li>With <code>include_contents: none</code>, a sub-agent sees only the previous agent's last reply, not the task. Put <code>{problem_description}</code> in its instruction.</li>\n<li>Use <code>{hints?}</code>, not <code>{hints}</code>: the bare form raises KeyError on tasks without hints.</li>\n<li>If no agent submits, the harness sends up to 3 \"continue\" nudges, and each restarts a SequentialAgent from its first sub-agent.</li>\n</ul>\n<p><strong>5. What I'd do differently</strong></p>\n<ul>\n<li>Spend submissions on repeated draws of 1–2 configs rather than single draws of many, and choose finals by the mean.</li>\n<li>Run a 40-task holdout twice before trusting any change.</li>\n</ul>\n<p>Good luck everyone.</p>"
+  },
+  "comment_pages": [
+    {
+      "page_token": null,
+      "next_page_token": null,
+      "comments": []
+    }
+  ],
+  "source": "https://www.kaggle.com/competitions/gemma-4-developer-agent/discussion/761941",
+  "retrieved_at": "2026-11-28T02:29:19.494568+00:00"
+}

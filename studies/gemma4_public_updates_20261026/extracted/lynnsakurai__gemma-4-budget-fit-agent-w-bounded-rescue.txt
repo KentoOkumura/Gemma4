@@ -1,0 +1,54 @@
+
+CELL 0 markdown count=None
+# Gemma 4: budget-aware, tool-aligned repair agent
+
+CELL 1 code count=None
+from pathlib import Path, PurePosixPath
+from io import BytesIO
+import hashlib
+import zipfile
+import yaml
+
+FILES = {'agent.yaml': 'name: swe_agent\nmodel: gemma-4-31b-it-qat-w4a16-ct\ninstruction: !include prompts/system.md\ntools:\n  - run_command\n  - read_file\n  - edit_file\n  - write_file\n  - get_status\n  - submit_patch\ngenerate_content_config: !include configs/sampling.yaml\n', 'eval_config.yaml': 'evaluation:\n  timeout_seconds: 240\n  max_tool_calls: 28\n  max_time_minutes: 8\n  max_turns: 80\n', 'configs/sampling.yaml': 'temperature: 0.2\ntop_p: 0.95\nmax_output_tokens: 8192\nthinking_con [long line omitted]
+EXPECTED = {'agent.yaml', 'configs/sampling.yaml', 'eval_config.yaml', 'prompts/system.md'}
+assert set(FILES) == EXPECTED
+
+class IncludeLoader(yaml.SafeLoader):
+    pass
+
+def include(loader, node):
+    relative = loader.construct_scalar(node)
+    assert relative in FILES, relative
+    return FILES[relative] if relative.endswith('.md') else yaml.safe_load(FILES[relative])
+
+IncludeLoader.add_constructor('!include', include)
+agent = yaml.load(FILES['agent.yaml'], Loader=IncludeLoader)
+assert agent['model'] == 'gemma-4-31b-it-qat-w4a16-ct'
+assert agent['instruction'] == FILES['prompts/system.md']
+assert agent['tools'] == ['run_command', 'read_file', 'edit_file', 'write_file', 'get_status', 'submit_patch']
+assert agent['generate_content_config'] == yaml.safe_load(FILES['configs/sampling.yaml'])
+assert yaml.safe_load(FILES['eval_config.yaml'])['evaluation'] == {
+    'timeout_seconds': 240, 'max_tool_calls': 28,
+    'max_time_minutes': 8, 'max_turns': 80,
+}
+
+output_dir = Path('/kaggle/working') if Path('/kaggle/working').is_dir() else Path.cwd()
+output_path = output_dir / 'submission.zip'
+with zipfile.ZipFile(output_path, 'w') as archive:
+    for name, content in sorted(FILES.items()):
+        path = PurePosixPath(name)
+        assert not path.is_absolute() and '..' not in path.parts
+        item = zipfile.ZipInfo(name, date_time=(1980, 1, 1, 0, 0, 0))
+        item.create_system = 3
+        item.external_attr = 0o100644 << 16
+        item.compress_type = zipfile.ZIP_DEFLATED
+        archive.writestr(item, content.encode('utf-8'), compress_type=zipfile.ZIP_DEFLATED, compresslevel=9)
+
+with zipfile.ZipFile(output_path) as archive:
+    assert archive.testzip() is None and set(archive.namelist()) == EXPECTED
+    assert archive.namelist().count('agent.yaml') == 1
+    for name, content in FILES.items():
+        assert archive.read(name) == content.encode('utf-8')
+print('Submission:', output_path)
+print('SHA-256:', hashlib.sha256(output_path.read_bytes()).hexdigest())
+print('Archive members:', sorted(FILES))

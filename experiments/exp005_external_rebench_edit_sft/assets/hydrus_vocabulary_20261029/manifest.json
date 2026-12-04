@@ -1,0 +1,14 @@
+{
+  "fetched_at_jst": "2026-10-29T19:37:04.773455+09:00",
+  "sources": {
+    "https://www.w3.org/ns/hydra/core": {
+      "file": "hydra-core.jsonld",
+      "sha256": "7a5e687d021d3c5e21b9e1a7b1ec5d151d81ca14a34082a127921a4317df59aa",
+      "document_url": "https://www.w3.org/ns/hydra/core",
+      "content_type": "application/ld+json",
+      "etag": "W/\"6ea1-63f8f63d8cabb;63f90011e7cc0\"",
+      "last_modified": "Wed, 24 Sep 2025 17:29:08 GMT"
+    }
+  },
+  "source_documentation": "https://github.com/digitalbazaar/pyld#document-loader"
+}

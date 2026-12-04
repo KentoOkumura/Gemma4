@@ -1,0 +1,15 @@
+{
+  "ref": "honghanhhh/gemma-4-baseline-lb-0-24",
+  "url": "https://www.kaggle.com/code/honghanhhh/gemma-4-baseline-lb-0-24",
+  "retrieved_at": "2026-10-26T10:23:19.437936+00:00",
+  "listing": {
+    "ref": "honghanhhh/gemma-4-baseline-lb-0-24",
+    "title": "Gemma 4 Baseline | LB 0.24",
+    "author": "Hanh Tran",
+    "lastRunTime": "2026-10-23 08:11:35.553000",
+    "totalVotes": "63"
+  },
+  "result": "pulled honghanhhh/gemma-4-baseline-lb-0-24",
+  "path": "docs/notebooks/gemma-4-developer-agent/honghanhhh__gemma-4-baseline-lb-0-24/snapshots/20261026/gemma-4-baseline-lb-0-24.ipynb",
+  "sha256": "17cb26fcc95ce9b587b7a7bf98a0321882c4f4deb0cfa7a02445a05740b5f60f"
+}

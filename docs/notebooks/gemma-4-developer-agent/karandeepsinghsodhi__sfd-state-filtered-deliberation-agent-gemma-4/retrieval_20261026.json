@@ -1,0 +1,15 @@
+{
+  "ref": "karandeepsinghsodhi/sfd-state-filtered-deliberation-agent-gemma-4",
+  "url": "https://www.kaggle.com/code/karandeepsinghsodhi/sfd-state-filtered-deliberation-agent-gemma-4",
+  "retrieved_at": "2026-10-26T10:24:16.953535+00:00",
+  "listing": {
+    "ref": "karandeepsinghsodhi/sfd-state-filtered-deliberation-agent-gemma-4",
+    "title": "SFD: State-Filtered Deliberation Agent (Gemma 4)",
+    "author": "Karandeep Singh Sodhi",
+    "lastRunTime": "2026-10-26 03:54:54.183000",
+    "totalVotes": "0"
+  },
+  "result": "pulled karandeepsinghsodhi/sfd-state-filtered-deliberation-agent-gemma-4 -> /home/kento/work/kaggle/Gemma4/docs/notebooks/gemma-4-developer-agent/karandeepsinghsodhi__sfd-state-filtered-deliberation-agent-gemma-4",
+  "path": "docs/notebooks/gemma-4-developer-agent/karandeepsinghsodhi__sfd-state-filtered-deliberation-agent-gemma-4/sfd-state-filtered-deliberation-agent-gemma-4.ipynb",
+  "sha256": "b64b77205f7aedb306fa97c9662cf492675f765b679670d3fdce61e946ba11e3"
+}

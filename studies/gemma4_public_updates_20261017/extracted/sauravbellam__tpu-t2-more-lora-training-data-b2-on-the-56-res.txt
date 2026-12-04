@@ -1,0 +1,368 @@
+
+CELL 0 markdown count=None
+# TPU T2 — more LoRA training data: B2 on the 56 rest tasks, new seeds (sessions of up to 8 h; resumable)
+
+**Run T1 first** and only run this if it said GO.
+
+**What this run is:** the B2 agent (nb01's prompt, nine tools, budgets and sampling) served from `gemma-4-31b-it`
+(QAT, unquantized) on the TPU, over the 56 tasks that are valid on the GPU image and in neither official slice, for the
+replicates in `SEEDS` (labels 11, 12, 13; the GPU notebooks 01/05/07 used seeds 1–3 on these tasks). On TPU the requests carry
+**no seed** (tpu-inference rejects per-request seeds), so replicates differ by sampling randomness and are not reproducible. Then
+`build_rft_data.py` (resolved, GPU-valid, non-slice, at most 2 per task) writes `tpu_out/rft_tpu/train.jsonl`, which
+`train_lora.py` takes as is (merge it with `planB_results/lora_data/rft_31b_B2s1/train.jsonl` first if you want both).
+
+**Not a Plan B arm:** these trajectories are teacher data. The teacher is the unquantized QAT twin of the competition
+model; record that in the LoRA data card.
+
+**Resuming:** the session stops starting chunks after `SESSION_BUDGET_H`. Save Version, then attach that version's output
+to the next version and run again; finished tasks are skipped. The last cell says `DATA COMPLETE` when every seed is done.
+
+**Inputs (Add Input):** competition data `gemma-4-developer-agent`; your private dataset **`graphcomp-tpu-wheelhouse`**
+(every wheel both environments need, built by `build_tpu_wheelhouse.sh`: vllm-tpu 0.31.0, CPU torch, the five harness
+wheels and their dependencies); model `google/gemma-4` → Transformers → **`gemma-4-31b-it-qat-q4_0-unquantized`** v2
+(about 62 GB). **Settings:** Accelerator **TPU v5e-8**. Runs **offline** (Internet off): nothing is downloaded.
+**Compile cache:** the first TPU start compiles the model (expect tens of minutes); the compiled programs are saved in
+`xla_cache/` in this notebook's output. Attaching an earlier run's output (T1's output to T2, or T2's previous version)
+makes the next start reuse them. For a resumed run also attach **this notebook's previous version output**.
+
+CELL 1 code count=None
+# ============================== CONFIG ==============================
+from pathlib import Path
+SERVED_NAME = "gemma-4-31b-it"              # name vLLM serves under; run_arm targets openai/<SERVED_NAME>
+DECLARED = "gemma-4-31b-it-qat-w4a16-ct"     # model the submission declares (as every Plan B arm)
+MODEL_INSTANCE = "gemma-4-31b-it-qat-q4_0-unquantized"   # QAT weights, unquantized: closest TPU-servable twin of w4a16
+VLLM_TPU = "vllm-tpu==0.31.0"                # pinned: native JAX Gemma 4 + gemma4 parsers checked in this release; T1 and T2
+                                             # must match or T2 cannot reuse T1's XLA compile cache
+TORCH_CPU = "torch==2.10.0 torchvision==0.25.0"   # tpu-inference 0.31.0 pins torchvision 0.25.0; CPU builds, not CUDA wheels
+TP = 8                                       # v5e-8: 8 chips x 16 GB; 31B bf16 (about 62 GB) needs all 8 (TP4 would be 15.5 GB/chip)
+# max_num_seqs: vLLM's default 256 makes the TPU precompile request buckets 8..256; the agent never sends more than
+# CONCURRENCY requests at once. max_num_batched_tokens: vLLM's v5e API-server default is 512, i.e. a 16k-token agent prompt
+# prefills in 32 steps; 4096 cuts that to 4 (prefix caching, on by default, already skips the repeated history).
+SERVE = dict(max_model_len=32768, hbm_util=0.90, max_num_seqs=8, max_num_batched_tokens=4096)
+SERVE_EXTRA = ["--limit-mm-per-prompt", '{"image": 0, "audio": 0, "video": 0}']   # all 0 -> the TPU runner disables
+                                             # multi-modality: no vision/audio encoder precompile or memory
+BUDGET = dict(max_tool_calls=50, max_time_minutes=30, max_turns=100, timeout_seconds=300)   # B2 budgets
+COMPACTION_INTERVAL = 15                     # as the sample notebook / README (Oct 13)
+SAMPLING = dict(temperature=0.2, top_p=0.95, max_output_tokens=16384, thinking_budget=4096)  # B2 sampling. No seed: the
+                                             # TPU platform rejects per-request seeds ("JAX does not support per-request seed")
+SERVER_START_TIMEOUT_MIN = 45                # first start compiles for TPU; can take a while
+SEEDS = [11, 12, 13]
+CONCURRENCY = 4              # up to SERVE['max_num_seqs'] (8) if T1's kv_cache line shows room
+CHUNK = 8
+SESSION_BUDGET_H = 8.0        # Kaggle TPU sessions stop at 9 h; output is saved only if the notebook ends
+ORDER_SEED = 0
+assert CONCURRENCY <= SERVE['max_num_seqs'], 'raise max_num_seqs too (it also adds precompile buckets)'
+W = Path("/kaggle/working")                  # saved as notebook output (about 20 GB limit): results + XLA cache only
+GC = W / "gc"; OUT = W / "tpu_out"
+XLA_CACHE = W / "xla_cache"                  # compiled TPU programs; attach this output to the next run to skip compiling
+SCRATCH = Path("/tmp/gc_envs")               # venvs live here: several GB, not worth saving as output
+for d in (GC, OUT, OUT / "provenance", XLA_CACHE, SCRATCH):
+    d.mkdir(parents=True, exist_ok=True)
+
+CELL 2 code count=None
+# ============================== helpers ==============================
+import json, os, re, shutil, subprocess, sys, time, glob, platform, urllib.request
+from datetime import datetime, timezone
+_T0 = time.time()
+def now():
+    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+def el(s):
+    return f"{int(s // 3600)}h{int(s % 3600 // 60):02d}m"
+def plog(msg):
+    line = f"[{now()} | +{el(time.time() - _T0)}] {msg}"
+    print(line, flush=True)
+    with open(OUT / "progress.log", "a") as f:
+        f.write(line + "\n")
+def sh(cmd, log=None, check=False, env=None):
+    print(f"$ {cmd}", flush=True)
+    p = subprocess.Popen(cmd, shell=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, bufsize=1,
+                         env={**os.environ, **(env or {})})
+    f = open(log, "a") if log else None
+    for line in p.stdout:
+        print(line, end="", flush=True)
+        if f:
+            f.write(line)
+    p.wait()
+    if f:
+        f.close()
+    if check and p.returncode:
+        raise RuntimeError(f"command failed ({p.returncode}): {cmd}")
+    return p.returncode
+def read_jsonl(p):
+    p = Path(p)
+    return [json.loads(l) for l in p.read_text().splitlines() if l.strip()] if p.exists() else []
+def http(path, body=None, timeout=600):
+    req = urllib.request.Request("http://127.0.0.1:8000" + path, data=json.dumps(body).encode() if body is not None else None,
+                                 headers={"Content-Type": "application/json"})
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            return r.status, json.loads(r.read() or b"{}")
+    except urllib.error.HTTPError as e:
+        return e.code, {"error": e.read().decode(errors="replace")[:2000]}
+    except Exception as e:
+        return None, {"error": repr(e)}
+
+CELL 3 code count=None
+# ============================== embedded repo files (from build_tpu_notebooks.py) ==============================
+FILES = json.loads("{\"run_arm.py\": \"\\\"\\\"\\\"Run one Plan B arm (or the gold / empty-patch passes) through swegemma 0.2.11's own Evaluator.\\n\\n    python run_arm.py --mode agent --submission SUBDIR --results OUT --task-ids a b c ...\\n    python run_arm.py --mode empty --results OUT --task-ids ...      # Phase 2 with an empty patch\\n    python run_arm.py --mode gold  --results OUT --task-ids ...      # Phase 2 with the reference patch\\n\\nWhy not `swegemma eval`: the CLI's EvalConfig l [long line omitted]
+for rel, txt in FILES.items():
+    p = GC / rel
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(txt)
+REST = ["fastapi_13207", "fastapi_13537", "fastapi_13713", "fastapi_13786", "fastapi_13920", "fastapi_14246", "fastapi_14262", "fastapi_14301", "fastapi_14306", "fastapi_14349", "fastapi_14371", "fastapi_14419", "fastapi_14448", "fastapi_14455", "fastapi_14458", "fastapi_14459", "fastapi_14479", "fastapi_14487", "fastapi_14492", "fastapi_14583", "fastapi_14605", "fastapi_14609", "fastapi_14791", "fastapi_14964", "fastapi_14978", "fastapi_15023", "fastapi_15030", "fastapi_15280", "fastapi_15588", "fastapi_15661", "fastapi_5077", "fastapi_5624", "fastapi_9555", "rich_2943", "rich_3006", "rich_3043", "rich_3063", "rich_3067", "rich_3105", "rich_3454", "rich_3470", "rich_3471", "rich_3506", "rich_3676", "rich_3718", "rich_3772", "rich_3782", "rich_3894", "rich_3930", "rich_3934", "rich_3942", "rich_3953", "rich_4006", "rich_4070", "rich_4077", "rich_4079"]            # 56 tasks: sub_valid on the Kaggle GPU image (nb01), in neither official slice
+TEST_PINS = {"pydantic": "2.12.5", "pydantic-settings": "2.14.0", "starlette": "0.52.1", "anyio": "4.13.0", "sniffio": "1.3.1", "httpx": "0.28.1", "httpcore": "1.0.9", "h11": "0.16.0", "idna": "3.13", "certifi": "2026.4.22", "sqlalchemy": "2.0.49", "jinja2": "3.1.6", "markupsafe": "3.0.3", "python-multipart": "0.0.26", "email-validator": "2.3.0", "dnspython": "2.8.0", "orjson": "3.11.8", "ujson": "5.13.0", "uvicorn": "0.46.0", "pyjwt": "2.12.1", "flask": "3.1.3", "werkzeug": "3.1.8", "itsdangerous": "2.2.0", "pytest": "8.4.2", "pluggy": "1.6.0", "iniconfig": "2.3.0", "pyyaml": "6.0.3", "typer": "0.24.2", "click": "8.3.3", "pygments": "2.20.0", "markdown-it-py": "4.0.0", "mdurl": "0.1.2", "attrs": "26.1.0", "typing-extensions": "4.15.0", "typing-inspection": "0.4.2", "annotated-types": "0.7.0", "asttokens": "3.0.1", "litellm": "1.82.4", "openai": "2.32.0", "coverage": "7.14.3", "requests": "2.32.4", "urllib3": "2.5.0", "charset-normalizer": "3.4.7", "inline-snapshot": "0.36.0", "executing": "2.3.0", "dirty-equals": "0.11"}
+PROFILE = GC / "profile_gpu_nb01.csv"
+print(f"wrote {len(FILES)} files to {GC}; {len(REST)} rest tasks")
+
+CELL 4 code count=None
+# ============================== locate inputs ==============================
+INPUT = Path("/kaggle/input")
+def find(pred, maxdepth=7):
+    hits = []
+    for dp, dns, fns in os.walk(INPUT):
+        depth = len(Path(dp).relative_to(INPUT).parts)
+        dns[:] = [d for d in dns if d not in ("snapshots", "embeddings", "graphs", "__pycache__")] if depth < maxdepth else []
+        if pred(Path(dp), fns):
+            hits.append(Path(dp))
+    return hits
+DATA = next(iter(find(lambda d, f: "tasks.jsonl" in f and (d / "snapshots").is_dir())), None)
+TPU_WH = next(iter(find(lambda d, f: "tpu_wheelhouse.json" in f)), None)
+MODEL_DIR = next(iter(find(lambda d, f: "config.json" in f and MODEL_INSTANCE in str(d))), None)
+print("competition data:", DATA, "\ntpu wheelhouse:", TPU_WH, "\nmodel:", MODEL_DIR)
+missing = [n for n, v in (("competition data", DATA), ("graphcomp-tpu-wheelhouse dataset", TPU_WH), (f"model {MODEL_INSTANCE}", MODEL_DIR)) if v is None]
+if missing:
+    raise SystemExit(f"STOP: attach {missing} (see the first cell).")
+TASKS_JSONL, SNAPSHOTS = DATA / "tasks.jsonl", DATA / "snapshots"
+cfg = json.loads((MODEL_DIR / "config.json").read_text())
+plog(f"inputs ok | model {MODEL_DIR} arch={cfg.get('architectures')} k_eq_v={cfg.get('text_config', {}).get('attention_k_eq_v')}")
+
+CELL 5 code count=None
+# ============================== two Python 3.12 environments, offline ==============================
+# Everything comes from the attached graphcomp-tpu-wheelhouse dataset (Internet is off). The kernel's own Python 3.12
+# makes the venvs; pip is bootstrapped from its wheel, so the image's python3-venv/ensurepip packages are not needed.
+# harness: swegemma 0.2.11 stack + the sandbox test packages pinned as the GPU run (tests import this interpreter's packages)
+# serve:   vllm-tpu 0.31.0 + tpu-inference + jax/libtpu, with CPU torch (no CUDA wheels)
+if sys.version_info[:2] != (3, 12):
+    raise SystemExit(f"STOP: kernel Python is {sys.version.split()[0]}; the wheelhouse is cp312")
+# Kaggle strips '+' from uploaded file names (torch-2.10.0+cpu -> torch-2.10.0cpu); restore it or pip rejects the name.
+WH = SCRATCH / "wheels"
+WH.mkdir(exist_ok=True)
+for w in TPU_WH.glob("*.whl"):
+    name = re.sub(r"^((?:torch|torchvision)-\d+(?:\.\d+)*)(cpu)-", r"\1+\2-", w.name)
+    if not (WH / name).exists():
+        os.symlink(w, WH / name)
+PIP_WHL = next(iter(sorted(WH.glob("pip-*.whl"))), None)
+if PIP_WHL is None:
+    raise SystemExit("STOP: no pip wheel in the TPU wheelhouse")
+OFF = f"--no-index --find-links {WH}"
+def make_venv(v, log):
+    sh(f"{sys.executable} -m venv --without-pip {v}", check=True, log=log)
+    sh(f"{v}/bin/python {PIP_WHL}/pip install -q {OFF} pip", check=True, log=log)
+HV, SV = SCRATCH / "harness_venv", SCRATCH / "serve_venv"
+HPY, SPY = HV / "bin/python", SV / "bin/python"
+if not HPY.exists():
+    lg = OUT / "provenance/install_harness.log"
+    make_venv(HV, lg)
+    harness = " ".join(str(w) for w in sorted(WH.glob("*.whl"))
+                       if re.match(r"(swegemma|adk_submission|adk_eval_core|google_adk|google_genai)-", w.name))
+    pins = " ".join(f"'{k}=={v}'" for k, v in TEST_PINS.items())
+    sh(f"{HPY} -m pip install -q {OFF} {harness} {TORCH_CPU} {pins} pandas", check=True, log=lg)
+if not SPY.exists():
+    lg = OUT / "provenance/install_serve.log"
+    make_venv(SV, lg)
+    sh(f"{SPY} -m pip install -q {OFF} {TORCH_CPU} '{VLLM_TPU}'", check=True, log=lg)
+r = subprocess.run([str(HPY), "-c", "import swegemma, adk_submission, google.adk, litellm; print('harness ok', swegemma.__file__)"],
+                   capture_output=True, text=True)
+print(r.stdout or r.stderr[-1500:])
+if r.returncode:
+    raise SystemExit("STOP: harness environment does not import")
+r = subprocess.run([str(SPY), "-c", "import jax, vllm; print('vllm', vllm.__version__, '| jax', jax.__version__, '| devices', jax.devices())"],
+                   capture_output=True, text=True)
+print(r.stdout or r.stderr[-2500:])
+if r.returncode or "Tpu" not in r.stdout and "TPU" not in r.stdout:
+    raise SystemExit("STOP: vllm-tpu does not import or sees no TPU devices (check Accelerator = TPU v5e-8)")
+vers = {}
+for py, tag in ((HPY, "harness"), (SPY, "serve")):
+    out = subprocess.run([str(py), "-m", "pip", "freeze"], capture_output=True, text=True).stdout
+    (OUT / f"provenance/freeze_{tag}.txt").write_text(out)
+    vers[tag] = {l.split("==")[0]: l.split("==")[1] for l in out.splitlines() if "==" in l}
+plog("versions: " + json.dumps({"swegemma": vers["harness"].get("swegemma"), "litellm": vers["harness"].get("litellm"),
+                                "vllm": vers["serve"].get("vllm"), "vllm-tpu": vers["serve"].get("vllm-tpu"),
+                                "tpu-inference": vers["serve"].get("tpu-inference"), "jax": vers["serve"].get("jax")}))
+
+CELL 6 code count=None
+# ============================== B2 submission (as nb01, minus the per-request seed) ==============================
+# No `seed:` line: tpu-inference raises "JAX does not support per-request seed" for any seeded request, and the harness
+# forwards sampling.yaml's seed on every call. Replicates ("seeds" 11, 12, 13 below) differ by sampling randomness only.
+TOOLS = ["run_command", "read_file", "edit_file", "write_file", "get_status", "submit_patch",
+         "get_code_neighbors", "search_similar_code", "get_code_subgraph"]
+def write_submission(dest, seed):
+    dest = Path(dest)
+    shutil.rmtree(dest, ignore_errors=True)
+    (dest / "prompts").mkdir(parents=True); (dest / "configs").mkdir()
+    (dest / "prompts/system.md").write_text((GC / "system.md").read_text())
+    (dest / "agent.yaml").write_text("name: swe_planb_agent\n" f"model: {DECLARED}\n" "instruction: !include prompts/system.md\n"
+                                     "tools:\n" + "".join(f"  - {t}\n" for t in TOOLS) +
+                                     "generate_content_config: !include configs/sampling.yaml\n")
+    (dest / "configs/sampling.yaml").write_text(
+        f"temperature: {SAMPLING['temperature']}\ntop_p: {SAMPLING['top_p']}\nmax_output_tokens: {SAMPLING['max_output_tokens']}\n"
+        f"thinking_config:\n  thinking_budget: {SAMPLING['thinking_budget']}\n  include_thoughts: true\n")
+    (dest / "eval_config.yaml").write_text("evaluation:\n" + "".join(f"  {k}: {v}\n" for k, v in BUDGET.items()))
+    return dest
+def run_arm(mode, task_ids, results, sub=None, concurrency=1):
+    sub = sub or write_submission(GC / "submissions/gold_empty", 0)
+    return sh(f"cd {GC} && {HPY} run_arm.py --mode {mode} --tasks {TASKS_JSONL} --snapshots {SNAPSHOTS} --submission {sub} "
+              f"--results {results} --sandbox subprocess --task-ids {' '.join(task_ids)} "
+              f"--max-tool-calls {BUDGET['max_tool_calls']} --max-time-minutes {BUDGET['max_time_minutes']} "
+              f"--max-turns {BUDGET['max_turns']} --timeout-seconds {BUDGET['timeout_seconds']} --concurrency {concurrency} "
+              f"--compaction-interval {COMPACTION_INTERVAL} --model-path {SERVED_NAME} --model-alias {DECLARED}",
+              log=Path(str(results) + ".log"))
+INFRA_RE = re.compile(r"APIConnectionError|ServiceUnavailable|Connection refused|ConnectError|InternalServerError|"
+                      r"BadGatewayError|EngineDeadError|Server disconnected|RemoteProtocolError|BadRequestError", re.I)
+def is_infra(r):
+    return bool(INFRA_RE.search(json.dumps({k: v for k, v in r.items() if isinstance(v, str)})))
+
+CELL 7 markdown count=None
+## Resume from earlier versions
+
+CELL 8 code count=None
+import random
+PARTS = OUT / "parts"
+PARTS.mkdir(exist_ok=True)
+for dp, dns, fns in os.walk(INPUT):
+    d = Path(dp)
+    if d.parent.name == "parts" and "task_results.jsonl" in fns and not (PARTS / d.name).exists():
+        shutil.copytree(d, PARTS / d.name)
+        print("copied prior part", d.name)
+def records(seed):
+    recs = {}
+    for pdir in sorted(PARTS.glob(f"s{seed}_*")):
+        for r in read_jsonl(pdir / "task_results.jsonl"):
+            prev = recs.get(r["instance_id"])
+            if prev is None or (prev[2] and not is_infra(r)):
+                recs[r["instance_id"]] = (pdir, r, is_infra(r))
+    return recs
+ORDER = list(REST); random.Random(ORDER_SEED).shuffle(ORDER)   # mixed repos if a session ends early
+todo = {s: [t for t in ORDER if t not in {i for i, (_, _, inf) in records(s).items() if not inf}] for s in SEEDS}
+plog("remaining: " + ", ".join(f"s{s} {len(v)}/{len(ORDER)}" for s, v in todo.items()))
+
+CELL 9 markdown count=None
+## Serve, then run chunks until done or out of session time
+
+CELL 10 code count=None
+# ============================== serve the model on the TPU ==============================
+# Flags as adk_submission.VllmServer builds them for the competition (tool/reasoning parsers gemma4, reasoning config,
+# enable_thinking), tp 8. One attempt: --reasoning-config exists in vllm-tpu 0.31.0, and without it vLLM rejects every
+# request carrying thinking_token_budget (which the harness always sends), so there is no useful fallback.
+FULL = ["--reasoning-config", '{"reasoning_start_str": "<|channel>", "reasoning_end_str": "<channel|>"}']
+# Reuse compiled programs from any attached earlier output (T1 -> T2, T2 -> next T2 session): same vllm-tpu pin, same flags.
+for src in find(lambda d, f: d.name == "xla_cache", maxdepth=5):
+    if src.resolve() != XLA_CACHE.resolve():
+        n = sum(1 for _ in src.rglob("*") if _.is_file())
+        shutil.copytree(src, XLA_CACHE, dirs_exist_ok=True)
+        plog(f"XLA cache: {n} files copied from {src}")
+SERVE_ENV = {**os.environ, "VLLM_XLA_CACHE_PATH": str(XLA_CACHE)}
+def serve_cmd(extra):
+    return [str(SV / "bin/vllm"), "serve", str(MODEL_DIR), "--served-model-name", SERVED_NAME, "--host", "127.0.0.1",
+            "--port", "8000", "--tensor-parallel-size", str(TP), "--max-model-len", str(SERVE["max_model_len"]),
+            "--gpu-memory-utilization", str(SERVE["hbm_util"]), "--max-num-seqs", str(SERVE["max_num_seqs"]),
+            "--max-num-batched-tokens", str(SERVE["max_num_batched_tokens"]),
+            "--enable-auto-tool-choice", "--tool-call-parser", "gemma4",
+            "--reasoning-parser", "gemma4", "--default-chat-template-kwargs", '{"enable_thinking": true}',
+            *extra, *SERVE_EXTRA]
+def start_server():
+    for attempt, extra in enumerate((FULL,), 1):
+        log = OUT / f"provenance/vllm_attempt{attempt}.log"
+        cmd = serve_cmd(extra)
+        plog(f"vLLM attempt {attempt}: {' '.join(cmd)}")
+        proc = subprocess.Popen(cmd, stdout=open(log, "w"), stderr=subprocess.STDOUT, env=SERVE_ENV)
+        t0 = time.time()
+        while time.time() - t0 < SERVER_START_TIMEOUT_MIN * 60:
+            if proc.poll() is not None:
+                break
+            st, body = http("/v1/models", timeout=10)
+            if st == 200:
+                txt = log.read_text(errors="replace")
+                facts = {"model_impl": re.findall(r"MODEL_IMPL_TYPE[^\n]{0,80}", txt)[-2:],   # expect flax_nnx (native JAX)
+                         "kv_cache": re.findall(r"[^\n]*(?:KV cache|kv cache|Maximum concurrency)[^\n]{0,160}", txt)[-4:],
+                         "multimodal": re.findall(r"Disabling multi-modality[^\n]{0,80}", txt)[-1:],
+                         "xla_cache_files": sum(1 for _ in XLA_CACHE.rglob("*") if _.is_file())}
+                plog(f"vLLM UP in {el(time.time() - t0)} (attempt {attempt}); served: {[m['id'] for m in body['data']]} | "
+                     + json.dumps(facts)[:900])
+                return proc, {"attempt": attempt, "cmd": cmd, "log": str(log), "start_s": round(time.time() - t0), **facts}
+            if int(time.time() - t0) % 300 < 15:
+                tail = [l for l in log.read_text(errors="replace").splitlines() if l.strip()][-1:] or ["(no log yet)"]
+                plog(f"    starting ... {tail[0][:200]}")
+            time.sleep(15)
+        txt = log.read_text(errors="replace")
+        print("\n".join(txt.splitlines()[-40:]))
+        if proc.poll() is None:
+            proc.kill()
+        raise SystemExit(f"STOP: vLLM-TPU did not come up (attempt {attempt}); see {log}. This is the main T1 question: "
+                         "if the log says the architecture is not supported, the TPU route is closed.")
+    raise SystemExit("STOP: vLLM-TPU did not come up")
+SERVER_PROC, SERVED = start_server()
+(OUT / "provenance/serving.json").write_text(json.dumps(SERVED, indent=1))
+
+CELL 11 code count=None
+from collections import Counter
+chunk_secs, restarts, stop, tries = [], 0, None, Counter()   # a task is tried at most twice
+for seed in SEEDS:
+    sub = write_submission(GC / f"submissions/B2_s{seed}", seed)
+    while todo[seed]:
+        est = (sum(chunk_secs) / len(chunk_secs)) if chunk_secs else 45 * 60
+        if time.time() - _T0 + est > SESSION_BUDGET_H * 3600:
+            stop = "session budget"; break
+        if http("/v1/models", timeout=20)[0] != 200:
+            if restarts:
+                stop = "vLLM down twice"; break
+            plog("!!! vLLM not answering; restarting once")
+            SERVER_PROC.kill(); SERVER_PROC, SERVED = start_server(); restarts += 1
+        chunk = todo[seed][:CHUNK]
+        part = PARTS / f"s{seed}_p{len([d for d in PARTS.glob(f's{seed}_*') if d.is_dir()]):03d}_{datetime.now(timezone.utc):%Y%m%dT%H%M}"
+        plog(f"seed {seed}: chunk of {len(chunk)} -> {part.name} | {len(todo[seed])} left | {chunk}")
+        t0 = time.time()
+        run_arm("agent", chunk, part, sub=sub, concurrency=CONCURRENCY)
+        chunk_secs.append(time.time() - t0)
+        tries.update((seed, t) for t in chunk)
+        got = records(seed)
+        todo[seed] = [t for t in todo[seed] if (t not in got or got[t][2]) and tries[(seed, t)] < 2]
+        res = [got[t][1].get("resolved") for t in chunk if t in got]
+        plog(f"    {sum(map(bool, res))}/{len(res)} resolved, {el(chunk_secs[-1])} for the chunk")
+    if stop:
+        break
+plog(f"loop ended: {stop or 'all seeds done'}")
+
+CELL 12 markdown count=None
+## Merge per seed, then build the training data
+
+CELL 13 code count=None
+merged_dirs = []
+for seed in SEEDS:
+    recs = records(seed)
+    if not recs:
+        continue
+    M = OUT / f"merged_B2tpu_s{seed}"
+    shutil.rmtree(M, ignore_errors=True)
+    for d in ("traces", "logs", "patches", "test_outputs"):
+        (M / d).mkdir(parents=True)
+    with open(M / "task_results.jsonl", "w") as f:
+        for iid in ORDER:
+            if iid in recs:
+                pdir, r, infra = recs[iid]
+                f.write(json.dumps({**r, "_part": pdir.name, "_infra_error": infra}) + "\n")
+                for d in ("traces", "logs", "patches", "test_outputs"):
+                    for p in ([q for q in (pdir / d).iterdir() if re.search(rf"(?<![0-9A-Za-z]){re.escape(iid)}(?![0-9])", q.name)]
+                              if (pdir / d).exists() else []):
+                        (shutil.copytree if p.is_dir() else shutil.copy)(p, M / d / p.name)
+    rr = read_jsonl(M / "task_results.jsonl")
+    plog(f"s{seed}: {len(rr)}/{len(ORDER)} tasks, {sum(bool(r.get('resolved')) for r in rr)} resolved")
+    merged_dirs.append(M)
+if merged_dirs:
+    sh(f"{HPY} {GC}/lora/build_rft_data.py --runs {' '.join(map(str, merged_dirs))} --profile {PROFILE} --out {OUT}/rft_tpu",
+       log=OUT / "provenance/build_rft_data.log")
+    man = json.loads((OUT / "rft_tpu/manifest.json").read_text()) if (OUT / "rft_tpu/manifest.json").exists() else {}
+    plog(f"rft data: {json.dumps({k: man[k] for k in list(man)[:6]}, default=str)[:600]}")
+done_all = all(not v for v in todo.values())
+print("DATA COMPLETE" if done_all else "not complete: Save Version, attach this version's output, run again")
+SERVER_PROC.terminate()

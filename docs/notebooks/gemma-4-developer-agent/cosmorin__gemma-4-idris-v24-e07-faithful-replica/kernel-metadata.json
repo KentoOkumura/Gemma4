@@ -1,0 +1,24 @@
+{
+  "id": "cosmorin/gemma-4-idris-v24-e07-faithful-replica",
+  "id_no": 140932686,
+  "title": "Gemma 4 Idris v24 E07 Faithful Replica",
+  "code_file": "gemma-4-idris-v24-e07-faithful-replica.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [
+    "metric/gemma-4-developer-agent-wheelhouse",
+    "prvsiyan/gemma-reproducibility-wheels"
+  ],
+  "kernel_sources": [],
+  "competition_sources": [
+    "gemma-4-developer-agent"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:17b2fc7f27c25c6c2fd4230ec8e66097ab2b89fc88e1e4d6f338b72e1ee0bc3e",
+  "machine_shape": "None"
+}

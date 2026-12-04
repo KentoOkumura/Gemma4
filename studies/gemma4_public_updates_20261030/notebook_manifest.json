@@ -1,0 +1,174 @@
+[
+  {
+    "ref": "leoprovorov/score-to-gemma-4",
+    "url": "https://www.kaggle.com/code/leoprovorov/score-to-gemma-4",
+    "retrieved_at": "2026-10-29T22:01:52.704264+00:00",
+    "listing": {
+      "ref": "leoprovorov/score-to-gemma-4",
+      "title": "Score To\ud83e\udea9| Gemma 4",
+      "author": "AlekseiProvorov",
+      "lastRunTime": "2026-10-29 19:01:50.807000",
+      "totalVotes": "32"
+    },
+    "result": "pulled leoprovorov/score-to-gemma-4 -> /home/kento/work/kaggle/Gemma4/docs/notebooks/gemma-4-developer-agent/leoprovorov__score-to-gemma-4",
+    "path": "docs/notebooks/gemma-4-developer-agent/leoprovorov__score-to-gemma-4/score-to-gemma-4.ipynb",
+    "sha256": "7aaa02a953219fe91055c02c66be807ea85f05934007d607c4f5ddd75552f003"
+  },
+  {
+    "ref": "prvsiyan/gemma-and-the-shape-of-doubt",
+    "url": "https://www.kaggle.com/code/prvsiyan/gemma-and-the-shape-of-doubt",
+    "retrieved_at": "2026-10-29T22:01:57.785421+00:00",
+    "listing": {
+      "ref": "prvsiyan/gemma-and-the-shape-of-doubt",
+      "title": "Gemma and the Shape of Doubt",
+      "author": "prvsiyan",
+      "lastRunTime": "2026-10-28 19:23:52.927000",
+      "totalVotes": "106"
+    },
+    "result": "pulled prvsiyan/gemma-and-the-shape-of-doubt",
+    "path": "docs/notebooks/gemma-4-developer-agent/prvsiyan__gemma-and-the-shape-of-doubt/snapshots/20261030/gemma-and-the-shape-of-doubt.ipynb",
+    "sha256": "77652cd2f52383e6f0185a6b5860f19aabe016b74177a7a64153fa6a40d5b77b"
+  },
+  {
+    "ref": "victorzhong0110/gemma4-submission-pack-upstream-v8",
+    "url": "https://www.kaggle.com/code/victorzhong0110/gemma4-submission-pack-upstream-v8",
+    "retrieved_at": "2026-10-29T22:02:02.881005+00:00",
+    "listing": {
+      "ref": "victorzhong0110/gemma4-submission-pack-upstream-v8",
+      "title": "gemma4-submission-pack-upstream-v8",
+      "author": "Victor Zhong",
+      "lastRunTime": "2026-10-25 13:08:57.947000",
+      "totalVotes": "0"
+    },
+    "result": "pulled victorzhong0110/gemma4-submission-pack-upstream-v8 -> /home/kento/work/kaggle/Gemma4/docs/notebooks/gemma-4-developer-agent/victorzhong0110__gemma4-submission-pack-upstream-v8",
+    "path": "docs/notebooks/gemma-4-developer-agent/victorzhong0110__gemma4-submission-pack-upstream-v8/gemma4-submission-pack-upstream-v8.ipynb",
+    "sha256": "31dace1f744ac4d4e2143d587c5dfc0fca6782c282401a1ea32b953956a98596"
+  },
+  {
+    "ref": "evgendvorkin/can-gemma-4-become-a-software-engineer",
+    "url": "https://www.kaggle.com/code/evgendvorkin/can-gemma-4-become-a-software-engineer",
+    "retrieved_at": "2026-10-29T22:02:07.834848+00:00",
+    "listing": {
+      "ref": "evgendvorkin/can-gemma-4-become-a-software-engineer",
+      "title": "\ud83d\udc08\u200d\u2b1b Can Gemma 4 Become a Software Engineer?",
+      "author": "\u0414\u0432\u043e\u0440\u043a\u0438\u043d \u0415\u0432\u0433\u0435\u043d\u0438\u0439 \u0412\u043b\u0430\u0434\u0438\u043c\u0438\u0440\u043e\u0432\u0438\u0447",
+      "lastRunTime": "2026-10-29 16:58:50.033000",
+      "totalVotes": "26"
+    },
+    "result": "pulled evgendvorkin/can-gemma-4-become-a-software-engineer",
+    "path": "docs/notebooks/gemma-4-developer-agent/evgendvorkin__can-gemma-4-become-a-software-engineer/snapshots/20261030/can-gemma-4-become-a-software-engineer.ipynb",
+    "sha256": "d56aa8a20f8cc1389a06468378795d424c7ab1b8a0a47631299aca9b023be97d"
+  },
+  {
+    "ref": "denpugovkin/gemma-4-same-check-before-and-after",
+    "url": "https://www.kaggle.com/code/denpugovkin/gemma-4-same-check-before-and-after",
+    "retrieved_at": "2026-10-29T22:02:13.369503+00:00",
+    "listing": {
+      "ref": "denpugovkin/gemma-4-same-check-before-and-after",
+      "title": "Gemma 4 | Same Check, Before and After",
+      "author": "Den Pugovkin",
+      "lastRunTime": "2026-10-29 11:42:00.493000",
+      "totalVotes": "5"
+    },
+    "result": "pulled denpugovkin/gemma-4-same-check-before-and-after",
+    "path": "docs/notebooks/gemma-4-developer-agent/denpugovkin__gemma-4-same-check-before-and-after/snapshots/20261030/gemma-4-same-check-before-and-after.ipynb",
+    "sha256": "be87876db6e08933645983595c64b64859ba6040930dc5a6e2e45cafa2417853"
+  },
+  {
+    "ref": "boristown/gemma-4-e2b-lora-fine-tuning-swe-agent-baseline",
+    "url": "https://www.kaggle.com/code/boristown/gemma-4-e2b-lora-fine-tuning-swe-agent-baseline",
+    "retrieved_at": "2026-10-29T22:02:18.681533+00:00",
+    "listing": {
+      "ref": "boristown/gemma-4-e2b-lora-fine-tuning-swe-agent-baseline",
+      "title": "Gemma 4 E2B LoRA Fine-Tuning & SWE-Agent Baseline",
+      "author": "\u6697\u9ed1AGI",
+      "lastRunTime": "2026-10-29 00:30:37.023000",
+      "totalVotes": "15"
+    },
+    "result": "pulled boristown/gemma-4-e2b-lora-fine-tuning-swe-agent-baseline -> /home/kento/work/kaggle/Gemma4/docs/notebooks/gemma-4-developer-agent/boristown__gemma-4-e2b-lora-fine-tuning-swe-agent-baseline",
+    "path": "docs/notebooks/gemma-4-developer-agent/boristown__gemma-4-e2b-lora-fine-tuning-swe-agent-baseline/gemma-4-e2b-lora-fine-tuning-swe-agent-baseline.ipynb",
+    "sha256": "a57e8d75e3969f5f7a9c819317486320446f99c9ad3782743a152a368177f033"
+  },
+  {
+    "ref": "robinamirbahar/gemma-4-loop-breaker-adk-agent",
+    "url": "https://www.kaggle.com/code/robinamirbahar/gemma-4-loop-breaker-adk-agent",
+    "retrieved_at": "2026-10-29T22:02:24.250694+00:00",
+    "listing": {
+      "ref": "robinamirbahar/gemma-4-loop-breaker-adk-agent",
+      "title": "Gemma 4 Loop-Breaker ADK Agent",
+      "author": "Robina Mirbahar",
+      "lastRunTime": "2026-10-28 09:20:23.067000",
+      "totalVotes": "14"
+    },
+    "result": "pulled robinamirbahar/gemma-4-loop-breaker-adk-agent -> /home/kento/work/kaggle/Gemma4/docs/notebooks/gemma-4-developer-agent/robinamirbahar__gemma-4-loop-breaker-adk-agent",
+    "path": "docs/notebooks/gemma-4-developer-agent/robinamirbahar__gemma-4-loop-breaker-adk-agent/gemma-4-loop-breaker-adk-agent.ipynb",
+    "sha256": "45ad79cb8d56af7e9f653acc6993dd3beb3f64ecfeaab75ce74d53dd4a821f19"
+  },
+  {
+    "ref": "linyeegiong/gemma-4-agent-trace-analytics-local-eval",
+    "url": "https://www.kaggle.com/code/linyeegiong/gemma-4-agent-trace-analytics-local-eval",
+    "retrieved_at": "2026-10-29T22:02:29.399973+00:00",
+    "listing": {
+      "ref": "linyeegiong/gemma-4-agent-trace-analytics-local-eval",
+      "title": "Gemma 4: Agent Trace Analytics & Local Eval",
+      "author": "LinYeegiong",
+      "lastRunTime": "2026-10-28 08:15:11.513000",
+      "totalVotes": "3"
+    },
+    "result": "pulled linyeegiong/gemma-4-agent-trace-analytics-local-eval -> /home/kento/work/kaggle/Gemma4/docs/notebooks/gemma-4-developer-agent/linyeegiong__gemma-4-agent-trace-analytics-local-eval",
+    "path": "docs/notebooks/gemma-4-developer-agent/linyeegiong__gemma-4-agent-trace-analytics-local-eval/gemma-4-agent-trace-analytics-local-eval.ipynb",
+    "sha256": "055d41895e9f33bf6d51141a857b82bf9bcb679dcf3ffda197aa4ca74c3541e0"
+  },
+  {
+    "ref": "leoprovorov/single-agent-anytime-patch",
+    "url": "https://www.kaggle.com/code/leoprovorov/single-agent-anytime-patch",
+    "retrieved_at": "2026-10-29T22:02:34.820699+00:00",
+    "listing": {
+      "ref": "leoprovorov/single-agent-anytime-patch",
+      "title": "\u266b Single Agent Anytime Patch ",
+      "author": "AlekseiProvorov",
+      "lastRunTime": "2026-10-27 18:56:22.863000",
+      "totalVotes": "17"
+    },
+    "result": "pulled leoprovorov/single-agent-anytime-patch",
+    "path": "docs/notebooks/gemma-4-developer-agent/leoprovorov__single-agent-anytime-patch/snapshots/20261030/single-agent-anytime-patch.ipynb",
+    "sha256": "9689224fbc5ac465f9c425944ec264d65e520ab574c007625da8ec939610db8c"
+  },
+  {
+    "ref": "ryanholbrook/gemma-4-developer-agent-small-model-leaderboard",
+    "url": "https://www.kaggle.com/code/ryanholbrook/gemma-4-developer-agent-small-model-leaderboard",
+    "retrieved_at": "2026-10-29T22:02:39.803659+00:00",
+    "listing": {
+      "ref": "ryanholbrook/gemma-4-developer-agent-small-model-leaderboard",
+      "title": "Gemma 4 Developer Agent Small Model Leaderboard",
+      "author": "Ryan Holbrook",
+      "lastRunTime": "2026-10-28 23:57:00.847000",
+      "totalVotes": "50"
+    },
+    "result": "pulled ryanholbrook/gemma-4-developer-agent-small-model-leaderboard",
+    "path": "docs/notebooks/gemma-4-developer-agent/ryanholbrook__gemma-4-developer-agent-small-model-leaderboard/snapshots/20261030/gemma-4-developer-agent-small-model-leaderboard.ipynb",
+    "sha256": "f2feb34cb3c9d50ad3683524a5ce10a80098b7f617ebb108d96236ca785af917"
+  },
+  {
+    "ref": "denpugovkin/can-gemma-4-fix-an-unseen-repo-31b-qlora-study",
+    "url": "https://www.kaggle.com/code/denpugovkin/can-gemma-4-fix-an-unseen-repo-31b-qlora-study",
+    "retrieved_at": "2026-10-29T22:02:45.447542+00:00",
+    "listing": {
+      "ref": "denpugovkin/can-gemma-4-fix-an-unseen-repo-31b-qlora-study",
+      "title": "Can Gemma 4 Fix an Unseen Repo? | 31B QLoRA Study",
+      "author": "Den Pugovkin",
+      "lastRunTime": "2026-09-26 17:43:39.070000",
+      "totalVotes": "3"
+    },
+    "result": "pulled denpugovkin/can-gemma-4-fix-an-unseen-repo-31b-qlora-study",
+    "path": "docs/notebooks/gemma-4-developer-agent/denpugovkin__can-gemma-4-fix-an-unseen-repo-31b-qlora-study/snapshots/20261030/can-gemma-4-fix-an-unseen-repo-31b-qlora-study.ipynb",
+    "sha256": "ff9270595f7cbbd53dfd5e09853eb7f0a4fc10fcdd0ff6910b1173e33e84ed1a"
+  },
+  {
+    "ref": "dmitriigluzdov/gemma-4-public-agent-ideas-and-evidence",
+    "url": "https://www.kaggle.com/code/dmitriigluzdov/gemma-4-public-agent-ideas-and-evidence",
+    "retrieved_at": "2026-10-29T22:04:26.557909+00:00",
+    "path": "docs/notebooks/gemma-4-developer-agent/dmitriigluzdov__gemma-4-public-agent-ideas-and-evidence/snapshots/20261030/gemma-4-public-agent-ideas-and-evidence.ipynb",
+    "sha256": "09dedb331bbe2edd2e8f4f66f6a4319d2afdd8a7ca532196829523bc5959ad95"
+  }
+]

@@ -1,0 +1,23 @@
+{
+  "experiment": "exp006",
+  "revision": "offline-notebook-training-2026-10-15-diff-v4",
+  "sha256": "a687d86222962132fcae02f4f6da0cc2bc0513f6fcc4d498f4952c0a04804d21",
+  "members": [
+    "adapters/main_lora/adapter_config.json",
+    "adapters/main_lora/adapter_model.safetensors",
+    "agent.yaml",
+    "configs/sampling.yaml",
+    "eval_config.yaml",
+    "prompts/system.md"
+  ],
+  "agent_limits": {
+    "timeout_seconds": 300,
+    "max_tool_calls": 40,
+    "max_time_minutes": 3,
+    "max_turns": 80
+  },
+  "bytes": 225308617,
+  "serving_model": "gemma-4-31b-it-qat-w4a16-ct",
+  "prompt_control_sha256": "3458738e42ef982e817e064dd9cc66decf5902156fa29fc303d2c15c5e59d0db",
+  "prompt_only_delta_verified": true
+}

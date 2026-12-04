@@ -1,0 +1,22 @@
+id,title,authorName,commentCount,votes,postDate
+745731,Notes on the graph tools from auditing all 127 graphs,,0,0,2026-10-04 01:14:57.584000
+743140,What Results Did You Get with Representative Submissions?,,6,12,2026-09-25 02:09:29.282000
+745695,Hidden filename requirement in `fastapi_15661` (“Automate release preparation”),,0,0,2026-10-03 18:43:03.286000
+742882,Is the swegemma harness available for local evaluation?,,12,14,2026-09-23 21:47:08.957000
+745601, fastapi_15661 validation stops at ImportError during test collection,,0,0,2026-10-03 11:10:24.184000
+745575,Can TPU be used?,,0,0,2026-10-03 09:41:18.156000
+745543,Googel Gemma and ARC AGI 2 have same problem of queue,,0,0,2026-10-03 07:28:50.414000
+745028, undeclared tool ends the task and discards the patch,,4,3,2026-10-01 20:37:47.668000
+745269,Question: training an adapter on Colab with the Kaggle-hosted checkpoint,,0,0,2026-10-02 20:58:36.349000
+745267,"Supported authorization, skill-startup and patch-recovery hooks",,0,0,2026-10-02 20:48:13.193000
+745249,Missing python-multipart dependency in the FastAPI task environment,,0,0,2026-10-02 19:56:12.582000
+745220,"Task prompt: ""Workspace Layout"" omits the source package in 115/129 tasks, and ""Code Intelligence Tools"" tells the model to search by keyword (which always returns 0 results)",,0,0,2026-10-02 18:23:57.313000
+745154,Adapters / LoRA,,0,0,2026-10-02 14:36:21.055000
+745151,Failed patches and retry behavior,,0,0,2026-10-02 14:34:55.674000
+744272,Tool results reach the model double-JSON-encoded: a line of code with quotes turns into a wall of backslashes,,6,8,2026-09-29 07:18:38.207000
+744794,Several harness issues make results hard to trust: request for fixes and a status update,,2,3,2026-10-01 00:38:13.461000
+744354,Thinking mode drops the model's thoughts between tool calls (vLLM ignores `reasoning_content`). Will the scoring environment be patched?,,6,10,2026-09-29 14:05:56.996000
+745027,[Paper Track] Making a Legacy PHP Monolith Verifiable for a Gemma 4 Bug-Fixing Agent,,0,1,2026-10-01 20:35:22.851000
+745003,old_string issue,,1,0,2026-10-01 19:21:15.530000
+744825,Test-file reset before test_patch is a no-op (git checkout aborts on missing pathspecs),,1,2,2026-10-01 04:44:53.597000
+Next Page Token = 9

@@ -1,0 +1,25 @@
+{
+  "topic": {
+    "id": 762302,
+    "title": "Local eval kit: 124/129 gold patches resolve locally, plus a one-cell fix for Kaggle notebooks (74 -> 105/129)",
+    "url": "/competitions/gemma-4-developer-agent/discussion/762302",
+    "postDate": "2026-11-27T13:24:07.407Z",
+    "lastCommentDate": null,
+    "authorName": "Yusuke Togashi",
+    "authorUrl": "https://www.kaggle.com/yusuketogashi",
+    "votes": 0,
+    "commentCount": 0,
+    "forumName": "Google - The Gemma 4 Developer Agent Competition",
+    "forumId": 11630393,
+    "content": "<p>If you evaluate configs offline, check your gold patches first. In a plain Kaggle notebook only 74 of the 129 public gold patches resolve, because several test dependencies are missing there, so a correct agent patch can be scored as a failure.</p>\n<p>I published the setup we used during the competition:\n<a href=\"https://www.kaggle.com/datasets/yusuketogashi/gemma4-developer-agent-local-eval-kit\" target=\"_blank\">https://www.kaggle.com/datasets/yusuketogashi/gemma4-developer-agent-local-eval-kit</a></p>\n<p>What is in it:</p>\n<ul>\n<li><p>kaggle/envfix_cell.py: one cell for Kaggle evaluation notebooks that installs the missing test dependencies offline. With it, 105/129 gold patches resolve on a CPU notebook. kaggle/demo_gold_check.ipynb runs all 129 with and without the cell (per-task results in kaggle/gold_check_results.csv). Kaggle keeps notebooks that use the competition data private until the end, so the notebook is in the dataset instead of the Code tab.</p></li>\n<li><p>A local Docker setup where 124/129 gold patches resolve: per-task wheel selection from each snapshot's lock file, a \"blackhole\" network for requests' timeout tests, pinned flask/werkzeug, and a few more fixes. The README lists the 8 pitfalls.</p></li>\n<li><p>A resumable task runner and an A/B comparison script.</p></li>\n</ul>\n<p>Two numbers that may save you submissions: the same zip scored between 8 and 12 of 58 on the public LB across our resubmissions, and the same local config resolved 7/30 and 4/30 on the same tasks. A 0.02 difference is one task.</p>\n<p>No competition data, model weights or harness wheels are included. Feedback and corrections are welcome.</p>"
+  },
+  "comment_pages": [
+    {
+      "page_token": null,
+      "next_page_token": null,
+      "comments": []
+    }
+  ],
+  "source": "https://www.kaggle.com/competitions/gemma-4-developer-agent/discussion/762302",
+  "retrieved_at": "2026-11-28T02:28:12.467954+00:00"
+}

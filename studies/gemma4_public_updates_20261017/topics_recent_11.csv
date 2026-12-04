@@ -1,0 +1,17 @@
+id,title,authorName,commentCount,votes,postDate
+743715,computing resources,,10,0,2026-09-26 14:58:44.801000
+743743,You can run Gemma 4 31B QAT locally with llama.cpp,,0,0,2026-09-26 18:55:06.948000
+743308,VRAM to run Gemma locally,,2,1,2026-09-25 16:08:26.145000
+743687,Clima e vida cotidiana,,0,-5,2026-09-26 12:22:17.536000
+743383,Rules: Only LORA allowed?,,5,1,2026-09-25 20:22:57.264000
+743663,How much of the submission runtime is excluded as patch validation?,,2,2,2026-09-26 10:43:31.500000
+743661," Anyone else getting ""Notebook Exceeded Allowed Compute"" ~2 hours into evaluation?",,2,3,2026-09-26 10:41:25.957000
+743566,"Local eval with docker sandbox, Error Module not found",,0,1,2026-09-26 08:23:41.227000
+743457,First scored run on the board 🎉,,1,0,2026-09-26 04:46:11.605000
+743506,The public leaderboard has exactly 58 tasks,,0,14,2026-09-26 06:00:05.963000
+743456,Does events compaction ever trigger before the context limit?,,0,1,2026-09-26 04:45:36.125000
+743365,Budgeting the 12-hour run,,0,0,2026-09-25 18:40:54.426000
+743263,Title: 13-year-old participant eligibility with parental consent,,1,0,2026-09-25 12:42:30.835000
+743056,Gemma4 allowed variant,,4,0,2026-09-24 19:01:33.990000
+743241,Accessibility request: direct email contact with competition organizers — Support #261909,,0,0,2026-09-25 10:36:17.099000
+743106,GPU Access,,2,0,2026-09-24 22:52:28.754000

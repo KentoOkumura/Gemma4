@@ -1,0 +1,490 @@
+experiment:
+  name: exp004_budget_control_local_edit
+  description: 探索回数の制御・局所編集・修正済み呼び出し形式の組合せをexp001構成の保存済み結果と比較
+  route: budget_control_local_edit
+  created_at: '2026-10-14'
+  notebooks:
+  - inference
+  - control
+lineage:
+  parent: exp001_budget_fit_baseline
+  hypothesis_id: HYP-20261009-01
+  backlog_candidate: budget_control_local_edit
+  diff_summary: 単一skillの固定操作、12/20回の探索終了、追加読解2回、v19由来の局所編集を保持し、args.requestの単一文字列で操作名・key=value・SEARCH/REPLACEを渡す構成
+validation:
+  strategy: public_tasks
+  denominator: 129
+  tasks_sha256: e4b3fd60f69dbc2b9213e54eeb9636db78aefe92c1d06269d73d9f5f8f3c8ad6
+model:
+  name: gemma-4-31b-it-qat-w4a16-ct
+  params: {}
+reference:
+  notebook: docs/notebooks/gemma-4-developer-agent/verracodeguacas__gemma-4-agent-budget-fit-single-agent/gemma-4-agent-budget-fit-single-agent.ipynb
+  notebook_sha256: 9f17d9f4ecd6c267a37bf0321f62d5762f0b598d8205b0efc63eb1dda709deee
+  metadata_sha256: fa4692a21748508553f73d4a07cae4aa7427716bcfdcd97ed493954ba07c9ced
+  file_sha256:
+    agent.yaml: 680799291cc7d156d06fb7bfb5577f683ccc0d555b00e8ddb662d577f9bfa5e4
+    configs/sampling.yaml: 571a934e89911734927533f1d36cbcc7b8d493592febe63b217e911cf7ed4926
+    eval_config.yaml: 916cf6cb34a6cc3de39837fa72cac681599b9ac2a3ee0b893adadfd36474c531
+    prompts/system.md: 475cc9b7fcc0dc295532f5cb5e1928f26a491f501837ad08b1c79bdbe1a3eaa4
+agent:
+  name: swe_agent
+  tools:
+  - run_command
+  - read_file
+  - edit_file
+  - write_file
+  - get_status
+  - submit_patch
+  - get_code_neighbors
+  - search_similar_code
+  - get_code_subgraph
+  sampling:
+    temperature: 0.2
+    top_p: 0.95
+    max_output_tokens: 8192
+    thinking_config:
+      thinking_budget: 4096
+      include_thoughts: true
+  evaluation:
+    timeout_seconds: 240
+    max_tool_calls: 28
+    max_time_minutes: 8
+    max_turns: 80
+  instruction: "You are an expert autonomous software engineer assigned to resolve an issue in a repository efficiently and decisively.\n\n## Core Objective: Fast, Minimal, and Precise Fixes\nAim to understand, resolve, and submit the fix in the minimum number of tool calls (under 8–10 turns). Move directly from the problem statement to the relevant files, apply the solution, verify with a targeted test, and submit.\n\n## Workflow\n\n### 1. Identify Target Files Immediately\n- Extract filenames, functions, classes, CLI subcommands, or error messages directly from the problem statement.\n- Read only the specific target files and lines using `read_file` or search tools. Do not wander across unrelated files.\n- If the problem statement does not provide explicit file paths, search for its most specific identifier or error string with `git grep -n \"text\" -- '*.py' | head -20`.\n- Do not use `search_similar_code`, `get_code_neighbors` or `get_code_subgraph`: they only accept exact fully-qualified\
+    \ ids and usually return nothing.\n\n### 2. Implement the Solution Directly\n- Apply the minimal necessary fix or feature directly to the source files using `edit_file` or `write_file`.\n- Strictly adhere to specified error strings, exception types, HTTP status codes, and API signatures.\n- For documentation code tasks (e.g. FastAPI), edit executable code under `docs_src/`.\n\n### 3. Run Targeted Tests Only (Existing Tests May Be Broken)\n- **Run ONLY Targeted Tests**: Run only the specific test file or test method directly verifying the bug or feature you modified (e.g. `pytest tests/test_target.py -k test_feature` or `python3 -m unittest tests.test_target`).\n- **Be Aware That Existing Tests May Be Broken**: Many repositories contain pre-existing test breakages, missing test data fixtures (e.g. `/test_data`), or environment import errors unrelated to your task.\n- **Do NOT Attempt to Fix Existing Tests**: If an existing test fails due to pre-existing repository issues or missing fixtures,\
+    \ IGNORE IT. Never spend turns attempting to repair pre-existing test failures, create test stubs, or alter test code.\n- **STRICT RULE: NEVER Run Bare Pytest or Full-Repo Sweeps**: NEVER run bare `pytest`, `pytest .`, `python3 -m unittest discover`, or full-repo test suites without specifying a target file. Full test suites take several minutes, cause catastrophic timeouts, and exhaust your turn and time budgets.\n- If you need to locate the test file, find it explicitly with `find tests -name \"*<name>*.py\"` instead of running the test runner across the repo.\n\n### 4. Immediate Patch Submission\n- Once your targeted test passes:\n  1. Call `submit_patch` immediately.\n  2. Verify `patch_size > 0` and `files_changed > 0`.\n  3. Output a short summary of the fix to end the session.\n\n## Budget: 28 tool calls, 8 minutes\n- You have at most 28 tool calls and 8 minutes for this task. When either runs out, the working tree is graded as it is, so an edit made in time counts even if you\
+    \ never reach `submit_patch`.\n- Use at most about 10 tool calls to find and read the code.\n- By your 12th tool call you must have edited a source file. If you have not, stop exploring and make your best-guess edit in the most likely place now. Runs that are still only reading after 12 calls almost never succeed; more reading does not help.\n- After your edit: one compile check or one targeted test, a correction if needed, then `submit_patch`. Do not start new exploration after your 20th tool call.\n\n## Anti-Patterns to Avoid\n- **NEVER modify, create, or delete test files** (`*_test.py`, `test_*.py`, or anything under `tests/`). All changes must be to source implementation files. Modifying tests results in an automatic evaluation failure.\n- **NEVER run full repository test suites** (e.g., bare `pytest` or `pytest .`) — always specify the exact test file path.\n- **NEVER attempt to fix or repair existing tests or pre-existing repository breakages** — your task is strictly to implement\
+    \ the fix for the reported issue in source code.\n- **NEVER search outside `/workspace`** for source files or packages (e.g., `/usr/local/lib/`, `/wheels/`, `/opt/`). All repository code and test dependencies are pre-installed. If `ModuleNotFoundError` occurs during test runs, focus on fixing code under `/workspace`, not looking for missing system packages.\n- Do NOT spend turns running broad exploratory searches if the file path or symbol is obvious.\n- Do NOT refactor or reformat unrelated functions or files.\n- Do NOT conclude without submitting a non-empty patch (`patch_size > 0`). Every task requires concrete source modifications. Concluding that the codebase is already clean without making changes is an anti-pattern.\n"
+runtime:
+  kaggle:
+    inference:
+      dataset_sources:
+      - kentookumura/exp002-gemma4-wheelhouse-v29
+      - kentookumura/gemma4-exp001-evaluation-wheels/5
+      - kentookumura/gemma4-exp001-environment-audit/1
+      - kentookumura/gemma4-exp004-resume-v14/1
+      model_sources: &id001
+      - google/gemma-4/Other/gemma-4-31b-it-qat-w4a16-ct/2
+      docker_image: gcr.io/kaggle-private-byod/python@sha256:37c64f7dd9c54116ecd1bcc88817c5469b88387388fade02bfa8bf3fc647d461
+      docker_image_pinning_type: original
+      bootstrap_files:
+      - assets/parent_config.yaml
+      - skill/SKILL.md
+      - skill/scripts/control.py
+      - skill/assets/editor.py
+      - assets/parser_failure_tasks_v1.json
+      - assets/resume_dataset_v14_sha256.json
+      enable_gpu: true
+      bootstrap_dependency_files: []
+    control:
+      dataset_sources:
+      - kentookumura/exp002-gemma4-wheelhouse-v29
+      - kentookumura/gemma4-exp001-evaluation-wheels/5
+      - kentookumura/gemma4-exp001-environment-audit/1
+      model_sources: *id001
+      docker_image: gcr.io/kaggle-private-byod/python@sha256:37c64f7dd9c54116ecd1bcc88817c5469b88387388fade02bfa8bf3fc647d461
+      docker_image_pinning_type: original
+      bootstrap_files:
+      - assets/parent_config.yaml
+      - skill/SKILL.md
+      - skill/scripts/control.py
+      - skill/assets/editor.py
+      enable_gpu: true
+    submission:
+      enable_gpu: false
+      enable_internet: false
+      machine_shape: null
+      dataset_sources: []
+      model_sources: []
+      kernel_sources: []
+      docker_image: gcr.io/kaggle-private-byod/python@sha256:37c64f7dd9c54116ecd1bcc88817c5469b88387388fade02bfa8bf3fc647d461
+      docker_image_pinning_type: original
+      include_experiment_sources: false
+      bootstrap_files:
+      - config.yaml
+      - exp004_budget_control_local_edit_submission.py
+      - assets/submission_v15.zip
+  data_dir: /kaggle/input/competitions/gemma-4-developer-agent
+  wheelhouse_dir: /kaggle/input/datasets/kentookumura/exp002-gemma4-wheelhouse-v29
+  model_dir: /kaggle/input/models/google/gemma-4/other/gemma-4-31b-it-qat-w4a16-ct/2
+  output_dir: artifacts/full_generation_v8
+  resume_dir: resume/full_generation_v8_v14
+  required_gpu_name: L4
+  required_gpu_count: 4
+  notebook_time_limit_hours: 12
+  environment_checks:
+  - gold
+  - empty
+  evaluation_environment:
+    revision: repaired_v3
+    wheelhouse_dir: /kaggle/input/datasets/kentookumura/gemma4-exp001-evaluation-wheels
+    wheel_manifest_sha256: 611a28057389e35ecae5cd45a1ee1e4e26bcf2ef09553917f5508dc7c39a7bc3
+    audit_dir: /kaggle/input/datasets/kentookumura/gemma4-exp001-environment-audit
+    audit_sha256: 7f97b054fdb005f888f10d59e7b9ca97a58de473bf3bbdf6bf2bd55e4daaa40c
+    requirements:
+    - pytest==8.4.2
+    - requests==2.32.4
+    - pytest-timeout==2.4.0
+    - inline-snapshot==0.21.1
+    - dirty-equals==0.9.0
+    - Pygments==2.13.0
+    - markdown-it-py==4.0.0
+    - attrs==25.3.0
+    - starlette==0.52.1
+    - pydantic==2.12.3
+    - annotated-doc==0.0.4
+    - httpx==0.28.1
+    - anyio[trio]==4.13.0
+    - python-multipart==0.0.26
+    - email-validator==2.3.0
+    - PyYAML==6.0.3
+    - typer==0.24.2
+    - sqlmodel==0.0.31
+    - a2wsgi==1.10.10
+    - jinja2==3.1.6
+    - itsdangerous==2.2.0
+    - pytest-mock==3.15.1
+    - ujson==5.10.0
+    - orjson==3.11.3
+    plugins:
+    - anyio.pytest_plugin
+    - inline_snapshot.pytest_plugin
+    - pytest_mock
+    conditional_skip:
+      test_patch_sha256: ec56c0e601315ea5cd7c8f1302cb92216060bc3791262aa8550eaa64c95a7ec3
+      node: tests/test_traceback.py::test_traceback_finely_grained_missing
+      reason: Not applicable after Python 3.11
+      minimum_python: '3.11'
+    dependency_profiles:
+      default: {}
+      requests:
+        add_requirements:
+        - pytest-httpbin==2.1.0
+        - httpbin==0.10.2
+        - trustme==1.2.1
+        - PySocks==1.7.1
+        - flask==2.2.5
+        - werkzeug==2.3.8
+        - flasgger==0.9.7.1
+        add_plugins:
+        - pytest_httpbin.plugin
+      rich_modern:
+        replace_requirements:
+          pygments: Pygments==2.20.0
+      pydantic_v1:
+        replace_requirements:
+          pydantic: pydantic==1.10.24
+        exclude_requirements:
+        - sqlmodel
+      rich_218:
+        replace_requirements:
+          pygments: Pygments==2.18.0
+    repository_dependency_profiles:
+      psf/requests: requests
+    task_dependency_profiles:
+      rich_4070: rich_modern
+      rich_4079: rich_modern
+      rich_3942: rich_modern
+      rich_3782: rich_modern
+      rich_3296: rich_218
+      rich_3469: rich_218
+      fastapi_14186: pydantic_v1
+    certificate_repair:
+      task_ids:
+      - requests_6757
+      target: tests/certs/mtls/client/client.pem
+      source_file: requests_client_certificate.pem
+      original_sha256: 2e0bf05552ca5d2c1b5acaefa835ba5337cb1a2285f1cb232b423f8c4133ab7d
+      replacement_sha256: 7f2ba370c5a09c4b1a49662570fd2f1c14769694c85f5a3ef0b1bd9ccef66e63
+      valid_from: '2026-10-09T00:00:00+00:00'
+      valid_until: '2028-10-10T00:00:00+00:00'
+    pydantic_matrix_tasks:
+      fastapi_14186:
+        profiles:
+        - pydantic_v1
+        - default
+        test_patch_sha256: 96bf760d1b55f721b380d2dcb5ea66fd08d5aaba50d3ab7414a626d79673bcb2
+        conditional_skips:
+          tests/test_get_model_definitions_formfeed_escape.py::test_model_description_escaped_with_formfeed[True]: requires Pydantic v1
+          tests/test_get_model_definitions_formfeed_escape.py::test_model_description_escaped_with_formfeed[False]: requires Pydantic v1
+          tests/test_response_model_as_return_annotation.py::test_invalid_response_model_field_pv1: requires Pydantic v1
+          tests/test_compat.py::test_model_field_default_required: requires Pydantic v2
+          tests/test_compat.py::test_get_model_config: requires Pydantic v2
+          tests/test_compat.py::test_propagates_pydantic2_model_config: requires Pydantic v2
+  vllm:
+    port: 8000
+    host: 127.0.0.1
+    tool_call_parser: gemma4
+    reasoning_parser: gemma4
+    max_model_len: 32768
+    dtype: bfloat16
+    gpu_memory_utilization: 0.9
+    enable_auto_tool_choice: true
+    enable_lora: true
+    max_loras: 8
+    max_lora_rank: 128
+    tensor_parallel_size: 4
+    startup_timeout: 1200
+  context_cache:
+    min_tokens: 2048
+    ttl_seconds: 1800
+    cache_intervals: 10
+  events_compaction:
+    compaction_interval: 15
+    overlap_size: 2
+    token_threshold: 14336
+    event_retention_size: 5
+  environment:
+    LITELLM_LOCAL_MODEL_COST_MAP: 'True'
+    TRANSFORMERS_NO_TF: '1'
+    VLLM_WORKER_MULTIPROC_METHOD: spawn
+    VLLM_MEMORY_PROFILER_ESTIMATE_CUDAGRAPHS: '1'
+    VLLM_ENGINE_READY_TIMEOUT_S: '1200'
+    VLLM_NO_USAGE_STATS: '1'
+    OTEL_SDK_DISABLED: 'true'
+    PYTORCH_CUDA_ALLOC_CONF: expandable_segments:True
+  official_wheels:
+    adk_submission-0.2.13-py3-none-any.whl: 8a19afc752aa6cec4e98e25b09aa1fe4b020ad902af8f014d294c85d70247d5d
+    swegemma-0.2.10-py3-none-any.whl: 13261f9d5581840f7600d0d66aea10d6a3e4b53661409e072e55f253436c1252
+  official_versions:
+    adk-submission: 0.2.13
+    swegemma: 0.2.10
+  notebook_time_limit_source: https://www.kaggle.com/docs/notebooks#technical-specifications
+  required_python_version: '3.12'
+  official_wheelhouse_version: 29
+  original_wheel_sha256:
+    adk_eval_core-0.1.0-py3-none-any.whl: f22cdc3fecb3a340f2aa0dde99024ecc9a82128fe91fb10d3e252564b188b289
+    adk_submission-0.2.13-py3-none-any.whl: 8a19afc752aa6cec4e98e25b09aa1fe4b020ad902af8f014d294c85d70247d5d
+    anthropic-1.4.0-py3-none-any.whl: 590e85bff75b713a123b03f586d68f02266b5fdc49f70dd75f721ced93a4716c
+    apache_tvm_ffi-0.1.13.post3-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl: edaca70656f87831c3b4989169b1d85fe563ccd6d2e2cadc1f4f5880e1295f7a
+    astor-0.8.1-py2.py3-none-any.whl: 070a54e890cefb5b3739d19f30f5a5ec840ffc9c50ffa7d23cc9fc1a38ebbfc5
+    bitsandbytes-0.46.1-py3-none-manylinux_2_24_x86_64.whl: b0ee4a204fb926d4eae02bc2f5468ae3c11c011cfa849a4c771d4c6b201f57ae
+    cbor2-6.1.4-cp312-cp312-manylinux_2_28_x86_64.whl: 310f3dfb296ba48fe9b63c5cf26e691e3548a1eae6901d2f0c18e941d151f220
+    compressed_tensors-0.15.0.1-py3-none-any.whl: e1b1f322e82e475715e242bad46925a304ea8e5c98b5055a15b8eb22fb6bfea9
+    depyf-0.20.0-py3-none-any.whl: d31effad4261cebecb58955d832e448ace88f432328f95f82fd99c30fd9308d4
+    diskcache-5.6.3-py3-none-any.whl: 5e31b2d5fbad117cc363ebaf6b689474db18a1f6438bc82358b024abd4c2ca19
+    flashinfer_cubin-0.6.6-py3-none-any.whl: 36508dfc792eb5ecfb15d2c140a7702812e1fa1ab0fb03929b2ed55e3e8191f3
+    flashinfer_python-0.6.6-py3-none-any.whl: 078f158636969eec1a0d3dea19c3ca90b426b66df89bbf7b7b8276ce2ec08148
+    gguf-0.19.0-py3-none-any.whl: 70bcd10edfe697fb2dad6e40af2234b9d8ece9a41a99761405121ebda1c3c1cd
+    google_adk-1.36.1-py3-none-any.whl: 1a2f6868c509e3151fb0de3575a7d18b45c338be86f420924dad74e7193631a0
+    google_genai-2.11.0-py3-none-any.whl: 5bc8186100e1d34d691fbe0cba392b7e04e98d286ca952323a6672d054accf95
+    ijson-3.5.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl: e4fcebfe1685bb7ba06a8255a5d428ea6b4b895d7acf979cb637d8bbc9db2f47
+    interegular-0.3.3-py37-none-any.whl: b0c07007d48c89d6d19f7204972d369b2a77222722e126b6aa63aa721dc3b19c
+    llguidance-1.3.0-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl: bc17e9dd602c3879bf91664a64bf72f54c74dbfbeb24ccfab6a5fe435b12f7aa
+    lm_format_enforcer-0.11.3-py3-none-any.whl: cf586350875def1ae7a8fba84fcbbfc8371424b6c9d05c1fcba70aa233fbf06f
+    loguru-0.7.3-py3-none-any.whl: 31a33c10c8e1e10422bfd431aeb5d351c7cf7fa671e3c4df004162264b28220c
+    mistral_common-1.11.7-py3-none-any.whl: a9511b88eacacbe7dacddd9d3498c1739f56847b7fdddbd5a22e7844fd9def95
+    model_hosting_container_standards-0.1.16-py3-none-any.whl: 47f4f65713120bc3a69feb022981a38db9e557aedf88dbd72077f20588caa12b
+    msgspec-0.21.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl: 21995e74b5c598c2e004110ad66ec7f1b8c20bf2bcf3b2de8fd9a3094422d3ff
+    nvidia_cudnn_frontend-1.18.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl: 6c023539ca6de99234cf5102c3ec0d6af817f5396fc93028a22ba5b834a35b8a
+    openai_harmony-0.0.8-cp38-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl: c007d277218a50db8839e599ed78e0fffe5130f614c3f6d93ae257f282071a29
+    opentelemetry_exporter_otlp-1.44.0-py3-none-any.whl: 4a498fa8d8fd8be9e8e2d175fe5524a3fe581ccffadd8509db86526a5fb97051
+    opentelemetry_semantic_conventions_ai-0.5.1-py3-none-any.whl: 25aeb22bd261543b4898a73824026d96770e5351209c7d07a0b1314762b1f6e4
+    outlines_core-0.2.11-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl: 86df9740368866295077346440d911df4972da2b3f1f54b8125e6f329e8a8891
+    partial_json_parser-0.2.1.1.post7-py3-none-any.whl: 145119e5eabcf80cbb13844a6b50a85c68bf99d376f8ed771e2a3c3b03e653ae
+    prometheus_fastapi_instrumentator-8.1.0-py3-none-any.whl: b9f40b2cff3f7891ca0610b3ae4fc6ec723fd326b04bb659819aaeb821a0fc7d
+    pybase64-1.5.0-cp312-cp312-manylinux1_x86_64.manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_5_x86_64.whl: 1a2b9cf39b4d30f600df8c56cccbc03adfc6e1ae8c04cd6b181105a432d4a515
+    pycountry-26.2.16-py3-none-any.whl: 115c4baf7cceaa30f59a4694d79483c9167dbce7a9de4d3d571c5f3ea77c305a
+    pydantic_extra_types-2.11.2-py3-none-any.whl: 683b8943252543e49760f89733b1519bc62f31d1a287ebbdc5a7b7959fb4acfd
+    quack_kernels-0.6.4-py3-none-any.whl: e77c5d1f1299b0b38487fe8737df6c6975daa16bca7f7eb883bd1a74d09e7e78
+    safetensors-0.8.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl: f216afd4ba743e744c86cbd08e7185efa8749e4c905f14e4e977d65576466cb0
+    setproctitle-1.3.7-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl: 2906b6c7959cdb75f46159bf0acd8cc9906cf1361c9e1ded0d065fe8f9039629
+    swegemma-0.2.10-py3-none-any.whl: 13261f9d5581840f7600d0d66aea10d6a3e4b53661409e072e55f253436c1252
+    tokenizers-0.22.2-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl: 369cc9fc8cc10cb24143873a0d95438bb8ee257bb80c71989e3ee290e8d72c67
+    transformers-5.13.1-py3-none-any.whl: 53f0ea8aa397e29244c2377ba981bcaf0c87adcf44fbdd447ef6306522afcacd
+    vllm-0.19.1-cp38-abi3-manylinux_2_31_x86_64.whl: 6b29fdc200966eda4d0cc4d10b8c338ec32620bb069ad3629d8a78e3b35fd3fa
+    xgrammar-0.2.5.post1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl: 8df76e57eabf0576023826bd179dd2dddb56c1663dab74fd64086452487b795b
+  official_override_wheels:
+    adk_eval_core-0.1.0-py3-none-any.whl: f22cdc3fecb3a340f2aa0dde99024ecc9a82128fe91fb10d3e252564b188b289
+    adk_submission-0.2.13-py3-none-any.whl: 8a19afc752aa6cec4e98e25b09aa1fe4b020ad902af8f014d294c85d70247d5d
+    swegemma-0.2.10-py3-none-any.whl: 13261f9d5581840f7600d0d66aea10d6a3e4b53661409e072e55f253436c1252
+    google_adk-1.36.1-py3-none-any.whl: 1a2f6868c509e3151fb0de3575a7d18b45c338be86f420924dad74e7193631a0
+  session_stop_margin_seconds: 0
+  session_budget_seconds: null
+  raw_call_diagnostic:
+    enabled: false
+    id: parser_failure_tasks_text_request_v1
+    task_ids:
+    - requests_7309
+    - fastapi_14349
+    - fastapi_13713
+    - requests_6589
+    output_dir: artifacts/diagnostics/parser_failure_tasks_text_request_v1
+    performance_result: false
+    parent_generation_revision: v6
+    capture_source_sha256: f12bc05154df95a3fd254d65426e815e3667f82b8567d8137892cbc1e1a4341c
+    vllm_source_sha256:
+      serving: 1f60379d22c80bbea2580ff6674ea679f932af401c7934c786ded98682e91f24
+      parser: 682b2152b76c031df9c58c3ffbb5b243945be5d8957ebdce00faef1b9de6b889
+    generation_revision: v7
+    purpose: verify_text_requests_on_tasks_with_confirmed_parser_nonprogress
+    task_selection_source: assets/parser_failure_tasks_v1.json
+    task_selection_source_sha256: e28fde8aa7d849aeb01989997ef4a3e072b2c1f02100474d995fb93b0f735d2d
+  server_failure_capture:
+    enabled: true
+    plugin_sha256: 404fd7ad378476c196698ba1ba118936b9193425f7c70105de6bfba943b1ad26
+    health_timeout_seconds: 2
+    stack_signal: SIGUSR2
+    stack_flush_seconds: 0.5
+    gpu_snapshot_timeout_seconds: 10
+    parser_progress_guard:
+      enabled: false
+      revision: array_progress_guard_v1
+      source_sha256: 54e6518589e9150e8b99ad682862ed5e5bd04b1968d46de1fcb592a9694c34b2
+      on_nonprogress: raise_value_error_use_official_fallback
+  submission_packaging:
+    output_file: submission.zip
+    archive: assets/submission_v15.zip
+    archive_sha256: 259b4ab00d65c13c89ed0532c829094763de33ae283d20a729f671a6eb73180c
+    file_sha256:
+      agent.yaml: 67ca0c4371ffe80a2958e65f180d006eb1ad76c2ec9be5a5ac139b937badfc0d
+      configs/sampling.yaml: 571a934e89911734927533f1d36cbcc7b8d493592febe63b217e911cf7ed4926
+      eval_config.yaml: ab47233d109f4862350dbe37f1b6d813387330ab760f17156eebffb97f3f2e8e
+      prompts/system.md: d4f761b1642743aec0b029f438eff16769725517420c187281aa501a89dcb028
+      skills/budget-control/SKILL.md: 1a9980c2c94c2c809fbb02ab5e8c81d97b5e0980d7f40dc8610094f573fadc53
+      skills/budget-control/assets/editor.py: b489721804485cd641979f8ebe17e3480b37af8ebf4f8f8e80c3540a97dbc105
+      skills/budget-control/assets/policy.json: a478c1871874084191dc40711708b7593eeef4a79c3159571df22fcdcec91cbe
+      skills/budget-control/scripts/control.py: 3cfb053ddf03144391f5db1105d251822f80ce3a727c9483295a77a37da5632e
+    evaluated_kernel: kentookumura/exp004-budget-control-local-edit-inference
+    evaluated_kernel_version: 15
+  resume_checkpoint:
+    archive: null
+    archive_sha256: 383aac389090edb459293c43a9d9b124b93f96ef9fd30a08cd257933866ae579
+    manifest_sha256: a0089b9dcd51586de1f1d1565677a43891cae5f68a32a70cb3be69aaf82aba98
+    source_sha256: 730d5fd123226fb2de30c6aab9d4389dd51156b1b1a14dac51519c5210f97ab1
+    config_sha256: e19fdcea3f282dff590e10ee910888a42dba09243daeea0191ff5e17bee30a99
+    kernel_version: 14
+    preserved_finished_tasks: 124
+    preserved_interrupted_tasks: 1
+    reason: Authorized same-v8 continuation after the Notebook timeout; preserve all 125 first attempts including rich_3067 interruption
+    dataset_dir: /kaggle/input/datasets/kentookumura/gemma4-exp004-resume-v14
+    file_inventory: assets/resume_dataset_v14_sha256.json
+    file_inventory_sha256: 45d0eb70f1e1bc860a574fb3d78bfe746cb2d240c576076ee083e6d337437a7b
+reproducibility:
+  deterministic_anchor: false
+  seed_policy: reference_sampling_without_added_model_seed
+  stochastic_components:
+  - model_sampling
+  parallel_rng_policy: sequential_tasks_no_added_sampling_seed
+  notes:
+  - projectのseedは記録用。参照にないsampling seedやtop_kは追加しない。
+  - 1巡から推論の決定性や反復変動を判断しない。
+notes:
+- 公開129課題は開発評価。実際のKaggle submissionは別の明示承認を要する。
+comparison:
+  variants:
+  - budget_fit
+  - budget_control_local_edit
+  active_variant: budget_control_local_edit
+  primary_attempt: 1
+  verification_timeout_seconds: 300
+  parent_config: assets/parent_config.yaml
+  parent_config_sha256: 0cb321ad13fc5a48197ecd08785ae5ddfdc281064aa657860cc58840b7d86bef
+  revision: v8
+  baseline_generation_revision: v2
+  baseline_source_sha256: 6d9509818f64b5ac0c30e065330d604da81bed35c0292f1059ff292625cdc186
+  evidence_revision: v8
+control:
+  early_search_stop: 12
+  search_stop: 20
+  extra_pre_edit_reads: 2
+  max_read_lines: 200
+  max_read_chars: 12000
+  max_search_matches: 20
+  max_file_matches: 40
+  max_tool_calls: 28
+  submit_notice_operation: 27
+  command_timeout_seconds: 240
+candidate:
+  name: swe_agent
+  evaluation:
+    max_time_minutes: 7
+  tools:
+  - submit_patch
+  skills:
+  - skills/budget-control
+  instruction: 'You are an expert autonomous software engineer. Fix the reported issue with a minimal precise source change.
+
+
+    Start by calling load_skill with {"skill_name":"budget-control"}.
+
+
+    Use run_skill_script for every repository operation.
+
+    Always include the fixed outer strings skill_name=budget-control and file_path=control.py.
+
+    args is an object with exactly one field, request. Its value is ONE multiline string.
+
+    The first line is the operation name. Following lines contain the required key=value fields.
+
+    Use actual newlines, not literal backslash-n. Keep field values unquoted and preserve spaces.
+
+    For edit, put path=... on the second line and SEARCH/REPLACE blocks directly below it.
+
+    Do not use an args array, individual CLI options, nested operation objects, positional_args, or short_options.
+
+    Every Gemma string begins and ends with <|"|>. Close skill_name and file_path before args.
+
+    Keep the complete request, including any brackets or quotes in source code, inside ONE pair of Gemma string delimiters.
+
+    Code fences below show examples only; do not put Markdown fences inside tool calls.
+
+    If argument validation fails, rebuild all three outer fields and close each string and object.
+
+
+    Here is a complete call in Gemma tool-call syntax:
+
+
+    ```text
+
+    call:run_skill_script{skill_name:<|"|>budget-control<|"|>,file_path:<|"|>control.py<|"|>,args:{request:<|"|>read
+
+    path=package/file.py
+
+    start=1
+
+    end=100<|"|>}}
+
+    ```
+
+
+    Use the complete operation examples in the skill.
+
+
+    Locate the relevant files, read the needed lines, edit using SEARCH/REPLACE, verify with one compile check or existing targeted test, correct if needed, and call submit_patch immediately.
+
+    Never modify tests, repair pre-existing test breakages, refactor unrelated code, or use a full test suite. For documentation code tasks, edit executable examples under docs_src/.
+
+    Follow the controller responses about allowed operations and remaining budget. Do not force a dummy Python change for a legitimate configuration or documentation fix.
+
+    Keep the original 28 budgeted operations and 7-minute session limit. Retain the controller''s conservative instruction to submit after operation 27. Official submit_patch is not charged a tool operation but must finish within the same session time.
+
+    No extra agent or reproduction script is available.
+
+    '
+  call_interface:
+    revision: text_request_v1
+    skill_name: budget-control
+    file_path: control.py
+    operation_location: args.request
+    args_type: object_with_single_string_request
+    request_format: operation_line_then_key_value_headers
+    examples: gemma_native_complete_call
+    edit_form: search_replace_blocks_in_request_string
+    legacy_request_accepted_only_alone: true
+    legacy_cli_accepted: true
+editor_reference:
+  source_archive_sha256: 7515f0d89f26218f0f88caf336fbb5ecaf9db967b3e78ec74870cadd11c54040
+  member: skills/g4-edit/scripts/g4edit.py
+  source_sha256: 15e61646a22818ba166e29da95887081664ee42c5dee73903b0f865481975583
+implementation_file_sha256:
+  skill/SKILL.md: 1a9980c2c94c2c809fbb02ab5e8c81d97b5e0980d7f40dc8610094f573fadc53
+  skill/scripts/control.py: 3cfb053ddf03144391f5db1105d251822f80ce3a727c9483295a77a37da5632e
+  skill/assets/editor.py: b489721804485cd641979f8ebe17e3480b37af8ebf4f8f8e80c3540a97dbc105
+call_interface_reference:
+  package: vllm
+  version: 0.19.1
+  source: assets/vllm_gemma4_tool_parser_v0.19.1.py.txt
+  source_sha256: 682b2152b76c031df9c58c3ffbb5b243945be5d8957ebdce00faef1b9de6b889
+  wheel_sha256: 6b29fdc200966eda4d0cc4d10b8c338ec32620bb069ad3629d8a78e3b35fd3fa

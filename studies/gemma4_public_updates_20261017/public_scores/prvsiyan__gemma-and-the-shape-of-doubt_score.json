@@ -1,0 +1,92 @@
+{
+  "retrieved_at": "2026-10-17T09:26:53.559937+00:00",
+  "request": {
+    "kernelIds": [
+      135663039
+    ],
+    "wantOutputFiles": false,
+    "unauthorizedAccessBehavior": "RETURN_NOTHING",
+    "deletedAccessBehavior": "RETURN_NOTHING",
+    "excludeResultsFilesOutputs": true,
+    "includeInvalidDataSources": false,
+    "outputFileTypes": []
+  },
+  "data": {
+    "kernels": [
+      {
+        "author": {
+          "id": 34659500,
+          "displayName": "prvsiyan",
+          "userName": "prvsiyan",
+          "thumbnailUrl": "https://storage.googleapis.com/kaggle-avatars/thumbnails/34659500-kg.jpg?t=2026-08-09-23-08-44",
+          "profileUrl": "/prvsiyan",
+          "performanceTier": "MASTER",
+          "thumbnailName": "34659500-kg.jpg?t=2026-08-09-23-08-44"
+        },
+        "dataSources": [
+          {
+            "reference": {
+              "sourceType": "DATA_SOURCE_TYPE_DATASET_VERSION",
+              "sourceId": 19959752
+            },
+            "name": "Gemma Reproducibility Wheels",
+            "dataSourceUrl": "/datasets/prvsiyan/gemma-reproducibility-wheels",
+            "thumbnailUrl": "https://storage.googleapis.com/kaggle-datasets-images/new-version-temp-images/default-backgrounds-89.png-34659500/dataset-thumbnail.png"
+          },
+          {
+            "reference": {
+              "sourceType": "DATA_SOURCE_TYPE_DATASET_VERSION",
+              "sourceId": 20645374
+            },
+            "name": "Gemma 4 Developer Agent Wheelhouse",
+            "dataSourceUrl": "/datasets/metric/gemma-4-developer-agent-wheelhouse",
+            "thumbnailUrl": "https://storage.googleapis.com/kaggle-datasets-images/new-version-temp-images/default-backgrounds-42.png-13166197/dataset-thumbnail.png"
+          },
+          {
+            "reference": {
+              "sourceId": 149921
+            },
+            "name": "Google - The Gemma 4 Developer Agent Competition",
+            "dataSourceUrl": "/competitions/gemma-4-developer-agent",
+            "thumbnailUrl": "https://storage.googleapis.com/kaggle-competitions/kaggle/149921/logos/thumb76_76.png?GoogleAccessId=web-data@kaggle-161607.iam.gserviceaccount.com&Expires=1792274994&Signature=kCXmQMMwDRjwRg2LFawEQLNXvfzacHnrUlWc2QTK%2F1cCRV%2FBjNdoHs3Rtt9txjewZhNtdwYgvI8lH07L6pmFuUKEBfphdXS0ZUgbPI%2ByGhWpckIUMyDf9P5hVbEiUhE0Ts5jggNLtjzbbxcRJB624eeBQ3CX4h1%2FWlFe%2BnOT12r1RafwoX3DQ%2B8%2Fy6Cg5u3tSg9zAYLp5pl5rmUAzWIeTErleQ%2Fpr0Ht0iIURuVjPMfVftczFbRR%2Bmaai0xwX%2Fjd0eOqzhqFidxBy3TYGPJgnaJrfnmUwYh9A1jaacP3M3qQWhZgvd55jHCEDtcmxOgMZMN5F28v7UgcsNq9fipiLA%3D%3D&t=2026-08-07-17-13-03"
+          },
+          {
+            "reference": {
+              "sourceType": "DATA_SOURCE_TYPE_MODEL_INSTANCE_VERSION",
+              "sourceId": 897258,
+              "modelInstanceId": 681780,
+              "modelId": 624400
+            },
+            "name": "Gemma 4",
+            "dataSourceUrl": "/models/google/gemma-4/Other/gemma-4-31b-it-qat-w4a16-ct/2",
+            "thumbnailUrl": "https://storage.googleapis.com/kaggle-organizations/855/thumbnail.png",
+            "variationSlug": "gemma-4-31b-it-qat-w4a16-ct"
+          }
+        ],
+        "id": 135663039,
+        "scriptVersionId": 358738566,
+        "languageName": "Python",
+        "aceLanguageName": "python",
+        "isNotebook": true,
+        "bestPublicScore": 0.17,
+        "lastRunExecutionTimeSeconds": 23,
+        "medal": "BRONZE",
+        "title": "Gemma and the Shape of Doubt",
+        "totalViews": 1129,
+        "totalVotes": 29,
+        "totalLines": 6480,
+        "currentUrlSlug": "gemma-and-the-shape-of-doubt",
+        "scriptVersionDateCreated": "2026-10-15T16:16:59.587Z",
+        "dateEvaluated": "2026-10-15T16:17:01.090Z",
+        "hasLinkedSubmission": true,
+        "lastRunTime": "2026-10-15T16:17:01.090Z",
+        "scriptUrl": "/code/prvsiyan/gemma-and-the-shape-of-doubt",
+        "scriptCommentsUrl": "/code/prvsiyan/gemma-and-the-shape-of-doubt/comments",
+        "scriptInputUrl": "/code/prvsiyan/gemma-and-the-shape-of-doubt/input",
+        "scriptEditUrl": "/code/prvsiyan/gemma-and-the-shape-of-doubt/edit",
+        "hasDataOutputFiles": true,
+        "dateCreated": "2026-09-24T12:02:00.804262900Z"
+      }
+    ]
+  }
+}

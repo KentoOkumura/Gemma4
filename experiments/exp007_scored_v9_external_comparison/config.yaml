@@ -6,6 +6,7 @@ experiment:
   notebooks:
   - audit
   - inference
+  - submission
 lineage:
   parent: exp005_external_rebench_edit_sft
   hypothesis_id: HYP-20261128-01
@@ -61,6 +62,19 @@ reproducibility:
   parallel_rng_policy: sequential_per_task
 runtime:
   kaggle:
+    submission:
+      kernel_slug: exp007-scored-v9-submission
+      title: exp007 scored v9 submission
+      enable_gpu: false
+      enable_internet: false
+      machine_shape: null
+      dataset_sources:
+      - kentookumura/exp007-scored-v9-reference
+      model_sources: []
+      kernel_sources: []
+      include_experiment_sources: false
+      bootstrap_files:
+      - config.yaml
     audit:
       include_experiment_sources: false
       bootstrap_files:

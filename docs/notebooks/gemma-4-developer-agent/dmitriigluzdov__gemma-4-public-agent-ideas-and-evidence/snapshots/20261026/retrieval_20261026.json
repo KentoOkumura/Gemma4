@@ -1,0 +1,15 @@
+{
+  "ref": "dmitriigluzdov/gemma-4-public-agent-ideas-and-evidence",
+  "url": "https://www.kaggle.com/code/dmitriigluzdov/gemma-4-public-agent-ideas-and-evidence",
+  "retrieved_at": "2026-10-26T10:23:24.912675+00:00",
+  "listing": {
+    "ref": "dmitriigluzdov/gemma-4-public-agent-ideas-and-evidence",
+    "title": "Gemma 4: Public Agent Ideas and Evidence",
+    "author": "Dmitrii Gluzdov",
+    "lastRunTime": "2026-10-25 14:05:20.980000",
+    "totalVotes": "32"
+  },
+  "result": "pulled dmitriigluzdov/gemma-4-public-agent-ideas-and-evidence",
+  "path": "docs/notebooks/gemma-4-developer-agent/dmitriigluzdov__gemma-4-public-agent-ideas-and-evidence/snapshots/20261026/gemma-4-public-agent-ideas-and-evidence.ipynb",
+  "sha256": "09dedb331bbe2edd2e8f4f66f6a4319d2afdd8a7ca532196829523bc5959ad95"
+}

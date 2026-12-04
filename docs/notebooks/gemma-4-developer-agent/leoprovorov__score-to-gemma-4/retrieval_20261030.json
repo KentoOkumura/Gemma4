@@ -1,0 +1,15 @@
+{
+  "ref": "leoprovorov/score-to-gemma-4",
+  "url": "https://www.kaggle.com/code/leoprovorov/score-to-gemma-4",
+  "retrieved_at": "2026-10-29T22:01:52.704264+00:00",
+  "listing": {
+    "ref": "leoprovorov/score-to-gemma-4",
+    "title": "Score To🪩| Gemma 4",
+    "author": "AlekseiProvorov",
+    "lastRunTime": "2026-10-29 19:01:50.807000",
+    "totalVotes": "32"
+  },
+  "result": "pulled leoprovorov/score-to-gemma-4 -> /home/kento/work/kaggle/Gemma4/docs/notebooks/gemma-4-developer-agent/leoprovorov__score-to-gemma-4",
+  "path": "docs/notebooks/gemma-4-developer-agent/leoprovorov__score-to-gemma-4/score-to-gemma-4.ipynb",
+  "sha256": "7aaa02a953219fe91055c02c66be807ea85f05934007d607c4f5ddd75552f003"
+}

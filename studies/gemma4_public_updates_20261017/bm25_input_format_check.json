@@ -1,0 +1,14 @@
+{
+  "checked_at": "2026-10-17T09:28:53.604261+00:00",
+  "task": "requests_7205",
+  "graph_nodes": 732,
+  "embedding_keys": 732,
+  "first_key": "tests.test_requests.TestRequests",
+  "first_array_shape": [
+    256
+  ],
+  "notebook_length_check_fails": true,
+  "graph_sha256": "5873805965aacd3eed20f47635890f6f0568c22f8d78eb85f3921895c8618826",
+  "embedding_sha256": "7e36a8f82cc292c3135f8f5af87cc9b9f71ad7ed39e4c827b06e5030da6e2be1",
+  "scope": "input format check only; public notebook cells and performance evaluation were not executed"
+}

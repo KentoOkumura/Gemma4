@@ -1,0 +1,15 @@
+{
+  "ref": "averywright/gemma-4-caveman-thinking-0-20",
+  "url": "https://www.kaggle.com/code/averywright/gemma-4-caveman-thinking-0-20",
+  "retrieved_at": "2026-10-26T10:24:49.986547+00:00",
+  "listing": {
+    "ref": "averywright/gemma-4-caveman-thinking-0-20",
+    "title": "Gemma 4: Caveman Thinking (0.20)",
+    "author": "Avery Wright",
+    "lastRunTime": "2026-10-17 20:51:25.443000",
+    "totalVotes": "2"
+  },
+  "result": "pulled averywright/gemma-4-caveman-thinking-0-20 -> /home/kento/work/kaggle/Gemma4/docs/notebooks/gemma-4-developer-agent/averywright__gemma-4-caveman-thinking-0-20",
+  "path": "docs/notebooks/gemma-4-developer-agent/averywright__gemma-4-caveman-thinking-0-20/gemma-4-caveman-thinking-0-20.ipynb",
+  "sha256": "e9b910476f849cd824028618d007477fc3d2d5469956bb0d5f1528eba3352413"
+}

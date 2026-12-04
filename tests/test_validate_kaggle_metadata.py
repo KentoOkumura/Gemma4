@@ -299,6 +299,67 @@ def test_validate_package_rejects_support_file_that_differs_from_bootstrap(tmp_p
 
 
 @pytest.mark.parametrize(
+    "fault", [None, "changed_snapshot", "missing_snapshot", "changed_config", "unmapped"]
+)
+def test_explicit_config_snapshot_preserves_runtime_bytes_and_checks_provenance(
+    tmp_path, monkeypatch, fault
+):
+    root = tmp_path / "repo"
+    experiment = root / "experiments/exp123_test"
+    package = experiment / "kaggle/audit"
+    package.mkdir(parents=True)
+    (root / "project.yml").write_text(PROJECT_RUNTIME)
+    snapshot = experiment / "frozen.yaml"
+    snapshot.write_text("experiment:\n  id: exp123_test\n")
+    config = {
+        "runtime": {
+            "kaggle": {
+                "audit": {
+                    "bootstrap_dependency_files": [
+                        {
+                            "source": "experiments/exp123_test/frozen.yaml",
+                            "destination": "config.yaml",
+                        }
+                    ]
+                }
+            }
+        }
+    }
+    if fault == "unmapped":
+        config["runtime"]["kaggle"]["audit"]["bootstrap_dependency_files"] = []
+    (experiment / "config.yaml").write_text(yaml.safe_dump(config))
+    source = {"cells": [], "metadata": {}, "nbformat": 4, "nbformat_minor": 5}
+    (experiment / "exp123_test_audit.ipynb").write_text(json.dumps(source))
+    generated = copy.deepcopy(source)
+    ensure_notebook_kernel_metadata(generated)
+    generated["cells"] = [
+        make_support_cell(
+            {
+                "project.yml": (root / "project.yml").read_bytes(),
+                "config.yaml": snapshot.read_bytes(),
+                "frozen.yaml": snapshot.read_bytes(),
+            }
+        )
+    ]
+    for original in (root / "project.yml", experiment / "config.yaml", snapshot):
+        (package / original.name).write_bytes(original.read_bytes())
+    (package / "exp123_test_audit.ipynb").write_text(json.dumps(generated))
+    _write_metadata(package, notebook_name="exp123_test_audit.ipynb")
+    monkeypatch.setattr(metadata_validator, "ROOT", root)
+    if fault == "changed_snapshot":
+        snapshot.write_text("changed snapshot")
+    elif fault == "missing_snapshot":
+        snapshot.unlink()
+    elif fault == "changed_config":
+        (package / "config.yaml").write_text(yaml.safe_dump({**config, "tampered": True}))
+    if fault is None:
+        assert validate_package(package)["id"] == "owner/canonical-notebook"
+    else:
+        with pytest.raises(ValueError):
+            validate_package(package)
+
+
+@pytest.mark.parametrize(
     "stale_source",
     ["config", "notebook", "notebook_metadata", "removed_support", "src"],
 )

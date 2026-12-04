@@ -7,8 +7,8 @@
     "lastCommentDate": null,
     "authorName": "Sahil Das",
     "authorUrl": "https://www.kaggle.com/normannweuifohpq9",
-    "votes": 9,
-    "commentCount": 10,
+    "votes": 11,
+    "commentCount": 21,
     "forumName": "Google - The Gemma 4 Developer Agent Competition",
     "forumId": 11630393,
     "content": "<p>Hello all, \nIt seems that the only way to really move past the 0.17-0.18 score range is to train a LoRAs for the quantized version of Gemma 4 we are told to work with. \nI really have experimented with a lot of agent frameworks so far, and at one point, more orchestration, skills, prompts, agents all become redundant. Simpler agents with good constraints work much better. \nBut the only way to break the 0.18 wall seems to be to train LoRAs.</p>"
@@ -19,12 +19,60 @@
       "next_page_token": null,
       "comments": [
         {
+          "id": 3546105,
+          "authorName": "Starright",
+          "authorUrl": "",
+          "postDate": "2026-10-28T11:07:47.687Z",
+          "content": "<p>This competition is not that easy, within the limit of kaggle gpu, and need to combine the agent training under the real task.</p>",
+          "votes": 2,
+          "replies": [
+            {
+              "id": 3546106,
+              "authorName": "Starright",
+              "authorUrl": "",
+              "postDate": "2026-10-28T11:08:05.323Z",
+              "content": "<p>Just a good chance to learn and improve</p>",
+              "votes": 2,
+              "replies": []
+            }
+          ]
+        },
+        {
+          "id": 3538437,
+          "authorName": "OrDant",
+          "authorUrl": "",
+          "postDate": "2026-10-14T07:25:08.253Z",
+          "content": "<p>I think none of the top submissions have managed to get any improvements through finetuning :)</p>",
+          "votes": 1,
+          "replies": [
+            {
+              "id": 3545013,
+              "authorName": "Eliasmls",
+              "authorUrl": "",
+              "postDate": "2026-10-26T16:52:08.077Z",
+              "content": "<p>What makes you say that?</p>",
+              "votes": 1,
+              "replies": [
+                {
+                  "id": 3546654,
+                  "authorName": "Sherief Mohammed",
+                  "authorUrl": "",
+                  "postDate": "2026-10-29T14:01:32.783Z",
+                  "content": "<p>look at his rank, although after some experimentation locally, I have reason to believe it is the best way to move ahead.</p>",
+                  "votes": 0,
+                  "replies": []
+                }
+              ]
+            }
+          ]
+        },
+        {
           "id": 3538169,
           "authorName": "Avery Wright",
           "authorUrl": "",
           "postDate": "2026-10-13T19:21:39.153Z",
           "content": "<p>Agreed. I wonder how much compute it takes to get to &gt;= .24, the current best. And I would be curious what they're training on. General SWE traces already on HF? Making traces with openrouter models on similar problems? Are they distilling off bigger Gemmas? \nIdk, I don't have too much dedicated compute so I am curious what is really moving the needle.</p>",
-          "votes": 0,
+          "votes": 1,
           "replies": [
             {
               "id": 3538259,
@@ -32,8 +80,18 @@
               "authorUrl": "",
               "postDate": "2026-10-13T22:41:00.993Z",
               "content": "<p>I ran an analysis on the leaderboard public score distribution, and, honestly, the scores are explainable entirely by two binomial distributions centered around a couple lower accuracy means. in other words, the entire leaderboard variance is explainable as random chance of some tasks flipping resolved. Local runs show a decent degree of variance on the dev set with this model checkpoint. While not certain as we can't see how consistent the higher scores have been across submissions, I'm mostly of the opinion no one has cracked anything yet and it's all noise.</p>",
-              "votes": 0,
-              "replies": []
+              "votes": 2,
+              "replies": [
+                {
+                  "id": 3538433,
+                  "authorName": "Sahil Das",
+                  "authorUrl": "",
+                  "postDate": "2026-10-14T07:13:09.927Z",
+                  "content": "<p>That's interesting. Now that I think about it, my highest scoring submission is a 0.17, and I have submitted the same package about 3 more times, getting scores of 0.15, 0.13 and 0.15. So yeah, there is definitely that random variance. But a 0.24 without any intelligent agent engineering or LoRA training seems less plausible to me.</p>",
+                  "votes": 1,
+                  "replies": []
+                }
+              ]
             }
           ]
         },
@@ -52,7 +110,17 @@
               "postDate": "2026-10-13T16:41:17.743Z",
               "content": "<p>I haven't trained any LoRA's myself. It's because Kaggle's GPU free tier (especially for L4's) is extremely limited (you can get about 15 hours every week). And I tend to get through that budget on testing my agents locally in about 3 days. There isn't enough infrastructure to comfortably train an effective LoRA. The people on the top of the leaderboard almost certainly have access to GPU outside of the Kaggle free tier. I believe the ceiling for a submission without LoRA is 0.20, so I am trying to reach it. But this competition rewards post training more than it rewards harness engineering (as another user shared).</p>",
               "votes": 0,
-              "replies": []
+              "replies": [
+                {
+                  "id": 3545017,
+                  "authorName": "Adam Johnson",
+                  "authorUrl": "",
+                  "postDate": "2026-10-26T16:59:13.853Z",
+                  "content": "<p>I've gotten Lora's to work on submissions. They just scored worse than baseline. So yes Lora's work. I am terrible at using them and subagents. </p>",
+                  "votes": 0,
+                  "replies": []
+                }
+              ]
             }
           ]
         },
@@ -81,6 +149,43 @@
               "content": "<p>Not really</p>",
               "votes": 0,
               "replies": []
+            },
+            {
+              "id": 3545018,
+              "authorName": "Adam Johnson",
+              "authorUrl": "",
+              "postDate": "2026-10-26T17:00:36.130Z",
+              "content": "<p>My .18 score did not come from subagents or skills. If you're using Subagents make sure to try the different ones. </p>",
+              "votes": 0,
+              "replies": [
+                {
+                  "id": 3545627,
+                  "authorName": "Sahil Das",
+                  "authorUrl": "",
+                  "postDate": "2026-10-27T16:43:12.870Z",
+                  "content": "<p>Yeah… most of the scores (even up to 0.22) are single agent frameworks (see the Gemma 4 SuperAgent public agent for example) that just seem to have gotten lucky.</p>",
+                  "votes": 0,
+                  "replies": []
+                },
+                {
+                  "id": 3546302,
+                  "authorName": "",
+                  "authorUrl": "",
+                  "postDate": "2026-10-28T19:53:22.503Z",
+                  "content": "",
+                  "votes": 0,
+                  "replies": []
+                },
+                {
+                  "id": 3546303,
+                  "authorName": "Vibhanshu Singh",
+                  "authorUrl": "",
+                  "postDate": "2026-10-28T19:53:42.960Z",
+                  "content": "<p>\"lucky\" sure bro!</p>",
+                  "votes": 0,
+                  "replies": []
+                }
+              ]
             }
           ]
         },
@@ -117,5 +222,5 @@
     }
   ],
   "source": "https://www.kaggle.com/competitions/gemma-4-developer-agent/discussion/748051",
-  "retrieved_at": "2026-10-14T03:07:08.767658+00:00"
+  "retrieved_at": "2026-10-29T22:03:09.416641+00:00"
 }

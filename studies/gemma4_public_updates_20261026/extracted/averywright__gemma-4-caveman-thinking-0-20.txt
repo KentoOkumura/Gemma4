@@ -1,0 +1,58 @@
+
+CELL 0 markdown count=None
+# Gemma 4: Caveman Thinking
+
+Public score: 0.20.
+
+## Original settings
+
+From [Gemma 4 Agent: Budget-Fit Single Agent](https://www.kaggle.com/code/verracodeguacas/gemma-4-agent-budget-fit-single-agent) by verracodeguacas (Apache 2.0). Unchanged here:
+
+| Setting | Value |
+|---|---|
+| Model | `gemma-4-31b-it-qat-w4a16-ct` |
+| Agents | one |
+| Temperature / top_p | 0.2 / 0.95 |
+| Max output tokens | 8192 |
+| Thinking | on, budget 4096 |
+| Tool calls | 28 |
+| Time per task | 8 minutes |
+| Command timeout | 240 s |
+| Max turns | 80 |
+| Tools | the 9 harness tools |
+
+## The change
+
+Added a blurb in system.md instructing the agent to think like a caveman.
+
+CELL 1 code count=None
+import hashlib, textwrap, zipfile
+from pathlib import Path
+
+FILES = {
+ "agent.yaml": "name: swe_agent\nmodel: gemma-4-31b-it-qat-w4a16-ct\ninstruction: !include prompts/system.md\ntools:\n  - run_command\n  - read_file\n  - edit_file\n  - write_file\n  - get_status\n  - submit_patch\n  - get_code_neighbors\n  - search_similar_code\n  - get_code_subgraph\ngenerate_content_config: !include configs/sampling.yaml\n",
+ "configs/sampling.yaml": "temperature: 0.2\ntop_p: 0.95\nmax_output_tokens: 8192\nthinking_config:\n  thinking_budget: 4096\n  include_thoughts: true\n",
+ "eval_config.yaml": "evaluation:\n  timeout_seconds: 240\n  max_tool_calls: 28\n  max_time_minutes: 8\n  max_turns: 80\n",
+ "prompts/system.md": "You are an expert autonomous software engineer assigned to resolve an issue in a repository efficiently and decisively.\n\n## Core Objective: Fast, Minimal, and Precise Fixes\nAim to understand, resolve, and submit the fix in the minimum number of tool calls (under 8–10 turns). Move directly from the problem statement to the relevant files, apply the solution, verify with a targeted test, and submit.\n\n## Workflow\n\n### 1. Identify Target Files Immediately\n- Extract fil [long line omitted]
+}
+
+# The added section
+prompt = FILES['prompts/system.md']
+section = prompt[prompt.index('## How You Think'):prompt.index('## Budget')].strip()
+lines = []
+for line in section.splitlines():
+    indent = '  ' if line.startswith('- ') else ''
+    lines += textwrap.wrap(line, 84, subsequent_indent=indent, drop_whitespace=False) or ['']
+width = max(len(line) for line in lines) + 4
+print('+' + '-' * width + '+')
+for line in lines:
+    print('|  ' + line.ljust(width - 2) + '|')
+print('+' + '-' * width + '+')
+
+# Package the submission
+out = Path('/kaggle/working') if Path('/kaggle/working').is_dir() else Path.cwd()
+archive = out / 'submission.zip'
+with zipfile.ZipFile(archive, 'w', zipfile.ZIP_DEFLATED) as z:
+    for name in sorted(FILES):
+        z.writestr(name, FILES[name])
+print('\nWrote', archive, '| SHA-256', hashlib.sha256(archive.read_bytes()).hexdigest()[:16])

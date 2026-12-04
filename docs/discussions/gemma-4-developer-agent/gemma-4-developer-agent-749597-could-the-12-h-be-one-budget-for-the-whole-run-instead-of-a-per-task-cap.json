@@ -1,0 +1,54 @@
+{
+  "topic": {
+    "id": 749597,
+    "title": "Could the 12 h be one budget for the whole run, instead of a per-task cap?",
+    "url": "/competitions/gemma-4-developer-agent/discussion/749597",
+    "postDate": "2026-10-15T14:59:35.612Z",
+    "lastCommentDate": null,
+    "authorName": "Vaibhav Nakrani",
+    "authorUrl": "https://www.kaggle.com/vaibhavnakrani",
+    "votes": 1,
+    "commentCount": 3,
+    "forumName": "Google - The Gemma 4 Developer Agent Competition",
+    "forumId": 11630393,
+    "content": "<p>Hi <a href=\"/ryanholbrook\" target=\"_blank\">@ryanholbrook</a> ,</p>\n<p>Quick idea on the time limit.</p>\n<p>Right now the only safe way to stay under 12 h is to give every task about 6 minutes, because each task's clock is independent and going over errors the whole submission. But tasks are very uneven. In our local runs half of them finish in 2–3 minutes and the ones that take 8–15 are often the ones we end up solving. With a 6-minute cap we lose around 45% of our solves, while a lot of the 12 hours sits unused on the easy tasks.</p>\n<p>What I'd love is for the 12 h to be the only limit: let the agent spend it however it needs, and if the run doesn't get to the last few tasks, score those as 0. You mentioned in #745805 that you were reconsidering the \"unfinished tasks = 0\" change. With that in place, teams could drop the per-task cap and just optimize total time, which is also much easier to measure offline (it's a sum of tokens and tool calls, same on any GPU).</p>\n<p>Would that be doable?</p>\n<p>Thanks for all the work on this.</p>"
+  },
+  "comment_pages": [
+    {
+      "page_token": null,
+      "next_page_token": null,
+      "comments": [
+        {
+          "id": 3539198,
+          "authorName": "Ryan Holbrook",
+          "authorUrl": "",
+          "postDate": "2026-10-15T15:04:26.140Z",
+          "content": "<p>Hi <a href=\"/vaibhavnakrani\" target=\"_blank\">@vaibhavnakrani</a>,</p>\n<p>Thanks for bringing this up. Naively setting unfinished tasks to 0 could lead to inconsistent results on the public and private leaderboards. I will try to think of other ways we could allow teams to better utilize the 12 hours, though.</p>",
+          "votes": 1,
+          "replies": [
+            {
+              "id": 3539340,
+              "authorName": "Yuankun Zou",
+              "authorUrl": "",
+              "postDate": "2026-10-15T19:33:16.433Z",
+              "content": "<p>Hi <a href=\"/ryanholbrook\" target=\"_blank\">@ryanholbrook</a> </p>\n<p>I think a good way might be adding a tool that will return the remaining time. Hope this helps!</p>",
+              "votes": 0,
+              "replies": []
+            },
+            {
+              "id": 3539626,
+              "authorName": "Murugesan Narayanaswamy",
+              "authorUrl": "",
+              "postDate": "2026-10-16T07:17:45.373Z",
+              "content": "<p>Why not change the metric to give also weightage to the time taken to fix an issue while also giving more overall time for the tasks?</p>",
+              "votes": 0,
+              "replies": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "source": "https://www.kaggle.com/competitions/gemma-4-developer-agent/discussion/749597",
+  "retrieved_at": "2026-10-17T09:06:59.772244+00:00"
+}

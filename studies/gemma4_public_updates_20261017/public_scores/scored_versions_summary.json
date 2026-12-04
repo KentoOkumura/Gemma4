@@ -1,0 +1,135 @@
+[
+  {
+    "ref": "flexonafft/gemma-4-budget-aware-coding-agent-v2",
+    "bestSubmissionScore": {
+      "scoreFormatted": "0.22",
+      "kernelVersionName": "--try batched-search & edit-recovery",
+      "kernelVersionNumber": 10,
+      "kernelSessionUrl": "/code/flexonafft/gemma-4-budget-aware-coding-agent-v2?scriptVersionId=357955943"
+    },
+    "submission": {
+      "id": 57139437,
+      "sourceScriptVersionId": 357955943,
+      "scoreFormatted": "0.22"
+    },
+    "kernel": {
+      "id": 135978120,
+      "title": "Gemma 4 | Budget - Aware Coding Agent v2",
+      "bestPublicScore": 0.22,
+      "updatedTime": "2026-10-13T10:14:40.733333300Z"
+    },
+    "kernelRun": {
+      "id": 357955943,
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "ref": "jvnhonglei/gemma-4-superagent-reproduction",
+    "bestSubmissionScore": {
+      "scoreFormatted": "0.20",
+      "kernelVersionNumber": 1,
+      "kernelSessionUrl": "/code/jvnhonglei/gemma-4-superagent-reproduction?scriptVersionId=358224038"
+    },
+    "submission": {
+      "id": 57170394,
+      "sourceScriptVersionId": 358224038,
+      "scoreFormatted": "0.20"
+    },
+    "kernel": {
+      "id": 138615187,
+      "title": "Gemma 4 SuperAgent Reproduction",
+      "bestPublicScore": 0.2,
+      "updatedTime": "2026-10-14T05:33:08.933333300Z"
+    },
+    "kernelRun": {
+      "id": 358224038,
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "ref": "honghanhhh/gemma-4-baseline-lb-0-24",
+    "bestSubmissionScore": {
+      "scoreFormatted": "0.18",
+      "kernelVersionNumber": 3,
+      "kernelSessionUrl": "/code/honghanhhh/gemma-4-baseline-lb-0-24?scriptVersionId=355856877"
+    },
+    "submission": null,
+    "kernel": {
+      "id": 137377463,
+      "title": "Gemma 4 Baseline | LB 0.24",
+      "bestPublicScore": 0.18,
+      "updatedTime": "2026-10-14T13:22:55.820Z"
+    },
+    "kernelRun": {
+      "id": 358348855,
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "ref": "lynnsakurai/gemma-4-budget-fit-agent-w-bounded-rescue",
+    "bestSubmissionScore": {
+      "scoreFormatted": "0.18",
+      "kernelVersionNumber": 2,
+      "kernelSessionUrl": "/code/lynnsakurai/gemma-4-budget-fit-agent-w-bounded-rescue?scriptVersionId=358320692"
+    },
+    "submission": {
+      "id": 57230633,
+      "sourceScriptVersionId": 358677131,
+      "scoreFormatted": "0.15"
+    },
+    "kernel": {
+      "id": 138663200,
+      "title": "Gemma 4: Budget-Fit Agent w/ Bounded Rescue",
+      "bestPublicScore": 0.18,
+      "updatedTime": "2026-10-15T12:40:46.906666700Z"
+    },
+    "kernelRun": {
+      "id": 358677131,
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "ref": "dmitriigluzdov/gemma-4-public-agent-ideas-and-evidence",
+    "bestSubmissionScore": {
+      "scoreFormatted": "0.18",
+      "kernelVersionNumber": 1,
+      "kernelSessionUrl": "/code/dmitriigluzdov/gemma-4-public-agent-ideas-and-evidence?scriptVersionId=358528774"
+    },
+    "submission": {
+      "id": 57302563,
+      "sourceScriptVersionId": 359282691
+    },
+    "kernel": {
+      "id": 138777062,
+      "title": "Gemma 4: Public Agent Ideas and Evidence",
+      "bestPublicScore": 0.18,
+      "updatedTime": "2026-10-17T08:03:09.726666700Z"
+    },
+    "kernelRun": {
+      "id": 359282691,
+      "status": "COMPLETE"
+    }
+  },
+  {
+    "ref": "lambdaderta/single-agent-tuning",
+    "bestSubmissionScore": {
+      "scoreFormatted": "0.17",
+      "kernelVersionNumber": 2,
+      "kernelSessionUrl": "/code/lambdaderta/single-agent-tuning?scriptVersionId=358766411"
+    },
+    "submission": {
+      "id": 57281809,
+      "sourceScriptVersionId": 359129363
+    },
+    "kernel": {
+      "id": 137943956,
+      "title": "Single-Agent tuning",
+      "bestPublicScore": 0.17,
+      "updatedTime": "2026-10-16T20:00:31.633333300Z"
+    },
+    "kernelRun": {
+      "id": 359129363,
+      "status": "COMPLETE"
+    }
+  }
+]

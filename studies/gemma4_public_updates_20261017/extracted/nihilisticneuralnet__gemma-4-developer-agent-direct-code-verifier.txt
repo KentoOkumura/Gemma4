@@ -1,0 +1,137 @@
+
+CELL 0 markdown count=None
+## 1. CPU build settings and exact baseline
+
+CELL 1 code count=None
+from pathlib import Path
+import hashlib
+import json
+import os
+import re
+import zipfile
+import yaml
+
+OUTPUT_DIR=Path(os.environ.get('GEMMA_OUTPUT_ROOT','/kaggle/working'))
+if not OUTPUT_DIR.is_dir() and 'GEMMA_OUTPUT_ROOT' not in os.environ:
+    OUTPUT_DIR=Path.cwd()/'gemma4_v4_output'
+OUTPUT_DIR.mkdir(parents=True,exist_ok=True)
+SELECTED_VARIANT='combined'  # baseline_022 | compact_prompt | lean_tools | combined
+ZIP_PATH=OUTPUT_DIR/'submission.zip'
+
+BASELINE_FILES = {'agent.yaml': 'name: swe_agent\nmodel: gemma-4-31b-it-qat-w4a16-ct\ninstruction: !include prompts/system.md\ntools:\n  - run_command\n  - read_file\n  - edit_file\n  - write_file\n  - get_status\n  - submit_patch\n  - get_code_neighbors\n  - search_similar_code\n  - get_code_subgraph\ngenerate_content_config: !include configs/sampling.yaml\n', 'configs/sampling.yaml': 'temperature: 0.2\ntop_p: 0.95\nmax_output_tokens: 8192\nthinking_config:\n  thinking_budget: 4096\n  include_t [long line omitted]
+
+CELL 2 markdown count=None
+## 2. Compact repair instruction
+
+CELL 3 code count=None
+SYSTEM_PROMPT = "You are an autonomous Python engineer fixing the user's issue in /workspace.\nDeliver a minimal correct implementation patch and call submit_patch once.\n\nBUDGET AND FINISHING\nYou have 28 paid tool calls and 8 minutes. Aim to locate in 3-6 calls and make\nan evidence-based source edit by call 8-10, never spend 12 calls only reading.\nDo not guess arbitrary code merely to create a diff. Think briefly about the\ncause, then act. After call 20, or with under 90 seconds left, stop [long line omitted]
+assert not re.search(r'\{[^{}]+\}',SYSTEM_PROMPT), 'Unexpected ADK state interpolation'
+print('Baseline prompt chars:',len(BASELINE_FILES['prompts/system.md']))
+print('Candidate prompt chars:',len(SYSTEM_PROMPT))
+
+CELL 4 markdown count=None
+## 3. Tool ablation — remove unused schemas, retain precise editing
+
+The supported registry allows any subset of the nine built-ins. The lean candidate retains `run_command`, `read_file`, `edit_file`, `write_file`, `get_status` and `submit_patch`. Python snippets and shell commands execute inside the task sandbox through the existing `run_command`; the archive does not install a new tool implementation.
+
+Model and generation settings are unchanged: `gemma-4-31b-it-qat-w4a16-ct`, temperature 0.2, top-p 0.95, output 8192, thinking enabled with budget 4096. Limits remain 28 calls, 8 minutes, 80 turns and 240-second timeout. There is no new model-serving assumption.
+
+CELL 5 code count=None
+LEAN_ROOT=BASELINE_FILES['agent.yaml']
+for tool in ('get_code_neighbors','search_similar_code','get_code_subgraph'):
+    old='  - '+tool+'\n'
+    assert LEAN_ROOT.count(old)==1
+    LEAN_ROOT=LEAN_ROOT.replace(old,'',1)
+FILE_SETS=dict()
+for name,change_prompt,change_tools in (
+    ('baseline_022',False,False),('compact_prompt',True,False),
+    ('lean_tools',False,True),('combined',True,True)):
+    files=dict(BASELINE_FILES)
+    if change_prompt:files['prompts/system.md']=SYSTEM_PROMPT
+    if change_tools:files['agent.yaml']=LEAN_ROOT
+    FILE_SETS[name]=files
+assert SELECTED_VARIANT in FILE_SETS
+
+CELL 6 markdown count=None
+## 4. Configuration and archive checks
+
+The control must reproduce the exact ZIP hash printed by the attached 0.22 notebook. Sampling and evaluation YAML must match it byte-for-byte for every candidate. The loader checks local includes, declared tool sets, supported model alias and accidental state placeholders.
+
+Stage/call thresholds and test-output handling are agent instructions. The deterministic builder enforces only config/ZIP properties; it cannot enforce model behavior.
+
+CELL 7 code count=None
+FULL_TOOLS=set(['run_command','read_file','edit_file','write_file','get_status','submit_patch',
+                'get_code_neighbors','search_similar_code','get_code_subgraph'])
+LEAN_TOOLS=FULL_TOOLS-set(['get_code_neighbors','search_similar_code','get_code_subgraph'])
+BUDGET=dict(timeout_seconds=240,max_tool_calls=28,max_time_minutes=8,max_turns=80)
+SAMPLING=yaml.safe_load(BASELINE_FILES['configs/sampling.yaml'])
+
+def validate(name,files):
+    assert set(files)==set(BASELINE_FILES)
+    for relative in ('configs/sampling.yaml','eval_config.yaml'):
+        assert files[relative]==BASELINE_FILES[relative]
+    class Loader(yaml.SafeLoader):pass
+    def include(loader,node):
+        target=Path(loader.name).parent/loader.construct_scalar(node)
+        assert not target.is_absolute() and '..' not in target.parts
+        relative=target.as_posix();assert relative in files
+        if target.suffix=='.md':return files[relative]
+        child=Loader(files[relative]);child.name=relative
+        try:return child.get_single_data()
+        finally:child.dispose()
+    Loader.add_constructor('!include',include)
+    loader=Loader(files['agent.yaml']);loader.name='agent.yaml'
+    try:agent=loader.get_single_data()
+    finally:loader.dispose()
+    assert agent['model']=='gemma-4-31b-it-qat-w4a16-ct'
+    assert agent['instruction']==files['prompts/system.md']
+    expected=LEAN_TOOLS if name in ('lean_tools','combined') else FULL_TOOLS
+    assert set(agent['tools'])==expected
+    assert agent['generate_content_config']==SAMPLING
+    assert yaml.safe_load(files['eval_config.yaml'])['evaluation']==BUDGET
+    assert not re.search(r'\{[^{}]+\}',agent['instruction'])
+    return agent
+
+def package(name,files,path):
+    validate(name,files)
+    with zipfile.ZipFile(path,'w') as archive:
+        for relative,content in sorted(files.items()):
+            entry=zipfile.ZipInfo(relative,date_time=(1980,1,1,0,0,0))
+            entry.compress_type=zipfile.ZIP_DEFLATED;entry.external_attr=0o100644<<16
+            archive.writestr(entry,content.encode())
+    with zipfile.ZipFile(path) as archive:
+        assert archive.testzip() is None
+        assert set(archive.namelist())==set(files)
+        for relative,content in files.items():assert archive.read(relative)==content.encode()
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+HASHES=dict()
+for name,files in FILE_SETS.items():
+    HASHES[name]=package(name,files,OUTPUT_DIR/(name+'.zip'))
+assert HASHES['baseline_022']=='6ff73d104725cc31deadd18787f3f55e5ce534889cec82387e3b280637d34887'
+SELECTED_HASH=package(SELECTED_VARIANT,FILE_SETS[SELECTED_VARIANT],ZIP_PATH)
+print('Submission:',ZIP_PATH)
+print('Variant:',SELECTED_VARIANT,'SHA256:',SELECTED_HASH)
+
+CELL 8 markdown count=None
+## 5. Tool-use mechanics made concrete
+
+- **Search:** the harness truncates command output at 5,000 characters, so a shorter labeled result is more useful than a broad search whose useful tail disappears.
+- **Editing:** independent exact replacements can share a Python command, but every old substring must be validated before any file is written. A failed match should leave the checkout untouched.
+- **Verification:** pytest's final failure details often appear after its progress/header output. Capturing the output and preserving its original exit code avoids losing the useful traceback or treating `tail` success as test success.
+- **Finishing:** `get_status.patch_size` describes submitted state. An unsent source edit can exist even when this field is zero. `git add -N .` exposes genuinely new source files to the final diff; `submit_patch` remains terminal.
+
+These are ways to use existing tools, not extra declarations that the closed registry cannot compile.
+
+CELL 9 code count=None
+CARD=dict(version='budget_aware_v4_compact_lean',selected=SELECTED_VARIANT,
+    user_reported_scores=dict(previous_v8=0.17,baseline_v2=0.22),
+    new_score=None,gpu_evaluation_executed=False,
+    archive_sha256=SELECTED_HASH,variant_hashes=HASHES,
+    shared_budget=BUDGET,shared_sampling=SAMPLING,
+    prompt_chars=dict(baseline=len(BASELINE_FILES['prompts/system.md']),candidate=len(SYSTEM_PROMPT)),
+    tool_counts=dict(baseline=len(FULL_TOOLS),lean=len(LEAN_TOOLS)),
+    limits='Public score improvement unverified; 120 tasks reaching an 8-minute cap would require 16 hours before setup.')
+(OUTPUT_DIR/'experiment_card.json').write_text(json.dumps(CARD,indent=2))
+print(json.dumps(CARD,indent=2))
+print('CPU build complete. Four-L4 inference and competition scoring were not run.')

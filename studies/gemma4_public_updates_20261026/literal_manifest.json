@@ -1,0 +1,65 @@
+[
+  {
+    "ref": "honghanhhh/gemma-4-baseline-lb-0-24",
+    "cell": 1,
+    "variable": "FILES",
+    "path": "studies/gemma4_public_updates_20261026/bundle_literals/honghanhhh__gemma-4-baseline-lb-0-24__FILES.json",
+    "files_sha256": "4a65b9a74a0b93cab444578ca5380aea4cbd198380b1c3126baeb4977a547ff5"
+  },
+  {
+    "ref": "leoprovorov/single-agent-anytime-patch",
+    "cell": 1,
+    "variable": "FILES",
+    "path": "studies/gemma4_public_updates_20261026/bundle_literals/leoprovorov__single-agent-anytime-patch__FILES.json",
+    "files_sha256": "b8905aeba1174512a63a6f8f2d14c7fa58049bbdca33550a9a6ca4e0a01c830c"
+  },
+  {
+    "ref": "lynnsakurai/gemma-4-budget-fit-agent-w-bounded-rescue",
+    "cell": 1,
+    "variable": "FILES",
+    "path": "studies/gemma4_public_updates_20261026/bundle_literals/lynnsakurai__gemma-4-budget-fit-agent-w-bounded-rescue__FILES.json",
+    "files_sha256": "fa32da587b5dc40943ab027404c3eb2a94e12704a11f9875ad857d4f9fed666c"
+  },
+  {
+    "ref": "davis0178/gemma-4-agent-baseline",
+    "cell": 3,
+    "variable": "REFERENCE_TEXT",
+    "path": "studies/gemma4_public_updates_20261026/bundle_literals/davis0178__gemma-4-agent-baseline__REFERENCE_TEXT.json",
+    "files_sha256": "14a35290aea054ca64483058c5b3512bc02c162761e5a9d17f2e6366e87e8e72"
+  },
+  {
+    "ref": "shorooghahmadi/gemma-4-budget-aware-agent-v10-v2",
+    "cell": 1,
+    "variable": "FILES",
+    "path": "studies/gemma4_public_updates_20261026/bundle_literals/shorooghahmadi__gemma-4-budget-aware-agent-v10-v2__FILES.json",
+    "files_sha256": "56010e9e9d4c7f33856ce49d12ec3edae5c912261986e999a4aa989b3cd463cb"
+  },
+  {
+    "ref": "shorooghahmadi/budget-aware-v10-heredoc-edits",
+    "cell": 1,
+    "variable": "FILES",
+    "path": "studies/gemma4_public_updates_20261026/bundle_literals/shorooghahmadi__budget-aware-v10-heredoc-edits__FILES.json",
+    "files_sha256": "d2e5076294db651a61c8fad9cb7ea0ffba6135ac7b7221f28673c5a26a3253b1"
+  },
+  {
+    "ref": "denpugovkin/gemma-4-same-check-before-and-after",
+    "cell": 1,
+    "variable": "CANDIDATE_FILES",
+    "path": "studies/gemma4_public_updates_20261026/bundle_literals/denpugovkin__gemma-4-same-check-before-and-after__CANDIDATE_FILES.json",
+    "files_sha256": "efd02d37e3bd907cd703a5e981f7bc4d51031ed2f7de3dbf01a6694be2533db1"
+  },
+  {
+    "ref": "denpugovkin/gemma-4-same-check-before-and-after",
+    "cell": 1,
+    "variable": "CONTROL_FILES",
+    "path": "studies/gemma4_public_updates_20261026/bundle_literals/denpugovkin__gemma-4-same-check-before-and-after__CONTROL_FILES.json",
+    "files_sha256": "fd4091c56ab26e05e747b891b04f13cae32332647635d76200190b328784fa3a"
+  },
+  {
+    "ref": "averywright/gemma-4-caveman-thinking-0-20",
+    "cell": 1,
+    "variable": "FILES",
+    "path": "studies/gemma4_public_updates_20261026/bundle_literals/averywright__gemma-4-caveman-thinking-0-20__FILES.json",
+    "files_sha256": "a30848328ef7b2993ccf9b19b0580b30c43338a500d38da170ad0adc66206097"
+  }
+]

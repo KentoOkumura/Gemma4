@@ -1,0 +1,27 @@
+{
+  "id": "avikdas567/dual-space-spectral-graph-swe-agent-for-gemma-4",
+  "id_no": 135621416,
+  "title": "Dual-Space Spectral Graph SWE Agent for Gemma 4",
+  "code_file": "dual-space-spectral-graph-swe-agent-for-gemma-4.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "artificial intelligence",
+    "coding",
+    "software",
+    "programming",
+    "nlp"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "gemma-4-developer-agent"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-private-byod/python@sha256:37c64f7dd9c54116ecd1bcc88817c5469b88387388fade02bfa8bf3fc647d461",
+  "machine_shape": "NvidiaTeslaT4"
+}

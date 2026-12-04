@@ -1,0 +1,754 @@
+
+CELL 0 code count=None
+# This Python 3 environment comes with many helpful analytics libraries installed
+# It is defined by the kaggle/python Docker image: https://github.com/kaggle/docker-python
+# For example, here's several helpful packages to load
+
+import numpy as np # linear algebra
+import pandas as pd # data processing, CSV file I/O (e.g. pd.read_csv)
+
+# Input data files are available in the read-only "../input/" directory
+# For example, running this (by clicking run or pressing Shift+Enter) will list all files under the input directory
+
+import os
+for dirname, _, filenames in os.walk('/kaggle/input'):
+    for filename in filenames:
+        print(os.path.join(dirname, filename))
+
+# You can write up to 20GB to the current directory (/kaggle/working/) that gets preserved as output when you create a version using "Save & Run All" 
+# You can also write temporary files to /kaggle/temp/, but they won't be saved outside of the current session
+
+# Use the kagglehub client library to attach Kaggle resources like competitions, datasets, and models to your session
+# Learn more about kagglehub: https://github.com/Kaggle/kagglehub/blob/main/README.md
+
+import kagglehub
+# kagglehub.dataset_download('<owner>/<dataset-slug>')
+
+CELL 1 markdown count=None
+# Where Is the Bug? 
+### How much of a small coding agent's hardest step can be solved *before* the model runs?
+**Gemma 4 Developer Agent: Paper Track**
+
+---
+**The problem.** A Gemma 4 agent gets a bug report and a repository, and must produce a fix. One public write-up for this competition attributes ~40% of failures to *localization*: the agent edits the wrong file.
+
+**Our question.** How often does the bug report already point to the file to fix, and how far can cheap, model-free search get? Then: does giving Gemma 4 that head start help it fix more bugs?
+
+**Why it matters.** Every tool call spent searching costs context and time that could go to the fix. If localization is free, a small local model can spend its whole budget on fixing.
+
+**Plan**
+1. Understand the tasks: sections 1–5
+2. Cheap localization vs. the answer key: sections 6–10
+3. Gemma 4: what should a small model see? sections 11–14
+4. Figures for the paper: section 15
+
+CELL 2 markdown count=None
+## 1. Setup
+We use the 129 public development tasks (`tasks.jsonl`). Each one is a real bug report plus the fix its developers actually merged, which gives us an answer key. No GPU needed yet.
+
+CELL 3 code count=None
+import json, re
+from pathlib import Path
+
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+
+pd.set_option("display.max_colwidth", 100)
+WORK = Path("/kaggle/working")
+
+TASKS_PATH = next(Path("/kaggle/input").rglob("tasks.jsonl"), None)
+assert TASKS_PATH, "tasks.jsonl not found: Add Input → Competitions → Gemma 4 Developer Agent"
+tasks = pd.read_json(TASKS_PATH, lines=True)
+
+print(f"{TASKS_PATH}\n{len(tasks)} tasks | columns: {list(tasks.columns)}")
+tasks["repo"].value_counts()
+
+CELL 4 markdown count=None
+## 2. One task, end to end
+Before computing anything, read one task in full. Every number below is built from these fields.
+
+CELL 5 code count=None
+example = tasks.iloc[0]
+for col, val in example.items():
+    text = val if isinstance(val, str) else json.dumps(val, default=str)
+    print(f"── {col}  ({len(text):,} chars)\n{text[:500]}\n")
+
+CELL 6 markdown count=None
+## 3. How big is a fix?
+The reference fix is a unified diff (`diff --git a/… b/…`). From it we read which **files**, how many **hunks** (edited blocks) and how many **lines** the real fix touched, plus the **function/class** each hunk sits in (git writes it in the `@@` header).
+This gives task difficulty, and the answer key for Part 2: did a search method find the right file?
+
+Difficulty: **easy** = 1 file and ≤ 10 lines · **hard** = 3+ files or > 50 lines · **medium** = the rest.
+
+CELL 7 code count=None
+def pick(*names):
+    """First column name that exists (guards against field-name differences)."""
+    found = next((n for n in names if n in tasks.columns), None)
+    assert found, f"none of {names} in {list(tasks.columns)}"
+    return found
+
+PATCH = pick("patch", "gold_patch", "reference_patch")
+ISSUE = pick("problem_statement", "issue", "issue_text", "instruction")
+
+FILE_RE     = re.compile(r"^(?:---|\+\+\+) [ab]/(\S+)", re.M)            # diffs here have no "diff --git" line
+HEADER_RE   = re.compile(r"^(?:---|\+\+\+) (?:[ab]/|/dev/null)")         # file headers, not code lines
+HUNK_SYMBOL = re.compile(r"^@@[^@]*@@\s*(?:async\s+)?(?:def|class)\s+(\w+)", re.M)
+
+def patch_stats(patch: str) -> dict:
+    lines = patch.splitlines()
+    files = list(dict.fromkeys(FILE_RE.findall(patch)))
+    # a file whose diff starts at line 0 of the old version did not exist before the fix
+    new = [FILE_RE.search(b).group(1) for b in re.split(r"(?m)^(?=--- )", patch)
+           if FILE_RE.search(b) and re.search(r"(?m)^@@ -0,0 ", b)]
+    return {
+        "files": files,
+        "existing_files": [f for f in files if f not in new],
+        "n_hunks": sum(l.startswith("@@") for l in lines),
+        "lines_changed": sum(l[:1] in ("+", "-") and not HEADER_RE.match(l) for l in lines),
+        "symbols": sorted({s for s in HUNK_SYMBOL.findall(patch) if len(s) > 3}),  # skip tiny names like "get"
+    }
+
+stats = pd.DataFrame([patch_stats(p) for p in tasks[PATCH]])
+stats["n_files"] = stats["files"].str.len()
+stats["new_file_only"] = stats["existing_files"].str.len() == 0
+stats["difficulty"] = np.select(
+    [(stats.n_files == 1) & (stats.lines_changed <= 10), (stats.n_files >= 3) | (stats.lines_changed > 50)],
+    ["easy", "hard"], default="medium")
+tasks = tasks.drop(columns=stats.columns, errors="ignore").join(stats)
+
+dates = pd.to_datetime(tasks["created_at"])
+print(f"created: {dates.min():%Y-%m-%d} → {dates.max():%Y-%m-%d}")
+print("difficulty:", tasks["difficulty"].value_counts().to_dict())
+print("fixes touching test files:", tasks["files"].map(lambda fs: any("test" in f for f in fs)).sum())
+print("fixes that only create new files (nothing to localize):", tasks["new_file_only"].sum())
+tasks.groupby("repo").agg(
+    tasks=("n_files", "size"),
+    median_files=("n_files", "median"),
+    median_lines=("lines_changed", "median"),
+    single_file_pct=("n_files", lambda s: round(100 * (s == 1).mean())),
+).sort_values("tasks", ascending=False)
+
+CELL 8 code count=None
+fig, (a, b) = plt.subplots(1, 2, figsize=(11, 3.6))
+tasks["n_files"].value_counts().sort_index().plot.bar(ax=a, color="#2a78d6", rot=0)
+a.set(title="Files changed per fix", xlabel="files", ylabel="tasks")
+b.hist(tasks["lines_changed"].clip(lower=1),
+       bins=np.geomspace(1, tasks["lines_changed"].max() + 1, 15), color="#2a78d6")
+b.set(xscale="log", title="Lines changed per fix (log scale)", xlabel="lines added + removed", ylabel="tasks")
+for ax in (a, b):
+    ax.spines[["top", "right"]].set_visible(False)
+plt.tight_layout()
+plt.show()
+
+CELL 9 markdown count=None
+## 4. Does the bug report name the file?
+The cheapest localizer is *reading*. If the report already says `fastapi/routing.py` or mentions `add_api_route`, the agent shouldn't need to search.
+We check four signals, strongest first: full **path**, **file** name, **module** path (`fastapi.routing`), and the **symbol** (function/class) the fix edits.
+
+CELL 10 code count=None
+def named_in_issue(issue, files, symbols) -> dict:
+    text = str(issue or "")
+    low = text.lower()
+    modules = [f.removeprefix("src/").removesuffix(".py").replace("/", ".") for f in files]
+    return {
+        "named_path":   any(f.lower() in low for f in files),
+        "named_file":   any(Path(f).name.lower() in low for f in files),
+        "named_module": any(m.lower() in low for m in modules),
+        "named_symbol": any(re.search(rf"\b{re.escape(s)}\b", text) for s in symbols),
+    }
+
+hits = pd.DataFrame([named_in_issue(*r) for r in zip(tasks[ISSUE], tasks["files"], tasks["symbols"])])
+hits["named_any"] = hits.any(axis=1)
+tasks = tasks.drop(columns=hits.columns, errors="ignore").join(hits)
+
+cols = list(hits.columns)
+table = (100 * tasks.groupby("repo")[cols].mean()).round()
+table.loc["ALL"] = (100 * tasks[cols].mean()).round()
+print("% of tasks whose bug report names the fix location:")
+display(table)
+print("\n…by difficulty:")
+display((100 * tasks.groupby("difficulty")["named_any"].mean()).round().to_frame("named_any_%"))
+
+CELL 11 markdown count=None
+### 4b. How much does the report actually say?
+Some "bug reports" are unfilled pull-request templates (see the example in section 2). We strip template instructions (`<!-- … -->`) and headings, then count the words left. A report with **under 30 words** is counted as *thin*: the agent has almost nothing to go on.
+
+CELL 12 code count=None
+def informative_text(issue) -> str:
+    text = re.sub(r"<!--.*?-->", " ", str(issue or ""), flags=re.S)  # template instructions
+    text = re.sub(r"(?m)^#+ .*$", " ", text)                          # headings like "## Description"
+    return " ".join(text.split())
+
+tasks["issue_words"] = tasks[ISSUE].map(lambda t: len(informative_text(t).split()))
+tasks["thin_issue"] = tasks["issue_words"] < 30
+tasks["pr_template"] = tasks[ISSUE].str.contains("## Pull Request", regex=False)
+
+pct = lambda s: round(100 * s.mean())
+display(tasks.groupby("repo").agg(median_words=("issue_words", "median"),
+                                  thin_pct=("thin_issue", pct),
+                                  pr_template_pct=("pr_template", pct)))
+print("named_any % — thin vs. normal reports:",
+      (100 * tasks.groupby("thin_issue")["named_any"].mean()).round().to_dict())
+
+CELL 13 markdown count=None
+## 5. Save
+Part 2 reuses these per-task stats, so we save them once. Saving also lets anyone check our numbers.
+
+CELL 14 code count=None
+out = WORK / "tasks_part1.jsonl"
+tasks.to_json(out, orient="records", lines=True)
+print(f"saved {out} ({len(tasks)} rows)")
+
+CELL 15 markdown count=None
+## Take-aways (Part 1)
+- **129 tasks, 4 repositories** (fastapi 67, rich 48, requests 13, httpx 1), created Jul 2023 → Jun 2026.
+- **Fixes are small and local.** About 7 in 10 touch a single file; median lines changed: 18 (fastapi), 9 (rich), 4 (requests), with a long tail up to ~10,000. Difficulty: 58 easy, 40 medium, 31 hard. Only 1 task creates new files only.
+- **Reports rarely say where the bug is.** Only **25%** name the fix location (path 5%, file 8%, module 5%, function/class 19%). In 3 of 4 tasks the agent must search.
+- **Many reports are thin.** 54% of `rich` reports have under 30 informative words (median 13). Thin reports name the location less often: **12% vs. 31%**.
+- *Caveat:* the function/class signal uses the name git writes in each hunk's `@@` header, an approximation of the edited function.
+
+→ The fix is usually a few lines in one file; **finding that file** is the open problem. Part 2 measures how far cheap search gets.
+
+CELL 16 markdown count=None
+# Part 2: Cheap localization
+## 6. Get the code at the exact commit
+Each task is pinned to a `base_commit`: the repository as it was *before* the fix. We clone each repository once (bare, no working copy) and read files straight from git at that commit. That's fast, and nothing is checked out 129 times.
+
+CELL 17 code count=None
+import math, subprocess
+from collections import Counter
+
+REPOS = Path("/kaggle/temp/repos")   # scratch space, not saved with the notebook output
+REPOS.mkdir(parents=True, exist_ok=True)
+
+def git(repo, *args, stdin=None) -> bytes:
+    return subprocess.run(["git", "-C", str(repo), *args], input=stdin,
+                          capture_output=True, check=True).stdout
+
+def repo_dir(name):
+    return REPOS / name.replace("/", "__")
+
+def has_commit(repo, sha):
+    return subprocess.run(["git", "-C", str(repo), "cat-file", "-e", f"{sha}^{{commit}}"],
+                          capture_output=True).returncode == 0
+
+def ensure_commit(repo, sha):
+    if not has_commit(repo, sha):   # commit not on a branch: fetch it directly
+        subprocess.run(["git", "-C", str(repo), "fetch", "--quiet", "origin", sha], capture_output=True)
+    return has_commit(repo, sha)
+
+for name in tasks["repo"].unique():
+    if not repo_dir(name).exists():
+        subprocess.run(["git", "clone", "--quiet", "--bare", f"https://github.com/{name}.git",
+                        str(repo_dir(name))], check=True)
+
+tasks["commit_found"] = [ensure_commit(repo_dir(r), c) for r, c in zip(tasks["repo"], tasks["base_commit"])]
+print("base commits found:", tasks["commit_found"].sum(), "of", len(tasks))
+
+CELL 18 markdown count=None
+## 7. Three cheap localizers
+For each task, the **candidates** are the repository's Python source files at that commit (tests and docs excluded). Each method ranks them; we then check where the real fix file lands.
+
+| Method | Idea | Cost |
+|---|---|---|
+| **mentions** | Score files the report points at: path or module (+3), file name (+2), +1 per function/class *defined in the file* that the report names | regex only |
+| **bm25** | Classic search-engine ranking of the report text against each file's code, splitting identifiers (`add_api_route` → `add`, `api`, `route`) | word counts |
+| **hybrid** | Trust explicit mentions first, fall back to BM25 order | both |
+
+A **random** ranking is the floor. Ties are broken with a fixed random seed, so no method gets a free alphabetical advantage.
+
+CELL 19 code count=None
+SKIP_DIRS = re.compile(r"(^|/)(tests?|docs?|docs_src)/")
+DEF_RE = re.compile(r"^[ \t]*(?:async[ \t]+)?(?:def|class)[ \t]+(\w+)", re.M)
+WORD = re.compile(r"[A-Za-z_][A-Za-z0-9_]*")
+
+def candidates(repo, sha) -> list:
+    names = git(repo, "ls-tree", "-r", "--name-only", sha).decode().splitlines()
+    return [n for n in names if n.endswith(".py") and not SKIP_DIRS.search(n)]
+
+def read_files(repo, sha, paths) -> dict:
+    out = git(repo, "cat-file", "--batch", stdin="".join(f"{sha}:{p}\n" for p in paths).encode())
+    files, i = {}, 0
+    for p in paths:                      # each object: "<sha> blob <size>\n<content>\n"
+        j = out.index(b"\n", i)
+        size = int(out[i:j].split()[2])
+        files[p] = out[j + 1 : j + 1 + size].decode("utf-8", "replace")
+        i = j + 2 + size
+    return files
+
+def tokens(text: str) -> list:
+    """Identifiers plus their sub-words: add_api_route → add_api_route, add, api, route."""
+    out = []
+    for w in WORD.findall(text):
+        out.append(w.lower())
+        parts = re.sub(r"([a-z0-9])([A-Z])", r"\1_\2", w).lower().split("_")
+        if len(parts) > 1:
+            out += [p for p in parts if len(p) > 2]
+    return out
+
+def bm25_scores(query: list, docs: dict, k1=1.5, b=0.75) -> dict:
+    tfs = {p: Counter(t) for p, t in docs.items()}
+    n, avg = len(docs), max(np.mean([len(t) for t in docs.values()]), 1)
+    df = Counter(w for tf in tfs.values() for w in tf)
+    q = set(query)
+    return {p: sum(math.log(1 + (n - df[w] + 0.5) / (df[w] + 0.5))
+                   * tf[w] * (k1 + 1) / (tf[w] + k1 * (1 - b + b * len(docs[p]) / avg))
+                   for w in q if w in tf)
+            for p, tf in tfs.items()}
+
+def mention_scores(issue: str, files: dict) -> dict:
+    low, words = issue.lower(), set(WORD.findall(issue))
+    scores = {}
+    for p, code in files.items():
+        module = p.removeprefix("src/").removesuffix(".py").replace("/", ".").lower()
+        defined = {s for s in DEF_RE.findall(code) if len(s) > 3 and not s.startswith("__")}
+        scores[p] = (3 * (p.lower() in low or ("." in module and module in low))
+                     + 2 * (Path(p).name.lower() in low)
+                     + len(defined & words))
+    return scores
+
+def rank(scores: dict, tie: dict) -> list:
+    return sorted(scores, key=lambda p: (-scores[p], tie[p]))
+
+CELL 20 code count=None
+def run_localizers(keep=lambda repo, path: True, seed=0):
+    """Rank candidate files for every task. `keep` filters the candidates; the answer key is always
+    the fix files among *all* Python source files, so a filter that drops them counts as a miss."""
+    rng = np.random.default_rng(seed)
+    rows, shortlists, skipped = [], {}, Counter()
+    for t in tasks.itertuples():
+        if not t.commit_found:
+            skipped["commit missing"] += 1
+            continue
+        repo = repo_dir(t.repo)
+        all_paths = candidates(repo, t.base_commit)
+        gold = set(t.existing_files) & set(all_paths)
+        if not gold:
+            skipped["fix not in a .py source file"] += 1
+            continue
+        paths = [p for p in all_paths if keep(t.repo, p)]
+        files = read_files(repo, t.base_commit, paths)
+        issue = str(getattr(t, ISSUE) or "")
+        tie = dict(zip(paths, rng.permutation(len(paths))))
+
+        me = mention_scores(issue, files)
+        bm_rank = rank(bm25_scores(tokens(issue), {p: tokens(p + "\n" + c) for p, c in files.items()}), tie)
+        bm_pos = {p: i for i, p in enumerate(bm_rank)}
+        rankings = {"mentions": rank(me, tie),
+                    "bm25": bm_rank,
+                    "hybrid": sorted(paths, key=lambda p: (-me[p], bm_pos[p]))}
+
+        for method, ranked in rankings.items():
+            hits = [i + 1 for i, p in enumerate(ranked) if p in gold]
+            rows.append({"instance_id": t.instance_id, "repo": t.repo, "thin_issue": t.thin_issue,
+                         "difficulty": t.difficulty, "method": method, "n_candidates": len(paths),
+                         "n_gold": len(gold & set(paths)), "first_rank": hits[0] if hits else np.inf})
+        shortlists[t.instance_id] = rankings["hybrid"][:10]
+    return pd.DataFrame(rows), shortlists, skipped
+
+res, shortlists, skipped = run_localizers()
+print(f"evaluated {res.instance_id.nunique()} tasks | skipped: {dict(skipped)}")
+print(f"candidate files per task: median {int(res.n_candidates.median())}, max {res.n_candidates.max()}")
+
+CELL 21 markdown count=None
+## 8. Results: is the right file in the top *k*?
+**hit@k** = % of tasks where at least one file of the real fix is among the top *k* ranked files. In practice, *k* is how many files we could hand the agent up front. The random row is computed exactly, not simulated.
+
+CELL 22 code count=None
+K = [1, 3, 5, 10]
+one = res[res.method == "bm25"]   # one row per task
+
+def random_hit(k):
+    return 100 * np.mean([1 - math.comb(n - g, k) / math.comb(n, k) for n, g in zip(one.n_candidates, one.n_gold)])
+
+table = pd.DataFrame({f"hit@{k}": res.groupby("method")["first_rank"].apply(lambda r: 100 * (r <= k).mean())
+                      for k in K})
+table["median rank"] = res.groupby("method")["first_rank"].median()
+table.loc["random (expected)"] = [random_hit(k) for k in K] + [np.nan]
+display(table.reindex(["random (expected)", "mentions", "bm25", "hybrid"]).round(0))
+
+ks = range(1, 11)
+fig, ax = plt.subplots(figsize=(7, 4))
+for method, g in res.groupby("method"):
+    ax.plot(ks, [100 * (g.first_rank <= k).mean() for k in ks], marker="o", label=method)
+ax.plot(ks, [random_hit(k) for k in ks], ls="--", color="grey", label="random")
+ax.set(xlabel="files handed to the agent (k)", ylabel="% tasks with a fix file in top k",
+       title="How often cheap search finds the file to fix", ylim=(0, 100))
+ax.legend(frameon=False)
+ax.spines[["top", "right"]].set_visible(False)
+plt.show()
+
+CELL 23 markdown count=None
+## 9. Where does it fail?
+Averages hide the interesting part. We split **hybrid hit@5** by repository, report quality and difficulty, then read the misses: what did the method rank above the real file?
+
+CELL 24 code count=None
+h = res[res.method == "hybrid"].assign(hit5=lambda d: d.first_rank <= 5)
+for col in ["repo", "thin_issue", "difficulty"]:
+    display((100 * h.groupby(col)["hit5"].mean()).round().to_frame(f"hit@5 % by {col}")
+            .assign(tasks=h.groupby(col).size()))
+
+misses = h[~h.hit5].merge(tasks[["instance_id", "existing_files", "issue_words"]], on="instance_id")
+misses["top3"] = misses["instance_id"].map(lambda i: shortlists[i][:3])
+misses[["instance_id", "issue_words", "first_rank", "existing_files", "top3"]].head(10)
+
+CELL 25 markdown count=None
+### 9b. A fix suggested by the misses: search the library only
+In the misses, repository tooling (`scripts/`, `benchmarks/`, `examples/`) outranks the library code. Bug reports are about the library, so a simple prior is to **rank only files inside the package directory** (`fastapi/`, `rich/`, `src/requests/`, `httpx/`). Fixes outside the package count as misses.
+
+*Caveat:* this rule came from reading misses on these same tasks, so it is a hypothesis checked here, not a held-out result. The paper reports it that way.
+
+CELL 26 code count=None
+def in_package(repo, path):
+    pkg = repo.split("/")[1].lower()          # fastapi, rich, requests, httpx
+    return path.startswith((f"{pkg}/", f"src/{pkg}/"))
+
+res_pkg, _, _ = run_localizers(keep=in_package)
+
+compare = pd.concat(
+    {name: pd.DataFrame({f"hit@{k}": d.groupby("method")["first_rank"].apply(lambda r: 100 * (r <= k).mean())
+                         for k in K})
+     for name, d in [("all source files", res), ("library package only", res_pkg)]}, axis=1)
+display(compare.reindex(["mentions", "bm25", "hybrid"]).round(0))
+
+h_pkg = res_pkg[res_pkg.method == "hybrid"]
+print(f"fixes outside the package (now unfindable): {(h_pkg.n_gold == 0).sum()} of {len(h_pkg)}")
+print(f"candidates per task: median {int(h_pkg.n_candidates.median())} (was {int(res.n_candidates.median())})")
+
+CELL 27 markdown count=None
+- **Searching only the library package helps, at no cost here.** 0 of 125 fixes lie outside it;
+- candidates drop from 74 to 52 per task. Hybrid top-10 rises **76% → 85%**, BM25 top-5 **58% → 70%**.
+- *(Rule derived from reading the misses on these same tasks; see 9b.)*
+
+CELL 28 markdown count=None
+## 10. Save
+Per-task ranks (for the paper's tables) and each task's top-10 shortlist (the input to Part 3).
+
+CELL 29 code count=None
+res.to_csv(WORK / "localization_ranks.csv", index=False)
+(WORK / "shortlists.json").write_text(json.dumps(shortlists, indent=1))
+print("saved localization_ranks.csv and shortlists.json")
+
+CELL 30 markdown count=None
+## Take-aways (Part 2)
+- **125 tasks evaluated** (4 fixes touch only non-Python files). A median of **74 candidate source files** per task: random picks a correct file in the top 5 only **12%** of the time.
+- **Cheap search goes a long way, with no model and no GPU.** *Hybrid* ranks a correct file **1st in 39%** of tasks, **top 5 in 58%**, **top 10 in 76%**; median rank 3.
+- **The signals complement each other.** *Mentions* is precise but plateaus at 54% (when the report names nothing, it has nothing to offer). *BM25* starts weaker but keeps climbing: 78% by top 10.
+- **Thin reports hurt:** top-5 hit rate 49% vs. 62% for normal reports. By repo: rich 48%, fastapi 56%, requests 100% (13 tasks, small repo).
+- **Three failure modes in the misses:** (1) repo tooling outranks library code; (2) large "hub" modules (`routing.py`, `param_functions.py`) attract generic words; (3) 4-word reports leave nothing to search (`rich_4076`: the fix file ranked 141st).
+
+CELL 31 markdown count=None
+# Part 3: Gemma 4 joins in
+## 11. Environment check
+Part 3 asks: **given the cheap top-10 shortlist, can Gemma 4 pick the right file?** In other words, can it turn "in the top 10 for 76% of tasks" into "ranked first"? First we check which GPU and which Gemma 4 weights this notebook can see.
+
+CELL 32 code count=None
+import importlib.util, torch, transformers
+
+gpu = subprocess.run(["nvidia-smi", "--query-gpu=name,memory.total", "--format=csv,noheader"],
+                     capture_output=True, text=True).stdout.strip()
+print("GPU:", gpu or "none")
+print(f"torch {torch.__version__} | transformers {transformers.__version__} | "
+      f"vllm installed: {importlib.util.find_spec('vllm') is not None}")
+
+for cfg in sorted(Path("/kaggle/input").rglob("config.json")):
+    try:
+        c = json.loads(cfg.read_text())
+    except Exception:
+        continue
+    gb = sum(f.stat().st_size for f in cfg.parent.glob("*.safetensors")) / 1e9
+    quant = (c.get("quantization_config") or {}).get("quant_method")
+    print(f"{cfg.parent}\n   type={c.get('model_type')} | quant={quant} | {gb:.1f} GB")
+
+CELL 33 markdown count=None
+## 12. Load Gemma 4
+**Model:** `gemma-4-e4b-it` (instruction-tuned, ~4B effective parameters), split across Kaggle's free **2× T4** GPUs.
+We use **fp16**: the T4 has no native bfloat16, and fp16 is its fast path. A one-word sanity check confirms the model loaded correctly before we spend GPU time.
+
+CELL 34 code count=None
+from transformers import AutoModelForCausalLM, AutoTokenizer
+
+MODEL_DIR = Path("/kaggle/input/models/google/gemma-4/transformers/gemma-4-e4b-it/1")
+DTYPE = torch.float16
+
+tok = AutoTokenizer.from_pretrained(MODEL_DIR)
+try:
+    model = AutoModelForCausalLM.from_pretrained(MODEL_DIR, dtype=DTYPE, device_map="auto", max_memory={0: "11GiB", 1: "14GiB"})
+except ValueError:   # multimodal checkpoints register under a different auto-class
+    from transformers import AutoModelForImageTextToText
+    model = AutoModelForImageTextToText.from_pretrained(MODEL_DIR, dtype=DTYPE, device_map="auto", max_memory={0: "11GiB", 1: "14GiB"})
+model.eval()
+
+@torch.inference_mode()
+def ask(prompt: str, max_new_tokens: int = 32) -> tuple:
+    """Greedy (deterministic) answer to one user message. Returns (text, prompt_tokens)."""
+    enc = tok.apply_chat_template([{"role": "user", "content": prompt}], add_generation_prompt=True,
+                                  enable_thinking=False, return_dict=True, return_tensors="pt").to(model.device)
+    out = model.generate(**enc, max_new_tokens=max_new_tokens, do_sample=False)
+    n = enc["input_ids"].shape[1]
+    return tok.decode(out[0, n:], skip_special_tokens=True).strip(), n
+
+for i in range(torch.cuda.device_count()):
+    print(f"GPU {i}: {torch.cuda.memory_allocated(i) / 1e9:.1f} GB used")
+print("sanity check:", repr(ask("Reply with exactly one word: OK")[0]))
+
+CELL 35 markdown count=None
+## 13. Experiment: can Gemma 4 pick the file?
+**Conditions**
+- **shortlist paths**: Gemma sees the cheap top-10 shortlist (library-only hybrid), paths only.
+- **shortlist + outlines**: the same 10 files plus each file's classes and functions, a ~30-line "table of contents" per file.
+- **all files, no search**: Gemma sees *every* file path in the library package (median 52) with no cheap search. Is the shortlist needed at all?
+
+The shortlist contains a fix file for **85%** of tasks, so 85% is the ceiling for the shortlist conditions.
+
+**Controls**
+- Options are **shuffled** before Gemma sees them, so it can't copy the cheap ranking. We check whether it favours whatever is listed first.
+- **Greedy decoding** (no randomness): the same input always gives the same answer.
+- The order is the only remaining source of variation, so the shortlist conditions run with **3 shuffle seeds**.
+- Each answer is saved as soon as it arrives; rerunning the cell resumes and skips finished ones.
+
+CELL 36 code count=None
+import random, time
+from tqdm.auto import tqdm
+
+OUTLINE_RE = re.compile(r"^ {0,4}(?:async[ \t]+)?(?:def|class)[ \t]+\w+[^\n]*", re.M)
+MAX_ISSUE_CHARS, MAX_OUTLINE = 6000, 30
+
+def outline(code: str) -> list:
+    """Classes, functions and methods (up to one indent level), as a file's table of contents."""
+    lines = [m.group(0).rstrip()[:90] for m in OUTLINE_RE.finditer(code)]
+    extra = len(lines) - MAX_OUTLINE
+    return lines[:MAX_OUTLINE] + ([f"    ... (+{extra} more)"] if extra > 0 else [])
+
+def build_prompt(repo, issue, paths, files=None) -> str:
+    issue = re.sub(r"<!--.*?-->", "", str(issue or ""), flags=re.S).strip()[:MAX_ISSUE_CHARS]
+    blocks = []
+    for i, p in enumerate(paths, 1):
+        body = "\n".join(f"      {l}" for l in outline(files[p])) if files else ""
+        blocks.append(f"[{i}] {p}" + (f"\n{body}" if body else ""))
+    return (f"You are helping fix an issue in the {repo} repository.\n\n"
+            f"ISSUE:\n{issue}\n\n"
+            f"CANDIDATE FILES{' (with the classes and functions they define)' if files else ''}:\n"
+            + "\n".join(blocks)
+            + "\n\nWhich files most likely need to be edited to resolve this issue? "
+              'Answer with the numbers of the 3 most likely files, most likely first, e.g. "4, 1, 7". '
+              "Output only the numbers.")
+
+def parse_picks(text: str, n: int) -> list:
+    picks = []
+    for m in re.findall(r"\d+", text):
+        if 1 <= int(m) <= n and int(m) not in picks:
+            picks.append(int(m))
+    return picks[:3]
+
+_, short_pkg, _ = run_localizers(keep=in_package)   # best cheap shortlist (section 9b)
+by_id = tasks.set_index("instance_id")
+
+# show exactly what Gemma sees, for one task
+iid = next(iter(short_pkg))
+order = short_pkg[iid][:]
+random.Random(iid).shuffle(order)
+t = by_id.loc[iid]
+example = build_prompt(t.repo, t[ISSUE], order, read_files(repo_dir(t.repo), t.base_commit, order))
+print(example[:3000], "\n...")
+
+CELL 37 code count=None
+OUT = WORK / "gemma_rerank.jsonl"
+
+def run_gemma(cond: str, seed: int = 0):
+    """'paths' | 'outline': Gemma picks from the cheap top-10 shortlist.
+       'all_paths' | 'all_outline': Gemma picks from every package file (no cheap search).
+       seed only changes the order options are shown in. Finished answers are skipped."""
+    done = {json.loads(l)["key"] for l in OUT.open()} if OUT.exists() else set()
+    with OUT.open("a") as f:
+        for iid, short in tqdm(short_pkg.items(), total=len(short_pkg), desc=f"{cond}, seed {seed}"):
+            key = f"{iid}|{cond}" + (f"|{seed}" if seed else "")
+            if key in done:
+                continue
+            t = by_id.loc[iid]
+            repo = repo_dir(t.repo)
+            pool = ([p for p in candidates(repo, t.base_commit) if in_package(t.repo, p)]
+                    if cond.startswith("all_") else short)
+            order = pool[:]
+            random.Random(iid if seed == 0 else f"{iid}|{seed}").shuffle(order)   # hide any ranking
+            files = read_files(repo, t.base_commit, order) if cond.endswith("outline") else None
+            t0 = time.time()
+            try:
+                answer, n_tok = ask(build_prompt(t.repo, t[ISSUE], order, files))
+            except torch.cuda.OutOfMemoryError:   # prompt too long for the GPU: recorded as a miss
+                torch.cuda.empty_cache()
+                answer, n_tok = "<out of memory>", None
+            chosen = [order[i - 1] for i in parse_picks(answer, len(order))]
+            ranked = chosen + [p for p in pool if p not in chosen]
+            hits = [i + 1 for i, p in enumerate(ranked) if p in set(t.existing_files)]
+            f.write(json.dumps({"key": key, "instance_id": iid, "condition": cond, "seed": seed,
+                                "n_options": len(order), "answer": answer, "picks": chosen,
+                                "pick_positions": [order.index(p) + 1 for p in chosen],
+                                "first_rank": hits[0] if hits else None, "prompt_tokens": n_tok,
+                                "seconds": round(time.time() - t0, 2)}) + "\n")
+            f.flush()
+
+for seed in (0, 1, 2):
+    for cond in ("paths", "outline"):
+        run_gemma(cond, seed)
+run_gemma("all_paths")
+run_gemma("all_outline")
+print("answers saved:", sum(1 for _ in OUT.open()))
+
+CELL 38 markdown count=None
+## 14. Results: does Gemma 4 beat the cheap ranking?
+1. **Accuracy:** hit@1 / hit@3 per condition, averaged over shuffle seeds (min–max shown), split by thin vs. normal reports.
+2. **Is the gain real?** All conditions run on the *same* 125 tasks, so we compare task by task: how many tasks only A got right vs. only B. A **McNemar test** gives the p-value, and a **bootstrap** over tasks gives a 95% confidence interval for the gain.
+3. **Honesty checks:** unparseable answers, first-position bias (vs. what chance predicts), and cost per call.
+
+CELL 39 code count=None
+from scipy.stats import binomtest
+
+NAMES = {"cheap": "cheap search only",
+         "all_paths": "Gemma: all files, paths", "paths": "Gemma: shortlist, paths",
+         "all_outline": "Gemma: all files + outlines", "outline": "Gemma: shortlist + outlines"}
+g = pd.read_json(OUT, lines=True)
+g["seed"] = g["seed"].fillna(0).astype(int)          # first run (before seeds existed) = seed 0
+g["n_options"] = g["n_options"].fillna(10)
+g["first_rank"] = g["first_rank"].fillna(np.inf)
+base = res_pkg.loc[res_pkg.method == "hybrid", ["instance_id", "first_rank"]].assign(condition="cheap", seed=0)
+allr = (pd.concat([base, g[["instance_id", "first_rank", "condition", "seed"]]])
+          .merge(tasks[["instance_id", "thin_issue"]], on="instance_id")
+          .assign(h1=lambda d: d.first_rank <= 1, h3=lambda d: d.first_rank <= 3))
+
+# 1) accuracy, averaged over shuffle seeds
+per_seed = allr.groupby(["condition", "seed"])[["h1", "h3"]].mean().mul(100)
+summary = per_seed.groupby("condition").agg(hit1=("h1", "mean"), hit1_min=("h1", "min"), hit1_max=("h1", "max"),
+                                             hit3=("h3", "mean"), seeds=("h1", "size"))
+summary["hit1 thin"] = allr[allr.thin_issue].groupby("condition").h1.mean().mul(100)
+summary["hit1 normal"] = allr[~allr.thin_issue].groupby("condition").h1.mean().mul(100)
+summary = summary.reindex(list(NAMES)).rename(index=NAMES).round(0)
+print(f"ceiling for shortlist conditions (fix file in the top 10): {100 * (base.first_rank <= 10).mean():.0f}%")
+display(summary)
+
+# 2) is the gain real? paired comparison on seed 0
+wide = allr[allr.seed == 0].pivot(index="instance_id", columns="condition", values="h1").dropna().astype(int)
+rng = np.random.default_rng(0)
+
+def paired(a, b):
+    x, y = wide[a].to_numpy(), wide[b].to_numpy()
+    only_a, only_b = int((x > y).sum()), int((y > x).sum())
+    p = binomtest(min(only_a, only_b), only_a + only_b, 0.5).pvalue if only_a + only_b else 1.0
+    idx = rng.integers(0, len(x), (10_000, len(x)))
+    lo, hi = np.percentile(100 * (x[idx].mean(1) - y[idx].mean(1)), [2.5, 97.5])
+    return {"A": NAMES[a], "B": NAMES[b], "hit@1 gain (pts)": round(100 * (x.mean() - y.mean())),
+            "95% CI": f"{lo:+.0f} to {hi:+.0f}", "only A right": only_a, "only B right": only_b,
+            "McNemar p": f"{p:.2g}"}
+
+display(pd.DataFrame([paired("outline", "cheap"), paired("paths", "cheap"),
+                      paired("outline", "paths"), paired("all_outline", "all_paths"),
+                      paired("outline", "all_outline"), paired("outline", "all_paths")]))
+
+# 3) honesty checks
+ok = g[g.pick_positions.str.len() > 0]
+by = g.groupby("condition")
+display(pd.DataFrame({
+    "out of memory": by.answer.apply(lambda s: (s.astype(str) == "<out of memory>").sum()),
+    "unparseable %": by.pick_positions.apply(lambda s: 100 * (s.str.len() == 0).mean()),
+    "first pick listed 1st %": ok.groupby("condition").pick_positions.apply(lambda s: 100 * (s.str[0] == 1).mean()),
+    "expected by chance %": by.n_options.apply(lambda n: 100 * (1 / n).mean()),
+    "seconds/call": by.seconds.mean(),
+    "prompt tokens (mean)": by.prompt_tokens.mean(),
+    "prompt tokens (max)": by.prompt_tokens.max(),
+}).reindex([c for c in NAMES if c != "cheap"]).rename(index=NAMES).round(1))
+
+# figure for the paper
+ax = summary[["hit1", "hit3"]].plot.bar(rot=0, figsize=(9, 4.2), color=["#2a78d6", "#a9c7ee"])
+ax.errorbar(np.arange(len(summary)) - 0.125, summary.hit1,
+            yerr=[summary.hit1 - summary.hit1_min, summary.hit1_max - summary.hit1],
+            fmt="none", ecolor="#333", capsize=3)
+ax.axhline(100 * (base.first_rank <= 10).mean(), ls="--", color="grey", label="shortlist ceiling")
+ax.set_xticklabels([n.replace(": ", ":\n") for n in summary.index])
+ax.set(ylabel="% of tasks", xlabel="", ylim=(0, 100),
+       title="Finding the file to fix: cheap search + Gemma 4 E4B (free 2× T4)")
+ax.legend(["shortlist ceiling", "hit@1", "hit@3"], frameon=False, loc="upper left")
+ax.spines[["top", "right"]].set_visible(False)
+plt.tight_layout()
+plt.show()
+
+CELL 40 markdown count=None
+### 14b. A fair accuracy comparison for "all files + outlines"
+46 of 125 *all files + outlines* prompts ran out of GPU memory and were counted as misses, so its headline number mixes "wrong answer" with "didn't fit". Here we compare conditions **only on the tasks where all-file outlines fit**, and check which tasks didn't fit.
+
+CELL 41 code count=None
+is_oom = g.answer.astype(str) == "<out of memory>"
+oom_ids = set(g.loc[(g.condition == "all_outline") & is_oom, "instance_id"])
+sizes = g[g.condition == "all_outline"].assign(oom=lambda d: d.instance_id.isin(oom_ids))
+print("out-of-memory tasks by repo:", tasks[tasks.instance_id.isin(oom_ids)].repo.value_counts().to_dict())
+print("files shown, median: fitted", int(sizes[~sizes.oom].n_options.median()),
+      "| out of memory", int(sizes[sizes.oom].n_options.median()))
+
+wide_all = wide
+wide = wide_all[~wide_all.index.isin(oom_ids)]      # paired() reads `wide`: restrict it to tasks that fit
+print(f"\ntasks where all-file outlines fit: {len(wide)}")
+display((100 * wide.mean()).round(0).rename(index=NAMES).to_frame("hit@1 % on these tasks"))
+display(pd.DataFrame([paired("outline", "all_outline"), paired("all_outline", "all_paths"),
+                      paired("outline", "cheap")]))
+wide = wide_all                                      # restore the full set
+
+CELL 42 markdown count=None
+## Take-aways (Part 3)
+- **Outlines are the key ingredient.** With the cheap top-10 shortlist and per-file outlines, Gemma 4 E4B ranks a fix file **1st in 58%** of tasks (54–60% over 3 shuffle orders) and **top 3 in 79%** (ceiling 85%). Cheap search alone: 38% / 54%. Gain **+17 points** (95% CI +7 to +26; McNemar p = 0.002).
+- **Paths alone barely help:** 47%, +6 vs. cheap search (p = 0.35). Adding outlines to the same shortlist: **+11** (p = 0.016).
+- **The shortlist makes outlines fit.** Outlines of *every* package file ran out of GPU memory on 46 of 125 tasks (all `rich`, median 78 files). On the 79 tasks where they fit, they match shortlist + outlines exactly (57% vs. 57%) and beat all-file paths by +19 (p = 0.004), at twice the tokens (5.4k vs. 2.6k) and time (5.1 s vs. 2.6 s).
+- **Biggest help on thin reports:** 28% → 50% at hit@1.
+- **Checks:** 0 unparseable answers among prompts that ran; a mild first-position preference with outlines (13.3% vs. 10% by chance); paired tests use shuffle seed 0.
+
+CELL 43 markdown count=None
+# Part 4: Figures for the paper
+## 15. Figures
+Both figures are saved as PNG files in `/kaggle/working`, ready to upload to the Writeup.
+
+CELL 44 code count=None
+# Figure 1: cheap, model-free localization
+ks = range(1, 11)
+fig, ax = plt.subplots(figsize=(7, 4))
+for d, style, tag in [(res_pkg, "-", "library package only"), (res, "--", "all source files")]:
+    for method, color in [("hybrid", "#2a78d6"), ("bm25", "#eb6834")]:
+        r = d.loc[d.method == method, "first_rank"]
+        ax.plot(ks, [100 * (r <= k).mean() for k in ks], style, color=color,
+                marker="o" if style == "-" else None, label=f"{method}, {tag}")
+ax.plot(ks, [random_hit(k) for k in ks], ":", color="grey", label="random, all source files")
+ax.set(xlabel="files in the shortlist (k)", ylabel="% of tasks with a fix file in the top k",
+       title="Figure 1. Cheap, model-free localization (125 tasks)", ylim=(0, 100), xticks=list(ks))
+ax.legend(frameon=False, fontsize=8, loc="lower right")
+ax.spines[["top", "right"]].set_visible(False)
+fig.savefig(WORK / "fig1_cheap_localization.png", dpi=200, bbox_inches="tight")
+plt.show()
+
+# Figure 2: Gemma 4 picks the file; (b) restricted to tasks where every condition fit in memory
+ceiling = 100 * (base.first_rank <= 10).mean()
+full = summary.loc[[NAMES[c] for c in ("cheap", "all_paths", "paths", "outline")]]
+fit = (100 * wide[~wide.index.isin(oom_ids)].mean()).reindex(list(NAMES))   # hit@1, seed 0
+wrap = lambda names: [n.replace(": ", ":\n") for n in names]
+
+fig, (a, b) = plt.subplots(1, 2, figsize=(13, 4.4), gridspec_kw={"width_ratios": [4, 5]})
+x = np.arange(len(full))
+a.bar(x - 0.2, full.hit1, 0.4, color="#2a78d6", label="hit@1")
+a.bar(x + 0.2, full.hit3, 0.4, color="#a9c7ee", label="hit@3")
+a.errorbar(x - 0.2, full.hit1, yerr=[full.hit1 - full.hit1_min, full.hit1_max - full.hit1],
+           fmt="none", ecolor="#333", capsize=3)
+a.axhline(ceiling, ls="--", color="grey", label=f"shortlist ceiling ({ceiling:.0f}%)")
+a.set_xticks(x, wrap(full.index))
+a.set(title="(a) All 125 tasks (shortlist bars: mean of 3 shuffles)", ylabel="% of tasks", ylim=(0, 100))
+a.legend(frameon=False, fontsize=8, loc="upper left")
+
+xb = np.arange(len(fit))
+bars = b.bar(xb, fit.values, 0.6, color=["#9aa0a6", "#2a78d6", "#2a78d6", "#1b4f8f", "#1b4f8f"])
+b.bar_label(bars, fmt="%.0f")
+b.set_xticks(xb, wrap(fit.rename(index=NAMES).index))
+b.set(title=f"(b) hit@1 on the {len(wide) - len(oom_ids)} tasks where all-file outlines fit", ylim=(0, 100))
+for ax_ in (a, b):
+    ax_.spines[["top", "right"]].set_visible(False)
+fig.suptitle("Figure 2. Gemma 4 E4B picking the file to fix (free 2× T4)", x=0.01, ha="left")
+plt.tight_layout()
+fig.savefig(WORK / "fig2_gemma_localization.png", dpi=200, bbox_inches="tight")
+plt.show()
+
+CELL 45 code count=None

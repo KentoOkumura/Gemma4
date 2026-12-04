@@ -1,0 +1,25 @@
+{
+  "topic": {
+    "id": 761784,
+    "title": "Gemma 4 Developer Agent: code and experiment notes",
+    "url": "/competitions/gemma-4-developer-agent/discussion/761784",
+    "postDate": "2026-11-25T12:29:08.592Z",
+    "lastCommentDate": null,
+    "authorName": "hao imba",
+    "authorUrl": "https://www.kaggle.com/haoimba",
+    "votes": 0,
+    "commentCount": 0,
+    "forumName": "Google - The Gemma 4 Developer Agent Competition",
+    "forumId": 11630393,
+    "content": "<p><a href=\"https://github.com/hA0oooooo/Gemma4-Developer-Agent\" target=\"_blank\">https://github.com/hA0oooooo/Gemma4-Developer-Agent</a></p>\n<p>The repository contains the baseline harness, SWE-Gym data preparation, LoRA training, and scripts for checking adapter loading and evaluating patches.</p>"
+  },
+  "comment_pages": [
+    {
+      "page_token": null,
+      "next_page_token": null,
+      "comments": []
+    }
+  ],
+  "source": "https://www.kaggle.com/competitions/gemma-4-developer-agent/discussion/761784",
+  "retrieved_at": "2026-11-28T02:29:25.309751+00:00"
+}

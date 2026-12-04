@@ -1,0 +1,15 @@
+{
+  "ref": "denpugovkin/gemma-4-offline-qlora-train-verify-submit",
+  "url": "https://www.kaggle.com/code/denpugovkin/gemma-4-offline-qlora-train-verify-submit",
+  "retrieved_at": "2026-10-17T09:07:19.642966+00:00",
+  "listing": {
+    "ref": "denpugovkin/gemma-4-offline-qlora-train-verify-submit",
+    "title": "Gemma 4 Offline QLoRA | Train Verify Submit",
+    "author": "Den Pugovkin",
+    "lastRunTime": "2026-10-16 07:05:48.267000",
+    "totalVotes": "0"
+  },
+  "result": "pulled denpugovkin/gemma-4-offline-qlora-train-verify-submit -> /home/kento/work/kaggle/Gemma4/docs/notebooks/gemma-4-developer-agent/denpugovkin__gemma-4-offline-qlora-train-verify-submit",
+  "path": "docs/notebooks/gemma-4-developer-agent/denpugovkin__gemma-4-offline-qlora-train-verify-submit/gemma-4-offline-qlora-train-verify-submit.ipynb",
+  "sha256": "a131ca7b469d4f6291ea6c35f5e5b160e28ba0d7086e93c77d1830c09140fa72"
+}

@@ -1,0 +1,36 @@
+{
+  "notebooks": [
+    "leoprovorov/score-to-gemma-4",
+    "prvsiyan/gemma-and-the-shape-of-doubt",
+    "victorzhong0110/gemma4-submission-pack-upstream-v8",
+    "evgendvorkin/can-gemma-4-become-a-software-engineer",
+    "denpugovkin/gemma-4-same-check-before-and-after",
+    "boristown/gemma-4-e2b-lora-fine-tuning-swe-agent-baseline",
+    "robinamirbahar/gemma-4-loop-breaker-adk-agent",
+    "linyeegiong/gemma-4-agent-trace-analytics-local-eval",
+    "leoprovorov/single-agent-anytime-patch",
+    "ryanholbrook/gemma-4-developer-agent-small-model-leaderboard",
+    "denpugovkin/can-gemma-4-fix-an-unseen-repo-31b-qlora-study",
+    "dmitriigluzdov/gemma-4-public-agent-ideas-and-evidence"
+  ],
+  "topics": [
+    753793,
+    752848,
+    753524,
+    753521,
+    753277,
+    753225,
+    753499,
+    753624,
+    751707,
+    751487,
+    751596,
+    750713,
+    750961,
+    748051,
+    752017,
+    748287,
+    744272,
+    749528
+  ]
+}

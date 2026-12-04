@@ -1,0 +1,22 @@
+id,title,authorName,commentCount,votes,postDate
+743213,Official sample_submission scores FAILED — are submitted adapters meant to be registered as named LoRA modules?,,14,4,2026-09-25 08:40:06.426000
+745774,"The baseline agent repeats the same command up to 69 times (local eval, 10 tasks)",,4,3,2026-10-04 10:19:07.574000
+745855,The first task in the list (fastapi_15661) seems unsolvable from the prompt alone: hidden tests import names that appear nowhere in the task,,2,8,2026-10-04 22:19:52.084000
+745850,inline_snapshot wheel missing for notebook environment but required by tasks,,1,0,2026-10-04 21:27:50.285000
+745980,    Can the agent sandbox run the repository's own tests?,,0,-3,2026-10-05 15:56:50.322000
+745977,Context overflow can discard an already-correct patch,,0,-4,2026-10-05 15:51:46.969000
+745961,Clarification request: external LLMs as training-data teachers,,1,0,2026-10-05 14:19:04.518000
+743162,What happens when a submission reaches the 12-hour limit?,,2,0,2026-09-25 04:19:22.893000
+745320,Why official starter notebook fails in second with no specific error msg,,4,1,2026-10-03 02:10:05.302000
+745274,Discussion : Are you guys seeing gains with distillation? What's your setup?,,1,0,2026-10-02 21:16:35.681000
+745818,CuriosIT: Autonomous Bare-Metal Diagnostics with Gemma 4 on Android (100% Offline & Air-Gapped),,0,0,2026-10-04 15:44:31.602000
+745800,"Validating locally: how representative are the public tasks, and can we see per-task outcomes?",,0,1,2026-10-04 13:33:12.975000
+745796,Expected domain shift between the provided repositories and hidden evaluation,,0,6,2026-10-04 13:22:23.422000
+745792,Expose ADK `exit_loop` as an allowed tool for LoopAgent submissions,,0,1,2026-10-04 12:32:39.460000
+745625,One of my test notebooks with GPU queued for 3+ hours.... is there really so much demand?,,4,3,2026-10-03 12:18:55.920000
+744331,"With LoRA enabled, the 4xL4 KV cache shrinks to ~7.6k tokens; requests longer than that hang",,4,4,2026-09-29 12:28:56.508000
+745780,Repeated “Kaggle Error” on agent submissions — where can I find evaluation diagnostics?,,0,1,2026-10-04 10:56:23.648000
+745691,[Multi-Agent SWE Architecture] Separating Bug Investigation from Surgical Patching with Gemma 4,,1,0,2026-10-03 18:27:35.069000
+744951,Hidden test set,,2,1,2026-10-01 15:00:33.356000
+745748,[Resource & Benchmark] 50 Multi-Turn Gemma 4 SWE-bench Trajectories + Closed-Loop TFD-Agent Framework,,0,1,2026-10-04 05:24:41.308000
+Next Page Token = 8

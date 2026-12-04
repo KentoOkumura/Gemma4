@@ -1,0 +1,25 @@
+{
+  "topic": {
+    "id": 762074,
+    "title": "Will our \"selected for scoring\" submissions be re-run for the final leaderboard ranking? Or will the current public leaderboard scores play a role in the final ranking...",
+    "url": "/competitions/gemma-4-developer-agent/discussion/762074",
+    "postDate": "2026-11-26T16:28:21.359Z",
+    "lastCommentDate": null,
+    "authorName": "Sahil Das",
+    "authorUrl": "https://www.kaggle.com/normannweuifohpq9",
+    "votes": 1,
+    "commentCount": 0,
+    "forumName": "Google - The Gemma 4 Developer Agent Competition",
+    "forumId": 11630393,
+    "content": "<p>Just curious about this because most of the 0.20 - 0.22 scores seem to be flukes. The same agent I submitted twice scored 0.13 and 0.20. The variation is just too large honestly. So when the higher scores are rerun, they might get lower scores and vice versa. \nIs the finale really going to be complete randomness and luck? I feel like a majority of the submissions are like my agents: scoring really high sometimes and really low the other times while being byte-identical. So it applies to a large majority?</p>"
+  },
+  "comment_pages": [
+    {
+      "page_token": null,
+      "next_page_token": null,
+      "comments": []
+    }
+  ],
+  "source": "https://www.kaggle.com/competitions/gemma-4-developer-agent/discussion/762074",
+  "retrieved_at": "2026-11-28T02:28:29.818323+00:00"
+}

@@ -1,0 +1,1844 @@
+
+CELL 0 markdown count=None
+# Where fixes live, and what finds them: reproducing the no-model numbers
+
+Companion notebook for the paper *Localization as a query plan* (Gemma 4 Developer Agent, paper track).
+It reruns every analysis in the paper that doesn't need the model, from the competition's own data, on CPU:
+
+| paper | what | script | output |
+|---|---|---|---|
+| §4, Fig. 1 | gold hunks outside the provided call graph; gold blocks by kind | `audit_v1.py`, `audit_v2.py` | `ci.md` §1 |
+| §4 | graph spreading and co-change over BM25 | `audit_v2.py` | `ci.md` §2 |
+| §5 | deterministic operators (anchor, traceback, tests, graph, co-change, vote) | `operators.py` | `operators.md`, `ci.md` §3 |
+| §5 | tuned, cross-fitted graph baselines on our graph and the provided one | `graph_sweep.py` | `graph_sweep.md` |
+
+Not rerun here: the Gemma-powered operators and the contamination control (they need the model served with vLLM;
+their cached responses aren't republished), and the failure census (built from agent traces, which contain
+competition data). Their scripts are described in the paper.
+
+Steps: write the scripts → rebuild a small source cache (all `.py` files + `git log` per task) from the 129
+snapshots → run the analyses → compare with the tables the paper quotes → delete the cache.
+Runtime is dominated by unpacking the snapshots (21.5 GB).
+
+CELL 1 code count=None
+!pip install -q rank_bm25==0.2.2
+import glob, os, sys
+COMP = next(p for p in ["/kaggle/input/competitions/gemma-4-developer-agent", "/kaggle/input/gemma-4-developer-agent"]
+            if os.path.exists(p))
+W = "/kaggle/working"
+os.makedirs(f"{W}/analysis", exist_ok=True)
+os.makedirs(f"{W}/data", exist_ok=True)
+for name in ["tasks.jsonl", "graphs"]:  # read-only competition data, linked where the scripts expect it
+    if not os.path.exists(f"{W}/data/{name}"):
+        os.symlink(f"{COMP}/{name}", f"{W}/data/{name}")
+print(COMP, len(glob.glob(f"{COMP}/snapshots/*.tgz")), "snapshots;", sys.version.split()[0])
+
+CELL 2 markdown count=None
+## The analysis scripts (verbatim from our repository)
+
+CELL 3 code count=None
+%%writefile /kaggle/working/analysis/cache_snapshots.py
+"""Stream every snapshot once and keep only what offline experiments need.
+
+Per task, writes data/cache/<id>/:
+  src.tar.gz   all *.py files in the working tree (tests included), no .git
+  gitlog.txt   `git log --name-only` for up to 2,000 commits before base_commit
+
+Snapshots are downloaded and deleted one at a time (peak disk ≈ one snapshot).
+Safe to rerun: finished tasks are skipped.
+
+Run:
+  set -a; source .env.local; set +a
+  uv run --with kaggle python analysis/cache_snapshots.py
+With the snapshots already on disk (no Kaggle API): SNAPSHOT_DIR=<dir of <id>.tgz> python analysis/cache_snapshots.py
+"""
+
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tarfile
+import tempfile
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+ROOT = Path(__file__).resolve().parent.parent
+DATA = ROOT / "data"
+CACHE = DATA / "cache"
+
+
+def fetch_snapshot(api, iid, workdir):
+    # same logic as audit_v2.fetch_snapshot, duplicated to avoid importing its deps
+    import zipfile
+
+    if api is None:  # SNAPSHOT_DIR: the snapshots are already on disk (e.g. a Kaggle notebook's attached data)
+        repo = workdir / "repo"
+        repo.mkdir()
+        with tarfile.open(Path(os.environ["SNAPSHOT_DIR"]) / f"{iid}.tgz") as tf:
+            tf.extractall(repo, filter="data")
+        kids = list(repo.iterdir())
+        return kids[0] if len(kids) == 1 and kids[0].is_dir() else repo
+    api.competition_download_file("gemma-4-developer-agent", f"snapshots/{iid}.tgz", path=str(workdir), quiet=True)
+    tgz, z = workdir / f"{iid}.tgz", workdir / f"{iid}.tgz.zip"
+    if z.exists():
+        with zipfile.ZipFile(z) as zf:
+            zf.extractall(workdir)
+        z.unlink()
+    repo = workdir / "repo"
+    repo.mkdir()
+    with tarfile.open(tgz) as tf:
+        tf.extractall(repo, filter="data")
+    tgz.unlink()
+    kids = list(repo.iterdir())
+    return kids[0] if len(kids) == 1 and kids[0].is_dir() else repo
+
+
+def main():
+    if os.environ.get("SNAPSHOT_DIR"):
+        api = None
+    else:
+        from kaggle.api.kaggle_api_extended import KaggleApi
+
+        api = KaggleApi()
+        api.authenticate()
+    CACHE.mkdir(exist_ok=True)
+    tasks = [json.loads(l) for l in open(DATA / "tasks.jsonl")]
+    todo = [t for t in tasks if not (CACHE / t["instance_id"] / "src.tar.gz").exists()]
+    print(f"{len(tasks) - len(todo)} cached, {len(todo)} to go", flush=True)
+    for n, t in enumerate(todo, 1):
+        iid = t["instance_id"]
+        out = CACHE / iid
+        try:
+            with tempfile.TemporaryDirectory(dir=DATA) as tmp:
+                repo = fetch_snapshot(api, iid, Path(tmp))
+                log = subprocess.run(
+                    ["git", "-C", str(repo), "log", "-n2000", "--name-only", "--pretty=format:@@"],
+                    capture_output=True, text=True, timeout=120,
+                ).stdout
+                out.mkdir(exist_ok=True)
+                (out / "gitlog.txt").write_text(log)
+                with tarfile.open(out / "src.tar.gz.part", "w:gz") as tf:
+                    for p in sorted(repo.rglob("*.py")):
+                        rel = p.relative_to(repo).as_posix()
+                        if not rel.startswith(".git/"):
+                            tf.add(p, arcname=rel)
+                (out / "src.tar.gz.part").rename(out / "src.tar.gz")
+            print(f"[{n}/{len(todo)}] {iid} ok", flush=True)
+        except Exception as e:
+            print(f"[{n}/{len(todo)}] {iid} ERR {e!r:.200}", flush=True)
+        if shutil.disk_usage(DATA).free / 1e9 < 5:
+            print("Stopping: under 5 GB free", flush=True)
+            break
+
+
+if __name__ == "__main__":
+    main()
+
+CELL 4 code count=None
+%%writefile /kaggle/working/analysis/audit_v1.py
+"""Reachability audit v1: provided graphs + gold patches only (no snapshots).
+
+For each task:
+  1. Map every hunk of the gold patch to the graph node whose source contains it.
+     Hunks that can't be mapped are classified (new file, module-level, async, other).
+  2. Seed from the issue: identifiers named in the text + BM25 top hits over node source.
+  3. Measure hop distance (undirected `calls` graph) from the seeds to each gold node.
+  4. Compare rankers on node- and file-level Hit@k: BM25, identifier match,
+     personalized PageRank from the seeds, and a rank fusion of BM25 + PPR.
+
+Run: uv run --with networkx --with rank_bm25 python analysis/audit_v1.py
+"""
+
+import collections
+import json
+import math
+import re
+import sys
+from pathlib import Path
+
+import networkx as nx
+from rank_bm25 import BM25Okapi
+
+DATA = Path(__file__).resolve().parent.parent / "data"
+OUT = Path(__file__).resolve().parent / "out"
+KS = (1, 5, 10, 20)
+
+STOP = set(
+    "the a an and or of to in is it for on with this that be as are was were by not "
+    "but if when from at we i you can should would will do does have has use using "
+    "get set none true false self return def class import code error issue bug fix "
+    "add support python version example expected actual behavior".split()
+)
+
+
+def split_ident(tok: str) -> list[str]:
+    parts = re.split(r"[_\.\W]+", tok)
+    out = []
+    for p in parts:
+        out += re.findall(r"[A-Z]+(?=[A-Z][a-z])|[A-Z]?[a-z]+|[A-Z]+|\d+", p)
+    return [w.lower() for w in out if w]
+
+
+def tokenize(text: str) -> list[str]:
+    toks = []
+    for raw in re.findall(r"[A-Za-z_][A-Za-z0-9_\.]*", text):
+        for w in split_ident(raw):
+            if len(w) > 2 and w not in STOP:
+                toks.append(w)
+    return toks
+
+
+def issue_identifiers(text: str) -> set[str]:
+    """Identifier-looking tokens: backticked, CamelCase, snake_case, dotted, call-like."""
+    ids = set()
+    for m in re.findall(r"`([^`\n]{2,80})`", text):
+        ids.update(re.findall(r"[A-Za-z_][A-Za-z0-9_]*", m))
+    ids.update(re.findall(r"\b[A-Z][a-z0-9]+(?:[A-Z][a-z0-9]*)+\b", text))  # CamelCase
+    ids.update(re.findall(r"\b[a-z][a-z0-9]*(?:_[a-z0-9]+)+\b", text))  # snake_case
+    ids.update(re.findall(r"\b([A-Za-z_][A-Za-z0-9_]*)\(", text))  # call-like
+    for d in re.findall(r"\b[A-Za-z_]\w*(?:\.[A-Za-z_]\w*)+\b", text):  # dotted
+        ids.update(d.split("."))
+    return {i for i in ids if len(i) > 2 and i.lower() not in STOP}
+
+
+def is_test_id(node_id: str) -> bool:
+    return any(p.startswith("test") or p == "conftest" for p in node_id.split("."))
+
+
+def parse_patch(patch: str):
+    """Yield (path, is_new_file, hunk_header_ctx, pre_lines, added_lines) per hunk."""
+    files = re.split(r"^--- ", patch, flags=re.M)[1:]
+    for f in files:
+        lines = f.split("\n")
+        old = lines[0].strip()
+        new = lines[1][4:].strip() if lines[1].startswith("+++ ") else ""
+        path = new[2:] if new.startswith("b/") else new
+        is_new = old == "/dev/null"
+        hunk = None
+        for ln in lines[2:]:
+            if ln.startswith("@@"):
+                if hunk:
+                    yield hunk
+                ctx = ln.split("@@")[-1].strip() if ln.count("@@") >= 2 else ""
+                hunk = (path, is_new, ctx, [], [])
+            elif hunk is not None:
+                if ln.startswith("-"):
+                    hunk[3].append(ln[1:])
+                elif ln.startswith("+"):
+                    hunk[4].append(ln[1:])
+                elif ln.startswith(" "):
+                    hunk[3].append(ln[1:])
+        if hunk:
+            yield hunk
+
+
+def module_of(path: str) -> str:
+    m = path[:-3] if path.endswith(".py") else path
+    m = m.replace("/", ".")
+    if m.endswith(".__init__"):
+        m = m[: -len(".__init__")]
+    for prefix in ("src.", "docs_src."):
+        if m.startswith(prefix):
+            m = m[len(prefix):]
+    return m
+
+
+def map_hunk(hunk, nodes_by_module):
+    path, is_new, ctx, pre, added = hunk
+    if not path.endswith(".py"):
+        return ("non_py", None)
+    if is_new:
+        return ("new_file", None)
+    mod = module_of(path)
+    cands = nodes_by_module.get(mod, [])
+    sig = [ln.strip() for ln in pre if len(ln.strip()) > 6]
+    best, best_hits, best_len = None, 0, 0
+    for nid, text in cands:
+        body = {ln.strip() for ln in text.split("\n")}
+        hits = sum(1 for s in sig if s in body)
+        # prefer more matched lines; on ties prefer the smallest (most specific) node
+        if hits > best_hits or (hits and hits == best_hits and len(text) < best_len):
+            best, best_hits, best_len = nid, hits, len(text)
+    if best and sig and best_hits >= max(1, math.ceil(0.4 * len(sig))):
+        return ("mapped", best)
+    blob = " ".join([ctx] + pre + added)
+    if "async def" in blob:
+        return ("async_missing", None)
+    pre_code = [ln for ln in pre if ln.strip()]
+    if pre_code and all(not ln.startswith((" ", "\t")) for ln in pre_code):
+        return ("module_level", None)
+    if not cands:
+        return ("module_not_in_graph", None)
+    return ("other_unmapped", None)
+
+
+def rrf(*rankings, k=60):
+    score = collections.Counter()
+    for r in rankings:
+        for i, n in enumerate(r):
+            score[n] += 1.0 / (k + i + 1)
+    return [n for n, _ in score.most_common()]
+
+
+def main():
+    OUT.mkdir(exist_ok=True)
+    tasks = [json.loads(l) for l in open(DATA / "tasks.jsonl")]
+    rows = []
+    for t in tasks:
+        repo_short = t["repo"].split("/")[1]
+        g = json.load(open(DATA / "graphs" / f"{repo_short}_{t['base_commit']}.json"))
+        text = {n["id"]: n.get("text") or "" for n in g["nodes"]}
+        G = nx.Graph()
+        G.add_nodes_from(text)
+        G.add_edges_from((e["source"], e["target"]) for e in g["edges"] if e["source"] in text and e["target"] in text)
+
+        # module index: longest dotted prefix that is a module, approximated by id minus trailing Class/func parts
+        nodes_by_module = collections.defaultdict(list)
+        for nid, tx in text.items():
+            parts = nid.split(".")
+            for i in range(1, len(parts)):
+                nodes_by_module[".".join(parts[:i])].append((nid, tx))
+
+        # 1. gold
+        hunk_kinds = collections.Counter()
+        gold_nodes, gold_files = set(), set()
+        for h in parse_patch(t["patch"]):
+            if h[0].endswith(".py") and not any(p.startswith("test") for p in h[0].split("/")):
+                gold_files.add(h[0])
+            kind, nid = map_hunk(h, nodes_by_module)
+            hunk_kinds[kind] += 1
+            if nid:
+                gold_nodes.add(nid)
+
+        # 2. rankers over non-test nodes
+        cand = [n for n in text if not is_test_id(n)]
+        query = t["problem_statement"] + "\n" + (t.get("hints_text") or "")
+        qtok = tokenize(query)
+        bm25 = BM25Okapi([tokenize(n + " " + text[n]) for n in cand])
+        scores = bm25.get_scores(qtok) if qtok else [0.0] * len(cand)
+        bm25_rank = [n for _, n in sorted(zip(scores, cand), key=lambda x: -x[0])]
+
+        idents = issue_identifiers(query)
+        ident_score = collections.Counter()
+        for n in cand:
+            last = n.split(".")[-1]
+            comps = set(n.split("."))
+            if last in idents:
+                ident_score[n] += 3
+            ident_score[n] += len(comps & idents)
+        ident_rank = [n for n, s in ident_score.most_common() if s > 0]
+
+        seeds = collections.Counter()
+        for n in bm25_rank[:20]:
+            seeds[n] += 1.0
+        for n in ident_rank[:20]:
+            seeds[n] += 1.0
+        if G.number_of_edges() and seeds:
+            pr = nx.pagerank(G, alpha=0.85, personalization=dict(seeds), max_iter=200)
+            ppr_rank = [n for n, _ in sorted(pr.items(), key=lambda x: -x[1]) if not is_test_id(n)]
+        else:
+            ppr_rank = bm25_rank
+        fused = rrf(bm25_rank, ppr_rank, ident_rank)
+
+        # 3. hop distance from seeds to gold
+        seed_set = set(bm25_rank[:10]) | set(ident_rank[:10])
+        dists = {}
+        if gold_nodes:
+            lengths = nx.multi_source_dijkstra_path_length(G, seed_set, cutoff=6) if seed_set else {}
+            for gnode in gold_nodes:
+                dists[gnode] = lengths.get(gnode)
+
+        def node_hit(rank, k):
+            return bool(gold_nodes & set(rank[:k])) if gold_nodes else None
+
+        def file_rank(rank):
+            seen, out = set(), []
+            for n in rank:
+                mod = ".".join(n.split(".")[:-1]) or n
+                if mod not in seen:
+                    seen.add(mod)
+                    out.append(mod)
+            return out
+
+        gold_mods = {module_of(f) for f in gold_files}
+
+        def file_hit(rank, k):
+            if not gold_mods:
+                return None
+            top = file_rank(rank)[: k * 3]  # module prefixes include Class parts; widen a little
+            return any(any(tm == gm or tm.startswith(gm + ".") for gm in gold_mods) for tm in top[:k])
+
+        rankers = {"bm25": bm25_rank, "ident": ident_rank, "ppr": ppr_rank, "fused": fused}
+        row = {
+            "id": t["instance_id"],
+            "repo": repo_short,
+            "hunks": dict(hunk_kinds),
+            "n_gold_nodes": len(gold_nodes),
+            "gold_nodes": sorted(gold_nodes),
+            "gold_degree": {n: G.degree(n) for n in gold_nodes},
+            "dist": dists,
+            "n_idents": len(idents),
+        }
+        for name, r in rankers.items():
+            for k in KS:
+                row[f"{name}_node@{k}"] = node_hit(r, k)
+                row[f"{name}_file@{k}"] = file_hit(r, k)
+        rows.append(row)
+        print(".", end="", flush=True, file=sys.stderr)
+
+    (OUT / "audit_v1.jsonl").write_text("\n".join(json.dumps(r) for r in rows))
+    summarize(rows)
+
+
+def pct(xs):
+    xs = [x for x in xs if x is not None]
+    return f"{100 * sum(xs) / len(xs):5.1f}% (n={len(xs)})" if xs else "   n/a"
+
+
+def summarize(rows):
+    print("\n")
+    by_repo = collections.defaultdict(list)
+    for r in rows:
+        by_repo[r["repo"]].append(r)
+    by_repo["ALL"] = rows
+
+    print("== Gold hunk mapping (how much of each fix is even in the graph) ==")
+    for repo, rs in by_repo.items():
+        c = collections.Counter()
+        for r in rs:
+            c.update(r["hunks"])
+        tot = sum(c.values())
+        print(f"{repo:9s} hunks={tot:4d} " + " ".join(f"{k}={v}({100*v/tot:.0f}%)" for k, v in c.most_common()))
+    print("\nTasks with >=1 mapped gold node:", {repo: f"{sum(1 for r in rs if r['n_gold_nodes'])}/{len(rs)}" for repo, rs in by_repo.items()})
+
+    print("\n== Hop distance from issue seeds to nearest gold node (tasks with a mapped gold node) ==")
+    for repo, rs in by_repo.items():
+        b = collections.Counter()
+        for r in rs:
+            if not r["n_gold_nodes"]:
+                continue
+            ds = [d for d in r["dist"].values() if d is not None]
+            d = min(ds) if ds else None
+            b["seed" if d == 0 else f"{d} hop" if d is not None and d <= 3 else "unreachable(>3/none)"] += 1
+        tot = sum(b.values())
+        order = ["seed", "1 hop", "2 hop", "3 hop", "unreachable(>3/none)"]
+        print(f"{repo:9s} " + " ".join(f"{k}={b[k]}({100*b[k]/tot:.0f}%)" for k in order if tot))
+    print("\nGold nodes with ZERO call edges (isolated):")
+    for repo, rs in by_repo.items():
+        degs = [d for r in rs for d in r["gold_degree"].values()]
+        if degs:
+            print(f"  {repo:9s} {sum(1 for d in degs if d == 0)}/{len(degs)}")
+
+    print("\n== Ranker Hit@k (any gold in top k) ==")
+    for level in ("node", "file"):
+        print(f"-- {level} level --")
+        for repo, rs in by_repo.items():
+            for name in ("bm25", "ident", "ppr", "fused"):
+                cells = "  ".join(f"@{k}:{pct([r[f'{name}_{level}@{k}'] for r in rs])}" for k in KS)
+                print(f"{repo:9s} {name:6s} {cells}")
+            print()
+
+
+if __name__ == "__main__":
+    main()
+
+CELL 5 code count=None
+%%writefile /kaggle/working/analysis/audit_v2.py
+"""Audit v2: index built from the real source, one snapshot at a time.
+
+Per task: download snapshots/<id>.tgz → extract to a temp dir → build an index →
+score → delete. Peak disk ≈ one snapshot. Results append to out/audit_v2.jsonl
+and finished tasks are skipped on rerun, so it's safe to interrupt.
+
+Index = "blocks" covering ALL non-test Python source, not just functions:
+  - every function / async function / method (full span)
+  - each class's own body minus its methods (attributes, class-level data)
+  - module-level code outside any def/class, in runs of <= 60 lines
+
+Rankers (block level and file level):
+  bm25        BM25 over block text + qualified name + path
+  bm25+graph  BM25 plus 1-hop spreading over our own AST graph
+              (calls resolved by name, containment class<->method), SpIDER-style
+  file: bm25 (max over blocks), bm25+graph, bm25+cochange (git history before base_commit)
+
+Run:
+  set -a; source .env.local; set +a
+  uv run --with kaggle --with rank_bm25 --with numpy python analysis/audit_v2.py
+Offline, from data/cache (analysis/cache_snapshots.py), same results:
+  FROM_CACHE=1 uv run --with rank_bm25 --with numpy python analysis/audit_v2.py
+"""
+
+import ast
+import collections
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tarfile
+import tempfile
+import zipfile
+from pathlib import Path
+
+from rank_bm25 import BM25Okapi
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from audit_v1 import tokenize  # noqa: E402
+
+ROOT = Path(__file__).resolve().parent.parent
+DATA = ROOT / "data"
+OUT = Path(__file__).resolve().parent / "out"
+RESULTS = OUT / "audit_v2.jsonl"
+COMP = "gemma-4-developer-agent"
+KS = (1, 3, 5, 10, 20)
+GRAPH_WEIGHTS = (0.25, 0.5)
+COCHANGE_WEIGHTS = (0.25, 0.5)
+MAX_RESIDUE = 60
+
+
+def is_test_path(p: str) -> bool:
+    parts = p.split("/")
+    name = parts[-1]
+    return (
+        any(x in ("tests", "test", "testing") for x in parts[:-1])
+        or name.startswith("test_")
+        or name.endswith("_test.py")
+        or name == "conftest.py"
+    )
+
+
+# ---------------------------------------------------------------- indexing
+
+class Block:
+    __slots__ = ("id", "path", "qual", "lines", "text", "calls", "parent", "kind")
+
+    def __init__(self, path, qual, lines, text, calls=(), parent=None, kind="residue"):
+        self.id = f"{path}::{qual}"
+        self.path, self.qual, self.lines, self.text = path, qual, lines, text
+        self.calls, self.parent, self.kind = set(calls), parent, kind
+
+
+def call_names(node) -> set[str]:
+    out = set()
+    for n in ast.walk(node):
+        if isinstance(n, ast.Call):
+            f = n.func
+            if isinstance(f, ast.Name):
+                out.add(f.id)
+            elif isinstance(f, ast.Attribute):
+                out.add(f.attr)
+        elif isinstance(n, ast.Name) and isinstance(n.ctx, ast.Load):
+            # Depends(x), decorators, callbacks passed by reference
+            out.add(n.id)
+    return out
+
+
+def residue_blocks(path, src_lines, covered, span, prefix, parent=None):
+    """Group lines in span not covered by child blocks into <= MAX_RESIDUE runs."""
+    blocks, run = [], []
+
+    def flush():
+        if run and any(src_lines[i - 1].strip() for i in run):
+            text = "\n".join(src_lines[i - 1] for i in run)
+            blocks.append(Block(path, f"{prefix}L{run[0]}-{run[-1]}", set(run), text, parent=parent))
+
+    for ln in range(span[0], span[1] + 1):
+        if ln in covered:
+            flush()
+            run = []
+        else:
+            run.append(ln)
+            if len(run) >= MAX_RESIDUE:
+                flush()
+                run = []
+    flush()
+    return blocks
+
+
+def index_file(path: str, source: str) -> list[Block]:
+    src_lines = source.split("\n")
+    try:
+        tree = ast.parse(source)
+    except SyntaxError:
+        return [Block(path, "FILE", set(range(1, len(src_lines) + 1)), source)]
+    blocks: list[Block] = []
+
+    def span(n):
+        start = min([n.lineno] + [d.lineno for d in getattr(n, "decorator_list", [])])
+        return start, n.end_lineno
+
+    def visit_body(body, prefix, parent):
+        covered = set()
+        for n in body:
+            if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                s, e = span(n)
+                lines = set(range(s, e + 1))
+                covered |= lines
+                kind = "async" if isinstance(n, ast.AsyncFunctionDef) else "def"
+                blocks.append(Block(path, prefix + n.name, lines, "\n".join(src_lines[s - 1:e]), call_names(n), parent, kind))
+            elif isinstance(n, ast.ClassDef):
+                s, e = span(n)
+                covered |= set(range(s, e + 1))
+                cls_id = f"{path}::{prefix}{n.name}"
+                inner = visit_body(n.body, prefix + n.name + ".", cls_id)
+                # class's own block: header + attributes, i.e. class span minus its methods
+                own = sorted(set(range(s, e + 1)) - inner)
+                text = "\n".join(src_lines[i - 1] for i in own)
+                blocks.append(Block(path, prefix + n.name, set(own), text, call_names(n), parent, "class_own"))
+        return covered
+
+    covered = visit_body(tree.body, "", None)
+    blocks += residue_blocks(path, src_lines, covered, (1, len(src_lines)), "")
+    return blocks
+
+
+def build_index(repo_dir: Path):
+    blocks = []
+    for p in sorted(repo_dir.rglob("*.py")):
+        rel = p.relative_to(repo_dir).as_posix()
+        if rel.startswith(".git/") or is_test_path(rel):
+            continue
+        try:
+            src = p.read_text(encoding="utf-8", errors="replace")
+        except OSError:
+            continue
+        blocks += index_file(rel, src)
+    return blocks
+
+
+# ---------------------------------------------------------------- gold
+
+def gold_lines(patch: str):
+    """Map each touched non-test .py file to the pre-image line numbers the fix touches.
+
+    Removed lines count directly; for pure additions the anchor is the old line
+    just before the insertion point. New files are returned separately.
+    """
+    per_file, new_files = collections.defaultdict(set), set()
+    for chunk in re.split(r"^--- ", patch, flags=re.M)[1:]:
+        lines = chunk.split("\n")
+        old = lines[0].strip()
+        new = lines[1][4:].strip() if lines[1].startswith("+++ ") else ""
+        path = new[2:] if new.startswith("b/") else new
+        if not path.endswith(".py") or is_test_path(path):
+            continue
+        # new files appear either as /dev/null or as a single "@@ -0,0" hunk
+        if old == "/dev/null" or re.search(r"^@@ -0,0 ", chunk, flags=re.M):
+            new_files.add(path)
+            continue
+        cur = 0
+        for ln in lines[2:]:
+            m = re.match(r"@@ -(\d+)(?:,(\d+))? \+", ln)
+            if m:
+                cur = int(m.group(1))
+                continue
+            if ln.startswith("-"):
+                per_file[path].add(cur)
+                cur += 1
+            elif ln.startswith("+"):
+                per_file[path].add(max(1, cur - 1))
+            elif ln.startswith(" "):
+                cur += 1
+    return per_file, new_files
+
+
+# ---------------------------------------------------------------- ranking
+
+def rank_blocks(blocks, query):
+    docs = [tokenize(b.path.replace("/", " ") + " " + b.qual + " " + b.text) for b in blocks]
+    bm = BM25Okapi(docs)
+    q = tokenize(query)
+    return list(bm.get_scores(q)) if q else [0.0] * len(blocks)
+
+
+def graph_spread(blocks, base, weight, seeds=20):
+    """Score = bm25 + weight * sum over top-`seeds` neighbours (normalized bm25 * edge weight)."""
+    by_name = collections.defaultdict(list)
+    for i, b in enumerate(blocks):
+        by_name[b.qual.split(".")[-1]].append(i)
+    id_to_idx = {b.id: i for i, b in enumerate(blocks)}
+    adj = collections.defaultdict(dict)
+    for i, b in enumerate(blocks):
+        for name in b.calls:
+            targets = by_name.get(name, [])
+            if 0 < len(targets) <= 5:  # skip ambiguous names
+                for j in targets:
+                    if j != i:
+                        w = 1.0 / len(targets)
+                        adj[i][j] = max(adj[i].get(j, 0), w)
+                        adj[j][i] = max(adj[j].get(i, 0), w)
+        if b.parent in id_to_idx:
+            j = id_to_idx[b.parent]
+            adj[i][j] = adj[j][i] = 1.0
+    top = max(base) or 1.0
+    order = sorted(range(len(blocks)), key=lambda i: -base[i])[:seeds]
+    out = list(base)
+    for s in order:
+        for j, w in adj[s].items():
+            out[j] += weight * top * (base[s] / top) * w
+    return out
+
+
+def file_scores(blocks, scores):
+    f = collections.defaultdict(float)
+    for b, s in zip(blocks, scores):
+        f[b.path] = max(f[b.path], s)
+    return f
+
+
+def cochange(repo_dir: Path, max_commits=2000, gitlog=None):
+    if gitlog is None:
+        try:
+            gitlog = subprocess.run(
+                ["git", "-C", str(repo_dir), "log", f"-n{max_commits}", "--name-only", "--pretty=format:@@"],
+                capture_output=True, text=True, timeout=120,
+            ).stdout
+        except Exception:
+            return {}
+    out = gitlog
+    pairs = collections.defaultdict(collections.Counter)
+    for commit in out.split("@@"):
+        files = [f for f in commit.split("\n") if f.endswith(".py") and not is_test_path(f)]
+        if 1 < len(files) <= 20:
+            for a in files:
+                for b in files:
+                    if a != b:
+                        pairs[a][b] += 1
+    return pairs
+
+
+def cochange_rerank(fscore, pairs, weight, seeds=5):
+    top = max(fscore.values()) if fscore else 1.0
+    out = dict(fscore)
+    for f, s in sorted(fscore.items(), key=lambda x: -x[1])[:seeds]:
+        nb = pairs.get(f, {})
+        tot = sum(nb.values()) or 1
+        for g, c in nb.items():
+            if g in out:
+                out[g] += weight * top * (s / top) * (c / tot)
+    return out
+
+
+def hit(ranked, gold, k):
+    return bool(gold & set(ranked[:k])) if gold else None
+
+
+# ---------------------------------------------------------------- per task
+
+def fetch_snapshot(api, iid, workdir: Path) -> Path:
+    api.competition_download_file(COMP, f"snapshots/{iid}.tgz", path=str(workdir), quiet=True)
+    tgz = workdir / f"{iid}.tgz"
+    z = workdir / f"{iid}.tgz.zip"
+    if z.exists():
+        with zipfile.ZipFile(z) as zf:
+            zf.extractall(workdir)
+        z.unlink()
+    repo = workdir / "repo"
+    repo.mkdir()
+    with tarfile.open(tgz) as tf:
+        tf.extractall(repo, filter="data")
+    tgz.unlink()
+    kids = [p for p in repo.iterdir()]
+    return kids[0] if len(kids) == 1 and kids[0].is_dir() else repo
+
+
+def run_task(api, t):
+    cached = DATA / "cache" / t["instance_id"]
+    with tempfile.TemporaryDirectory(dir=DATA) as tmp:
+        if api is None:  # offline: data/cache/<id>/ (src.tar.gz + gitlog.txt) from cache_snapshots.py
+            with tarfile.open(cached / "src.tar.gz") as tf:
+                tf.extractall(tmp, filter="data")
+            blocks = build_index(Path(tmp))
+            pairs = cochange(None, gitlog=(cached / "gitlog.txt").read_text())
+        else:
+            repo = fetch_snapshot(api, t["instance_id"], Path(tmp))
+            blocks = build_index(repo)
+            pairs = cochange(repo)
+    # temp dir (snapshot) is deleted here; everything below is in memory
+
+    per_file, new_files = gold_lines(t["patch"])
+    gold_blocks = set()
+    uncovered = 0
+    for path, lns in per_file.items():
+        fb = [b for b in blocks if b.path == path]
+        for ln in lns:
+            owners = [b for b in fb if ln in b.lines]
+            if owners:
+                gold_blocks.add(min(owners, key=lambda b: len(b.lines)).id)
+            else:
+                uncovered += 1
+    gold_files = set(per_file) | new_files
+
+    query = t["problem_statement"] + "\n" + (t.get("hints_text") or "")
+    base = rank_blocks(blocks, query)
+    ids = [b.id for b in blocks]
+    row = {
+        "id": t["instance_id"],
+        "repo": t["repo"].split("/")[1],
+        "n_blocks": len(blocks),
+        "n_gold_blocks": len(gold_blocks),
+        "gold_kinds": collections.Counter(b.kind for b in blocks if b.id in gold_blocks),
+        "gold_lines_uncovered": uncovered,
+        "new_files": len(new_files),
+        "cochange_files": len(pairs),
+    }
+
+    variants = {"bm25": base}
+    for w in GRAPH_WEIGHTS:
+        variants[f"bm25+graph{w}"] = graph_spread(blocks, base, w)
+    for name, sc in variants.items():
+        ranked = [ids[i] for i in sorted(range(len(ids)), key=lambda i: -sc[i])]
+        fr = [f for f, _ in sorted(file_scores(blocks, sc).items(), key=lambda x: -x[1])]
+        for k in KS:
+            row[f"{name}_block@{k}"] = hit(ranked, gold_blocks, k)
+            row[f"{name}_file@{k}"] = hit(fr, gold_files, k)
+    fs = file_scores(blocks, base)
+    for w in COCHANGE_WEIGHTS:
+        fr = [f for f, _ in sorted(cochange_rerank(fs, pairs, w).items(), key=lambda x: -x[1])]
+        for k in KS:
+            row[f"bm25+cochange{w}_file@{k}"] = hit(fr, gold_files, k)
+    return row
+
+
+def main():
+    OUT.mkdir(exist_ok=True)
+    if os.environ.get("FROM_CACHE"):
+        api = None
+    else:
+        from kaggle.api.kaggle_api_extended import KaggleApi
+
+        api = KaggleApi()
+        api.authenticate()
+    tasks = [json.loads(l) for l in open(DATA / "tasks.jsonl")]
+    done = set()
+    if RESULTS.exists():
+        done = {json.loads(l)["id"] for l in RESULTS.read_text().splitlines() if l.strip()}
+    todo = [t for t in tasks if t["instance_id"] not in done]
+    only = os.environ.get("ONLY")
+    if only:
+        todo = todo[: int(only)]
+    print(f"{len(done)} done, {len(todo)} to go", flush=True)
+    for n, t in enumerate(todo, 1):
+        try:
+            row = run_task(api, t)
+        except Exception as e:  # keep going; record the failure
+            row = {"id": t["instance_id"], "repo": t["repo"].split("/")[1], "error": repr(e)[:300]}
+        with open(RESULTS, "a") as f:
+            f.write(json.dumps(row) + "\n")
+        print(f"[{n}/{len(todo)}] {t['instance_id']} {'ERR ' + row['error'] if 'error' in row else 'ok'}", flush=True)
+        free = shutil.disk_usage(DATA).free / 1e9
+        if free < 5:
+            print(f"Stopping: only {free:.1f} GB free", flush=True)
+            break
+
+
+if __name__ == "__main__":
+    main()
+
+CELL 6 code count=None
+%%writefile /kaggle/working/analysis/operators.py
+"""EXPLAIN ANALYZE for localization: measure each no-model operator on the cached repos.
+
+Operators (each maps issue text -> ranked blocks and/or ranked files):
+  bm25       BM25 over all source blocks
+  anchor     exact strings from the issue (backticks, quotes, error messages,
+             identifiers) found verbatim in source, weighted by rarity
+  traceback  frames parsed from a traceback in the issue, mapped to repo files/functions
+  tests      test files that mention the issue's anchors -> names they import/call
+  graph      bm25 + 1-hop spreading over our AST graph (file ranking)
+  cochange   bm25 file scores + git co-change neighbours (file ranking)
+  vote       reciprocal-rank fusion of all of the above
+
+Per operator: fires (produces anything), file/block Hit@k, all-gold-files@5,
+rescues (tasks where bm25 misses file@3 but this operator hits), median runtime.
+
+Needs data/cache (analysis/cache_snapshots.py).
+Run: uv run --with rank_bm25 --with numpy --with networkx python analysis/operators.py
+"""
+
+import ast
+import collections
+import io
+import json
+import math
+import re
+import statistics
+import sys
+import tarfile
+import time
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from audit_v1 import issue_identifiers  # noqa: E402
+from audit_v2 import gold_lines, graph_spread, index_file, is_test_path, rank_blocks  # noqa: E402
+
+ROOT = Path(__file__).resolve().parent.parent
+DATA = ROOT / "data"
+CACHE = DATA / "cache"
+OUT = Path(__file__).resolve().parent / "out"
+FILE_KS = (1, 3, 5, 10)
+BLOCK_KS = (1, 5, 10, 20)
+
+
+# ---------------------------------------------------------------- loading
+
+def load_repo(iid):
+    files = {}
+    with tarfile.open(CACHE / iid / "src.tar.gz") as tf:
+        for m in tf.getmembers():
+            if m.isfile():
+                files[m.name] = tf.extractfile(m).read().decode("utf-8", errors="replace")
+    gitlog = (CACHE / iid / "gitlog.txt").read_text()
+    return files, gitlog
+
+
+def cochange_pairs(gitlog):
+    pairs = collections.defaultdict(collections.Counter)
+    for commit in gitlog.split("@@"):
+        fs = [f for f in commit.split("\n") if f.endswith(".py") and not is_test_path(f)]
+        if 1 < len(fs) <= 20:
+            for a in fs:
+                for b in fs:
+                    if a != b:
+                        pairs[a][b] += 1
+    return pairs
+
+
+# ---------------------------------------------------------------- operators
+
+def extract_anchors(text):
+    anchors = set()
+    for m in re.findall(r"`([^`\n]{3,120})`", text):
+        anchors.add(m.strip())
+    for m in re.findall(r"(?<![\w`])[\"']([^\"'\n]{4,80})[\"'](?![\w`])", text):
+        if not re.fullmatch(r"[A-Za-z,]+(?: [A-Za-z,]+){2,}", m.strip()):  # skip quoted plain prose
+            anchors.add(m.strip())
+    for m in re.findall(r"\b\w*(?:Error|Exception|Warning)\b:\s*(.{6,120})", text):
+        anchors.add(m.strip().rstrip(".").strip("'\""))
+    for m in re.findall(r"\b(\w*(?:Error|Exception|Warning))\b", text):
+        if len(m) > 5:
+            anchors.add(m)
+    anchors |= issue_identifiers(text)
+    return {a for a in anchors if len(a) >= 3}
+
+
+def op_anchor(blocks, query, tests):
+    anchors = extract_anchors(query)
+    n = len(blocks)
+    df = {a: sum(1 for b in blocks if a in b.text) for a in anchors}
+    w = {a: math.log(n / (1 + d)) for a, d in df.items() if 0 < d <= max(3, 0.02 * n)}
+    scores = {}
+    for i, b in enumerate(blocks):
+        s = sum(wt for a, wt in w.items() if a in b.text)
+        if s > 0:
+            scores[i] = s
+    return scores, None
+
+
+def op_traceback(blocks, query, tests):
+    frames = re.findall(r'File "([^"]+)", line (\d+), in ([\w<>]+)', query)
+    if not frames:
+        return {}, None
+    paths = {b.path for b in blocks}
+    scores = {}
+    for depth, (fpath, _, func) in enumerate(frames):
+        fpath = fpath.replace("\\", "/")
+        match = [p for p in paths if fpath.endswith("/" + p) or fpath.endswith(p)]
+        if not match:
+            # site-packages/fastapi/routing.py -> fastapi/routing.py
+            tail = "/".join(fpath.split("/")[-3:])
+            match = [p for p in paths if p.endswith(tail.split("/", 1)[-1])]
+        for i, b in enumerate(blocks):
+            if b.path in match:
+                bonus = 2.0 if b.qual.split(".")[-1] == func else 0.5
+                scores[i] = scores.get(i, 0) + bonus * (1 + depth / 10)  # deeper frames slightly more
+    return scores, None
+
+
+def op_tests(blocks, query, tests):
+    anchors = extract_anchors(query)
+    tscore = {}
+    for path, text in tests.items():
+        s = sum(1 for a in anchors if len(a) > 4 and a in text)
+        if s:
+            tscore[path] = s
+    top = sorted(tscore.items(), key=lambda x: -x[1])[:5]
+    by_name = collections.defaultdict(list)
+    for i, b in enumerate(blocks):
+        by_name[b.qual.split(".")[-1]].append(i)
+    scores = collections.Counter()
+    for path, s in top:
+        try:
+            tree = ast.parse(tests[path])
+        except SyntaxError:
+            continue
+        names = collections.Counter()
+        for node in ast.walk(tree):
+            if isinstance(node, ast.ImportFrom):
+                for a in node.names:
+                    names[a.name] += 3
+            elif isinstance(node, ast.Call):
+                f = node.func
+                names[f.id if isinstance(f, ast.Name) else f.attr if isinstance(f, ast.Attribute) else ""] += 1
+        for name, c in names.items():
+            targets = by_name.get(name, [])
+            if 0 < len(targets) <= 5:
+                for j in targets:
+                    scores[j] += s * c / len(targets)
+    return dict(scores), None
+
+
+# ---------------------------------------------------------------- scoring helpers
+
+def rank_from(scores):
+    return [i for i, _ in sorted(scores.items(), key=lambda x: -x[1])]
+
+
+def files_from(blocks, scores):
+    f = {}
+    for i, s in scores.items():
+        p = blocks[i].path
+        f[p] = max(f.get(p, 0), s)
+    return f
+
+
+def rrf(rankings, k=60):
+    s = collections.Counter()
+    for r in rankings:
+        for pos, x in enumerate(r):
+            s[x] += 1 / (k + pos + 1)
+    return [x for x, _ in s.most_common()]
+
+
+def compute(t):
+    """Blocks, gold, and every no-model operator's (block ranking, file ranking) for one task."""
+    files, gitlog = load_repo(t["instance_id"])
+    src = {p: s for p, s in files.items() if not is_test_path(p)}
+    tests = {p: s for p, s in files.items() if is_test_path(p)}
+    blocks = []
+    for p in sorted(src):
+        blocks += index_file(p, src[p])
+
+    per_file, new_files = gold_lines(t["patch"])
+    gold_blocks = set()
+    for path, lns in per_file.items():
+        fb = [i for i, b in enumerate(blocks) if b.path == path]
+        for ln in lns:
+            owners = [i for i in fb if ln in blocks[i].lines]
+            if owners:
+                gold_blocks.add(min(owners, key=lambda i: len(blocks[i].lines)))
+    gold_files = set(per_file) | new_files
+
+    query = t["problem_statement"] + "\n" + (t.get("hints_text") or "")
+    results, times = {}, {}
+
+    t0 = time.perf_counter()
+    base = rank_blocks(blocks, query)
+    bm = {i: s for i, s in enumerate(base) if s > 0}
+    times["bm25"] = time.perf_counter() - t0
+    results["bm25"] = (rank_from(bm), [f for f, _ in sorted(files_from(blocks, bm).items(), key=lambda x: -x[1])])
+
+    for name, fn in (("anchor", op_anchor), ("traceback", op_traceback), ("tests", op_tests)):
+        t0 = time.perf_counter()
+        sc, _ = fn(blocks, query, tests)
+        times[name] = time.perf_counter() - t0
+        results[name] = (rank_from(sc), [f for f, _ in sorted(files_from(blocks, sc).items(), key=lambda x: -x[1])])
+
+    t0 = time.perf_counter()
+    g = graph_spread(blocks, base, 0.25)
+    gs = {i: s for i, s in enumerate(g) if s > 0}
+    times["graph"] = time.perf_counter() - t0
+    results["graph"] = (rank_from(gs), [f for f, _ in sorted(files_from(blocks, gs).items(), key=lambda x: -x[1])])
+
+    t0 = time.perf_counter()
+    pairs = cochange_pairs(gitlog)
+    fs = files_from(blocks, bm)
+    top = max(fs.values()) if fs else 1.0
+    co = dict(fs)
+    for f, s in sorted(fs.items(), key=lambda x: -x[1])[:5]:
+        nb = pairs.get(f, {})
+        tot = sum(nb.values()) or 1
+        for g2, c in nb.items():
+            if g2 in co:
+                co[g2] += 0.5 * top * (s / top) * (c / tot)
+    times["cochange"] = time.perf_counter() - t0
+    results["cochange"] = ([], [f for f, _ in sorted(co.items(), key=lambda x: -x[1])])
+
+    # vote: blocks from the block-level operators, files from every operator
+    block_ops = ("bm25", "anchor", "traceback", "tests", "graph")
+    file_ops = block_ops + ("cochange",)
+    results["vote"] = (
+        rrf([results[o][0] for o in block_ops if results[o][0]]),
+        rrf([results[o][1] for o in file_ops if results[o][1]]),
+    )
+    times["vote"] = sum(times.values())
+    return blocks, gold_blocks, gold_files, results, times, query
+
+
+def run_task(t):
+    blocks, gold_blocks, gold_files, results, times, query = compute(t)
+    row = {"id": t["instance_id"], "repo": t["repo"].split("/")[1], "n_gold_files": len(gold_files), "times": times}
+    for op, (br, fr) in results.items():
+        row[f"{op}.fires"] = bool(br or fr)
+        for k in FILE_KS:
+            row[f"{op}.file@{k}"] = bool(gold_files & set(fr[:k])) if gold_files else None
+        row[f"{op}.allfiles@5"] = gold_files <= set(fr[:5]) if gold_files else None
+        for k in BLOCK_KS:
+            row[f"{op}.block@{k}"] = bool(gold_blocks & set(br[:k])) if gold_blocks and br else (False if gold_blocks else None)
+    return row
+
+
+# ---------------------------------------------------------------- report
+
+def pct(xs):
+    xs = [x for x in xs if x is not None]
+    return f"{100 * sum(xs) / len(xs):4.0f}%" if xs else "  n/a"
+
+
+def report(rows):
+    ops = ["bm25", "anchor", "traceback", "tests", "graph", "cochange", "vote"]
+    groups = {"ALL": rows}
+    for r in rows:
+        groups.setdefault(r["repo"], []).append(r)
+    lines = []
+    for gname, rs in groups.items():
+        if len(rs) < 5:
+            continue
+        lines.append(f"\n### {gname} (n={len(rs)})\n")
+        lines.append("| operator | fires | file@1 | file@3 | file@5 | file@10 | all files@5 | block@5 | block@10 | block@20 | rescues bm25 file@3 miss | median ms |")
+        lines.append("|---|---|---|---|---|---|---|---|---|---|---|---|")
+        misses = [r for r in rs if r["bm25.file@3"] is False]
+        for op in ops:
+            resc = sum(1 for r in misses if r[f"{op}.file@3"])
+            ms = statistics.median(r["times"][op] for r in rs) * 1000
+            lines.append(
+                f"| {op} | {pct([r[f'{op}.fires'] for r in rs])} | "
+                + " | ".join(pct([r[f"{op}.file@{k}"] for r in rs]) for k in FILE_KS)
+                + f" | {pct([r[f'{op}.allfiles@5'] for r in rs])} | "
+                + " | ".join(pct([r[f"{op}.block@{k}"] for r in rs]) for k in (5, 10, 20))
+                + f" | {resc}/{len(misses)} | {ms:.0f} |"
+            )
+    return "\n".join(lines)
+
+
+def main():
+    OUT.mkdir(exist_ok=True)
+    tasks = [json.loads(l) for l in open(DATA / "tasks.jsonl")]
+    rows = []
+    for t in tasks:
+        if not (CACHE / t["instance_id"] / "src.tar.gz").exists():
+            continue
+        rows.append(run_task(t))
+        print(".", end="", flush=True, file=sys.stderr)
+    (OUT / "operators.jsonl").write_text("\n".join(json.dumps(r) for r in rows))
+    md = report(rows)
+    (OUT / "operators.md").write_text(md)
+    print(md)
+
+
+if __name__ == "__main__":
+    main()
+
+CELL 7 code count=None
+%%writefile /kaggle/working/analysis/graph_sweep.py
+"""Fair graph baseline: tuned graph reranking over BM25, on our AST graph and on the provided call graph.
+
+The audits' graph numbers used one untuned spreading rule (audit_v2) or uniform-seed PPR (audit_v1). Here every
+graph method gets a sweep, and the reported score is cross-fitted: tasks are split in two halves (stratified by
+repo), the config with the best train-half score is scored on the other half, and the two held-out halves are
+pooled. An "oracle" row (best config picked on all tasks) bounds what any tuning could do.
+
+Index and gold are audit_v2's (blocks cover all code: defs, async defs, class bodies, module code). Graphs:
+  own       audit_v2's AST graph: calls resolved by name (<= 5 targets) + class<->member containment
+  provided  the competition's calls-only graph, nodes mapped to blocks by dotted name (module.Class.func)
+Methods (all rerank BM25 over the issue text + hints):
+  spread    bm25 + w * sum over the top-`seeds` BM25 blocks' neighbours (SpIDER-style 1-hop), optional degree norm
+  ppr       bm25_norm + lam * PPR_norm, PPR personalized by the top-`seeds` BM25 scores, restart 1 - alpha
+  filegraph file-level: file score + w * neighbour files' scores (edges collapsed to files), top-`seeds` files
+
+Offline: uses data/cache/<task>/src.tar.gz (all .py files at base_commit), no snapshots.
+Run: uv run --with rank_bm25 --with numpy --with scipy python analysis/graph_sweep.py
+  -> analysis/out/graph_sweep.jsonl (per task x config hits), analysis/out/graph_sweep.md
+"""
+
+import collections
+import itertools
+import json
+import sys
+import tarfile
+import tempfile
+from multiprocessing import Pool
+from pathlib import Path
+
+import numpy as np
+import scipy.sparse as sp
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from audit_v1 import is_test_id, module_of  # noqa: E402
+from audit_v2 import build_index, file_scores, gold_lines, graph_spread, rank_blocks  # noqa: E402
+
+ROOT = Path(__file__).resolve().parent.parent
+DATA = ROOT / "data"
+OUT = Path(__file__).resolve().parent / "out"
+ROWS = OUT / "graph_sweep.jsonl"
+FILE_KS, BLOCK_KS = (1, 3, 5), (1, 5, 10)
+
+SPREAD = [dict(w=w, seeds=s, norm=n) for w, s, n in itertools.product((0.1, 0.25, 0.5, 1.0), (5, 20, 50), (False, True))]
+PPR = [dict(alpha=a, seeds=s, lam=l) for a, s, l in itertools.product((0.5, 0.7, 0.85), (5, 20), (0.25, 0.5, 1.0))]
+FILEG = [dict(w=w, seeds=s) for w, s in itertools.product((0.1, 0.25, 0.5, 1.0), (3, 10))]
+
+
+# ---------------------------------------------------------------- graphs
+
+def own_adj(blocks):
+    """audit_v2's graph as a symmetric dict-of-dicts (same construction as graph_spread)."""
+    by_name = collections.defaultdict(list)
+    for i, b in enumerate(blocks):
+        by_name[b.qual.split(".")[-1]].append(i)
+    id_to_idx = {b.id: i for i, b in enumerate(blocks)}
+    adj = collections.defaultdict(dict)
+    for i, b in enumerate(blocks):
+        for name in b.calls:
+            targets = by_name.get(name, [])
+            if 0 < len(targets) <= 5:
+                for j in targets:
+                    if j != i:
+                        w = 1.0 / len(targets)
+                        adj[i][j] = max(adj[i].get(j, 0), w)
+                        adj[j][i] = max(adj[j].get(i, 0), w)
+        if b.parent in id_to_idx:
+            j = id_to_idx[b.parent]
+            adj[i][j] = adj[j][i] = 1.0
+    return adj
+
+
+def provided_adj(blocks, graph_path):
+    """Provided call graph mapped onto blocks by dotted name; edges between unmapped nodes are dropped."""
+    g = json.loads(graph_path.read_text())
+    key = {}
+    for i, b in enumerate(blocks):
+        if b.kind in ("def", "async", "class_own"):
+            key.setdefault(f"{module_of(b.path)}.{b.qual}", i)
+    node_ids = [n["id"] for n in g["nodes"] if not is_test_id(n["id"])]
+    mapped = {nid: key[nid] for nid in node_ids if nid in key}
+    adj = collections.defaultdict(dict)
+    kept = 0
+    for e in g["edges"]:
+        i, j = mapped.get(e["source"]), mapped.get(e["target"])
+        if i is not None and j is not None and i != j:
+            adj[i][j] = adj[j][i] = 1.0
+            kept += 1
+    n_edges = sum(1 for e in g["edges"] if not is_test_id(e["source"]) and not is_test_id(e["target"]))
+    return adj, dict(nodes=len(node_ids), nodes_mapped=len(mapped), edges=n_edges, edges_kept=kept)
+
+
+# ---------------------------------------------------------------- rerankers
+
+def spread(base, adj, w, seeds, norm):
+    top = max(base) or 1.0
+    out = list(base)
+    for s in sorted(range(len(base)), key=lambda i: -base[i])[:seeds]:
+        nb = adj.get(s, {})
+        d = len(nb) if norm and nb else 1
+        for j, ew in nb.items():
+            out[j] += w * base[s] * ew / d
+    return out
+
+
+def ppr(base, adj, alpha, seeds, lam, iters=30):
+    n = len(base)
+    b = np.asarray(base, dtype=float)
+    p = np.zeros(n)
+    top = np.argsort(-b)[:seeds]
+    p[top] = np.maximum(b[top], 1e-9)
+    p /= p.sum()
+    rows, cols, vals = [], [], []
+    for i, nb in adj.items():
+        for j, ew in nb.items():
+            rows.append(i), cols.append(j), vals.append(ew)
+    if not rows:
+        return list(base)
+    m = sp.csr_matrix((vals, (rows, cols)), shape=(n, n))
+    deg = np.asarray(m.sum(1)).ravel()
+    deg[deg == 0] = 1
+    t = sp.diags(1 / deg) @ m  # row-stochastic
+    r = p.copy()
+    for _ in range(iters):
+        r = (1 - alpha) * p + alpha * (t.T @ r)
+    bn = b / (b.max() or 1)
+    rn = r / (r.max() or 1)
+    return list(bn + lam * rn)
+
+
+def file_graph(blocks, adj):
+    fadj = collections.defaultdict(collections.Counter)
+    for i, nb in adj.items():
+        for j in nb:
+            a, c = blocks[i].path, blocks[j].path
+            if a != c:
+                fadj[a][c] += 1
+    return fadj
+
+
+def filegraph_rank(fscore, fadj, w, seeds):
+    out = dict(fscore)
+    for f, s in sorted(fscore.items(), key=lambda x: -x[1])[:seeds]:
+        nb = fadj.get(f, {})
+        tot = sum(nb.values()) or 1
+        for g, c in nb.items():
+            if g in out:
+                out[g] += w * s * c / tot
+    return out
+
+
+# ---------------------------------------------------------------- per task
+
+def hits(blocks, scores, gold_blocks, gold_files, fscore=None):
+    ids = [b.id for b in blocks]
+    row = {}
+    if scores is not None:
+        ranked = [ids[i] for i in sorted(range(len(ids)), key=lambda i: -scores[i])]
+        for k in BLOCK_KS:
+            row[f"block@{k}"] = bool(gold_blocks & set(ranked[:k])) if gold_blocks else None
+        fscore = file_scores(blocks, scores)
+    fr = [f for f, _ in sorted(fscore.items(), key=lambda x: -x[1])]
+    for k in FILE_KS:
+        row[f"file@{k}"] = bool(gold_files & set(fr[:k])) if gold_files else None
+    return row
+
+
+def run_task(t):
+    iid = t["instance_id"]
+    repo = t["repo"].split("/")[1]
+    with tempfile.TemporaryDirectory() as d:
+        with tarfile.open(DATA / "cache" / iid / "src.tar.gz") as tf:
+            tf.extractall(d, filter="data")
+        kids = list(Path(d).iterdir())
+        root = kids[0] if len(kids) == 1 and kids[0].is_dir() else Path(d)
+        blocks = build_index(root)
+    per_file, new_files = gold_lines(t["patch"])
+    gold_blocks = set()
+    for path, lns in per_file.items():
+        fb = [b for b in blocks if b.path == path]
+        for ln in lns:
+            owners = [b for b in fb if ln in b.lines]
+            if owners:
+                gold_blocks.add(min(owners, key=lambda b: len(b.lines)).id)
+    gold_files = set(per_file) | new_files
+    base = rank_blocks(blocks, t["problem_statement"] + "\n" + (t.get("hints_text") or ""))
+
+    res = {"id": iid, "repo": repo, "n_blocks": len(blocks)}
+    cfg = {"bm25": hits(blocks, base, gold_blocks, gold_files),
+           "audit_v2 graph0.25": hits(blocks, graph_spread(blocks, base, 0.25), gold_blocks, gold_files)}
+    gp = DATA / "graphs" / f"{repo}_{t['base_commit']}.json"
+    graphs = {"own": own_adj(blocks)}
+    if gp.exists():
+        graphs["provided"], res["provided_map"] = provided_adj(blocks, gp)
+    fbase = file_scores(blocks, base)
+    for gname, adj in graphs.items():
+        for c in SPREAD:
+            cfg[f"{gname} spread w={c['w']} seeds={c['seeds']} norm={c['norm']}"] = hits(
+                blocks, spread(base, adj, **c), gold_blocks, gold_files)
+        for c in PPR:
+            cfg[f"{gname} ppr alpha={c['alpha']} seeds={c['seeds']} lam={c['lam']}"] = hits(
+                blocks, ppr(base, adj, **c), gold_blocks, gold_files)
+        fadj = file_graph(blocks, adj)
+        for c in FILEG:
+            cfg[f"{gname} filegraph w={c['w']} seeds={c['seeds']}"] = hits(
+                blocks, None, gold_blocks, gold_files, filegraph_rank(fbase, fadj, **c))
+    res["cfg"] = cfg
+    return res
+
+
+# ---------------------------------------------------------------- report
+
+B = 10_000
+
+
+def family(name):
+    if name in ("bm25", "audit_v2 graph0.25"):
+        return name
+    g, m = name.split(" ")[:2]
+    return f"{g} {m}"
+
+
+def crossfit(rows, metric, seed=0):
+    """2-fold cross-fit per family, repeated over 20 random repo-stratified splits.
+
+    Returns {family: (mean held-out rate, per-task held-out hits from split 0, chosen configs)}."""
+    names = list(rows[0]["cfg"])
+    fams = collections.defaultdict(list)
+    for n in names:
+        fams[family(n)].append(n)
+    rng = np.random.default_rng(seed)
+    by_repo = collections.defaultdict(list)
+    for i, r in enumerate(rows):
+        by_repo[r["repo"]].append(i)
+    out = {}
+    for fam, cands in fams.items():
+        rates, first, chosen = [], None, collections.Counter()
+        for rep in range(20):
+            fold = np.zeros(len(rows), dtype=int)
+            for idx in by_repo.values():
+                perm = rng.permutation(idx)
+                fold[perm[len(perm) // 2:]] = 1
+            held = [None] * len(rows)
+            for f in (0, 1):
+                train = [i for i in range(len(rows)) if fold[i] != f]
+                def score(c):
+                    xs = [rows[i]["cfg"].get(c, {}).get(metric) for i in train]
+                    xs = [x for x in xs if x is not None]
+                    return np.mean(xs) if xs else -1
+                best = max(cands, key=score)
+                chosen[best] += 1
+                for i in range(len(rows)):
+                    if fold[i] == f:
+                        held[i] = rows[i]["cfg"].get(best, {}).get(metric)
+            xs = [x for x in held if x is not None]
+            rates.append(np.mean(xs))
+            if rep == 0:
+                first = held
+        out[fam] = (np.mean(rates), first, chosen)
+    return out
+
+
+def boot_diff(a, b, rng):
+    keep = [(x, y) for x, y in zip(a, b) if x is not None and y is not None]
+    x, y = np.array(keep, dtype=float).T
+    idx = rng.integers(0, len(x), size=(B, len(x)))
+    d = y[idx].mean(1) - x[idx].mean(1)
+    lo, hi = np.percentile(d, [2.5, 97.5])
+    return f"{100 * (y.mean() - x.mean()):+.0f} [{100 * lo:.0f}, {100 * hi:.0f}]"
+
+
+def report(rows):
+    rng = np.random.default_rng(0)
+    lines = ["# Graph baseline sweep", "",
+             f"`analysis/graph_sweep.py`, {len(rows)} public tasks, offline from `data/cache`. Every graph method is "
+             "tuned on half the tasks and scored on the other half (2-fold, repo-stratified, mean of 20 random splits). "
+             "Δ vs BM25 is paired, from split 0, with a 95% bootstrap CI. *oracle* = the single best config chosen on "
+             "all tasks (an upper bound on tuning; not a fair score).", ""]
+    pm = [r["provided_map"] for r in rows if "provided_map" in r]
+    if pm:
+        s = lambda k: sum(p[k] for p in pm)
+        lines += [f"Provided graph (non-test nodes and edges) mapped onto our blocks by dotted name: {s('nodes_mapped')}/{s('nodes')} nodes "
+                  f"({100 * s('nodes_mapped') / s('nodes'):.0f}%), {s('edges_kept')}/{s('edges')} edges "
+                  f"({100 * s('edges_kept') / s('edges'):.0f}%) kept, over {len(pm)} graphs.", ""]
+    for metric in ("file@1", "file@3", "file@5", "block@1", "block@5", "block@10"):
+        cf = crossfit(rows, metric)
+        base = cf["bm25"][1]
+        names = list(rows[0]["cfg"])
+        lines += [f"## {metric}", "", "| method | held-out | Δ vs BM25 (split 0) | oracle config | oracle | most-chosen config |",
+                  "|---|---|---|---|---|---|"]
+        for fam, (rate, held, chosen) in cf.items():
+            cands = [n for n in names if family(n) == fam]
+            def allrate(c):
+                xs = [r["cfg"].get(c, {}).get(metric) for r in rows]
+                xs = [x for x in xs if x is not None]
+                return np.mean(xs) if xs else float("nan")
+            best = max(cands, key=lambda c: (allrate(c) if not np.isnan(allrate(c)) else -1))
+            if np.isnan(allrate(best)):
+                continue
+            d = "–" if fam == "bm25" else boot_diff(base, held, rng)
+            short = lambda c: c.replace(fam, "").strip() or "–"
+            lines.append(f"| {fam} | {100 * rate:.0f}% | {d} | {short(best)} | {100 * allrate(best):.0f}% "
+                         f"| {short(chosen.most_common(1)[0][0])} |")
+        lines.append("")
+    # per repo, file@3, cross-fitted family winners
+    lines += ["## file@3 by repo (held-out, split 0)", "", "| method | " + " | ".join(sorted({r['repo'] for r in rows})) + " |",
+              "|---|" + "---|" * len({r['repo'] for r in rows})]
+    cf = crossfit(rows, "file@3")
+    repos = sorted({r["repo"] for r in rows})
+    for fam, (_, held, _) in cf.items():
+        cells = []
+        for rp in repos:
+            xs = [h for h, r in zip(held, rows) if r["repo"] == rp and h is not None]
+            cells.append(f"{100 * np.mean(xs):.0f}% (n={len(xs)})" if xs else "–")
+        lines.append(f"| {fam} | " + " | ".join(cells) + " |")
+    lines.append("")
+    return "\n".join(lines)
+
+
+def main():
+    tasks = [json.loads(l) for l in open(DATA / "tasks.jsonl")]
+    tasks = [t for t in tasks if (DATA / "cache" / t["instance_id"] / "src.tar.gz").exists()]
+    if "--report" not in sys.argv:
+        with Pool(8) as pool:
+            rows = []
+            for n, r in enumerate(pool.imap_unordered(run_task, tasks), 1):
+                rows.append(r)
+                print(f"[{n}/{len(tasks)}] {r['id']} blocks={r['n_blocks']}", flush=True)
+        ROWS.write_text("\n".join(json.dumps(r) for r in sorted(rows, key=lambda r: r["id"])) + "\n")
+    rows = [json.loads(l) for l in ROWS.read_text().splitlines() if l.strip()]
+    md = report(rows)
+    (OUT / "graph_sweep.md").write_text(md)
+    print(md)
+
+
+if __name__ == "__main__":
+    main()
+
+CELL 8 code count=None
+%%writefile /kaggle/working/analysis/ci.py
+"""Confidence intervals for every headline number in the paper, from cached per-task rows (no model, no repos).
+
+Proportions: percentile bootstrap over tasks (10,000 resamples, seed 0). Comparisons are paired: both arms use
+the same resampled tasks, and an exact McNemar test (binomial on discordant tasks) gives the p-value. Hunk-level
+coverage is a cluster bootstrap (resample tasks, keep each task's hunks together).
+
+Run: uv run --with numpy --with scipy python analysis/ci.py   -> analysis/out/ci.md
+"""
+
+import json
+from pathlib import Path
+
+import numpy as np
+from scipy.stats import binomtest
+
+OUT = Path(__file__).parent / "out"
+B = 10_000
+RNG = np.random.default_rng(0)
+
+
+def jsonl(name):
+    return [json.loads(l) for l in (OUT / name).read_text().splitlines() if l.strip()]
+
+
+def boot_idx(n):
+    return RNG.integers(0, n, size=(B, n))
+
+
+def ci(samples):
+    lo, hi = np.percentile(samples, [2.5, 97.5])
+    return f"[{100 * lo:.0f}, {100 * hi:.0f}]"
+
+
+def one(xs):
+    """Rate and 95% CI for a list of bools (None dropped)."""
+    x = np.array([v for v in xs if v is not None], dtype=float)
+    return len(x), x.mean(), ci(x[boot_idx(len(x))].mean(1))
+
+
+def paired(a, b):
+    """Paired comparison of two bool lists over the same tasks; rows where either is None are dropped."""
+    keep = [(x, y) for x, y in zip(a, b) if x is not None and y is not None]
+    x = np.array([k[0] for k in keep], dtype=float)
+    y = np.array([k[1] for k in keep], dtype=float)
+    idx = boot_idx(len(x))
+    d = y[idx].mean(1) - x[idx].mean(1)
+    gain, loss = int(((y == 1) & (x == 0)).sum()), int(((y == 0) & (x == 1)).sum())
+    p = binomtest(gain, gain + loss).pvalue if gain + loss else 1.0
+    return dict(n=len(x), a=x.mean(), a_ci=ci(x[idx].mean(1)), b=y.mean(), b_ci=ci(y[idx].mean(1)),
+                d=y.mean() - x.mean(), d_ci=ci(d), gain=gain, loss=loss, p=p)
+
+
+def did(a0, a1, b0, b1):
+    """Difference in drops: (b0 - b1) - (a0 - a1), paired over tasks where all four are present."""
+    keep = [t for t in zip(a0, a1, b0, b1) if None not in t]
+    m = np.array(keep, dtype=float)
+    idx = boot_idx(len(m))
+    drop = lambda i, j, s: m[s, i].mean(-1) - m[s, j].mean(-1)
+    point = (m[:, 2].mean() - m[:, 3].mean()) - (m[:, 0].mean() - m[:, 1].mean())
+    samples = drop(2, 3, idx) - drop(0, 1, idx)
+    return len(m), point, ci(samples)
+
+
+lines = ["# Confidence intervals for the paper's headline numbers", "",
+         f"Generated by `analysis/ci.py` from cached rows in `analysis/out/`. Percentile bootstrap over tasks, "
+         f"{B:,} resamples, seed 0. p = exact McNemar on discordant tasks (gain = B right and A wrong).", ""]
+
+
+def table(title, source, comps):
+    lines.extend([f"## {title}", "", f"Source: `{source}`", "",
+                  "| comparison | n | A | A 95% CI | B | B 95% CI | B − A (pts) | 95% CI | gain / loss | p |",
+                  "|---|---|---|---|---|---|---|---|---|---|"])
+    for label, a, b in comps:
+        r = paired(a, b)
+        lines.append(f"| {label} | {r['n']} | {100 * r['a']:.0f}% | {r['a_ci']} | {100 * r['b']:.0f}% | {r['b_ci']} "
+                     f"| {100 * r['d']:+.0f} | {r['d_ci']} | {r['gain']} / {r['loss']} | {r['p']:.3g} |")
+    lines.append("")
+
+
+def col(rows, key):
+    return [r.get(key) for r in rows]
+
+
+# 1. Coverage (audit_v1): share of gold hunks outside any function node, cluster bootstrap by task.
+v1 = jsonl("audit_v1.jsonl")
+kinds = ["module_level", "module_not_in_graph", "async_missing", "other_unmapped"]
+tot = np.array([sum(r["hunks"].values()) for r in v1], dtype=float)
+lines.extend(["## Coverage: gold hunks outside the provided call graph", "", "Source: `analysis/out/audit_v1.jsonl`",
+              "", "| hunk kind | hunks | share | 95% CI (cluster bootstrap) |", "|---|---|---|---|"])
+idx = boot_idx(len(v1))
+for name, ks in [("unmapped (all kinds)", kinds)] + [(k, [k]) for k in kinds]:
+    cnt = np.array([sum(r["hunks"].get(k, 0) for k in ks) for r in v1], dtype=float)
+    lines.append(f"| {name} | {int(cnt.sum())} / {int(tot.sum())} | {100 * cnt.sum() / tot.sum():.0f}% "
+                 f"| {ci(cnt[idx].sum(1) / tot[idx].sum(1))} |")
+none_in = [r["n_gold_nodes"] == 0 for r in v1]
+n, m, c = one(none_in)
+lines.extend([f"| tasks with no gold hunk in any node | {sum(none_in)} / {n} tasks | {100 * m:.0f}% | {c} |", ""])
+
+# Same question from audit_v2's own index: kinds of the gold blocks (a function-level graph holds only "def").
+v2all = [r for r in jsonl("audit_v2.jsonl") if "error" not in r]
+gtot = np.array([sum(r["gold_kinds"].values()) for r in v2all], dtype=float)
+idx = boot_idx(len(v2all))
+lines.extend(["Gold blocks by kind (`analysis/out/audit_v2.jsonl`, our index over all code):", "",
+              "| gold block kind | blocks | share | 95% CI (cluster bootstrap) |", "|---|---|---|---|"])
+for name, ks in [("not a plain function (residue + class_own + async)", ["residue", "class_own", "async"]),
+                 ("module-level code (residue)", ["residue"]), ("class body (class_own)", ["class_own"]),
+                 ("async function", ["async"]), ("plain function or method (def)", ["def"])]:
+    cnt = np.array([sum(r["gold_kinds"].get(k, 0) for k in ks) for r in v2all], dtype=float)
+    lines.append(f"| {name} | {int(cnt.sum())} / {int(gtot.sum())} | {100 * cnt.sum() / gtot.sum():.0f}% "
+                 f"| {ci(cnt[idx].sum(1) / gtot[idx].sum(1))} |")
+lines.append("")
+
+# 2. Graph spreading vs BM25 (audit_v2: our own AST graph over all blocks).
+v2 = [r for r in jsonl("audit_v2.jsonl") if "error" not in r]
+comps = []
+for w in ("0.25", "0.5"):
+    for lvl, k in (("file", 3), ("block", 1), ("block", 10)):
+        comps.append((f"bm25 → bm25+graph{w}, {lvl}@{k}", col(v2, f"bm25_{lvl}@{k}"), col(v2, f"bm25+graph{w}_{lvl}@{k}")))
+for repo in sorted({r["repo"] for r in v2}):
+    rs = [r for r in v2 if r["repo"] == repo]
+    comps.append((f"{repo}: bm25 → bm25+graph0.5, file@3", col(rs, "bm25_file@3"), col(rs, "bm25+graph0.5_file@3")))
+for w in ("0.25", "0.5"):
+    comps.append((f"bm25 → bm25+cochange{w}, file@3", col(v2, "bm25_file@3"), col(v2, f"bm25+cochange{w}_file@3")))
+table("Graph spreading over keyword search", "analysis/out/audit_v2.jsonl", comps)
+
+# 3. Deterministic operators (operators.jsonl).
+ops = jsonl("operators.jsonl")
+table("Deterministic operators vs BM25, file@3", "analysis/out/operators.jsonl",
+      [(f"bm25 → {op}", col(ops, "bm25.file@3"), col(ops, f"{op}.file@3"))
+       for op in ("anchor", "traceback", "tests", "graph", "cochange", "vote")])
+
+# Sections 4-7 need model responses or agent runs; a no-model rerun (the public notebook) skips them.
+have = lambda name: (OUT / name).exists()
+
+# 4. Model operators (model_ops.jsonl).
+mo = jsonl("model_ops.jsonl") if have("model_ops.jsonl") else []
+comps = []
+for op in ("vote", "expand", "bm25+expand", "pick_file", "expand->pick"):
+    for k in (1, 3):
+        comps.append((f"bm25 → {op}, file@{k}", col(mo, f"bm25.file@{k}"), col(mo, f"{op}.file@{k}")))
+comps.append(("bm25+expand → expand->pick, file@3", col(mo, "bm25+expand.file@3"), col(mo, "expand->pick.file@3")))
+if mo:
+    table("Model operators vs BM25", "analysis/out/model_ops.jsonl", comps)
+
+# 5. Contamination control: orig vs renamed, and the difference in drops vs BM25.
+if have("contamination.jsonl"):
+    ct = jsonl("contamination.jsonl")
+    o = lambda op, m: [r["orig"].get(f"{op}.{m}") for r in ct]
+    s = lambda op, m: [r["syn"].get(f"{op}.{m}") for r in ct]
+    OPS = ("bm25", "expand", "bm25+expand", "pick", "expand->pick")
+    table("Contamination control: original vs renamed identifiers (A = original, B = renamed)",
+          "analysis/out/contamination.jsonl",
+          [(f"{op}, {m}", o(op, m), s(op, m)) for m in ("file@1", "file@3") for op in OPS])
+    lines.extend(["Does renaming hurt an operator more than it hurts the memory-free BM25 baseline? "
+                  "Extra drop = (op's drop) − (bm25's drop); a CI spanning 0 means no detectable extra memory effect.", "",
+                  "| operator, metric | n | extra drop (pts) | 95% CI |", "|---|---|---|---|"])
+    for m in ("file@1", "file@3", "file@10"):
+        for op in OPS[1:]:
+            n, pt, c = did(o("bm25", m), s("bm25", m), o(op, m), s(op, m))
+            lines.append(f"| {op}, {m} | {n} | {100 * pt:+.0f} | {c} |")
+    lines.append("")
+
+# 6. Unseen vs familiar repos (loc_eval_rows.json: rank of the first gold file, 999 = miss).
+if have("loc_eval_rows.json"):
+    le = json.loads((OUT / "loc_eval_rows.json").read_text())
+    lines.extend(["## Localization on unseen (SWE-rebench) vs familiar repos", "", "Source: `analysis/out/loc_eval_rows.json`",
+                  "", "| set | strategy | n | top1 | 95% CI | top3 | 95% CI |", "|---|---|---|---|---|---|---|"])
+    for kind in ("unseen", "familiar"):
+        for strat, sel in (("issue text", lambda r: True), ("issue text", lambda r: r["has_model"]),
+                           ("model query", lambda r: r["has_model"]),
+                           ("model_rrf(model, issue)", lambda r: r["has_model"]),
+                           ("model query + issue", lambda r: r["has_model"])):
+            rs = [r for r in le if r["kind"] == kind and sel(r)]
+            n, m1, c1 = one([r[strat] < 1 for r in rs])
+            _, m3, c3 = one([r[strat] < 3 for r in rs])
+            lines.append(f"| {kind} | {strat} | {n} | {100 * m1:.0f}% | {c1} | {100 * m3:.0f}% | {c3} |")
+    lines.append("")
+
+# 7. Impact views (impact_eval_rows.json): does a view surface the other files of a multi-file fix?
+if have("impact_eval_rows.json"):
+    ie = json.loads((OUT / "impact_eval_rows.json").read_text())
+    views = [k for k in ie[0] if isinstance(ie[0][k], dict)]
+    lines.extend(["## Impact views: other files of a multi-file fix", "", "Source: `analysis/out/impact_eval_rows.json`",
+                  "", "| set | view | n | any other file found | 95% CI | all found | 95% CI | median size |",
+                  "|---|---|---|---|---|---|---|---|"])
+    for kind in ("unseen", "familiar"):
+        rs = [r for r in ie if r["kind"] == kind]
+        for v in views:
+            n, ma, ca = one([r[v]["any"] for r in rs])
+            _, ml, cl = one([r[v]["all"] for r in rs])
+            size = np.median([r[v]["size"] for r in rs])
+            lines.append(f"| {kind} | {v} | {n} | {sum(r[v]['any'] for r in rs)} ({100 * ma:.0f}%) | {ca} "
+                         f"| {100 * ml:.0f}% | {cl} | {size:.0f} |")
+    lines.extend(["", "Two-file fixes (one other file): is it in issue search top 5, the 1-hop call neighborhood, or either?", "",
+                  "| set | view | n | found | 95% CI |", "|---|---|---|---|---|"])
+    for kind in ("unseen", "familiar"):
+        rs = [r for r in ie if r["kind"] == kind and r["n_other"] == 1]
+        for label, f in (("issue search top 5", lambda r: r["bm25_issue"]["any"]),
+                         ("1-hop callers/callees", lambda r: r["calls1"]["any"]),
+                         ("issue search + 1-hop", lambda r: r["bm25_issue"]["any"] or r["calls1"]["any"]),
+                         ("issue search + imports", lambda r: r["bm25_issue"]["any"] or r["imports"]["any"])):
+            hits = [f(r) for r in rs]
+            n, m, c = one(hits)
+            lines.append(f"| {kind} | {label} | {n} | {sum(hits)} ({100 * m:.0f}%) | {c} |")
+    lines.append("")
+
+(OUT / "ci.md").write_text("\n".join(lines))
+print("\n".join(lines))
+
+CELL 9 code count=None
+%%writefile /kaggle/working/analysis/figures.py
+"""Paper figures -> paper/figures/*.png.
+
+fig1: where fixes land (gold block kinds per repo, from analysis/out/audit_v2.jsonl).
+fig2: every leaderboard submission, design family vs public score (scores from the Kaggle CLI, 2026-10-15).
+
+uv run --with matplotlib python analysis/figures.py
+"""
+import collections
+import json
+from datetime import datetime
+from pathlib import Path
+
+import matplotlib
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+
+ROOT = Path(__file__).resolve().parent.parent
+OUT = ROOT / "paper" / "figures"
+OUT.mkdir(parents=True, exist_ok=True)
+
+plt.rcParams.update({"font.size": 10, "axes.spines.top": False, "axes.spines.right": False})
+
+# ---- fig1: where fixes land ----
+KINDS = [("def", "plain function or method", "#4C72B0"),
+         ("residue", "module-level code", "#DD8452"),
+         ("class_own", "class body", "#C44E52"),
+         ("async", "async function", "#8172B3")]
+counts = collections.Counter()
+for line in open(ROOT / "analysis/out/audit_v2.jsonl"):
+    row = json.loads(line)
+    for kind, n in row["gold_kinds"].items():
+        counts[(row["repo"], kind)] += n
+        counts[("all", kind)] += n
+groups = ["fastapi", "rich", "requests", "all"]
+totals = {g: sum(counts[(g, k)] for k, _, _ in KINDS) for g in groups}
+fig, ax = plt.subplots(figsize=(6.4, 2.9))
+left = {g: 0.0 for g in groups}
+ypos = list(range(len(groups)))[::-1]
+for kind, label, color in KINDS:
+    widths = [100 * counts[(g, kind)] / totals[g] for g in groups]
+    ax.barh(ypos, widths, left=[left[g] for g in groups], color=color, label=label, height=0.62)
+    for y, g, w in zip(ypos, groups, widths):
+        if w >= 6:
+            ax.text(left[g] + w / 2, y, f"{w:.0f}%", ha="center", va="center", color="white", fontsize=8.5)
+        left[g] += w
+ax.set_yticks(ypos, [f"{g} ({totals[g]} blocks)" for g in groups])
+ax.set_xlim(0, 100)
+ax.set_xlabel("share of gold blocks (%)")
+ax.axvline(100 * counts[("all", "def")] / totals["all"], color="black", lw=0.8, ls=":")
+ax.legend(ncol=4, loc="lower center", bbox_to_anchor=(0.45, 1.0), frameon=False, fontsize=8.5,
+          handlelength=1.2, columnspacing=1.0)
+ax.set_title("39% of fix locations are not plain functions",
+             fontsize=10, pad=24)
+fig.tight_layout()
+fig.savefig(OUT / "fig1_where_fixes_land.png", dpi=200)
+
+# ---- fig2: leaderboard timeline ----
+SUBS = [  # (date UTC, name, family, public score)
+    ("2026-09-27", "v2", "pipeline", 0.08),
+    ("2026-09-30", "v8.1", "pipeline", 0.08),
+    ("2026-10-01", "v8.2", "pipeline", 0.10),
+    ("2026-10-02", "v10", "pipeline", 0.06),
+    ("2026-10-05", "v10.1", "pipeline", 0.08),
+    ("2026-10-06", "v10.4", "pipeline", 0.06),
+    ("2026-10-07", "lean1", "single", 0.10),
+    ("2026-10-08", "lean1 6 min", "single", 0.08),
+    ("2026-10-09", "lean1b", "single", 0.10),
+    ("2026-10-11", "lean2", "single", 0.15),
+    ("2026-10-14", "lean3", "single", 0.15),
+]
+STYLE = {"pipeline": ("o", "#C44E52", "staged pipeline (localizer, then editing stages)"),
+         "single": ("s", "#4C72B0", "single agent, plain tools")}
+fig, ax = plt.subplots(figsize=(6.4, 3.1))
+for fam, (marker, color, label) in STYLE.items():
+    pts = [(datetime.fromisoformat(d), s, n) for d, n, f, s in SUBS if f == fam]
+    ax.scatter([p[0] for p in pts], [p[1] for p in pts], marker=marker, color=color, s=38, label=label, zorder=3)
+    for x, y, n in pts:
+        below = n == "lean1 6 min"
+        ax.annotate(n, (x, y), textcoords="offset points", xytext=(0, -13 if below else 7), ha="center",
+                    fontsize=7.5, color=color)
+ax.axhline(0.18, color="gray", ls="--", lw=0.9)
+ax.text(datetime(2026, 9, 27), 0.185, "another team's public single-agent config: 0.18", fontsize=7.5, color="gray")
+ref = datetime(2026, 10, 12, 12)
+ax.errorbar([ref], [0.15], yerr=[0.08], color="gray", capsize=3, lw=0.8, zorder=2)
+ax.text(ref, 0.235, "±0.08\n(one score)", fontsize=7, color="gray", ha="center")
+ax.set_ylim(0, 0.26)
+ax.set_ylabel("public leaderboard score")
+ax.xaxis.set_major_formatter(matplotlib.dates.DateFormatter("%b %d"))
+ax.legend(loc="lower left", frameon=False, fontsize=8)
+ax.set_title("Every pipeline scored 0.06–0.10; single agents reached 0.15", fontsize=10)
+fig.tight_layout()
+fig.savefig(OUT / "fig2_leaderboard.png", dpi=200)
+print("wrote", *sorted(p.name for p in OUT.glob("*.png")))
+
+CELL 10 markdown count=None
+## 1. Source cache from the snapshots (one at a time; peak disk ≈ one snapshot)
+
+CELL 11 code count=None
+%cd /kaggle/working
+!SNAPSHOT_DIR={COMP}/snapshots python analysis/cache_snapshots.py | tail -3
+
+CELL 12 markdown count=None
+## 2. The analyses
+
+CELL 13 code count=None
+!FROM_CACHE=1 python analysis/audit_v2.py | tail -1
+!python analysis/audit_v1.py > analysis/out/audit_v1.log; tail -1 analysis/out/audit_v1.log
+!python analysis/operators.py > analysis/out/operators.log; tail -1 analysis/out/operators.log
+!python analysis/graph_sweep.py > analysis/out/graph_sweep.log; tail -1 analysis/out/graph_sweep.log
+!python analysis/ci.py > /dev/null
+!python analysis/figures.py
+
+CELL 14 markdown count=None
+## 3. Check against the paper's tables
+
+CELL 15 code count=None
+EXPECTED_CI = "# Confidence intervals for the paper's headline numbers\n\nGenerated by `analysis/ci.py` from cached rows in `analysis/out/`. Percentile bootstrap over tasks, 10,000 resamples, seed 0. p = exact McNemar on discordant tasks (gain = B right and A wrong).\n\n## Coverage: gold hunks outside the provided call graph\n\nSource: `analysis/out/audit_v1.jsonl`\n\n| hunk kind | hunks | share | 95% CI (cluster bootstrap) |\n|---|---|---|---|\n| unmapped (all kinds) | 273 / 695 | 39% | [32, 46 [long line omitted]
+EXPECTED_SWEEP = '# Graph baseline sweep\n\n`analysis/graph_sweep.py`, 129 public tasks, offline from `data/cache`. Every graph method is tuned on half the tasks and scored on the other half (2-fold, repo-stratified, mean of 20 random splits). Δ vs BM25 is paired, from split 0, with a 95% bootstrap CI. *oracle* = the single best config chosen on all tasks (an upper bound on tuning; not a fair score).\n\nProvided graph (non-test nodes and edges) mapped onto our blocks by dotted name: 135147/14208 [long line omitted]
+
+def check(name, got, want):
+    g, w = got.rstrip("\n").splitlines(), want.rstrip("\n").splitlines()
+    bad = [(i, a, b) for i, (a, b) in enumerate(zip(g, w)) if a != b] + ([("length", len(g), len(w))] if len(g) != len(w) else [])
+    print(f"{name}: {'MATCH' if not bad else f'{len(bad)} lines differ'} ({len(w)} lines)")
+    for i, a, b in bad[:10]:
+        print(f"  line {i}\n    got:  {a}\n    want: {b}")
+    return not bad
+
+ok = check("ci.md, sections 1-3", open("analysis/out/ci.md").read(), EXPECTED_CI)
+ok &= check("graph_sweep.md", open("analysis/out/graph_sweep.md").read(), EXPECTED_SWEEP)
+print("ALL MATCH" if ok else "MISMATCH")
+
+CELL 16 markdown count=None
+## Results
+
+CELL 17 code count=None
+from IPython.display import Image, Markdown, display
+display(Image("paper/figures/fig1_where_fixes_land.png", width=640))
+for f in ["ci.md", "operators.md", "graph_sweep.md"]:
+    display(Markdown(open(f"analysis/out/{f}").read()))
+
+CELL 18 markdown count=None
+## Cleanup: remove the source cache and links (competition data must not be redistributed)
+
+CELL 19 code count=None
+import shutil
+shutil.rmtree("/kaggle/working/data")
+print(sorted(os.listdir("/kaggle/working/analysis/out")))

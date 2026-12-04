@@ -1,0 +1,15 @@
+{
+  "ref": "lambdaderta/single-agent-tuning",
+  "url": "https://www.kaggle.com/code/lambdaderta/single-agent-tuning",
+  "retrieved_at": "2026-10-17T09:07:46.178814+00:00",
+  "listing": {
+    "ref": "lambdaderta/single-agent-tuning",
+    "title": "Single-Agent tuning",
+    "author": "lyambdadelta",
+    "lastRunTime": "2026-10-16 20:00:31.633000",
+    "totalVotes": "3"
+  },
+  "result": "pulled lambdaderta/single-agent-tuning -> /home/kento/work/kaggle/Gemma4/docs/notebooks/gemma-4-developer-agent/lambdaderta__single-agent-tuning",
+  "path": "docs/notebooks/gemma-4-developer-agent/lambdaderta__single-agent-tuning/single-agent-tuning.ipynb",
+  "sha256": "c2fa6f81c669aa6edde126fcd2a21b8402ff8c55b37edcbc2b874cf4c49876f1"
+}

@@ -1,0 +1,70 @@
+{
+  "retrieved_at": "2026-10-17T09:26:58.664932+00:00",
+  "request": {
+    "kernelIds": [
+      138414661
+    ],
+    "wantOutputFiles": false,
+    "unauthorizedAccessBehavior": "RETURN_NOTHING",
+    "deletedAccessBehavior": "RETURN_NOTHING",
+    "excludeResultsFilesOutputs": true,
+    "includeInvalidDataSources": false,
+    "outputFileTypes": []
+  },
+  "data": {
+    "kernels": [
+      {
+        "author": {
+          "id": 20835907,
+          "displayName": "Ertuğrul Özer",
+          "userName": "ozertuu",
+          "thumbnailUrl": "https://storage.googleapis.com/kaggle-avatars/thumbnails/20835907-kg.png?t=2026-08-05-03-49-54",
+          "profileUrl": "/ozertuu",
+          "performanceTier": "CONTRIBUTOR",
+          "thumbnailName": "20835907-kg.png?t=2026-08-05-03-49-54"
+        },
+        "dataSources": [
+          {
+            "reference": {
+              "sourceType": "DATA_SOURCE_TYPE_DATASET_VERSION",
+              "sourceId": 20653886
+            },
+            "name": "Gemma 4 Gold Submission Bundle",
+            "dataSourceUrl": "/datasets/ozertuu/gemma-4-gold-bundle",
+            "thumbnailUrl": "https://storage.googleapis.com/kaggle-datasets-images/new-version-temp-images/default-backgrounds-52.png-20835907/dataset-thumbnail.png"
+          },
+          {
+            "reference": {
+              "sourceId": 149921
+            },
+            "name": "Google - The Gemma 4 Developer Agent Competition",
+            "dataSourceUrl": "/competitions/gemma-4-developer-agent",
+            "thumbnailUrl": "https://storage.googleapis.com/kaggle-competitions/kaggle/149921/logos/thumb76_76.png?GoogleAccessId=web-data@kaggle-161607.iam.gserviceaccount.com&Expires=1792274994&Signature=kCXmQMMwDRjwRg2LFawEQLNXvfzacHnrUlWc2QTK%2F1cCRV%2FBjNdoHs3Rtt9txjewZhNtdwYgvI8lH07L6pmFuUKEBfphdXS0ZUgbPI%2ByGhWpckIUMyDf9P5hVbEiUhE0Ts5jggNLtjzbbxcRJB624eeBQ3CX4h1%2FWlFe%2BnOT12r1RafwoX3DQ%2B8%2Fy6Cg5u3tSg9zAYLp5pl5rmUAzWIeTErleQ%2Fpr0Ht0iIURuVjPMfVftczFbRR%2Bmaai0xwX%2Fjd0eOqzhqFidxBy3TYGPJgnaJrfnmUwYh9A1jaacP3M3qQWhZgvd55jHCEDtcmxOgMZMN5F28v7UgcsNq9fipiLA%3D%3D&t=2026-08-07-17-13-03"
+          }
+        ],
+        "id": 138414661,
+        "scriptVersionId": 357834662,
+        "languageName": "Python",
+        "aceLanguageName": "python",
+        "isNotebook": true,
+        "bestPublicScore": 0.17,
+        "lastRunExecutionTimeSeconds": 23,
+        "title": "gemma-4-gold-submit",
+        "totalViews": 57,
+        "totalVotes": 1,
+        "totalLines": 37,
+        "currentUrlSlug": "gemma-4-gold-submit",
+        "scriptVersionDateCreated": "2026-10-13T01:34:10.953Z",
+        "dateEvaluated": "2026-10-13T01:34:12.443Z",
+        "hasLinkedSubmission": true,
+        "lastRunTime": "2026-10-13T01:34:12.443Z",
+        "scriptUrl": "/code/ozertuu/gemma-4-gold-submit",
+        "scriptCommentsUrl": "/code/ozertuu/gemma-4-gold-submit/comments",
+        "scriptInputUrl": "/code/ozertuu/gemma-4-gold-submit/input",
+        "scriptEditUrl": "/code/ozertuu/gemma-4-gold-submit/edit",
+        "hasDataOutputFiles": true,
+        "dateCreated": "2026-10-13T01:31:57.213330200Z"
+      }
+    ]
+  }
+}

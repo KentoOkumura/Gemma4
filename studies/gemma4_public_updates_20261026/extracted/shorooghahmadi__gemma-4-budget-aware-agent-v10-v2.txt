@@ -1,0 +1,21 @@
+
+CELL 0 markdown count=None
+# Gemma 4 Budget-Aware Agent V10 (faithful reproduction)
+Four files only: one 31B agent, no sub-agent, no LoRA. Credit: Igor Zharov / flexonafft (Budget-Aware Coding Agent V10, Apache-2.0), building on matterhorn3838 (Gemma 4 SuperAgent) and verracodeguacas (budget-fit configuration). The upstream notebook showed 0.22 on the public leaderboard; that is the upstream result, not ours. Every file is checked against its published SHA-256 before zipping. One cell, Accelerator = None.
+
+CELL 1 code count=None
+import os, zipfile, hashlib
+FILES = {'agent.yaml': 'name: swe_agent\nmodel: gemma-4-31b-it-qat-w4a16-ct\ninstruction: !include prompts/system.md\ntools:\n  - run_command\n  - read_file\n  - edit_file\n  - write_file\n  - get_status\n  - submit_patch\n  - get_code_neighbors\n  - search_similar_code\n  - get_code_subgraph\ngenerate_content_config: !include configs/sampling.yaml\n', 'configs/sampling.yaml': 'temperature: 0.2\ntop_p: 0.95\nmax_output_tokens: 8192\nthinking_config:\n  thinking_budget: 4096\n  include_thoughts:  [long line omitted]
+PIN = {'agent.yaml': '680799291cc7d156d06fb7bfb5577f683ccc0d555b00e8ddb662d577f9bfa5e4', 'configs/sampling.yaml': '571a934e89911734927533f1d36cbcc7b8d493592febe63b217e911cf7ed4926', 'eval_config.yaml': '916cf6cb34a6cc3de39837fa72cac681599b9ac2a3ee0b893adadfd36474c531', 'prompts/system.md': '7f8dde62578a247ffbfc1a519b712ae65849fcfae1ee70c49e0628cab74cbef6'}
+for n, t in FILES.items():
+    assert hashlib.sha256(t.encode('utf-8')).hexdigest() == PIN[n], 'drift in ' + n
+Z = '/kaggle/working/submission.zip'
+os.makedirs('/kaggle/working', exist_ok=True)
+with zipfile.ZipFile(Z, 'w', zipfile.ZIP_DEFLATED) as z:
+    for n, t in sorted(FILES.items()):
+        e = zipfile.ZipInfo(n, date_time=(1980, 1, 1, 0, 0, 0))
+        e.compress_type = zipfile.ZIP_DEFLATED
+        e.external_attr = 0o100644 << 16
+        z.writestr(e, t.encode('utf-8'))
+print(sorted(zipfile.ZipFile(Z).namelist()), os.path.getsize(Z), 'bytes')
+print(os.listdir('/kaggle/working'))   # must be ['submission.zip']

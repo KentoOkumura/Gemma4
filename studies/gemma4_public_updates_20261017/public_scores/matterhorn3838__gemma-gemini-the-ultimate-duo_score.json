@@ -1,0 +1,82 @@
+{
+  "retrieved_at": "2026-10-17T09:27:00.153717+00:00",
+  "request": {
+    "kernelIds": [
+      136711015
+    ],
+    "wantOutputFiles": false,
+    "unauthorizedAccessBehavior": "RETURN_NOTHING",
+    "deletedAccessBehavior": "RETURN_NOTHING",
+    "excludeResultsFilesOutputs": true,
+    "includeInvalidDataSources": false,
+    "outputFileTypes": []
+  },
+  "data": {
+    "kernels": [
+      {
+        "author": {
+          "id": 36598570,
+          "displayName": "Matterhorn3838",
+          "userName": "matterhorn3838",
+          "thumbnailUrl": "https://storage.googleapis.com/kaggle-avatars/thumbnails/36598570-kg.png?t=2026-09-10-07-54-00",
+          "profileUrl": "/matterhorn3838",
+          "performanceTier": "EXPERT",
+          "thumbnailName": "36598570-kg.png?t=2026-09-10-07-54-00"
+        },
+        "dataSources": [
+          {
+            "reference": {
+              "sourceType": "DATA_SOURCE_TYPE_DATASET_VERSION",
+              "sourceId": 20389700
+            },
+            "name": "Gemma 4 Task Soundness and Local Results",
+            "dataSourceUrl": "/datasets/dmitriigluzdov/gemma-4-task-soundness-and-local-results",
+            "thumbnailUrl": "https://storage.googleapis.com/kaggle-datasets-images/12312610/20659646/aab1dfeaba3088548c3cb19bdd8b1dc7/dataset-thumbnail.png?t=2026-10-13-05-04-27"
+          },
+          {
+            "reference": {
+              "sourceType": "DATA_SOURCE_TYPE_DATASET_VERSION",
+              "sourceId": 20389790
+            },
+            "name": "Gemma 4 Serving and LoRA Verification Kit",
+            "dataSourceUrl": "/datasets/dmitriigluzdov/gemma-4-serving-and-lora-verification-kit",
+            "thumbnailUrl": "https://storage.googleapis.com/kaggle-datasets-images/12312635/20659624/98dcdbc4b85532a06fd0927499fa5b34/dataset-thumbnail.png?t=2026-10-13-05-04-34"
+          },
+          {
+            "reference": {
+              "sourceId": 149921
+            },
+            "name": "Google - The Gemma 4 Developer Agent Competition",
+            "dataSourceUrl": "/competitions/gemma-4-developer-agent",
+            "thumbnailUrl": "https://storage.googleapis.com/kaggle-competitions/kaggle/149921/logos/thumb76_76.png?GoogleAccessId=web-data@kaggle-161607.iam.gserviceaccount.com&Expires=1792274994&Signature=kCXmQMMwDRjwRg2LFawEQLNXvfzacHnrUlWc2QTK%2F1cCRV%2FBjNdoHs3Rtt9txjewZhNtdwYgvI8lH07L6pmFuUKEBfphdXS0ZUgbPI%2ByGhWpckIUMyDf9P5hVbEiUhE0Ts5jggNLtjzbbxcRJB624eeBQ3CX4h1%2FWlFe%2BnOT12r1RafwoX3DQ%2B8%2Fy6Cg5u3tSg9zAYLp5pl5rmUAzWIeTErleQ%2Fpr0Ht0iIURuVjPMfVftczFbRR%2Bmaai0xwX%2Fjd0eOqzhqFidxBy3TYGPJgnaJrfnmUwYh9A1jaacP3M3qQWhZgvd55jHCEDtcmxOgMZMN5F28v7UgcsNq9fipiLA%3D%3D&t=2026-08-07-17-13-03"
+          }
+        ],
+        "id": 136711015,
+        "scriptVersionId": 357166648,
+        "languageName": "Python",
+        "aceLanguageName": "python",
+        "isNotebook": true,
+        "isGpuEnabled": true,
+        "bestPublicScore": 0.15,
+        "lastRunExecutionTimeSeconds": 22,
+        "medal": "BRONZE",
+        "title": "Gemma + Gemini - The Ultimate Duo",
+        "totalViews": 696,
+        "totalVotes": 40,
+        "totalLines": 536,
+        "currentUrlSlug": "gemma-gemini-the-ultimate-duo",
+        "scriptVersionDateCreated": "2026-10-10T21:09:02.170Z",
+        "dateEvaluated": "2026-10-10T21:09:04.553Z",
+        "hasLinkedSubmission": true,
+        "cardImageUrl": "https://www.kaggleusercontent.com/kf/357166648/eyJhbGciOiJkaXIiLCJlbmMiOiJBMTI4Q0JDLUhTMjU2In0..yvlRXUiKxcpHmNcTPe9ttQ.qBBKVprDEREilm9fAh8KaH2XiDeyrg00HmxqHsY8MhpSHI6FSlV3Vkp0wEiXIVucqclLsYsfMwptJe_m6NMdVtcMYT_wDdV7jdmUEbxonBy4IYjeLYvn4XO9lcwaun7cPQAW-46XqoZD4aD4exPCoao9zfbvOwNNlZAvlz1rTMp9WtoZJMXONCTZUXIkATVikztE5h-9Dbj71eJ10CnywNJ8WfL0Ay9WCCmAK80F958N39X17CTkey0Gboj3v6sRxebaHgUrzW4WalwJxfWaQ8h-_k3cI3F9VzvsPsq79g8XjGV5OugE-3s68j1mT6DUyViccraEoo59IrpHj2tsIURvo07Dt19aDFkoTTzvQgv7eV8v3_VqioLFS7DlxyhJWd4KFh9TUe25HB9wQVgbPQ13Kbr-z5GYQ1c5S0hW726UJikth17OxygHy79jljqIs9XS1IPImYS6KtRuB8N9MwygwhlKN2zVW7CFY6DN86gV0XAUrdndhQtzuFhEhxwxv7PjgXrnYm8H5vjx4e0zj8F6xM-rSOX2If11owWcFB6gj7n6mgRnxNQxBvlyvAj3hEnXmpeyG_YlgQVImBLLeeRGDulpzr6oLe8H9F57jbIyTavej38pYKvPqjKyuWkR.nlhaowgl7gNb2hGf-wCsow/01_graphical_abstract.png",
+        "lastRunTime": "2026-10-10T21:09:04.553Z",
+        "scriptUrl": "/code/matterhorn3838/gemma-gemini-the-ultimate-duo",
+        "scriptCommentsUrl": "/code/matterhorn3838/gemma-gemini-the-ultimate-duo/comments",
+        "scriptInputUrl": "/code/matterhorn3838/gemma-gemini-the-ultimate-duo/input",
+        "scriptEditUrl": "/code/matterhorn3838/gemma-gemini-the-ultimate-duo/edit",
+        "hasDataOutputFiles": true,
+        "dateCreated": "2026-10-01T22:41:29.410311600Z"
+      }
+    ]
+  }
+}

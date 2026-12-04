@@ -1,0 +1,15 @@
+{
+  "ref": "davis0178/gemma-4-agent-baseline",
+  "url": "https://www.kaggle.com/code/davis0178/gemma-4-agent-baseline",
+  "retrieved_at": "2026-10-26T10:23:46.212838+00:00",
+  "listing": {
+    "ref": "davis0178/gemma-4-agent-baseline",
+    "title": "Gemma 4 Agent Baseline",
+    "author": "Davis",
+    "lastRunTime": "2026-10-19 14:02:58.577000",
+    "totalVotes": "15"
+  },
+  "result": "pulled davis0178/gemma-4-agent-baseline -> /home/kento/work/kaggle/Gemma4/docs/notebooks/gemma-4-developer-agent/davis0178__gemma-4-agent-baseline",
+  "path": "docs/notebooks/gemma-4-developer-agent/davis0178__gemma-4-agent-baseline/gemma-4-agent-baseline.ipynb",
+  "sha256": "91b83d11f66a7e386173eee5d127efbbd1fdfbc006b5760bc89ce8ad8d9c53f6"
+}

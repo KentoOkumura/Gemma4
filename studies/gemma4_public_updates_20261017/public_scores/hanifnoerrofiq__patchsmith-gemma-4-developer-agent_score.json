@@ -1,0 +1,62 @@
+{
+  "retrieved_at": "2026-10-17T09:26:56.483120+00:00",
+  "request": {
+    "kernelIds": [
+      137483354
+    ],
+    "wantOutputFiles": false,
+    "unauthorizedAccessBehavior": "RETURN_NOTHING",
+    "deletedAccessBehavior": "RETURN_NOTHING",
+    "excludeResultsFilesOutputs": true,
+    "includeInvalidDataSources": false,
+    "outputFileTypes": []
+  },
+  "data": {
+    "kernels": [
+      {
+        "author": {
+          "id": 7736583,
+          "displayName": "Hanif Noer Rofiq",
+          "userName": "hanifnoerrofiq",
+          "thumbnailUrl": "https://storage.googleapis.com/kaggle-avatars/thumbnails/7736583-kg.png?t=2026-01-08-15-24-33",
+          "profileUrl": "/hanifnoerrofiq",
+          "performanceTier": "EXPERT",
+          "thumbnailName": "7736583-kg.png?t=2026-01-08-15-24-33"
+        },
+        "dataSources": [
+          {
+            "reference": {
+              "sourceId": 149921
+            },
+            "name": "Google - The Gemma 4 Developer Agent Competition",
+            "dataSourceUrl": "/competitions/gemma-4-developer-agent",
+            "thumbnailUrl": "https://storage.googleapis.com/kaggle-competitions/kaggle/149921/logos/thumb76_76.png?GoogleAccessId=web-data@kaggle-161607.iam.gserviceaccount.com&Expires=1792274994&Signature=kCXmQMMwDRjwRg2LFawEQLNXvfzacHnrUlWc2QTK%2F1cCRV%2FBjNdoHs3Rtt9txjewZhNtdwYgvI8lH07L6pmFuUKEBfphdXS0ZUgbPI%2ByGhWpckIUMyDf9P5hVbEiUhE0Ts5jggNLtjzbbxcRJB624eeBQ3CX4h1%2FWlFe%2BnOT12r1RafwoX3DQ%2B8%2Fy6Cg5u3tSg9zAYLp5pl5rmUAzWIeTErleQ%2Fpr0Ht0iIURuVjPMfVftczFbRR%2Bmaai0xwX%2Fjd0eOqzhqFidxBy3TYGPJgnaJrfnmUwYh9A1jaacP3M3qQWhZgvd55jHCEDtcmxOgMZMN5F28v7UgcsNq9fipiLA%3D%3D&t=2026-08-07-17-13-03"
+          }
+        ],
+        "id": 137483354,
+        "scriptVersionId": 358576265,
+        "languageName": "Python",
+        "aceLanguageName": "python",
+        "isNotebook": true,
+        "isGpuEnabled": true,
+        "bestPublicScore": 0.17,
+        "lastRunExecutionTimeSeconds": 16,
+        "title": "Patchsmith | Gemma 4 Developer Agent",
+        "totalViews": 119,
+        "totalVotes": 5,
+        "totalLines": 74,
+        "currentUrlSlug": "patchsmith-gemma-4-developer-agent",
+        "scriptVersionDateCreated": "2026-10-15T06:35:47.940Z",
+        "dateEvaluated": "2026-10-15T06:35:49.287Z",
+        "hasLinkedSubmission": true,
+        "lastRunTime": "2026-10-15T06:35:49.287Z",
+        "scriptUrl": "/code/hanifnoerrofiq/patchsmith-gemma-4-developer-agent",
+        "scriptCommentsUrl": "/code/hanifnoerrofiq/patchsmith-gemma-4-developer-agent/comments",
+        "scriptInputUrl": "/code/hanifnoerrofiq/patchsmith-gemma-4-developer-agent/input",
+        "scriptEditUrl": "/code/hanifnoerrofiq/patchsmith-gemma-4-developer-agent/edit",
+        "hasDataOutputFiles": true,
+        "dateCreated": "2026-10-07T12:22:34.469758300Z"
+      }
+    ]
+  }
+}

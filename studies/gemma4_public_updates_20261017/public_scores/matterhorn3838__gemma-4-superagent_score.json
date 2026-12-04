@@ -1,0 +1,72 @@
+{
+  "retrieved_at": "2026-10-17T09:26:55.031880+00:00",
+  "request": {
+    "kernelIds": [
+      136057530
+    ],
+    "wantOutputFiles": false,
+    "unauthorizedAccessBehavior": "RETURN_NOTHING",
+    "deletedAccessBehavior": "RETURN_NOTHING",
+    "excludeResultsFilesOutputs": true,
+    "includeInvalidDataSources": false,
+    "outputFileTypes": []
+  },
+  "data": {
+    "kernels": [
+      {
+        "author": {
+          "id": 36598570,
+          "displayName": "Matterhorn3838",
+          "userName": "matterhorn3838",
+          "thumbnailUrl": "https://storage.googleapis.com/kaggle-avatars/thumbnails/36598570-kg.png?t=2026-09-10-07-54-00",
+          "profileUrl": "/matterhorn3838",
+          "performanceTier": "EXPERT",
+          "thumbnailName": "36598570-kg.png?t=2026-09-10-07-54-00"
+        },
+        "dataSources": [
+          {
+            "reference": {
+              "sourceId": 149921
+            },
+            "name": "Google - The Gemma 4 Developer Agent Competition",
+            "dataSourceUrl": "/competitions/gemma-4-developer-agent",
+            "thumbnailUrl": "https://storage.googleapis.com/kaggle-competitions/kaggle/149921/logos/thumb76_76.png?GoogleAccessId=web-data@kaggle-161607.iam.gserviceaccount.com&Expires=1792274994&Signature=kCXmQMMwDRjwRg2LFawEQLNXvfzacHnrUlWc2QTK%2F1cCRV%2FBjNdoHs3Rtt9txjewZhNtdwYgvI8lH07L6pmFuUKEBfphdXS0ZUgbPI%2ByGhWpckIUMyDf9P5hVbEiUhE0Ts5jggNLtjzbbxcRJB624eeBQ3CX4h1%2FWlFe%2BnOT12r1RafwoX3DQ%2B8%2Fy6Cg5u3tSg9zAYLp5pl5rmUAzWIeTErleQ%2Fpr0Ht0iIURuVjPMfVftczFbRR%2Bmaai0xwX%2Fjd0eOqzhqFidxBy3TYGPJgnaJrfnmUwYh9A1jaacP3M3qQWhZgvd55jHCEDtcmxOgMZMN5F28v7UgcsNq9fipiLA%3D%3D&t=2026-08-07-17-13-03"
+          }
+        ],
+        "forkDiffLinesDeleted": 807,
+        "forkDiffLinesInserted": 110,
+        "id": 136057530,
+        "scriptVersionId": 356708976,
+        "isFork": true,
+        "languageName": "Python",
+        "aceLanguageName": "python",
+        "isNotebook": true,
+        "isGpuEnabled": true,
+        "bestPublicScore": 0.17,
+        "lastRunExecutionTimeSeconds": 17,
+        "medal": "SILVER",
+        "title": "Gemma 4 SuperAgent",
+        "totalViews": 1614,
+        "totalVotes": 64,
+        "totalLines": 122,
+        "currentUrlSlug": "gemma-4-superagent",
+        "scriptVersionDateCreated": "2026-10-09T09:21:54.693Z",
+        "dateEvaluated": "2026-10-09T09:21:56.163Z",
+        "hasLinkedSubmission": true,
+        "forkParentInfo": {
+          "isVisible": true,
+          "authorDisplayName": "Mizero Lucky Gall",
+          "kernelId": 135875531,
+          "kernelUrl": "/code/mizeroluckygall/pathfinder-gemma-4-agent-eda-baseline"
+        },
+        "lastRunTime": "2026-10-09T09:21:56.163Z",
+        "scriptUrl": "/code/matterhorn3838/gemma-4-superagent",
+        "scriptCommentsUrl": "/code/matterhorn3838/gemma-4-superagent/comments",
+        "scriptInputUrl": "/code/matterhorn3838/gemma-4-superagent/input",
+        "scriptEditUrl": "/code/matterhorn3838/gemma-4-superagent/edit",
+        "hasDataOutputFiles": true,
+        "dateCreated": "2026-09-27T04:11:04.084677500Z"
+      }
+    ]
+  }
+}

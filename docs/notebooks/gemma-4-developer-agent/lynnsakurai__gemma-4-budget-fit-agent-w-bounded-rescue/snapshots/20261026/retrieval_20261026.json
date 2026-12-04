@@ -1,0 +1,15 @@
+{
+  "ref": "lynnsakurai/gemma-4-budget-fit-agent-w-bounded-rescue",
+  "url": "https://www.kaggle.com/code/lynnsakurai/gemma-4-budget-fit-agent-w-bounded-rescue",
+  "retrieved_at": "2026-10-26T10:23:40.868325+00:00",
+  "listing": {
+    "ref": "lynnsakurai/gemma-4-budget-fit-agent-w-bounded-rescue",
+    "title": "Gemma 4: Budget-Fit Agent w/ Bounded Rescue",
+    "author": "Arlene",
+    "lastRunTime": "2026-10-24 08:36:08.807000",
+    "totalVotes": "24"
+  },
+  "result": "pulled lynnsakurai/gemma-4-budget-fit-agent-w-bounded-rescue",
+  "path": "docs/notebooks/gemma-4-developer-agent/lynnsakurai__gemma-4-budget-fit-agent-w-bounded-rescue/snapshots/20261026/gemma-4-budget-fit-agent-w-bounded-rescue.ipynb",
+  "sha256": "f02e646fea6d534eeb996776ec20dc458acd07bd2ae42028d54a91ed4103f7d8"
+}

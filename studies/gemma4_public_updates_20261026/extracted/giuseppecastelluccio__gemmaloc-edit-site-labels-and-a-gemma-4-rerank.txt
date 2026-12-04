@@ -1,0 +1,3217 @@
+
+CELL 0 markdown count=None
+# GemmaLoc: edit-site labels and a Gemma 4 rerank for the Developer Agent tasks
+
+This notebook recomputes the accuracy tables in the writeup *Zero-shot Gemma 4 reranking doubles top-1 code localisation* from the competition data. Latencies and token usage are historical measurements retained in the answer caches; replay does not measure inference speed.
+
+It first recomputes Table 4 and the repair exit counts from the 195 + 39 recorded agent runs in the dataset; the agent runs themselves need a GPU and the competition harness and are not rerun here. It then labels which code-graph nodes each gold patch edits, scores eight retrieval arms against those labels, replays the Gemma 4 rerank and the SweRankLLM-Small control from cached answers, asserts the published headline numbers, the gold-first counts and the token counts, and closes with the vLLM replication of 174 recorded answers and Figure 1. Any assertion that fails stops the run.
+
+**Inputs.** The competition data, the swegemma wheelhouse, and one dataset with the cached Gemma 4 answers, the outside set (56 SWE-bench Lite tasks from seven repositories, graphs rebuilt with `loc/rebuild.py`), the recorded repair runs (`repair-runs.json`, `repair-runs-kaggle.json`) and the vLLM answers (`answers-vllm-31b.jsonl`). Internet is on to clone the four competition repositories at their public upstream commits.
+
+**Replaying versus rerunning.** Every Gemma 4 answer is cached by a hash of its exact prompt. With `LIVE_URL` empty, the notebook replays them and fails loudly on any cache miss, which would mean a prompt changed. Point `LIVE_URL` at an OpenAI-compatible server running Gemma 4 to rerun the calls instead.
+
+Code: Apache 2.0.
+
+CELL 1 markdown count=None
+## Setup
+
+CELL 2 code count=None
+import os, glob, shutil, subprocess, sys
+from pathlib import Path
+
+INPUT = Path(os.environ.get("KAGGLE_INPUT", "/kaggle/input"))
+# Scratch space outside /kaggle/working, so clones and links never land in the saved output.
+WORK = Path(os.environ.get("GEMMALOC_WORK", "/tmp/gemmaloc"))
+RESULTS = Path(os.environ.get("GEMMALOC_RESULTS", "/kaggle/working"))
+WORK.mkdir(parents=True, exist_ok=True)
+LIVE_URL = ""  # e.g. "http://127.0.0.1:8091" to rerun Gemma 4 instead of replaying cached answers
+
+def find(pattern):
+    hits = sorted(glob.glob(str(INPUT / "**" / pattern), recursive=True))
+    assert hits, f"missing input: {pattern}"
+    return Path(hits[0])
+
+# The competition folder is the one holding tasks.jsonl next to graphs/ and embeddings/.
+COMP = next(Path(p).parent for p in sorted(glob.glob(str(INPUT / "**" / "tasks.jsonl"), recursive=True))
+            if (Path(p).parent / "embeddings").is_dir())
+EXTRA = find("gemmaloc-dataset.txt").parent
+os.chdir(WORK)
+print("competition data:", COMP, "\ngemmaloc dataset:", EXTRA)
+
+CELL 3 code count=None
+import importlib.util, importlib.metadata
+# Only swegemma.graph is used; importing the package itself would pull in the evaluator.
+if importlib.util.find_spec("swegemma") is None:
+    wheels = find("swegemma-*.whl").parent
+    subprocess.run([sys.executable, "-m", "pip", "install", "-q", "--no-deps", str(find("swegemma-*.whl"))], check=True)
+    subprocess.run([sys.executable, "-m", "pip", "install", "-q", "--no-index", "--find-links", str(wheels),
+                    "cachetools", "networkx"], check=False)
+print("swegemma", importlib.metadata.version("swegemma"))
+
+CELL 4 markdown count=None
+## The code
+
+Each module below is written to `loc/` and imported by the steps that follow.
+
+CELL 5 code count=None
+Path('loc').mkdir(exist_ok=True)
+Path('loc/__init__.py').write_text('')
+
+CELL 6 code count=None
+%%writefile loc/harness.py
+"""The competition's own graph tools, loaded without the rest of the harness.
+
+`swegemma/__init__.py` pulls in the ADK and the evaluator; the graph code needs only
+numpy and networkx. A bare `swegemma` package shell lets `swegemma.graph` import as
+shipped, so every call below is the harness code itself (swegemma 0.2.7; see _first_build_resolver).
+"""
+
+import importlib
+import importlib.util
+import sys
+import types
+from pathlib import Path
+
+_root = Path(importlib.util.find_spec("swegemma").submodule_search_locations[0])
+if "swegemma" not in sys.modules:
+    shell = types.ModuleType("swegemma")
+    shell.__path__ = [str(_root)]
+    # A spec keeps importlib.util.find_spec("swegemma") working for later callers.
+    shell.__spec__ = importlib.util.spec_from_loader("swegemma", None, is_package=True)
+    shell.__spec__.submodule_search_locations = [str(_root)]
+    sys.modules["swegemma"] = shell
+
+_graph = importlib.import_module("swegemma.graph")
+get_graph = _graph.get_graph
+get_neighbor = _graph.get_neighbor
+get_similar_nodes = _graph.get_similar_nodes
+
+
+def _first_build_resolver(target, graph):
+    """Name resolution of the first swegemma 0.2.7 build (exact, then suffix on a '.' or ';'
+    boundary, then case-insensitive, then substring; shortest dotted depth, then shortest
+    name wins). The 30 September re-release of 0.2.7 removed it and anchors only on an exact
+    node name; the arms keep the published definition through this copy."""
+    if not graph:
+        return None
+    query = target.decode("utf-8", errors="replace") if isinstance(target, bytes) else str(target)
+    if query in graph:
+        return query
+    names = [str(n) for n in graph.nodes()]
+    best = lambda found: min(found, key=lambda n: (len(n.split(".")), len(n))) if found else None
+    low = query.lower()
+    return (best([n for n in names if n.endswith(f".{query}") or n.endswith(f";{query}")])
+            or best([n for n in names if n.lower() == low or n.lower().endswith(f".{low}")
+                     or n.lower().endswith(f";{low}")])
+            or best([n for n in names if query in n or low in n.lower()]))
+
+
+# This is the published 0.2.7 protocol. Newer wheels alter matching and tie
+# order, changing candidate prompts and invalidating the recorded answer caches.
+resolve_node_name = _first_build_resolver
+
+__all__ = ["get_graph", "get_neighbor", "get_similar_nodes", "resolve_node_name"]
+
+CELL 7 code count=None
+%%writefile loc/labels.py
+"""Localisation labels: which graph nodes a reference patch edits.
+
+A task's `patch` is a unified diff against `base_commit`. Every touched pre-image line
+(deleted lines, and the gap where lines are inserted) is attributed to the innermost
+Python definition that contains it, found with `ast` on the file at `base_commit`. The
+result is matched to the competition graph's node ids, and every touched spot gets a
+coverage category so the audit can say what the graph tools cannot reach.
+"""
+
+from __future__ import annotations
+
+import ast
+import re
+from dataclasses import dataclass, field
+
+HUNK = re.compile(r"^@@ -(\d+)(?:,(\d+))? \+(\d+)(?:,(\d+))? @@")
+
+
+@dataclass(frozen=True)
+class Touch:
+    """One edit site in the pre-image: a deleted line, or an insertion before `line`."""
+
+    path: str
+    line: int
+    insertion: bool
+    indent: int = 0  # insertions only: smallest indent of the inserted lines
+
+
+def parse_patch(patch: str) -> list[Touch]:
+    touches: list[Touch] = []
+    gaps: dict[tuple[str, int], int] = {}
+    path = source = None
+    old = 0
+    for raw in patch.splitlines():
+        if raw.startswith("--- "):
+            source = raw[4:].strip()
+            source = None if source == "/dev/null" else re.sub(r"^a/", "", source)
+            continue
+        if raw.startswith("+++ "):
+            target = raw[4:].strip()
+            path = source if target == "/dev/null" else re.sub(r"^b/", "", target)
+            continue
+        if raw.startswith("diff --git"):
+            path = None
+            continue
+        match = HUNK.match(raw)
+        if match:
+            old = int(match.group(1))
+            # "-0,0" (new file) and "-n,0" (pure insertion) point at the line before the gap.
+            if match.group(2) == "0":
+                old += 1
+            continue
+        if path is None or not raw:
+            continue
+        tag = raw[0]
+        if tag == " ":
+            old += 1
+        elif tag == "-":
+            touches.append(Touch(path, old, False))
+            old += 1
+        elif tag == "+" and raw[1:].strip():
+            indent = len(raw[1:]) - len(raw[1:].lstrip())
+            key = (path, old)
+            gaps[key] = min(gaps.get(key, indent), indent)
+    # Consecutive inserted lines share one gap; keep one touch per gap.
+    # A gap right after deleted lines is a replacement: the deletion already locates it.
+    deleted = {(t.path, t.line) for t in touches}
+    touches += [
+        Touch(p, line, True, indent)
+        for (p, line), indent in gaps.items()
+        if (p, line - 1) not in deleted
+    ]
+    return list(dict.fromkeys(touches))
+
+
+def module_name(path: str) -> str | None:
+    if not path.endswith(".py"):
+        return None
+    parts = path[:-3].split("/")
+    if parts[0] in ("src", "docs_src"):
+        parts = parts[1:]
+    if parts[-1] == "__init__":
+        parts = parts[:-1]
+    return ".".join(parts)
+
+
+@dataclass
+class Definition:
+    qualname: str
+    kind: str  # "function" | "class"
+    start: int  # first decorator line
+    end: int
+    column: int
+    flat: str  # the graph's naming: nested functions hang off the nearest class or module
+    tail: int  # last line before the next non-blank line after `end`
+    children: list["Definition"] = field(default_factory=list)
+
+
+def definitions(source: str, module: str) -> list[Definition]:
+    tree = ast.parse(source)
+    lines = source.splitlines()
+
+    def tail(end: int) -> int:
+        while end < len(lines) and not lines[end].strip():
+            end += 1
+        return end
+
+    def walk(body, prefix, flat_prefix):
+        out = []
+        for node in body:
+            if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+                start = min([node.lineno] + [d.lineno for d in node.decorator_list])
+                kind = "class" if isinstance(node, ast.ClassDef) else "function"
+                qual, flat = f"{prefix}.{node.name}", f"{flat_prefix}.{node.name}"
+                inner_flat = flat if kind == "class" else flat_prefix
+                out.append(Definition(qual, kind, start, node.end_lineno, node.col_offset,
+                                      flat, tail(node.end_lineno), walk(node.body, qual, inner_flat)))
+            elif isinstance(node, (ast.If, ast.Try, ast.With, ast.AsyncWith)):
+                # Definitions under `if TYPE_CHECKING:` or `try: import` keep the outer prefix.
+                for block in ("body", "orelse", "finalbody"):
+                    out.extend(walk(getattr(node, block, []), prefix, flat_prefix))
+                for handler in getattr(node, "handlers", []):
+                    out.extend(walk(handler.body, prefix, flat_prefix))
+        return out
+
+    return walk(tree.body, module, module)
+
+
+def graph_id(d: Definition, graph_ids: set[str]) -> str | None:
+    if d.qualname in graph_ids:
+        return d.qualname
+    return d.flat if d.flat in graph_ids else None
+
+
+def innermost(defs: list[Definition], touch: Touch) -> list[Definition]:
+    """Chain of definitions containing the touch, outermost first.
+
+    An insertion before `line` is inside a definition when it falls between the
+    definition's first and last line. After the last line (up to the next non-blank
+    line), the inserted code's indent decides: deeper than the `def` means it extends
+    the body, otherwise it is a new sibling.
+    """
+    line = touch.line
+    for d in defs:
+        if touch.insertion:
+            inside = d.start < line <= d.end or (
+                d.end < line <= d.tail + 1 and touch.indent > d.column)
+        else:
+            inside = d.start <= line <= d.end
+        if inside:
+            return [d] + innermost(d.children, touch)
+    return []
+
+
+# Coverage categories for the audit.
+NON_PYTHON = "non_python"
+NEW_FILE = "new_file"
+MODULE_LEVEL = "module_level"  # outside any definition: imports, constants, new top-level defs
+CLASS_BODY = "class_body"  # inside a class but not in any method
+IN_DEFINITION = "in_definition"
+ANCESTOR_ONLY = "ancestor_only"  # innermost definition has no node; an enclosing one does
+NOT_IN_GRAPH = "not_in_graph"  # no enclosing definition or module has a graph node
+
+
+@dataclass
+class Site:
+    touch: Touch
+    category: str
+    node: str | None
+
+
+def label(patch: str, read_source, graph_ids: set[str]) -> list[Site]:
+    """`read_source(path)` returns the file at base_commit, or None if it does not exist."""
+    sites: list[Site] = []
+    cache: dict[str, list[Definition] | None] = {}
+    for touch in parse_patch(patch):
+        module = module_name(touch.path)
+        if module is None:
+            sites.append(Site(touch, NON_PYTHON, None))
+            continue
+        if touch.path not in cache:
+            source = read_source(touch.path)
+            cache[touch.path] = None if source is None else definitions(source, module)
+        defs = cache[touch.path]
+        if defs is None:
+            sites.append(Site(touch, NEW_FILE, None))
+            continue
+        chain = innermost(defs, touch)
+        if not chain:
+            # The competition graphs have no module nodes; keep the id if a graph has one.
+            sites.append(Site(touch, MODULE_LEVEL, module if module in graph_ids else None))
+            continue
+        hit = next((d for d in reversed(chain) if graph_id(d, graph_ids)), None)
+        if hit is None:
+            sites.append(Site(touch, NOT_IN_GRAPH, None))
+        elif hit is not chain[-1]:
+            sites.append(Site(touch, ANCESTOR_ONLY, graph_id(hit, graph_ids)))
+        elif hit.kind == "class":
+            sites.append(Site(touch, CLASS_BODY, graph_id(hit, graph_ids)))
+        else:
+            sites.append(Site(touch, IN_DEFINITION, graph_id(hit, graph_ids)))
+    return sites
+
+CELL 8 code count=None
+%%writefile loc/build_labels.py
+"""Build node-level localisation labels and the coverage audit for all tasks.
+
+    .venv/bin/python -m loc.build_labels data/tasks.jsonl data/graphs data/repos out/
+
+Sources come from the public upstream clones in data/repos (`git show base:path`), so
+the labels can be rebuilt without the competition snapshots.
+"""
+
+from __future__ import annotations
+
+import collections
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+from loc.labels import (ANCESTOR_ONLY, CLASS_BODY, IN_DEFINITION, MODULE_LEVEL, definitions, graph_id,
+                        label, module_name)
+
+REPO_DIR = {"fastapi/fastapi": "fastapi", "Textualize/rich": "rich", "psf/requests": "requests",
+            "encode/httpx": "httpx"}
+REACHABLE = {IN_DEFINITION, CLASS_BODY, MODULE_LEVEL, ANCESTOR_ONLY}
+
+
+def git_reader(repo: Path, commit: str):
+    def read(path: str) -> str | None:
+        done = subprocess.run(["git", "-C", str(repo), "show", f"{commit}:{path}"],
+                              capture_output=True, text=True)
+        return done.stdout if done.returncode == 0 else None
+    return read
+
+
+def main(tasks_path: str, graphs: str, repos: str, out: str) -> None:
+    out_dir = Path(out)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    cats = collections.Counter()
+    tasks_with_node = 0
+    id_match = collections.Counter()
+    rows = []
+    tasks = [json.loads(line) for line in Path(tasks_path).read_text().splitlines() if line.strip()]
+    for task in tasks:
+        # Task-named graph files are hard links the API does not serve; use the commit name.
+        stem = f"{task['repo'].split('/')[1]}_{task['base_commit']}"
+        graph = json.loads((Path(graphs) / f"{stem}.json").read_text())
+        ids = {node["id"] for node in graph["nodes"]}
+        read = git_reader(Path(repos) / REPO_DIR[task["repo"]], task["base_commit"])
+        sites = label(task["patch"], read, ids)
+        nodes = sorted({s.node for s in sites if s.node and s.category in REACHABLE})
+        cats.update(s.category for s in sites)
+        tasks_with_node += bool(nodes)
+        # Naming check: how many ast definitions in the touched files exist as graph ids.
+        for path in {s.touch.path for s in sites}:
+            module, source = module_name(path), read(path)
+            if module and source:
+                stack = definitions(source, module)
+                while stack:
+                    d = stack.pop()
+                    id_match[graph_id(d, ids) is not None] += 1
+                    stack.extend(d.children)
+        rows.append({"instance_id": task["instance_id"], "repo": task["repo"],
+                     "base_commit": task["base_commit"], "nodes": nodes,
+                     "sites": [{"path": s.touch.path, "line": s.touch.line,
+                                "insertion": s.touch.insertion, "category": s.category,
+                                "node": s.node} for s in sites]})
+    with open(out_dir / "labels.jsonl", "w") as fh:
+        for row in rows:
+            fh.write(json.dumps(row) + "\n")
+    summary = {
+        "tasks": len(tasks),
+        "tasks_with_a_graph_node": tasks_with_node,
+        "share_with_a_graph_node": round(tasks_with_node / len(tasks), 3),
+        "site_categories": dict(cats.most_common()),
+        "ast_definitions_found_in_graph": id_match[True],
+        "ast_definitions_missing_from_graph": id_match[False],
+    }
+    (out_dir / "coverage.json").write_text(json.dumps(summary, indent=2) + "\n")
+    print(json.dumps(summary, indent=2))
+
+
+if __name__ == "__main__":
+    main(*sys.argv[1:5])
+
+CELL 9 code count=None
+%%writefile loc/retrieval.py
+"""Localisation arms scored against the gold labels.
+
+    .venv/bin/python -m loc.retrieval out/labels.jsonl out/ [data_dir]
+
+`data_dir` defaults to the competition data; `data/outside` runs the rebuilt SWE-bench
+Lite graphs, which carry no embeddings, so the embedding arms return only their seeds.
+
+Each arm ranks graph nodes for a task from its issue text alone. Scores: hit@k (any
+edited node in the top k) and the reading budget, in tokens of node source read in rank
+order before the first edited node appears. Tokens are characters / 4.
+"""
+
+from __future__ import annotations
+
+import json
+import math
+import re
+import sys
+from collections import Counter
+from pathlib import Path
+
+import numpy as np
+
+from loc.harness import get_similar_nodes, resolve_node_name
+
+DATA = Path("data")
+# The importable library packages each repository ships; everything else in a graph is
+# tests, docs examples, benchmarks or tooling.
+PACKAGES = {"fastapi/fastapi": ["fastapi"], "Textualize/rich": ["rich"],
+            "psf/requests": ["requests"], "encode/httpx": ["httpx"],
+            "pytest-dev/pytest": ["_pytest", "pytest"], "sphinx-doc/sphinx": ["sphinx"],
+            "pylint-dev/pylint": ["pylint"], "pydata/xarray": ["xarray"],
+            "mwaskom/seaborn": ["seaborn"], "pallets/flask": ["flask"],
+            "astropy/astropy": ["astropy"]}
+KS = (1, 3, 5, 10, 20, 50)
+BUDGETS = (1000, 2000, 4000, 8000, 16000)
+IDENT = re.compile(r"`([^`\n]{2,80})`|\b([A-Za-z_][A-Za-z0-9_]*(?:\.[A-Za-z_][A-Za-z0-9_]*)+)\b"
+                   r"|\b([A-Z][a-z0-9]+(?:[A-Z][a-z0-9]*)+)\b|\b([a-z0-9]+(?:_[a-z0-9]+)+)\b")
+WORD = re.compile(r"[A-Za-z][a-z0-9]*|[0-9]+")
+
+
+def tokens(text: str) -> list[str]:
+    return [w.lower() for w in WORD.findall(text.replace("_", " ")) if len(w) > 1]
+
+
+def identifiers(issue: str) -> list[str]:
+    """Names an agent could pass to the graph tools, in order of appearance."""
+    out = []
+    for match in IDENT.finditer(issue):
+        name = next(g for g in match.groups() if g)
+        name = name.strip().rstrip("()").split("(")[0].strip()
+        if re.fullmatch(r"[A-Za-z_][\w.]*", name) and name not in out:
+            out.append(name)
+    return out
+
+
+class Repo:
+    def __init__(self, stem: str, repo_name: str, data: Path = DATA):
+        graph = json.loads((data / "graphs" / f"{stem}.json").read_text())
+        self.stem = stem
+        self.data = data
+        self.packages = set(PACKAGES[repo_name])
+        self.text = {n["id"]: n.get("text") or "" for n in graph["nodes"]}
+        self.ids = list(self.text)
+        self.adj: dict[str, set[str]] = {i: set() for i in self.ids}
+        self.calls: dict[str, set[str]] = {i: set() for i in self.ids}
+        for e in graph["edges"]:
+            if e["source"] in self.adj and e["target"] in self.adj:
+                self.adj[e["source"]].add(e["target"])
+                self.adj[e["target"]].add(e["source"])
+                self.calls[e["source"]].add(e["target"])
+        docs = [tokens(i + " " + self.text[i]) for i in self.ids]
+        self.df = Counter(t for d in docs for t in set(d))
+        self.tf = [Counter(d) for d in docs]
+        self.len = np.array([len(d) for d in docs], dtype=float)
+        self.row, self.keys = {}, []
+        npz = data / "embeddings" / f"{stem}.npz"
+        if npz.exists():
+            emb = np.load(npz)
+            keys = [k for k in self.ids if k in emb.files]
+            mat = np.stack([emb[k] for k in keys]).astype(np.float64)
+            mat -= mat.mean(axis=0)
+            self.centered = mat / np.maximum(np.linalg.norm(mat, axis=1, keepdims=True), 1e-9)
+            self.row = {k: i for i, k in enumerate(keys)}
+            self.keys = keys
+        self._graph = None
+
+    def bm25(self, query: str, k1: float = 1.2, b: float = 0.75) -> np.ndarray:
+        n, avg = len(self.ids), self.len.mean()
+        scores = np.zeros(n)
+        # Sorted terms: a fixed summation order keeps scores bit-identical across runs.
+        for term in sorted(set(tokens(query))):
+            df = self.df.get(term)
+            if not df:
+                continue
+            idf = math.log(1 + (n - df + 0.5) / (df + 0.5))
+            tf = np.array([d.get(term, 0) for d in self.tf], dtype=float)
+            scores += idf * tf * (k1 + 1) / (tf + k1 * (1 - b + b * self.len / avg))
+        return scores
+
+    def graph(self):
+        if self._graph is None:
+            from loc.harness import get_graph
+            self._graph = get_graph(self.stem, graph_dir=str(self.data / "graphs"),
+                                    embeddings_dir=str(self.data / "embeddings"))
+        return self._graph
+
+    def seeds(self, issue: str) -> list[str]:
+        out = []
+        for name in identifiers(issue):
+            node = resolve_node_name(name, self.graph())
+            if node and node not in out:
+                out.append(node)
+        return out
+
+    def tool_neighbours(self, seed: str, k: int = 10) -> list[str]:
+        if not self.row:
+            return []
+        res = get_similar_nodes(seed, repo_name=self.stem, k=k, graph_dir=str(self.data / "graphs"),
+                                embeddings_dir=str(self.data / "embeddings"))
+        return [r["node_name"] for r in res]
+
+    def centered_neighbours(self, seed: str, k: int = 10) -> list[str]:
+        if seed not in self.row:
+            return []
+        sims = self.centered @ self.centered[self.row[seed]]
+        order = np.argsort(-sims, kind="stable")
+        return [self.keys[i] for i in order if self.keys[i] != seed][:k]
+
+
+def interleave(seeds: list[str], lists: list[list[str]]) -> list[str]:
+    out = list(dict.fromkeys(seeds))
+    for rank in range(max((len(x) for x in lists), default=0)):
+        for x in lists:
+            if rank < len(x) and x[rank] not in out:
+                out.append(x[rank])
+    return out
+
+
+def arms(repo: Repo, issue: str) -> dict[str, list[str]]:
+    bm = repo.bm25(issue)
+    # Stable sort: tied scores keep graph order, the same on every numpy build and CPU.
+    bm_rank = [repo.ids[i] for i in np.argsort(-bm, kind="stable")]
+    score = dict(zip(repo.ids, bm))
+    seeds = repo.seeds(issue)
+    expand = {n for s in seeds for n in repo.adj.get(s, ())} - set(seeds)
+    top = bm_rank[:5]
+    hop = {n for s in top for n in repo.adj.get(s, ())} - set(top)
+    src = [n for n in bm_rank if n.split(".")[0] in repo.packages]
+    src_seeds = [n for n in seeds if n.split(".")[0] in repo.packages]
+    ranked = {
+        "bm25": bm_rank,
+        "seeds": seeds,
+        "tool_similar": interleave(seeds, [repo.tool_neighbours(s) for s in seeds]),
+        "centered_similar": interleave(seeds, [repo.centered_neighbours(s) for s in seeds]),
+        "seeds_1hop": seeds + sorted(expand, key=lambda n: -score[n]),
+        "bm25_1hop": list(dict.fromkeys(top + sorted(hop, key=lambda n: -score[n]) + bm_rank)),
+        # Library code only: drops tests, docs examples, benchmarks and tools from the ranking.
+        "bm25_src": src,
+        "seeds_then_bm25_src": list(dict.fromkeys(src_seeds + src)),
+    }
+    return ranked
+
+
+def evaluate(ranking: list[str], gold: set[str], text: dict[str, str]) -> dict:
+    first = next((i for i, n in enumerate(ranking) if n in gold), None)
+    spent = sum(len(text.get(n, "")) for n in ranking[: (first + 1 if first is not None else 0)]) / 4
+    return {"first_rank": first, "tokens_to_first": spent if first is not None else None,
+            **{f"hit@{k}": first is not None and first < k for k in KS}}
+
+
+def bootstrap(values: list[float], reps: int = 2000, seed: int = 0) -> tuple[float, float, float]:
+    arr = np.asarray(values, dtype=float)
+    rng = np.random.default_rng(seed)
+    means = arr[rng.integers(0, len(arr), (reps, len(arr)))].mean(axis=1)
+    return float(arr.mean()), float(np.percentile(means, 2.5)), float(np.percentile(means, 97.5))
+
+
+def main(labels: str, out: str, data: str = str(DATA)) -> None:
+    data_dir = Path(data)
+    tasks = {json.loads(l)["instance_id"]: json.loads(l) for l in (data_dir / "tasks.jsonl").open()}
+    rows = [json.loads(l) for l in Path(labels).open()]
+    rows = [r for r in rows if r["nodes"]]
+    repos: dict[str, Repo] = {}
+    per_task = []
+    for r in rows:
+        stem = f"{r['repo'].split('/')[1]}_{r['base_commit']}"
+        repo = repos.setdefault(stem, Repo(stem, r["repo"], data_dir))
+        issue = tasks[r["instance_id"]]["problem_statement"]
+        gold = set(r["nodes"])
+        result = {"instance_id": r["instance_id"], "n_identifiers": len(identifiers(issue))}
+        for name, ranking in arms(repo, issue).items():
+            result[name] = evaluate(ranking, gold, repo.text)
+        per_task.append(result)
+        if len(repos) > 8:  # graphs are large; keep memory bounded
+            repos.pop(next(iter(repos)))
+    names = [k for k in per_task[0] if isinstance(per_task[0][k], dict)]
+    summary = {"tasks": len(per_task),
+               "tasks_with_resolvable_identifier": sum(bool(t["seeds"]["first_rank"] is not None
+                                                           or t["n_identifiers"]) for t in per_task)}
+    for name in names:
+        s = {}
+        for k in KS:
+            s[f"hit@{k}"] = [round(x, 3) for x in bootstrap([t[name][f"hit@{k}"] for t in per_task])]
+        for budget in BUDGETS:
+            s[f"found_within_{budget}_tokens"] = [round(x, 3) for x in bootstrap(
+                [t[name]["tokens_to_first"] is not None and t[name]["tokens_to_first"] <= budget
+                 for t in per_task])]
+        summary[name] = s
+    for name in names:
+        # Paired difference in hit@10 against BM25, same resampled tasks.
+        diff = [(t[name]["hit@10"]) - (t["bm25"]["hit@10"]) for t in per_task]
+        summary[name]["delta_hit@10_vs_bm25"] = [round(x, 3) for x in bootstrap(diff)]
+    Path(out).mkdir(parents=True, exist_ok=True)
+    (Path(out) / "retrieval_per_task.jsonl").write_text("\n".join(json.dumps(t) for t in per_task) + "\n")
+    (Path(out) / "retrieval.json").write_text(json.dumps(summary, indent=1) + "\n")
+    print(json.dumps(summary, indent=1))
+
+
+if __name__ == "__main__":
+    main(*sys.argv[1:4])
+
+CELL 10 code count=None
+%%writefile loc/sweep.py
+"""BM25 k1/b grid on the labelled tasks: plain BM25 and library-only BM25, hit@10.
+
+    .venv/bin/python -m loc.sweep out/labels.jsonl data > results-bm25-sweep.txt
+
+The grid is scored on the evaluation tasks themselves, so its best cell is an oracle
+upper bound for the baseline, not a tuned setting.
+"""
+
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+
+from loc.retrieval import Repo, evaluate
+
+GRID = [(k1, b) for k1 in (0.6, 0.9, 1.2, 1.5, 2.0) for b in (0.3, 0.5, 0.75, 0.9)]
+
+
+def main(labels: str, data: str) -> None:
+    data_dir = Path(data)
+    tasks = {json.loads(l)["instance_id"]: json.loads(l) for l in (data_dir / "tasks.jsonl").open()}
+    rows = [r for r in (json.loads(l) for l in open(labels)) if r["nodes"]]
+    hits = {g: [] for g in GRID}
+    repo = None
+    for r in rows:
+        stem = f"{r['repo'].split('/')[1]}_{r['base_commit']}"
+        if repo is None or repo.stem != stem:
+            repo = Repo(stem, r["repo"], data_dir)
+        issue = tasks[r["instance_id"]]["problem_statement"]
+        gold = set(r["nodes"])
+        for g in GRID:
+            rank = [repo.ids[i] for i in np.argsort(-repo.bm25(issue, *g), kind="stable")]
+            src = [n for n in rank if n.split(".")[0] in repo.packages]
+            hits[g].append((evaluate(rank, gold, repo.text)["hit@10"],
+                            evaluate(src, gold, repo.text)["hit@10"]))
+    print("k1 b bm25_hit@10 bm25_src_hit@10")
+    for g in GRID:
+        plain, src = np.asarray(hits[g], dtype=float).mean(axis=0)
+        print(f"{g[0]} {g[1]} {plain:.3f} {src:.3f}")
+
+
+if __name__ == "__main__":
+    main(*sys.argv[1:3])
+
+CELL 11 code count=None
+%%writefile loc/anisotropy.py
+"""Geometry of the shipped node embeddings, one file per repository.
+
+    .venv/bin/python -m loc.anisotropy data/embeddings
+
+For the first embedding file of each repository: the median cosine between node pairs
+(20,000 random pairs, seed 0) and the share of variance on the first principal component.
+"""
+
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+import numpy as np
+
+
+def geometry(path: Path, pairs: int = 20_000, seed: int = 0) -> tuple[int, float, float]:
+    emb = np.load(path)
+    mat = np.stack([emb[k] for k in emb.files]).astype(np.float64)
+    unit = mat / np.linalg.norm(mat, axis=1, keepdims=True)
+    rng = np.random.default_rng(seed)
+    i, j = rng.integers(0, len(unit), (2, pairs))
+    keep = i != j
+    median_cos = float(np.median(np.sum(unit[i[keep]] * unit[j[keep]], axis=1)))
+    centred = mat - mat.mean(axis=0)
+    sv = np.linalg.svd(centred, compute_uv=False)
+    pc1 = float(sv[0] ** 2 / np.sum(sv ** 2))
+    return len(unit), median_cos, pc1
+
+
+def main(embeddings: str) -> None:
+    first: dict[str, Path] = {}
+    for path in sorted(Path(embeddings).glob("*.npz")):
+        first.setdefault(path.stem.split("_")[0], path)
+    print("repo nodes median_cosine pc1_share")
+    for repo, path in sorted(first.items()):
+        n, cos, pc1 = geometry(path)
+        print(f"{repo} {n} {cos:.3f} {pc1:.3f}")
+
+
+if __name__ == "__main__":
+    main(sys.argv[1])
+
+CELL 12 code count=None
+%%writefile loc/toolcheck.py
+"""What `search_similar_code` returns for a sentence, a common word and a symbol.
+
+    .venv/bin/python -m loc.toolcheck data
+
+Calls the harness's own resolver and neighbour search on the first Requests graph, the
+example quoted in the writeup.
+"""
+
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+from loc.harness import get_graph, get_similar_nodes, resolve_node_name
+
+QUERIES = ["retry on connection reset", "timeout", "session", "send"]
+
+
+def main(data: str) -> None:
+    root = Path(data)
+    stem = sorted((root / "graphs").glob("requests_*.json"))[0].stem
+    graph = get_graph(stem, graph_dir=str(root / "graphs"), embeddings_dir=str(root / "embeddings"))
+    print("graph:", stem)
+    for query in QUERIES:
+        anchor = resolve_node_name(query, graph)
+        if anchor is None:
+            print(f"{query!r}: no anchor")
+            continue
+        hits = get_similar_nodes(anchor, repo_name=stem, k=3, graph_dir=str(root / "graphs"),
+                                 embeddings_dir=str(root / "embeddings"))
+        shown = ", ".join(f"{h['node_name']} ({h['similarity']:.3f})" for h in hits) or "[]"
+        print(f"{query!r}: anchor {anchor}; neighbours {shown}")
+
+
+if __name__ == "__main__":
+    main(sys.argv[1])
+
+CELL 13 code count=None
+%%writefile loc/rerank.py
+"""Gemma 4 reranks the top candidates of the best cheap arm.
+
+    .venv/bin/python -m loc.rerank out/labels.jsonl out/ --url http://127.0.0.1:8091 [--limit N]
+
+The model sees the issue and a numbered list of candidate symbols with the first lines
+of each one's source, and returns the numbers of the likely edit sites, best first.
+Candidates it leaves out keep their original order after the ones it picked. Every
+response is cached by prompt hash, so a rerun costs nothing and the numbers reproduce.
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import time
+import urllib.request
+from pathlib import Path
+
+from loc.retrieval import DATA, KS, BUDGETS, Repo, arms, bootstrap, evaluate
+
+TOP = 30
+SNIPPET_LINES = 12
+ISSUE_CHARS = 6000
+
+PROMPT = """You are localising a bug fix in the Python repository {repo}.
+
+Issue:
+<issue>
+{issue}
+</issue>
+
+Candidate definitions (qualified name, then the first lines of source):
+{candidates}
+
+Which candidates would a correct fix edit? Return JSON with the candidate numbers,
+most likely first, at most 10, for example {{"candidates": [7, 2, 15]}}."""
+
+NAMES_PROMPT = PROMPT.replace("(qualified name, then the first lines of source)", "(qualified names)")
+
+# Decoding is constrained to this schema, so the model cannot drift into prose.
+SCHEMA = {"type": "object", "additionalProperties": False, "required": ["candidates"],
+          "properties": {"candidates": {"type": "array", "maxItems": 10,
+                                        "items": {"type": "integer", "minimum": 1}}}}
+
+
+EDGE_NAMES = 6
+
+CLOSED_PROMPT = """You are localising a bug fix in the Python repository {repo}.
+
+Issue:
+<issue>
+{issue}
+</issue>
+
+Without seeing the code, name the functions or methods a correct fix would edit, as fully
+qualified Python names (package.module.Class.method), most likely first, at most 5.
+Return JSON, for example {{"names": ["pkg.mod.Class.method"]}}."""
+
+CLOSED_SCHEMA = {"type": "object", "additionalProperties": False, "required": ["names"],
+                 "properties": {"names": {"type": "array", "maxItems": 5,
+                                          "items": {"type": "string", "maxLength": 200}}}}
+
+
+def snippet(text: str) -> str:
+    lines = text.splitlines()[:SNIPPET_LINES]
+    return "\n".join("    " + line for line in lines)
+
+
+def edge_line(node: str, calls: dict[str, set[str]], called_by: dict[str, set[str]],
+              candidates: list[str]) -> str:
+    """Call edges written as text, candidate targets first, short names to save tokens."""
+    def names(targets: set[str]) -> str:
+        ordered = sorted(targets, key=lambda n: (n not in candidates, n))[:EDGE_NAMES]
+        return ", ".join(n.rsplit(".", 1)[-1] for n in ordered) or "-"
+    return f"    calls: {names(calls.get(node, set()))} | called by: {names(called_by.get(node, set()))}"
+
+
+def build_prompt(repo_name: str, issue: str, candidates: list[str], text: dict[str, str],
+                 calls: dict[str, set[str]] | None = None, names_only: bool = False) -> str:
+    if names_only:
+        # Ablation: the same list without source, to separate what the names carry from the code.
+        body = "\n".join(f"[{i + 1}] {c}" for i, c in enumerate(candidates))
+        return NAMES_PROMPT.format(repo=repo_name, issue=issue[:ISSUE_CHARS], candidates=body)
+    called_by: dict[str, set[str]] = {}
+    for src, targets in (calls or {}).items():
+        for t in targets:
+            called_by.setdefault(t, set()).add(src)
+    body = "\n".join(
+        f"[{i + 1}] {c}\n{snippet(text.get(c, ''))}"
+        + (f"\n{edge_line(c, calls, called_by, candidates)}" if calls is not None else "")
+        for i, c in enumerate(candidates))
+    return PROMPT.format(repo=repo_name, issue=issue[:ISSUE_CHARS], candidates=body)
+
+
+def parse_names(answer: str) -> list[str]:
+    try:
+        names = json.loads(answer)["names"]
+    except (ValueError, KeyError, TypeError):
+        return []
+    return [n.strip().rstrip("()") for n in names if isinstance(n, str) and n.strip()]
+
+
+def name_hits(names: list[str], gold: set[str]) -> bool:
+    """A named definition matches a gold node exactly or as its dotted suffix."""
+    return any(g == n or g.endswith("." + n) for n in names for g in gold)
+
+
+def parse_choice(answer: str, n: int) -> list[int]:
+    """Candidate indices from the JSON answer; anything unparsable means no pick."""
+    try:
+        numbers = json.loads(answer)["candidates"]
+    except (ValueError, KeyError, TypeError):
+        return []
+    picked = []
+    for m in numbers:
+        i = int(m) - 1
+        if 0 <= i < n and i not in picked:
+            picked.append(i)
+    return picked
+
+
+def ask(url: str, prompt: str, cache: Path, thinking: bool, schema: dict = SCHEMA) -> tuple[str, float]:
+    key = hashlib.sha256(f"thinking={thinking}\n{prompt}".encode()).hexdigest()[:24]
+    hit = cache / f"{key}.json"
+    if hit.exists():
+        data = json.loads(hit.read_text())
+        return data["answer"], data["seconds"]
+    payload = {"messages": [{"role": "user", "content": prompt}], "temperature": 0,
+               # Names need more room than numbers; 96 is the budget the committed reranks ran with.
+               "max_tokens": 1024 if thinking else (96 if schema is SCHEMA else 200),
+               "response_format": {"type": "json_schema", "json_schema": {"schema": schema}},
+               "cache_prompt": False,
+               # Gemma 4 thinks by default and spends the whole answer budget on it.
+               "chat_template_kwargs": {"enable_thinking": thinking}}
+    req = urllib.request.Request(f"{url}/v1/chat/completions", json.dumps(payload).encode(),
+                                 {"Content-Type": "application/json"})
+    start = time.time()
+    with urllib.request.urlopen(req, timeout=1800) as resp:
+        body = json.loads(resp.read())
+    seconds = time.time() - start
+    answer = body["choices"][0]["message"]["content"] or ""
+    hit.write_text(json.dumps({"answer": answer, "seconds": seconds, "usage": body.get("usage")}))
+    return answer, seconds
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("labels")
+    ap.add_argument("out")
+    ap.add_argument("--url", default="http://127.0.0.1:8091")
+    ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--base", default="seeds_then_bm25_src")
+    ap.add_argument("--thinking", action="store_true")
+    ap.add_argument("--data", default=str(DATA))
+    ap.add_argument("--edges", action="store_true", help="write each candidate's call edges")
+    ap.add_argument("--closed", action="store_true",
+                    help="memorisation probe: name the edit sites from the issue alone")
+    ap.add_argument("--names-only", action="store_true", help="ablation: candidate names without source")
+    args = ap.parse_args()
+    out = Path(args.out)
+    cache = out / "rerank_cache"
+    cache.mkdir(parents=True, exist_ok=True)
+    data = Path(args.data)
+    tasks = {json.loads(l)["instance_id"]: json.loads(l) for l in (data / "tasks.jsonl").open()}
+    rows = [json.loads(l) for l in Path(args.labels).open()]
+    rows = [r for r in rows if r["nodes"]]
+    if args.limit:
+        rows = rows[: args.limit]
+    per_task, repos = [], {}
+    for n, r in enumerate(rows, 1):
+        stem = f"{r['repo'].split('/')[1]}_{r['base_commit']}"
+        repo = repos.setdefault(stem, Repo(stem, r["repo"], data))
+        if len(repos) > 8:
+            repos.pop(next(iter(repos)))
+        issue = tasks[r["instance_id"]]["problem_statement"]
+        gold = set(r["nodes"])
+        if args.closed:
+            prompt = CLOSED_PROMPT.format(repo=r["repo"], issue=issue[:ISSUE_CHARS])
+            answer, seconds = ask(args.url, prompt, cache, args.thinking, CLOSED_SCHEMA)
+            names = parse_names(answer)
+            per_task.append({"instance_id": r["instance_id"], "seconds": round(seconds, 1),
+                             "names": names, "closed_hit": name_hits(names, gold),
+                             "seeds_hit@5": bool(set(repo.seeds(issue)[:5]) & gold)})
+            print(f"{n}/{len(rows)} {r['instance_id']} closed={per_task[-1]['closed_hit']} "
+                  f"seeds={per_task[-1]['seeds_hit@5']} {names[:2]}", flush=True)
+            continue
+        base = arms(repo, issue)[args.base]
+        top = base[:TOP]
+        prompt = build_prompt(r["repo"], issue, top, repo.text, repo.calls if args.edges else None,
+                              names_only=args.names_only)
+        answer, seconds = ask(args.url, prompt, cache, args.thinking)
+        picked = parse_choice(answer, len(top))
+        reranked = [top[i] for i in picked] + [c for j, c in enumerate(top) if j not in picked] + base[TOP:]
+        per_task.append({"instance_id": r["instance_id"], "seconds": round(seconds, 1),
+                         "answer": answer.strip()[:200],
+                         "base": evaluate(base, gold, repo.text),
+                         "rerank": evaluate(reranked, gold, repo.text)})
+        print(f"{n}/{len(rows)} {r['instance_id']} {seconds:.0f}s picked={picked[:5]} "
+              f"base@1={per_task[-1]['base']['hit@1']} rerank@1={per_task[-1]['rerank']['hit@1']}",
+              flush=True)
+    if args.closed:
+        summary = {"tasks": len(per_task), "probe": "closed-book",
+                   "closed_hit@5": [round(x, 3) for x in bootstrap([t["closed_hit"] for t in per_task])],
+                   "seeds_hit@5": [round(x, 3) for x in bootstrap([t["seeds_hit@5"] for t in per_task])],
+                   "closed_minus_seeds": [round(x, 3) for x in bootstrap(
+                       [t["closed_hit"] - t["seeds_hit@5"] for t in per_task])]}
+        (out / "closed_per_task.jsonl").write_text("\n".join(json.dumps(t) for t in per_task) + "\n")
+        (out / "closed.json").write_text(json.dumps(summary, indent=1) + "\n")
+        print(json.dumps(summary, indent=1))
+        return
+    summary = {"tasks": len(per_task), "base_arm": args.base, "top": TOP, "thinking": args.thinking,
+               "edges": args.edges, "names_only": args.names_only,
+               "median_seconds": sorted(t["seconds"] for t in per_task)[len(per_task) // 2]}
+    for name in ("base", "rerank"):
+        s = {f"hit@{k}": [round(x, 3) for x in bootstrap([t[name][f"hit@{k}"] for t in per_task])]
+             for k in KS}
+        for budget in BUDGETS:
+            s[f"found_within_{budget}_tokens"] = [round(x, 3) for x in bootstrap(
+                [t[name]["tokens_to_first"] is not None and t[name]["tokens_to_first"] <= budget
+                 for t in per_task])]
+        summary[name] = s
+    for k in (1, 5, 10):
+        summary[f"delta_hit@{k}"] = [round(x, 3) for x in bootstrap(
+            [t["rerank"][f"hit@{k}"] - t["base"][f"hit@{k}"] for t in per_task])]
+    (out / "rerank_per_task.jsonl").write_text("\n".join(json.dumps(t) for t in per_task) + "\n")
+    (out / "rerank.json").write_text(json.dumps(summary, indent=1) + "\n")
+    print(json.dumps({k: v for k, v in summary.items() if not isinstance(v, dict)}, indent=1))
+
+
+if __name__ == "__main__":
+    main()
+
+CELL 14 code count=None
+%%writefile loc/rebuild.py
+"""Rebuild competition-style graphs for SWE-bench Lite tasks in other repositories.
+
+    .venv/bin/python -m loc.rebuild data/swebench-lite/data/test-00000-of-00001.parquet data/outside
+
+The competition does not ship its graph builder, so this one follows the published
+schema and the naming measured on the provided graphs: `src/` and `docs_src/` dropped,
+nested functions flattened onto the enclosing class or module, no module nodes, and
+`calls` edges. A call edge links a definition to every definition whose short name
+matches the called name when that name is unique in the repository. No embeddings:
+the builder of the provided ones is not public.
+
+Writes <out>/tasks.jsonl (competition task fields), <out>/graphs/<stem>.json and
+<out>/labels.jsonl from the same label mapper as the competition tasks.
+"""
+
+from __future__ import annotations
+
+import ast
+import json
+import subprocess
+import sys
+from collections import defaultdict
+from pathlib import Path
+
+import pyarrow.parquet as pq
+
+from loc.labels import definitions, label, module_name
+
+REPOS = {
+    "pytest-dev/pytest": ("pytest", ["_pytest", "pytest"]),
+    "sphinx-doc/sphinx": ("sphinx", ["sphinx"]),
+    "pylint-dev/pylint": ("pylint", ["pylint"]),
+    "pydata/xarray": ("xarray", ["xarray"]),
+    "mwaskom/seaborn": ("seaborn", ["seaborn"]),
+    "pallets/flask": ("flask", ["flask"]),
+    "astropy/astropy": ("astropy", ["astropy"]),
+}
+REPO_ROOT = Path("data/repos")
+
+
+def git(repo: Path, *args: str) -> str:
+    return subprocess.run(["git", "-C", str(repo), *args], capture_output=True, text=True,
+                          check=True).stdout
+
+
+def python_files(repo: Path, commit: str) -> dict[str, str]:
+    paths = [p for p in git(repo, "ls-tree", "-r", "--name-only", commit).splitlines()
+             if p.endswith(".py")]
+    # One batch read: a partial clone fetches the missing blobs in a single round trip.
+    spec = "".join(f"{commit}:{p}\n" for p in paths).encode()
+    raw = subprocess.run(["git", "-C", str(repo), "cat-file", "--batch"], input=spec,
+                         capture_output=True, check=True).stdout
+    out, pos = {}, 0
+    for path in paths:
+        header_end = raw.index(b"\n", pos)
+        size = int(raw[pos:header_end].split()[2])
+        body = raw[header_end + 1: header_end + 1 + size]
+        pos = header_end + 1 + size + 1
+        out[path] = body.decode("utf-8", errors="replace")
+    return out
+
+
+def build_graph(files: dict[str, str]) -> dict:
+    nodes, calls = {}, defaultdict(set)
+    for path, source in files.items():
+        module = module_name(path)
+        if module is None:
+            continue
+        try:
+            tree = ast.parse(source)
+            defs = definitions(source, module)
+        except (SyntaxError, ValueError):
+            continue
+        lines = source.splitlines()
+        stack = list(defs)
+        while stack:
+            d = stack.pop()
+            nodes[d.flat] = "\n".join(lines[d.start - 1: d.end])
+            stack.extend(d.children)
+        # Called names per flattened definition, from the innermost enclosing def.
+        spans = []
+        stack = list(defs)
+        while stack:
+            d = stack.pop()
+            spans.append(d)
+            stack.extend(d.children)
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Call):
+                func = node.func
+                name = func.attr if isinstance(func, ast.Attribute) else getattr(func, "id", None)
+                if not name:
+                    continue
+                inside = [d for d in spans if d.start <= node.lineno <= d.end]
+                if inside:
+                    owner = min(inside, key=lambda d: d.end - d.start)
+                    calls[owner.flat].add(name)
+    by_short = defaultdict(list)
+    for node_id in nodes:
+        by_short[node_id.rsplit(".", 1)[-1]].append(node_id)
+    edges = []
+    for source_id, names in calls.items():
+        for name in sorted(names):
+            targets = by_short.get(name, [])
+            if len(targets) == 1 and targets[0] != source_id:
+                edges.append({"source": source_id, "target": targets[0], "type": "calls", "key": 0})
+    return {"directed": True, "multigraph": True, "graph": {},
+            "nodes": [{"id": i, "name": i, "text": t} for i, t in nodes.items()], "edges": edges}
+
+
+def main(parquet: str, out: str) -> None:
+    out_dir = Path(out)
+    (out_dir / "graphs").mkdir(parents=True, exist_ok=True)
+    rows = [r for r in pq.read_table(parquet).to_pylist() if r["repo"] in REPOS]
+    with open(out_dir / "tasks.jsonl", "w") as tasks, open(out_dir / "labels.jsonl", "w") as labels:
+        for n, r in enumerate(rows, 1):
+            short, _ = REPOS[r["repo"]]
+            repo = REPO_ROOT / short
+            stem = f"{short}_{r['base_commit']}"
+            graph_path = out_dir / "graphs" / f"{stem}.json"
+            files = python_files(repo, r["base_commit"])
+            if not graph_path.exists():
+                graph_path.write_text(json.dumps(build_graph(files)))
+            graph = json.loads(graph_path.read_text())
+            ids = {node["id"] for node in graph["nodes"]}
+            sites = label(r["patch"], files.get, ids)
+            nodes = sorted({s.node for s in sites if s.node})
+            tasks.write(json.dumps({k: r[k] for k in ("instance_id", "repo", "base_commit",
+                                                      "problem_statement", "patch")}) + "\n")
+            labels.write(json.dumps({"instance_id": r["instance_id"], "repo": r["repo"],
+                                     "base_commit": r["base_commit"], "nodes": nodes,
+                                     "sites": [{"path": s.touch.path, "category": s.category,
+                                                "node": s.node} for s in sites]}) + "\n")
+            print(f"{n}/{len(rows)} {r['instance_id']} nodes={len(ids)} gold={nodes[:3]}", flush=True)
+
+
+if __name__ == "__main__":
+    main(*sys.argv[1:3])
+
+CELL 15 code count=None
+%%writefile loc/report.py
+"""The accuracy tables of the writeup, recomputed from the run outputs under one directory.
+
+    .venv/bin/python -m loc.report out
+
+Reads the retrieval, rerank, closed-book and grid outputs that the other modules write,
+prints the writeup's tables, and exits non-zero if a headline number moved.
+"""
+
+from __future__ import annotations
+
+import json
+import sys
+from collections import defaultdict
+from pathlib import Path
+
+from loc.retrieval import bootstrap
+
+# Headline numbers as published in the writeup: (file, dotted key) -> value.
+EXPECTED = {
+    ("retrieval", "seeds_then_bm25_src.delta_hit@10_vs_bm25"): [0.186, 0.119, 0.263],
+    ("rerank-31b", "delta_hit@1"): [0.237, 0.153, 0.322],
+    ("rerank-26b", "delta_hit@1"): [0.195, 0.11, 0.28],
+    ("outside/retrieval", "seeds_then_bm25_src.delta_hit@10_vs_bm25"): [0.071, -0.018, 0.161],
+    ("outside/rerank-31b", "delta_hit@1"): [0.286, 0.179, 0.411],
+    ("outside/rerank-26b", "delta_hit@1"): [0.304, 0.179, 0.429],
+    ("names-31b", "delta_hit@1"): [0.186, 0.102, 0.263],
+    ("outside/names-31b", "delta_hit@1"): [0.25, 0.125, 0.375],
+}
+RERANKS = [("Competition", "rerank-31b", "31B"), ("Competition", "rerank-26b", "26B-A4B"),
+           ("Outside", "outside/rerank-31b", "31B"), ("Outside", "outside/rerank-26b", "26B-A4B")]
+TABLE1 = [("bm25", "`bm25` over node source"), ("seeds", "`seeds`"),
+          ("tool_similar", "`seeds` + `search_similar_code` neighbours"),
+          ("seeds_1hop", "`seeds` + one call-graph hop"), ("bm25_src", "`bm25_src`"),
+          ("seeds_then_bm25_src", "`seeds`, then `bm25_src`")]
+
+
+def load(path: Path) -> dict:
+    return json.loads(path.read_text())
+
+
+def rows(path: Path) -> dict[str, dict]:
+    return {r["instance_id"]: r for r in map(json.loads, path.read_text().splitlines()) if r}
+
+
+def pts(ci: list[float]) -> str:
+    m, lo, hi = (round(100 * x, 1) for x in ci)
+    return f"{m:+.1f} [{lo:+.1f}, {hi:+.1f}]"
+
+
+def repo_of(instance_id: str) -> str:
+    return instance_id.split("__")[1].split("-")[0] if "__" in instance_id else instance_id.split("_")[0]
+
+
+def main(out: str) -> None:
+    root = Path(out)
+    retrieval = load(root / "retrieval" / "retrieval.json")
+    per_task = list(rows(root / "retrieval" / "retrieval_per_task.jsonl").values())
+
+    def mean(arm: str, k: int) -> float:
+        # From the per-task rows: the summary JSON is already rounded to three places.
+        return sum(t[arm][f"hit@{k}"] for t in per_task) / len(per_task)
+
+    print(f"Table 1. Competition set, {retrieval['tasks']} tasks.\n")
+    print("| Arm | hit@1 | hit@10 | hit@50 | Δ hit@10 vs bm25 [95% CI] |")
+    for key, name in TABLE1:
+        s = retrieval[key]
+        delta = "—" if key == "bm25" else pts(s["delta_hit@10_vs_bm25"])
+        print(f"| {name} | {mean(key, 1):.2f} | {mean(key, 10):.2f} | {mean(key, 50):.2f} | {delta} |")
+    moved_k = [k for k in (1, 3, 5, 10, 20, 50) if mean("tool_similar", k) != mean("centered_similar", k)]
+    print("\nMean-centring moves hit@k at k =", moved_k or "none",
+          [f"{mean('tool_similar', k):.3f} -> {mean('centered_similar', k):.3f}" for k in moved_k])
+    print(f"`bm25_1hop` Δ hit@10: {pts(retrieval['bm25_1hop']['delta_hit@10_vs_bm25'])}")
+
+    for label, sweep in (("Competition", "sweep.txt"), ("Outside", "outside/sweep.txt")):
+        grid = [line.split() for line in (root / sweep).read_text().splitlines()[1:]]
+        gains = [float(src) - float(plain) for _, _, plain, src in grid]
+        best = max(float(plain) for _, _, plain, _ in grid)
+        print(f"{label} BM25 grid ({len(grid)} cells): library filter adds {min(gains):+.3f} to "
+              f"{max(gains):+.3f}; best plain cell {best:.3f}")
+
+    print("\nTable 2. Rerank of the top 30.\n")
+    print("| Set | Model | hit@1 base → rerank | Δ hit@1 | Δ hit@5 | Median s/task |")
+    for label, name, model in RERANKS:
+        s = load(root / name / "rerank.json")
+        print(f"| {label} ({s['tasks']}) | {model} | {s['base']['hit@1'][0]:.2f} → "
+              f"{s['rerank']['hit@1'][0]:.2f} | {pts(s['delta_hit@1'])} | {pts(s['delta_hit@5'])} | "
+              f"{s['median_seconds']} |")
+
+    print("\nPer repository, hit@1 base -> rerank:")
+    for _, name, model in RERANKS:
+        by = defaultdict(lambda: [0, 0, 0])
+        for t in rows(root / name / "rerank_per_task.jsonl").values():
+            b = by[repo_of(t["instance_id"])]
+            b[0] += 1
+            b[1] += t["base"]["hit@1"]
+            b[2] += t["rerank"]["hit@1"]
+        cells = "  ".join(f"{k} {v[1]}->{v[2]}/{v[0]}" for k, v in sorted(by.items()))
+        print(f"  {name} ({model}): {cells}")
+
+    for name in ("rerank-31b", "outside/rerank-31b"):
+        per = rows(root / name / "rerank_per_task.jsonl").values()
+        within = [t for t in per if t["base"]["first_rank"] is not None and t["base"]["first_rank"] < 30]
+        first = sum(t["rerank"]["first_rank"] == 0 for t in within)
+        print(f"{name}: edited node in top 30 for {len(within)} of {len(per)}; "
+              f"ranked first after rerank {first} of {len(within)}")
+        tok = [t["rerank"]["tokens_to_first"] is not None and t["rerank"]["tokens_to_first"] <= 4000
+               for t in per]
+        base_tok = [t["base"]["tokens_to_first"] is not None and t["base"]["tokens_to_first"] <= 4000
+                    for t in per]
+        print(f"  first edited node within 4,000 tokens: {sum(base_tok) / len(per):.2f} -> "
+              f"{sum(tok) / len(per):.2f}")
+
+    print("\nCall edges in the prompt, 26B-A4B, Δ hit@1 over the plain prompt:")
+    for plain, edges in (("rerank-26b", "edges-26b"), ("outside/rerank-26b", "outside/edges-26b")):
+        a, b = rows(root / plain / "rerank_per_task.jsonl"), rows(root / edges / "rerank_per_task.jsonl")
+        print(f"  {edges}: {pts(bootstrap([b[k]['rerank']['hit@1'] - a[k]['rerank']['hit@1'] for k in a]))}")
+
+    print("\nMemorisation probe, issue only (26B-A4B against its rerank, 31B against its names-only rerank):")
+    for closed, rerank in (("closed-26b", "rerank-26b"), ("outside/closed-26b", "outside/rerank-26b"),
+                           ("closed-31b", "names-31b"), ("outside/closed-31b", "outside/names-31b")):
+        s = load(root / closed / "closed.json")
+        c, r = rows(root / closed / "closed_per_task.jsonl"), rows(root / rerank / "rerank_per_task.jsonl")
+        miss = [k for k in r if not c[k]["closed_hit"]]
+        gain = bootstrap([r[k]["rerank"]["hit@1"] - r[k]["base"]["hit@1"] for k in miss])
+        print(f"  {closed}: closed-book hit@5 {s['closed_hit@5'][0]:.3f}, issue identifiers "
+              f"{s['seeds_hit@5'][0]:.3f}, difference {pts(s['closed_minus_seeds'])}; rerank gain on "
+              f"the {len(miss)} tasks it cannot name {pts(gain)}")
+
+    print("\nNames-only prompt, 31B, Δ hit@1 of the 12-line prompt over names alone:")
+    for snip, names in (("rerank-31b", "names-31b"), ("outside/rerank-31b", "outside/names-31b")):
+        a, b = rows(root / snip / "rerank_per_task.jsonl"), rows(root / names / "rerank_per_task.jsonl")
+        d = [a[k]["rerank"]["hit@1"] - b[k]["rerank"]["hit@1"] for k in a]
+        print(f"  {names}: {pts(bootstrap(d))}; snippet-only wins {d.count(1)}, names-only wins {d.count(-1)}")
+
+    moved = []
+    for (name, key), want in EXPECTED.items():
+        path = root / name / ("retrieval.json" if name.endswith("retrieval") else "rerank.json")
+        got = load(path)
+        for part in key.split("."):
+            got = got[part]
+        if got != want:
+            moved.append(f"{name} {key}: published {want}, recomputed {got}")
+    print("\nHeadline check:", "all published numbers reproduced" if not moved else "\n".join(moved))
+    if moved:
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    main(sys.argv[1])
+
+CELL 16 code count=None
+%%writefile loc/paired.py
+"""Paired differences between the search arms, and per-repository counts, from per-task rows.
+
+    python -m loc.paired OUT_DIR results-paired.json
+
+OUT_DIR holds the run outputs: retrieval/, rerank-31b/, rerank-26b/ and outside/ with the
+same layout. Differences use the bootstrap of loc.retrieval (2,000 resamples, seed 0).
+The committed BM25 grids (results-bm25-sweep.txt, results-outside-bm25-sweep.txt) are read
+from the directory of the output file, and the prompt sizes from each rerank_cache.
+"""
+
+from __future__ import annotations
+
+import json
+import sys
+from collections import defaultdict
+from pathlib import Path
+
+from loc.retrieval import bootstrap
+
+PAIRS = [("seeds", "tool_similar"), ("seeds", "seeds_1hop")]
+SETS = {"competition": ("retrieval", "rerank-31b", "rerank-26b", "edges-26b", "closed-26b"),
+        "outside": ("outside/retrieval", "outside/rerank-31b", "outside/rerank-26b",
+                    "outside/edges-26b", "outside/closed-26b")}
+
+
+def rows(path: Path) -> dict[str, dict]:
+    return {r["instance_id"]: r for r in map(json.loads, path.read_text().splitlines()) if r}
+
+
+def repo_of(instance_id: str) -> str:
+    return instance_id.split("__")[1].split("-")[0] if "__" in instance_id else instance_id.split("_")[0]
+
+
+def sweep_summary(path: Path) -> dict:
+    grid = [line.split() for line in path.read_text().splitlines()[1:]]
+    gains = [float(src) - float(plain) for _, _, plain, src in grid]
+    best = max(grid, key=lambda g: float(g[2]))
+    best_src = max(grid, key=lambda g: float(g[3]))
+    return {"cells": len(grid), "k1_range": [min(float(g[0]) for g in grid), max(float(g[0]) for g in grid)],
+            "b_range": [min(float(g[1]) for g in grid), max(float(g[1]) for g in grid)],
+            "filter_gain_min": round(min(gains), 3), "filter_gain_max": round(max(gains), 3),
+            "best_plain": {"k1": float(best[0]), "b": float(best[1]), "hit@10": float(best[2])},
+            "best_filtered": {"k1": float(best_src[0]), "b": float(best_src[1]), "hit@10": float(best_src[3])}}
+
+
+def prompt_tokens(cache: Path) -> dict:
+    usage = [json.loads(f.read_text()).get("usage") or {} for f in cache.glob("*.json")]
+    prompt = sorted(u["prompt_tokens"] for u in usage if "prompt_tokens" in u)
+    out = sorted(u["completion_tokens"] for u in usage if "completion_tokens" in u)
+    return {"calls": len(prompt), "median_prompt_tokens": prompt[len(prompt) // 2],
+            "median_completion_tokens": out[len(out) // 2]}
+
+
+def main(out: str, dest: str) -> None:
+    root, result = Path(out), {}
+    for label, (retrieval, r31, r26, edges, closed) in SETS.items():
+        per = rows(root / retrieval / "retrieval_per_task.jsonl")
+        block = {"tasks": len(per), "pairs": {}}
+        for a, b in PAIRS:
+            cell = {}
+            for k in (10, 50):
+                diff = [t[b][f"hit@{k}"] - t[a][f"hit@{k}"] for t in per.values()]
+                cell[f"hit@{k}"] = {
+                    a: round(sum(t[a][f"hit@{k}"] for t in per.values()) / len(per), 3),
+                    b: round(sum(t[b][f"hit@{k}"] for t in per.values()) / len(per), 3),
+                    "delta": [round(x, 3) for x in bootstrap(diff)]}
+            block["pairs"][f"{b}_minus_{a}"] = cell
+        block["per_repo_hit@1"] = {}
+        for name in (r31, r26):
+            by = defaultdict(lambda: [0, 0, 0])
+            for t in rows(root / name / "rerank_per_task.jsonl").values():
+                c = by[repo_of(t["instance_id"])]
+                c[0] += 1
+                c[1] += int(t["base"]["hit@1"])
+                c[2] += int(t["rerank"]["hit@1"])
+            block.setdefault("prompt_tokens", {})[name.split("/")[-1]] = prompt_tokens(root / name / "rerank_cache")
+            block["per_repo_hit@1"][name.split("/")[-1]] = {
+                k: {"n": v[0], "base": v[1], "rerank": v[2]} for k, v in sorted(by.items())}
+        plain, with_edges = rows(root / r26 / "rerank_per_task.jsonl"), rows(root / edges / "rerank_per_task.jsonl")
+        block["edges_minus_plain_26b_hit@1"] = [round(x, 3) for x in bootstrap(
+            [with_edges[k]["rerank"]["hit@1"] - plain[k]["rerank"]["hit@1"] for k in plain])]
+        per31 = rows(root / r31 / "rerank_per_task.jsonl")
+        within = [t for t in per31.values() if t["base"]["first_rank"] is not None and t["base"]["first_rank"] < 30]
+        first = sum(t["rerank"]["first_rank"] == 0 for t in within)
+        block["candidate_recall_31b"] = {"tasks": len(per31), "edited_node_in_top30": len(within),
+                                         "first_after_rerank": first, "share_first": round(first / len(within), 3)}
+        closed_rows = rows(root / closed / "closed_per_task.jsonl")
+        cannot = [k for k in per31 if not closed_rows[k]["closed_hit"]]
+        block["rerank_gain_where_26b_cannot_name_26b_hit@1"] = {
+            "tasks": len(cannot), "delta": [round(x, 3) for x in bootstrap(
+                [plain[k]["rerank"]["hit@1"] - plain[k]["base"]["hit@1"] for k in cannot])]}
+        if label == "outside":
+            block["first_three_by_id"] = {
+                k: {"base_rank": per31[k]["base"]["first_rank"] + 1, "rerank_31b_rank": per31[k]["rerank"]["first_rank"] + 1}
+                for k in sorted(per31)[:3]}
+        sweep = "results-bm25-sweep.txt" if label == "competition" else "results-outside-bm25-sweep.txt"
+        block["bm25_grid"] = sweep_summary(Path(dest).parent / sweep)
+        result[label] = block
+    Path(dest).write_text(json.dumps(result, indent=1) + "\n")
+    print(json.dumps(result, indent=1))
+
+
+if __name__ == "__main__":
+    main(*sys.argv[1:3])
+
+CELL 17 code count=None
+%%writefile loc/crossencoder.py
+"""Non-LLM control for the Gemma 4 rerank: a cross-encoder orders the same 30 candidates.
+
+    CUDA_VISIBLE_DEVICES= python -m loc.crossencoder results-crossencoder.json \
+        --set competition out/labels.jsonl data out/rerank-31b out/rerank-26b \
+        --set outside data/outside/labels.jsonl data/outside out/outside/rerank-31b out/outside/rerank-26b
+
+Each candidate is scored against the issue with `cross-encoder/ms-marco-MiniLM-L-6-v2`.
+The candidate text is the one the LLM saw (qualified name, then its first 12 lines), cut to
+CANDIDATE_CHARS; the model's 512-token window then truncates the issue, which is a
+limit of the control that the LLM prompt does not have. Candidates are sorted by score,
+ties keeping base order; ranks beyond 30 are the base order. Differences are paired
+bootstraps from loc.retrieval (2,000 resamples, seed 0).
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+from pathlib import Path
+
+import numpy as np
+
+from loc.rerank import ISSUE_CHARS, TOP, snippet
+from loc.retrieval import KS, Repo, arms, bootstrap, evaluate
+
+MODEL = "cross-encoder/ms-marco-MiniLM-L-6-v2"
+CANDIDATE_CHARS = 1200
+BASE_ARM = "seeds_then_bm25_src"
+
+
+def candidate_text(name: str, text: dict[str, str]) -> str:
+    return f"{name}\n{snippet(text.get(name, ''))}"[:CANDIDATE_CHARS]
+
+
+def order_by_score(top: list[str], scores: list[float]) -> list[str]:
+    """Highest score first; equal scores keep their base order."""
+    return [top[i] for i in sorted(range(len(top)), key=lambda i: (-scores[i], i))]
+
+
+def score_pairs(tok, model, issue: str, texts: list[str]) -> list[float]:
+    import torch
+    batch = tok([issue[:ISSUE_CHARS]] * len(texts), texts, truncation="only_first",
+                max_length=512, padding=True, return_tensors="pt")
+    with torch.no_grad():
+        return model(**batch).logits[:, 0].tolist()
+
+
+def run_set(label: str, labels: str, data: Path, rerank_dirs: dict[str, Path], tok, model) -> dict:
+    tasks = {json.loads(l)["instance_id"]: json.loads(l) for l in (data / "tasks.jsonl").open()}
+    rows = [r for r in map(json.loads, Path(labels).open()) if r["nodes"]]
+    llm = {name: {t["instance_id"]: t for t in map(json.loads, (d / "rerank_per_task.jsonl").open())}
+           for name, d in rerank_dirs.items()}
+    per_task, repos = [], {}
+    for n, r in enumerate(rows, 1):
+        stem = f"{r['repo'].split('/')[1]}_{r['base_commit']}"
+        repo = repos.setdefault(stem, Repo(stem, r["repo"], data))
+        if len(repos) > 8:
+            repos.pop(next(iter(repos)))
+        issue = tasks[r["instance_id"]]["problem_statement"]
+        gold = set(r["nodes"])
+        base = arms(repo, issue)[BASE_ARM]
+        top = base[:TOP]
+        scores = score_pairs(tok, model, issue, [candidate_text(c, repo.text) for c in top])
+        ranked = order_by_score(top, scores) + base[TOP:]
+        row = {"instance_id": r["instance_id"], "base": evaluate(base, gold, repo.text),
+               "crossencoder": evaluate(ranked, gold, repo.text)}
+        for name, rows_by_id in llm.items():
+            assert rows_by_id[r["instance_id"]]["base"] == row["base"], "candidate lists differ"
+            row[name] = rows_by_id[r["instance_id"]]["rerank"]
+        per_task.append(row)
+        print(f"{label} {n}/{len(rows)} {r['instance_id']} base@1={row['base']['hit@1']} "
+              f"ce@1={row['crossencoder']['hit@1']}", flush=True)
+    summary = {"tasks": len(per_task), "model": MODEL, "top": TOP, "candidate_chars": CANDIDATE_CHARS}
+    for arm in ("base", "crossencoder", *llm):
+        summary[arm] = {f"hit@{k}": [round(x, 3) for x in bootstrap([t[arm][f"hit@{k}"] for t in per_task])]
+                        for k in KS}
+    for other in ("base", *llm):
+        summary[f"crossencoder_minus_{other}"] = {
+            f"hit@{k}": [round(x, 3) for x in bootstrap(
+                [t["crossencoder"][f"hit@{k}"] - t[other][f"hit@{k}"] for t in per_task])]
+            for k in (1, 5, 10)}
+    summary["per_task_first_rank"] = {t["instance_id"]: {a: t[a]["first_rank"] for a in ("base", "crossencoder", *llm)}
+                                      for t in per_task}
+    return summary
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("dest")
+    ap.add_argument("--set", nargs=5, action="append", required=True,
+                    metavar=("LABEL", "LABELS", "DATA", "RERANK_31B", "RERANK_26B"))
+    args = ap.parse_args()
+    os.environ.setdefault("CUDA_VISIBLE_DEVICES", "")
+    from transformers import AutoModelForSequenceClassification, AutoTokenizer
+    tok = AutoTokenizer.from_pretrained(MODEL)
+    model = AutoModelForSequenceClassification.from_pretrained(MODEL).eval()
+    result = {}
+    for label, labels, data, r31, r26 in args.set:
+        result[label] = run_set(label, labels, Path(data), {"rerank_31b": Path(r31), "rerank_26b": Path(r26)},
+                                tok, model)
+    Path(args.dest).write_text(json.dumps(result, indent=1) + "\n")
+
+
+if __name__ == "__main__":
+    main()
+
+CELL 18 code count=None
+%%writefile loc/coderank.py
+"""Code-trained control for the Gemma 4 rerank: bi-encoders order the same 30 candidates.
+
+    CUDA_VISIBLE_DEVICES= ~/.cache/paper-embed-venv/bin/python -m loc.coderank results-coderank.json \
+        --set competition out/labels.jsonl data out/rerank-31b out/rerank-26b \
+        --set outside data/outside/labels.jsonl data/outside out/outside/rerank-31b out/outside/rerank-26b
+
+`--cache T.parquet` replays encoder vectors keyed by sha256(model key + "\\n" + exact encoder input); `--verify-tasks K`
+re-encodes K seeded tasks per set and compares, `--require-cache` fails on a miss, `--write-cache` saves the vectors used.
+
+Two retrievers trained for issue-to-code search, both 137M-parameter nomic-bert encoders:
+`nomic-ai/CodeRankEmbed` (MIT) and `Salesforce/SweRankEmbed-Small` (CC-BY-NC-4.0, used here
+only as a measured baseline). Each follows its model card: the issue gets the query prefix,
+the embedding is the CLS token without normalisation, and the score is the dot product.
+Cosine scores are kept as a sensitivity check. The candidate text is the qualified name and
+the whole definition, so the encoder sees more than the LLM's 12-line snippet; issue and
+candidate are cut to MAX_TOKENS. Candidates are sorted by score, ties keeping base order;
+ranks beyond 30 are the base order. The models' remote code needs transformers 4.x (4.57.6 here);
+5.x dropped `get_extended_attention_mask`. Differences are paired bootstraps from loc.retrieval
+(2,000 resamples, seed 0).
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+import random
+from pathlib import Path
+
+import numpy as np
+
+MODELS = {
+    "coderankembed": ("nomic-ai/CodeRankEmbed", "3c4b60807d71f79b43f3c4363786d9493691f8b1"),
+    "swerankembed_small": ("Salesforce/SweRankEmbed-Small", "745d2a06103a66d3cfa600aa52fc0d3523010daa"),
+}
+QUERY_PREFIX = "Represent this query for searching relevant code: "
+MAX_TOKENS = 1024
+
+
+def input_key(model: str, text: str) -> str:
+    return hashlib.sha256(f"{model}\n{text}".encode()).hexdigest()
+
+
+def read_cache(path: Path) -> dict[tuple[str, str], np.ndarray]:
+    import pyarrow.parquet as pq
+    t = pq.read_table(path, columns=["model", "input_sha256", "vector"]).to_pydict()
+    return {(m, k): np.asarray(v, dtype=np.float32) for m, k, v in zip(t["model"], t["input_sha256"], t["vector"])}
+
+
+def write_cache(path: Path, vectors: dict[tuple[str, str], np.ndarray]) -> None:
+    import pyarrow as pa
+    import pyarrow.parquet as pq
+    keys = sorted(vectors)
+    pq.write_table(pa.table({
+        "model": pa.array([m for m, _ in keys], pa.string()),
+        "input_sha256": pa.array([k for _, k in keys], pa.string()),
+        "vector": pa.array([vectors[k].astype(np.float32).tolist() for k in keys], pa.list_(pa.float32())),
+    }), path, compression="zstd")
+
+
+class CachedEncoder:
+    """Replays vectors from `cache` by input hash; misses (and verified texts) go to `live()`, built on first use."""
+
+    def __init__(self, model: str, live, cache: dict | None = None, require: bool = False):
+        self.model, self._factory, self._live = model, live, None
+        self.cache = cache if cache is not None else {}
+        self.use_cache, self.require = cache is not None, require
+        self.used: dict[tuple[str, str], np.ndarray] = {}
+        self.reset_stats()
+
+    def reset_stats(self) -> None:
+        self.hits = self.misses = self.verified = 0
+        self.max_diff = 0.0
+
+    def _encode_live(self, texts: list[str]) -> np.ndarray:
+        if self._live is None:
+            self._live = self._factory()
+        return self._live.encode(texts)
+
+    def encode(self, texts: list[str], verify: bool = False) -> np.ndarray:
+        keys = [(self.model, input_key(self.model, t)) for t in texts]
+        got: list[np.ndarray | None] = [self.cache.get(k) if self.use_cache else None for k in keys]
+        if self.require and any(v is None for v in got):
+            raise RuntimeError(f"{self.model}: {sum(v is None for v in got)} encoder input(s) missing from the cache; "
+                               "the input changed or the cache is stale")
+        hit = [v is not None for v in got]
+        self.hits += sum(hit)
+        self.misses += len(hit) - sum(hit)
+        todo = [i for i, h in enumerate(hit) if not h or verify]
+        live = self._encode_live([texts[i] for i in todo]) if todo else []
+        for i, vec in zip(todo, live):
+            if not hit[i]:
+                got[i] = vec
+                continue
+            diff = float(np.abs(vec - got[i]).max())
+            self.max_diff = max(self.max_diff, diff)
+            self.verified += 1
+            if not np.allclose(vec, got[i], rtol=1e-3, atol=1e-4):
+                raise RuntimeError(f"{self.model}: cached vector differs from a live encode "
+                                   f"(max abs difference {diff:.3g}) for input {keys[i][1][:12]}")
+        for k, v in zip(keys, got):
+            self.used[k] = v
+        return np.stack(got) if got else np.zeros((0, 0), dtype=np.float32)
+
+
+class Encoder:
+    def __init__(self, repo_id: str, revision: str, device: str = "cpu"):
+        self.device = device
+        from huggingface_hub import snapshot_download
+        from transformers import AutoModel, AutoTokenizer
+        # The models' own loader ignores `revision` and safetensors on the hub path, so load
+        # the pinned snapshot from its local directory.
+        path = snapshot_download(repo_id, revision=revision)
+        self.tok = AutoTokenizer.from_pretrained(path, trust_remote_code=True)
+        self.model = AutoModel.from_pretrained(path, trust_remote_code=True).eval().to(device)
+
+    def encode(self, texts: list[str], batch: int = 8) -> np.ndarray:
+        import torch
+        out = []
+        for i in range(0, len(texts), batch):
+            enc = self.tok(texts[i:i + batch], truncation=True, max_length=MAX_TOKENS,
+                           padding=True, return_tensors="pt").to(self.device)
+            with torch.no_grad():
+                out.append(self.model(**enc).last_hidden_state[:, 0].float().cpu().numpy())
+        return np.concatenate(out)
+
+
+def scores(enc: CachedEncoder, issue: str, docs: list[str], verify: bool = False) -> tuple[list[float], list[float]]:
+    from loc.rerank import ISSUE_CHARS
+    q = enc.encode([QUERY_PREFIX + issue[:ISSUE_CHARS]], verify)[0]
+    d = enc.encode(docs, verify)
+    dot = d @ q
+    cos = dot / (np.linalg.norm(d, axis=1) * np.linalg.norm(q) + 1e-12)
+    return dot.tolist(), cos.tolist()
+
+
+def run_set(label: str, labels: str, data: Path, rerank_dirs: dict[str, Path],
+            encoders: dict[str, CachedEncoder], verify_tasks: int = 0) -> dict:
+    # The retrieval stack needs the swegemma package; the cache code above does not.
+    from loc.crossencoder import BASE_ARM, order_by_score
+    from loc.rerank import TOP
+    from loc.retrieval import KS, Repo, arms, bootstrap, evaluate
+    tasks = {json.loads(l)["instance_id"]: json.loads(l) for l in (data / "tasks.jsonl").open()}
+    rows = [r for r in map(json.loads, Path(labels).open()) if r["nodes"]]
+    llm = {name: {t["instance_id"]: t for t in map(json.loads, (d / "rerank_per_task.jsonl").open())}
+           for name, d in rerank_dirs.items()}
+    verify_ids = set(random.Random(0).sample([r["instance_id"] for r in rows], min(verify_tasks, len(rows))))
+    for enc in encoders.values():
+        enc.reset_stats()
+    variants = [f"{m}_{s}" for m in encoders for s in ("dot", "cos")]
+    per_task, repos = [], {}
+    for n, r in enumerate(rows, 1):
+        stem = f"{r['repo'].split('/')[1]}_{r['base_commit']}"
+        repo = repos.setdefault(stem, Repo(stem, r["repo"], data))
+        if len(repos) > 8:
+            repos.pop(next(iter(repos)))
+        issue = tasks[r["instance_id"]]["problem_statement"]
+        gold = set(r["nodes"])
+        base = arms(repo, issue)[BASE_ARM]
+        top = base[:TOP]
+        docs = [f"{c}\n{repo.text.get(c, '')}" for c in top]
+        row = {"instance_id": r["instance_id"], "base": evaluate(base, gold, repo.text)}
+        for name, enc in encoders.items():
+            dot, cos = scores(enc, issue, docs, r["instance_id"] in verify_ids)
+            for s, sc in (("dot", dot), ("cos", cos)):
+                row[f"{name}_{s}"] = evaluate(order_by_score(top, sc) + base[TOP:], gold, repo.text)
+        for name, rows_by_id in llm.items():
+            assert rows_by_id[r["instance_id"]]["base"] == row["base"], "candidate lists differ"
+            row[name] = rows_by_id[r["instance_id"]]["rerank"]
+        per_task.append(row)
+        print(f"{label} {n}/{len(rows)} {r['instance_id']} base@1={row['base']['hit@1']} "
+              + " ".join(f"{v}@1={row[v]['hit@1']}" for v in variants), flush=True)
+    if any(e.use_cache for e in encoders.values()):
+        print(f"{label} cache: " + "; ".join(
+            f"{n} hits={e.hits} misses={e.misses} verified={e.verified} max_abs_diff={e.max_diff:.3g}"
+            for n, e in encoders.items()), flush=True)
+    summary = {"tasks": len(per_task), "models": {k: list(v) for k, v in MODELS.items()},
+               "top": TOP, "max_tokens": MAX_TOKENS, "score": "dot (model card); cos is a sensitivity check"}
+    for arm in ("base", *variants, *llm):
+        summary[arm] = {f"hit@{k}": [round(x, 3) for x in bootstrap([t[arm][f"hit@{k}"] for t in per_task])]
+                        for k in KS}
+    for v in variants:
+        for other in ("base", *llm):
+            summary[f"{v}_minus_{other}"] = {
+                f"hit@{k}": [round(x, 3) for x in bootstrap(
+                    [t[v][f"hit@{k}"] - t[other][f"hit@{k}"] for t in per_task])]
+                for k in (1, 5, 10)}
+    summary["per_task_first_rank"] = {t["instance_id"]: {a: t[a]["first_rank"] for a in ("base", *variants, *llm)}
+                                      for t in per_task}
+    return summary
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("dest")
+    ap.add_argument("--set", nargs=5, action="append", required=True,
+                    metavar=("LABEL", "LABELS", "DATA", "RERANK_31B", "RERANK_26B"))
+    ap.add_argument("--models", default=",".join(MODELS))
+    ap.add_argument("--cache", type=Path, help="Parquet of encoder vectors to replay")
+    ap.add_argument("--verify-tasks", type=int, default=0, help="per set, tasks re-encoded live and compared")
+    ap.add_argument("--require-cache", action="store_true", help="fail if any encoder input misses the cache")
+    ap.add_argument("--write-cache", type=Path, help="write every vector used in this run")
+    ap.add_argument("--device", default="cpu")
+    args = ap.parse_args()
+    if args.device == "cpu":
+        os.environ.setdefault("CUDA_VISIBLE_DEVICES", "")
+    cache = read_cache(args.cache) if args.cache else None
+    encoders = {k: CachedEncoder(k, lambda k=k: Encoder(*MODELS[k], device=args.device), cache, args.require_cache)
+                for k in args.models.split(",")}
+    result = {}
+    for label, labels, data, r31, r26 in args.set:
+        result[label] = run_set(label, labels, Path(data), {"rerank_31b": Path(r31), "rerank_26b": Path(r26)},
+                                encoders, args.verify_tasks)
+    if args.write_cache:
+        write_cache(args.write_cache, {k: v for e in encoders.values() for k, v in e.used.items()})
+    Path(args.dest).write_text(json.dumps(result, indent=1) + "\n")
+
+
+if __name__ == "__main__":
+    main()
+
+CELL 19 code count=None
+%%writefile loc/robustness.py
+"""Robustness checks on the cached rerank answers: exact McNemar tests and a date split.
+
+    ~/.cache/gemma4-venv/bin/python -m loc.robustness results-robustness.json [RUN_ROOT]
+
+McNemar: for each model, set and cutoff, the tasks the rerank turned from miss to hit (up) and
+from hit to miss (down), with the exact two-sided binomial p-value. Date split: the outside
+tasks joined to SWE-bench Lite's `created_at` (data/outside/meta/swebench-lite-test.parquet,
+from huggingface.co/datasets/princeton-nlp/SWE-bench_Lite), cut at the median issue date;
+each half gets the paired hit@1 difference with the study's bootstrap.
+"""
+
+from __future__ import annotations
+
+import json
+import sys
+from math import comb
+from pathlib import Path
+
+from loc.retrieval import bootstrap
+
+# Rerank output folders under RUN_ROOT (default out/v2, the run the writeup reports).
+RUNS = {
+    ("competition", "31b"): "rerank-31b",
+    ("competition", "26b"): "rerank-26b",
+    ("outside", "31b"): "outside/rerank-31b",
+    ("outside", "26b"): "outside/rerank-26b",
+}
+LITE = Path("data/outside/meta/swebench-lite-test.parquet")
+
+
+def load(d: str) -> list[dict]:
+    return [json.loads(l) for l in (Path(d) / "rerank_per_task.jsonl").open()]
+
+
+def mcnemar(rows: list[dict], k: int) -> dict:
+    up = sum(1 for r in rows if r["rerank"][f"hit@{k}"] and not r["base"][f"hit@{k}"])
+    down = sum(1 for r in rows if r["base"][f"hit@{k}"] and not r["rerank"][f"hit@{k}"])
+    n, lo = up + down, min(up, down)
+    p = min(1.0, 2 * sum(comb(n, i) for i in range(lo + 1)) / 2 ** n) if n else 1.0
+    return {"up": up, "down": down, "p_exact": float(f"{p:.2g}")}
+
+
+def date_split(rows: list[dict]) -> dict:
+    import pyarrow.parquet as pq
+    t = pq.read_table(LITE, columns=["instance_id", "created_at"]).to_pydict()
+    created = dict(zip(t["instance_id"], t["created_at"]))
+    dated = sorted((created[r["instance_id"]], r) for r in rows if r["instance_id"] in created)
+    mid = len(dated) // 2
+    out = {"tasks_dated": len(dated), "median_created_at": str(dated[mid][0])[:10]}
+    for name, part in (("older", dated[:mid]), ("newer", dated[mid:])):
+        diffs = [int(r["rerank"]["hit@1"]) - int(r["base"]["hit@1"]) for _, r in part]
+        out[name] = {"tasks": len(part), "first": str(part[0][0])[:10], "last": str(part[-1][0])[:10],
+                     "delta_hit@1": [round(x, 3) for x in bootstrap(diffs)]}
+    return out
+
+
+def main() -> None:
+    root = Path(sys.argv[2]) if len(sys.argv) > 2 else Path("out/v2")
+    result = {"mcnemar": {}, "date_split": {}}
+    for (label, model), d in RUNS.items():
+        rows = load(str(root / d))
+        result["mcnemar"][f"{label}_{model}"] = {f"hit@{k}": mcnemar(rows, k) for k in (1, 5, 10)}
+        if label == "outside":
+            result["date_split"][model] = date_split(rows)
+    Path(sys.argv[1]).write_text(json.dumps(result, indent=1) + "\n")
+    print(json.dumps(result, indent=1))
+
+
+if __name__ == "__main__":
+    main()
+
+CELL 20 code count=None
+%%writefile loc/swerankllm.py
+"""Trained-reranker control: SweRankLLM-Small orders the same 30 candidates as Gemma 4.
+
+    ~/.cache/gemma4-venv/bin/python -m loc.swerankllm results-swerankllm.json --url http://127.0.0.1:8092 \
+        --set competition out/labels.jsonl data out/v2/rerank-31b out/v2/rerank-26b \
+        --set outside data/outside/labels.jsonl data/outside out/v2/outside/rerank-31b out/v2/outside/rerank-26b
+
+`Salesforce/SweRankLLM-Small` (CC-BY-NC-4.0, used here only as a measured baseline) is
+Qwen2.5-Coder-7B-Instruct fine-tuned for listwise issue localisation (Reddy et al., ICLR 2026).
+The protocol follows its released code (github.com/gangiswag/SweRank, src/reranker): the
+CodeRanker system message and GitHub-issue prompt, numeric identifiers, each candidate cut to
+1,024 tokens with `[n]` in its text rewritten to `(n)`, a window of 10 moved bottom-up in steps
+of 5, and greedy decoding. The candidate text is the qualified name and the whole definition, as
+in loc.coderank. The model runs as a Q8_0 GGUF under llama-server; the prompt is rendered with
+the model's own chat template and sent to /completion. Answers are cached by prompt hash, so a
+replay needs no server.
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import re
+import time
+import urllib.request
+from pathlib import Path
+
+from loc.crossencoder import BASE_ARM
+from loc.rerank import TOP
+from loc.retrieval import KS, Repo, arms, bootstrap, evaluate
+
+MODEL = ("Salesforce/SweRankLLM-Small", "5f124b0dd0bb916d5919aa6f81b5b7817f7c991d")
+WINDOW, STEP, DOC_TOKENS = 10, 5, 1024
+SYSTEM = ("You are CodeRanker, an intelligent code reviewer that can analyze GitHub issues and rank code "
+          "functions based on their relevance to contain the faults causing the GitHub issue.")
+
+
+def build_prompt(tok, issue: str, docs: list[str]) -> str:
+    n = len(docs)
+    body = (f"I will provide you with {n} code functions, each indicated by a numerical identifier []. "
+            f"Rank the code functions based on their relevance to contain the faults causing the GitHub issue: {issue}.\n\n")
+    for i, doc in enumerate(docs, 1):
+        cut = re.sub(r"\[(\d+)\]", r"(\1)", tok.convert_tokens_to_string(tok.tokenize(doc)[:DOC_TOKENS]))
+        body += f"[{i}] {cut}\n"
+    example = "[4] > [2]"
+    body += (f"GitHub Issue: {issue}. \nRank the {n} code functions above based on their relevance to contain "
+             f"the faults causing the GitHub issue. All the code functions should be included and listed using "
+             f"identifiers, in descending order of relevance. The output format should be [] > [], e.g., {example}. "
+             f"Only respond with the ranking results, do not say any word or explain.")
+    messages = [{"role": "system", "content": SYSTEM}, {"role": "user", "content": body}]
+    return tok.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
+
+
+def permute(window: list[str], answer: str) -> list[str]:
+    """SweRank's receive_permutation: listed ids first, the rest in their old order."""
+    order = []
+    for x in re.sub(r"\D", " ", answer).split():
+        i = int(x) - 1
+        if 0 <= i < len(window) and i not in order:
+            order.append(i)
+    order += [i for i in range(len(window)) if i not in order]
+    return [window[i] for i in order]
+
+
+def complete(url: str, prompt: str, cache: Path) -> tuple[str, float]:
+    key = hashlib.sha256(prompt.encode()).hexdigest()[:24]
+    hit = cache / f"{key}.json"
+    if hit.exists():
+        data = json.loads(hit.read_text())
+        return data["answer"], data["seconds"]
+    payload = {"prompt": prompt, "temperature": 0, "n_predict": 4 * WINDOW + 16, "cache_prompt": False}
+    req = urllib.request.Request(f"{url}/completion", json.dumps(payload).encode(),
+                                 {"Content-Type": "application/json"})
+    start = time.time()
+    with urllib.request.urlopen(req, timeout=1800) as resp:
+        body = json.loads(resp.read())
+    seconds = time.time() - start
+    hit.write_text(json.dumps({"answer": body["content"], "seconds": seconds,
+                               "tokens_evaluated": body.get("tokens_evaluated")}))
+    return body["content"], seconds
+
+
+def rerank(tok, url: str, cache: Path, issue: str, top: list[str], text: dict) -> tuple[list[str], float]:
+    ranked, seconds = list(top), 0.0
+    end = len(ranked)
+    start = end - WINDOW
+    while end > 0 and start + STEP != 0:
+        start = max(start, 0)
+        window = ranked[start:end]
+        answer, s = complete(url, build_prompt(tok, issue, [f"{c}\n{text.get(c, '')}" for c in window]), cache)
+        ranked[start:end] = permute(window, answer)
+        seconds += s
+        end, start = end - STEP, start - STEP
+    return ranked, seconds
+
+
+def run_set(label: str, labels: str, data: Path, rerank_dirs: dict[str, Path], tok, url: str, cache: Path) -> dict:
+    tasks = {json.loads(l)["instance_id"]: json.loads(l) for l in (data / "tasks.jsonl").open()}
+    rows = [r for r in map(json.loads, Path(labels).open()) if r["nodes"]]
+    llm = {name: {t["instance_id"]: t for t in map(json.loads, (d / "rerank_per_task.jsonl").open())}
+           for name, d in rerank_dirs.items()}
+    per_task, repos, seconds = [], {}, []
+    for n, r in enumerate(rows, 1):
+        stem = f"{r['repo'].split('/')[1]}_{r['base_commit']}"
+        repo = repos.setdefault(stem, Repo(stem, r["repo"], data))
+        if len(repos) > 8:
+            repos.pop(next(iter(repos)))
+        issue = tasks[r["instance_id"]]["problem_statement"]
+        gold = set(r["nodes"])
+        base = arms(repo, issue)[BASE_ARM]
+        ranked, s = rerank(tok, url, cache, issue, base[:TOP], repo.text)
+        seconds.append(s)
+        row = {"instance_id": r["instance_id"], "base": evaluate(base, gold, repo.text),
+               "swerankllm_small": evaluate(ranked + base[TOP:], gold, repo.text)}
+        for name, rows_by_id in llm.items():
+            assert rows_by_id[r["instance_id"]]["base"] == row["base"], "candidate lists differ"
+            row[name] = rows_by_id[r["instance_id"]]["rerank"]
+        per_task.append(row)
+        print(f"{label} {n}/{len(rows)} {r['instance_id']} base@1={row['base']['hit@1']} "
+              f"swerankllm@1={row['swerankllm_small']['hit@1']} {s:.1f}s", flush=True)
+    arms_out = ("base", "swerankllm_small", *llm)
+    summary = {"tasks": len(per_task), "model": list(MODEL), "top": TOP, "window": WINDOW, "step": STEP,
+               "doc_tokens": DOC_TOKENS, "median_seconds": sorted(seconds)[len(seconds) // 2]}
+    for arm in arms_out:
+        summary[arm] = {f"hit@{k}": [round(x, 3) for x in bootstrap([t[arm][f"hit@{k}"] for t in per_task])]
+                        for k in KS}
+    for other in ("base", *llm):
+        summary[f"swerankllm_small_minus_{other}"] = {
+            f"hit@{k}": [round(x, 3) for x in bootstrap(
+                [t["swerankllm_small"][f"hit@{k}"] - t[other][f"hit@{k}"] for t in per_task])]
+            for k in (1, 5, 10)}
+    summary["per_task_first_rank"] = {t["instance_id"]: {a: t[a]["first_rank"] for a in arms_out}
+                                      for t in per_task}
+    return summary
+
+
+def main() -> None:
+    from huggingface_hub import snapshot_download
+    from transformers import AutoTokenizer
+    ap = argparse.ArgumentParser()
+    ap.add_argument("dest")
+    ap.add_argument("--set", nargs=5, action="append", required=True,
+                    metavar=("LABEL", "LABELS", "DATA", "RERANK_31B", "RERANK_26B"))
+    ap.add_argument("--url", default="http://127.0.0.1:9")
+    ap.add_argument("--cache", default="out/v2/swerankllm-small/cache")
+    args = ap.parse_args()
+    # Only the tokenizer and its chat template are needed here; the weights run under llama-server.
+    tok = AutoTokenizer.from_pretrained(snapshot_download(
+        MODEL[0], revision=MODEL[1], allow_patterns=["*.json", "merges.txt"], ignore_patterns=["model*.json"]))
+    cache = Path(args.cache)
+    cache.mkdir(parents=True, exist_ok=True)
+    result = {}
+    for label, labels, data, r31, r26 in args.set:
+        result[label] = run_set(label, labels, Path(data), {"rerank_31b": Path(r31), "rerank_26b": Path(r26)},
+                                tok, args.url, cache)
+    Path(args.dest).write_text(json.dumps(result, indent=1) + "\n")
+
+
+if __name__ == "__main__":
+    main()
+
+CELL 21 code count=None
+%%writefile loc/repository_robustness.py
+"""Repository-cluster sensitivity of saved paired hit@1 counts; no model inference.
+
+python -m loc.repository_robustness results-paired.json results-repository-robustness.json
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+
+
+def summarize(repositories, seed=20261008, draws=10000):
+    names = sorted(repositories)
+    counts = np.array([[repositories[k][c] for c in ('n', 'base', 'rerank')]
+                       for k in names], dtype=float)
+    if len(names) < 2 or np.any(counts[:, 0] <= 0):
+        raise ValueError('At least two nonempty repositories are required')
+    if np.any(counts[:, 1:] < 0) or np.any(counts[:, 1:] > counts[:, :1]):
+        raise ValueError('Hits must be between zero and the repository task count')
+    n, base, rerank = counts.T
+    gain = rerank - base
+    rng = np.random.default_rng(seed)
+    pick = rng.integers(0, len(names), size=(draws, len(names)))
+    # Draw whole repositories and preserve each repository's task count.
+    boot = gain[pick].sum(axis=1) / n[pick].sum(axis=1)
+    leave_one_out = (gain.sum() - gain) / (n.sum() - n)
+    return {
+        'repositories': len(names), 'tasks': int(n.sum()),
+        'base_hit1': float(base.sum() / n.sum()),
+        'rerank_hit1': float(rerank.sum() / n.sum()),
+        'micro_delta': float(gain.sum() / n.sum()),
+        'macro_delta': float(np.mean(gain / n)),
+        'cluster_bootstrap_95': np.quantile(boot, [0.025, 0.975]).tolist(),
+        'leave_one_repository_out_delta': dict(zip(names, leave_one_out.tolist())),
+        'positive_repositories': int(np.sum(gain > 0)),
+        'tied_repositories': int(np.sum(gain == 0)),
+        'negative_repositories': int(np.sum(gain < 0)),
+    }
+
+
+def main(source, output):
+    path = Path(source)
+    raw = path.read_bytes()
+    data = json.loads(raw)
+    result = {
+        'source_sha256': hashlib.sha256(raw).hexdigest(),
+        'seed': 20261008, 'draws': 10000,
+        'status': 'post-hoc sensitivity analysis; repositories were not randomly sampled',
+        'limitation': 'Four competition and seven outside clusters limit generalization; '
+                      'these intervals describe resampling the observed repositories.',
+        'datasets': {dataset: {model: summarize(counts) for model, counts in
+                               block['per_repo_hit@1'].items()}
+                     for dataset, block in data.items()},
+    }
+    Path(output).write_text(json.dumps(result, indent=2) + '\n')
+    for dataset, models in result['datasets'].items():
+        for model, row in models.items():
+            print(dataset, model, 'delta', round(100*row['micro_delta'], 2),
+                  'cluster95', [round(100*x, 2) for x in row['cluster_bootstrap_95']],
+                  'LOO', [round(100*x, 2) for x in
+                          (min(row['leave_one_repository_out_delta'].values()),
+                           max(row['leave_one_repository_out_delta'].values()))])
+
+
+if __name__ == '__main__':
+    main(*sys.argv[1:])
+
+CELL 22 code count=None
+%%writefile loc/figure.py
+"""Rebuild Figure 1 and check its paired gains against task-level rankings."""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+from pathlib import Path
+
+import numpy as np
+
+ARMS = (
+    ('rerank_31b', 'Gemma 4 31B', 'rerank_31b_minus_base'),
+    ('rerank_26b', 'Gemma 4 26B-A4B', 'rerank_26b_minus_base'),
+    ('swerankllm_small', 'SweRankLLM-Small', 'swerankllm_small_minus_base'),
+)
+
+
+def checked_rows(data):
+    """Recompute paired intervals, including losses, from the recorded first ranks."""
+    output = {}
+    for name, block in data.items():
+        rows = block['per_task_first_rank']
+        if len(rows) != block['tasks'] or not rows:
+            raise ValueError(f'{name}: task count mismatch')
+        # evaluate() records zero-based ranks; None denotes no labelled edit site.
+        base = np.array([r['base'] == 0 for r in rows.values()], dtype=float)
+        series = []
+        for key, label, delta_key in ARMS:
+            hits = np.array([r[key] == 0 for r in rows.values()], dtype=float)
+            paired = hits - base
+            rng = np.random.default_rng(0)
+            draws = paired[rng.integers(0, len(paired), (2000, len(paired)))].mean(axis=1)
+            delta = [round(float(v), 3) for v in
+                     (paired.mean(), np.percentile(draws, 2.5), np.percentile(draws, 97.5))]
+            expected_key = delta_key if delta_key in block else None
+            if expected_key is not None and delta != block[expected_key]['hit@1']:
+                raise ValueError(f'{name}/{key}: paired interval mismatch')
+            if round(float(hits.mean()), 3) != block[key]['hit@1'][0]:
+                raise ValueError(f'{name}/{key}: hit@1 mismatch')
+            if round(float(base.mean()), 3) != block['base']['hit@1'][0]:
+                raise ValueError(f'{name}: base hit@1 mismatch')
+            series.append(dict(model=label, delta=delta, base=float(base.mean()),
+                               hit=float(hits.mean()), wins=int(sum((hits == 1) & (base == 0))),
+                               losses=int(sum((hits == 0) & (base == 1)))))
+        output[name] = dict(tasks=len(rows), series=series)
+    return output
+
+
+def build(source, output):
+    import matplotlib
+    matplotlib.use('Agg')
+    import matplotlib.pyplot as plt
+
+    source, output = Path(source), Path(output)
+    evidence = checked_rows(json.loads(source.read_text()))
+    output.mkdir(parents=True, exist_ok=True)
+    colors = ['#176B95', '#A44915', '#62736A']
+    with plt.rc_context({'font.family': 'DejaVu Sans', 'font.size': 11,
+                         'axes.spines.top': False, 'axes.spines.right': False}):
+        fig, axes = plt.subplots(1, 2, figsize=(11.8, 4.4), sharex=True)
+        for ax, (name, block) in zip(axes, evidence.items()):
+            for y, (row, color) in enumerate(zip(block['series'], colors)):
+                mean, low, high = np.array(row['delta']) * 100
+                ax.errorbar(mean, y, xerr=[[mean-low], [high-mean]], fmt='o',
+                            color=color, capsize=5, markersize=8, linewidth=2)
+                ax.text(mean, y + .22, f"{100*row['base']:.0f}% → {100*row['hit']:.0f}%",
+                        va='top', ha='center', fontsize=10)
+            ax.set_yticks(range(3), [r['model'] for r in block['series']])
+            ax.set_title(f"{'Competition' if name == 'competition' else 'Outside repositories'} · n = {block['tasks']}",
+                         loc='left', fontsize=13, fontweight='bold', pad=18)
+            ax.axvline(0, color='#92999E', linewidth=1)
+            ax.set_xlim(-2, 50)
+            ax.set_ylim(2.6, -0.6)
+            ax.set_xlabel('Paired hit@1 gain (percentage points)')
+            ax.grid(axis='x', color='#E5E8EB')
+            ax.set_axisbelow(True)
+        fig.suptitle('One Gemma call improves the first edit-site choice',
+                     x=.02, ha='left', fontsize=17, fontweight='bold')
+        fig.text(.02, .02, 'Bars: 95% paired task-bootstrap intervals. Outside 26B and SweRank runs are post hoc.',
+                 fontsize=10, color='#49535A')
+        fig.tight_layout(rect=(0, .06, 1, .91), w_pad=3)
+        for suffix in ('png', 'svg', 'pdf'):
+            fig.savefig(output / f'figure-1.{suffix}', dpi=220, facecolor='white')
+        plt.close(fig)
+    manifest = dict(source_sha256=hashlib.sha256(source.read_bytes()).hexdigest(),
+                    bootstrap_draws=2000, bootstrap_seed=0, evidence=evidence,
+                    artifacts={p.name: hashlib.sha256(p.read_bytes()).hexdigest()
+                               for p in sorted(output.glob('figure-1.*')) if p.suffix != '.json'})
+    (output / 'figure-1.json').write_text(json.dumps(manifest, indent=2) + '\n')
+    return manifest
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('source', type=Path)
+    parser.add_argument('output', type=Path)
+    args = parser.parse_args()
+    build(args.source, args.output)
+    print('Figure 1: all six task-level gains checked')
+
+CELL 23 code count=None
+%%writefile loc/toolcheck_0211.py
+"""`search_similar_code` in the 9 October harness build (swegemma 0.2.11) as a retrieval arm.
+
+    .venv/bin/python -m loc.toolcheck_0211 SWEGEMMA_0211_DIR out/labels.jsonl out/toolcheck-0211
+
+SWEGEMMA_0211_DIR is the unpacked `swegemma` package of the 0.2.11 wheel. In that build a query
+that resolves to no symbol falls back to keyword scoring over node names and source (3 points
+per query token found in the name, 1 in the source, 0.5 for non-test nodes). Each task is queried
+with its issue title, the shortest query an agent writes, and the top 10 results are scored
+against the edit-site labels beside the BM25 arms of Table 1 on the same task, queried with the
+full issue (`bm25`, `bm25_src`) and with the same title as the tool (`bm25_title`, `bm25_src_title`).
+"""
+
+from __future__ import annotations
+
+import importlib
+import json
+import sys
+import types
+from pathlib import Path
+
+K = 10
+
+
+def load_graph_module(root: Path):
+    """Import 0.2.11's graph package beside the 0.2.7 one loc.harness already holds."""
+    held = {k: sys.modules.pop(k) for k in list(sys.modules) if k == "swegemma" or k.startswith("swegemma.")}
+    shell = types.ModuleType("swegemma")
+    shell.__path__ = [str(root)]
+    sys.modules["swegemma"] = shell
+    graph = importlib.import_module("swegemma.graph")
+    for k in [k for k in sys.modules if k == "swegemma" or k.startswith("swegemma.")]:
+        del sys.modules[k]
+    sys.modules.update(held)
+    return graph
+
+
+def main(pkg: str, labels: str, out: str) -> None:
+    from loc.retrieval import DATA, Repo, arms, bootstrap, evaluate
+    graph = load_graph_module(Path(pkg))
+
+    tasks = {json.loads(l)["instance_id"]: json.loads(l) for l in (DATA / "tasks.jsonl").open()}
+    rows = [r for r in map(json.loads, Path(labels).open()) if r["nodes"]]
+    per_task, repos = [], {}
+    for r in rows:
+        stem = f"{r['repo'].split('/')[1]}_{r['base_commit']}"
+        repo = repos.setdefault(stem, Repo(stem, r["repo"], DATA))
+        issue = tasks[r["instance_id"]]["problem_statement"]
+        title = next((l.strip(" #") for l in issue.splitlines() if l.strip(" #")), "")
+        hits = graph.get_similar_nodes(title, repo_name=stem, k=K, graph_dir=str(DATA / "graphs"),
+                                       embeddings_dir=str(DATA / "embeddings"))
+        ranked = [h["node_name"] for h in hits]
+        gold = set(r["nodes"])
+        base, short = arms(repo, issue), arms(repo, title)
+        hit = lambda ranking: evaluate(ranking, gold, repo.text)[f"hit@{K}"]
+        per_task.append({"instance_id": r["instance_id"], "title": title[:120], "returned": len(ranked),
+                         "tool": hit(ranked), "bm25": hit(base["bm25"]), "bm25_src": hit(base["bm25_src"]),
+                         "bm25_title": hit(short["bm25"]), "bm25_src_title": hit(short["bm25_src"])})
+        print(r["instance_id"], len(ranked), per_task[-1]["tool"], flush=True)
+    col = lambda key: [t[key] for t in per_task]
+    baselines = ("bm25", "bm25_src", "bm25_title", "bm25_src_title")
+    summary = {"tasks": len(per_task), "query": "issue title", "k": K,
+               "non_empty": sum(t["returned"] > 0 for t in per_task),
+               **{f"{key}_hit@{K}": [round(x, 3) for x in bootstrap(col(key))] for key in ("tool", *baselines)},
+               **{f"tool_minus_{key}": [round(x, 3) for x in bootstrap(
+                   [a - b for a, b in zip(col("tool"), col(key))])] for key in baselines}}
+    Path(out).mkdir(parents=True, exist_ok=True)
+    (Path(out) / "per_task.jsonl").write_text("\n".join(json.dumps(t) for t in per_task) + "\n")
+    (Path(out) / "summary.json").write_text(json.dumps(summary, indent=1) + "\n")
+    print(json.dumps(summary, indent=1))
+
+
+if __name__ == "__main__":
+    main(*sys.argv[1:4])
+
+CELL 24 code count=None
+%%writefile loc/dataset_io.py
+"""Pack the notebook's inputs into flat Parquet tables for the Kaggle dataset, and unpack them.
+
+Kaggle attaches descriptions only to top-level files, so the dataset ships one table per answer
+cache plus the outside set as tables. `unpack` writes back the folder layout the measuring code
+reads: <out>/<run>/rerank_cache/<hash>.json, a SweRankLLM cache folder, and data/outside with
+tasks.jsonl, labels.jsonl, graphs/<stem>.json and meta/. The round trip is exact at the JSON
+value level, which is all the readers use (tests/test_dataset_io.py).
+
+    .venv/bin/python -m loc.dataset_io pack <dataset folder>
+"""
+
+from __future__ import annotations
+
+import json
+import shutil
+import sys
+from pathlib import Path
+
+import pyarrow as pa
+import pyarrow.parquet as pq
+
+LANE = Path(__file__).resolve().parents[1]
+RUN = LANE / "out" / "v2"
+OUTSIDE = LANE / "data" / "outside"
+CODERANK = LANE / "out" / "coderank-vectors.parquet"
+# Answer table stem -> folder under out/ that the notebook's cache cell fills.
+GEMMA = {f"{prefix}{run}": f"{folder}{run}"
+         for prefix, folder in (("", ""), ("outside-", "outside/"))
+         for run in ("rerank-31b", "rerank-26b", "edges-26b", "closed-26b", "names-31b", "closed-31b")}
+SWERANK = "swerankllm-small"
+
+
+def _write(table: pa.Table, path: Path) -> None:
+    pq.write_table(table, path, compression="zstd")
+
+
+def _gemma_table(cache: Path) -> pa.Table:
+    rows = []
+    for f in sorted(cache.glob("*.json")):
+        d = json.loads(f.read_text())
+        u = d["usage"]
+        rows.append({"prompt_hash": f.stem, "answer": d["answer"], "seconds": d["seconds"],
+                     "prompt_tokens": u["prompt_tokens"], "completion_tokens": u["completion_tokens"],
+                     "total_tokens": u["total_tokens"],
+                     "cached_tokens": u["prompt_tokens_details"]["cached_tokens"]})
+    return pa.Table.from_pylist(rows)
+
+
+def _swerank_table(cache: Path) -> pa.Table:
+    rows = [{"prompt_hash": f.stem, **json.loads(f.read_text())} for f in sorted(cache.glob("*.json"))]
+    return pa.Table.from_pylist(rows)
+
+
+def pack(folder: Path) -> None:
+    folder.mkdir(parents=True, exist_ok=True)
+    for stem, source in GEMMA.items():
+        _write(_gemma_table(RUN / source / "rerank_cache"), folder / f"answers-{stem}.parquet")
+    _write(_swerank_table(RUN / SWERANK / "cache"), folder / f"answers-{SWERANK}.parquet")
+
+    graphs, nodes, edges = [], [], []
+    for f in sorted((OUTSIDE / "graphs").glob("*.json")):
+        d = json.loads(f.read_text())
+        repo, commit = f.stem.rsplit("_", 1)
+        graphs.append({"graph": f.stem, "repo": repo, "base_commit": commit,
+                       "directed": d["directed"], "multigraph": d["multigraph"]})
+        nodes += [{"graph": f.stem, "position": i, **n} for i, n in enumerate(d["nodes"])]
+        edges += [{"graph": f.stem, "position": i, **e} for i, e in enumerate(d["edges"])]
+    _write(pa.Table.from_pylist(graphs), folder / "outside-graphs.parquet")
+    _write(pa.Table.from_pylist(nodes), folder / "outside-graph-nodes.parquet")
+    _write(pa.Table.from_pylist(edges), folder / "outside-graph-edges.parquet")
+    for name in ("tasks", "labels"):
+        rows = [json.loads(line) for line in (OUTSIDE / f"{name}.jsonl").read_text().splitlines() if line.strip()]
+        _write(pa.Table.from_pylist(rows), folder / f"outside-{name}.parquet")
+    shutil.copy(OUTSIDE / "meta" / "swebench-lite-test.parquet", folder / "swebench-lite-test.parquet")
+    if not CODERANK.is_file():
+        raise FileNotFoundError(f"{CODERANK} is missing; write it with loc.coderank --write-cache")
+    shutil.copy(CODERANK, folder / "coderank-vectors.parquet")
+
+
+def _rows(path: Path) -> list[dict]:
+    return pq.read_table(path).to_pylist()
+
+
+def unpack(dataset: Path, out: Path, outside: Path, swerank: Path) -> int:
+    """Write the folder layout the measuring code reads; returns the number of Gemma answers."""
+    count = 0
+    for stem, target in GEMMA.items():
+        cache = out / target / "rerank_cache"
+        cache.mkdir(parents=True, exist_ok=True)
+        for r in _rows(dataset / f"answers-{stem}.parquet"):
+            usage = {"completion_tokens": r["completion_tokens"], "prompt_tokens": r["prompt_tokens"],
+                     "total_tokens": r["total_tokens"],
+                     "prompt_tokens_details": {"cached_tokens": r["cached_tokens"]}}
+            record = {"answer": r["answer"], "seconds": r["seconds"], "usage": usage}
+            (cache / f"{r['prompt_hash']}.json").write_text(json.dumps(record))
+            count += 1
+    swerank.mkdir(parents=True, exist_ok=True)
+    for r in _rows(dataset / f"answers-{SWERANK}.parquet"):
+        stem = r.pop("prompt_hash")
+        (swerank / f"{stem}.json").write_text(json.dumps(r))
+
+    (outside / "graphs").mkdir(parents=True, exist_ok=True)
+    nodes, edges = {}, {}
+    for r in _rows(dataset / "outside-graph-nodes.parquet"):
+        nodes.setdefault(r.pop("graph"), []).append(r)
+    for r in _rows(dataset / "outside-graph-edges.parquet"):
+        edges.setdefault(r.pop("graph"), []).append(r)
+    for g in _rows(dataset / "outside-graphs.parquet"):
+        stem = g["graph"]
+        ordered = lambda rows: [{k: v for k, v in r.items() if k != "position"}
+                                for r in sorted(rows, key=lambda r: r["position"])]
+        d = {"directed": g["directed"], "multigraph": g["multigraph"], "graph": {},
+             "nodes": ordered(nodes.get(stem, [])), "edges": ordered(edges.get(stem, []))}
+        (outside / "graphs" / f"{stem}.json").write_text(json.dumps(d))
+    for name in ("tasks", "labels"):
+        rows = _rows(dataset / f"outside-{name}.parquet")
+        (outside / f"{name}.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
+    (outside / "meta").mkdir(exist_ok=True)
+    shutil.copy(dataset / "swebench-lite-test.parquet", outside / "meta" / "swebench-lite-test.parquet")
+    return count
+
+
+if __name__ == "__main__":
+    if sys.argv[1:2] != ["pack"] or len(sys.argv) != 3:
+        sys.exit(__doc__)
+    pack(Path(sys.argv[2]))
+
+CELL 25 code count=None
+%%writefile loc/repair_table.py
+"""Table 4 from a repair results.json: per-arm and per-task resolves, paired sign test, task-bootstrap interval."""
+from __future__ import annotations
+
+import json
+import random
+import sys
+from collections import defaultdict
+from math import comb
+from pathlib import Path
+
+ARMS = ('lexical', 'rerank', 'oracle')
+
+
+def sign_p(b: int, c: int) -> float:
+    n = b + c
+    return min(1.0, 2 * sum(comb(n, k) for k in range(min(b, c) + 1)) / 2 ** n) if n else 1.0
+
+
+def boot(per_task: dict, a: str, b: str, runs: int, draws: int = 10000, seed: int = 20261020):
+    """95% interval of the resolve-rate difference b - a in points, resampling tasks."""
+    rng, tasks, out = random.Random(seed), sorted(per_task), []
+    for _ in range(draws):
+        pick = [rng.choice(tasks) for _ in tasks]
+        out.append(100 * sum(per_task[t][b] - per_task[t][a] for t in pick) / runs)
+    out.sort()
+    return out[int(0.025 * draws)], out[int(0.975 * draws) - 1]
+
+
+def summarise(rows: list) -> tuple[list, dict]:
+    """Table lines and the summary dict for the rows of a repair results.json."""
+    rows = [x for x in rows if not x.get('infrastructure_error')]
+    # A (task, repetition) pair counts only when every arm ran cleanly; a missing arm would
+    # otherwise score as a loss for it and shift the per-arm denominators.
+    arms_seen = defaultdict(set)
+    for x in rows:
+        arms_seen[(x['id'], x.get('rep', 0))].add(x['arm'])
+    complete = {k for k, seen in arms_seen.items() if seen >= set(ARMS)}
+    if len(complete) < len(arms_seen):
+        print(f'dropped {len(arms_seen) - len(complete)} incomplete (task, repetition) pairs', file=sys.stderr)
+    rows = [x for x in rows if (x['id'], x.get('rep', 0)) in complete]
+    per_task = defaultdict(lambda: dict.fromkeys(ARMS, 0))
+    reps = defaultdict(set)
+    pairs = defaultdict(dict)
+    for x in rows:
+        per_task[x['id']][x['arm']] += bool(x['resolved'])
+        reps[x['id']].add(x.get('rep', 0))
+        pairs[(x['id'], x.get('rep', 0))][x['arm']] = bool(x['resolved'])
+    runs = sum(len(v) for v in reps.values())
+    lines = ['| Task | BM25 order | Gemma order | Gold first |', '|---|---:|---:|---:|']
+    lines += [f'| {t} | {v["lexical"]}/{len(reps[t])} | {v["rerank"]}/{len(reps[t])} | {v["oracle"]}/{len(reps[t])} |'
+              for t, v in sorted(per_task.items())]
+    totals = {a: sum(v[a] for v in per_task.values()) for a in ARMS}
+    lines.append(f'| All | {totals["lexical"]}/{runs} | {totals["rerank"]}/{runs} | {totals["oracle"]}/{runs} |')
+    b = sum(p.get('rerank') and not p.get('lexical') for p in pairs.values())
+    c = sum(p.get('lexical') and not p.get('rerank') for p in pairs.values())
+    summary = dict(runs_per_arm=runs, resolved=totals,
+                   tasks_resolved_once={a: sum(v[a] > 0 for v in per_task.values()) for a in ARMS},
+                   rerank_only=b, lexical_only=c, sign_p=round(sign_p(b, c), 3),
+                   rerank_minus_lexical_points=round(100 * (totals['rerank'] - totals['lexical']) / runs, 1),
+                   rerank_minus_lexical_95=[round(v, 1) for v in boot(per_task, 'lexical', 'rerank', runs)],
+                   oracle_minus_lexical_points=round(100 * (totals['oracle'] - totals['lexical']) / runs, 1),
+                   oracle_minus_lexical_95=[round(v, 1) for v in boot(per_task, 'lexical', 'oracle', runs)])
+    return lines, summary
+
+
+def main(path: str, md_out: str):
+    lines, summary = summarise(json.loads(Path(path).read_text())['rows'])
+    Path(md_out).write_text('\n'.join(lines) + '\n\n```json\n' + json.dumps(summary, indent=2) + '\n```\n')
+    print(json.dumps(summary))
+
+
+if __name__ == '__main__':
+    main(*sys.argv[1:3])
+
+CELL 26 code count=None
+%%writefile loc/vllm_rerank.py
+"""Replicate the published 31B 12-line rerank on another serving stack (vLLM on Colab).
+
+    python -m loc.vllm_rerank export --out prompts.jsonl
+    python -m loc.vllm_rerank fill --answers answers.jsonl --cache DIR
+    python -m loc.vllm_rerank score --cache DIR [--work DIR]
+
+`export` runs loc.rerank.main with `ask` replaced by a recorder, so the prompts are the ones
+the published run sent, built by the same code. `fill` turns the answers back into the
+rerank answer cache. `score` replays loc.rerank.main against that cache; a miss would need a
+server and fails at once.
+"""
+
+from __future__ import annotations
+
+import argparse
+import contextlib
+import hashlib
+import io
+import json
+import os
+import sys
+from pathlib import Path
+
+from loc import rerank
+
+LANE = Path(__file__).resolve().parent.parent
+STAGING = Path.home() / "AI/var/staging/gemma/vllm-rerank"
+DEAD_URL = "http://127.0.0.1:9"  # discard port: any cache miss is a loud connection error
+SETS = {"competition": (LANE / "out/labels.jsonl", LANE / "data", []),
+        "outside": (LANE / "data/outside/labels.jsonl", LANE / "data/outside", [])}
+
+
+def prompt_key(prompt: str, thinking: bool = False) -> str:
+    """The cache key loc.rerank.ask derives for a prompt."""
+    return hashlib.sha256(f"thinking={thinking}\n{prompt}".encode()).hexdigest()[:24]
+
+
+def _run_rerank(labels: Path, out: Path, data: Path, url: str, base: str = "seeds_then_bm25_src") -> str:
+    argv = ["rerank", str(labels), str(out), "--url", url, "--data", str(data), "--base", base]
+    saved, sys.argv = sys.argv, argv
+    buf = io.StringIO()
+    try:
+        with contextlib.redirect_stdout(buf):
+            rerank.main()
+    finally:
+        sys.argv = saved
+    return buf.getvalue()
+
+
+def export_set(name: str, work: Path) -> list[dict]:
+    labels, data, _ = SETS[name]
+    ids = [r["instance_id"] for r in map(json.loads, labels.open()) if r["nodes"]]
+    seen: list[str] = []
+    real_ask = rerank.ask
+
+    def record(url, prompt, cache, thinking, schema=rerank.SCHEMA):
+        assert thinking is False and schema is rerank.SCHEMA
+        seen.append(prompt)
+        return '{"candidates": []}', 0.0
+
+    rerank.ask = record
+    try:
+        out = work / f"export-{name}"
+        out.mkdir(parents=True, exist_ok=True)
+        _run_rerank(labels, out, data, DEAD_URL)
+    finally:
+        rerank.ask = real_ask
+    assert len(seen) == len(ids), (name, len(seen), len(ids))
+    return [{"set": name, "instance_id": i, "key": prompt_key(p), "prompt": p} for i, p in zip(ids, seen)]
+
+
+def published_keys(name: str) -> set[str]:
+    import pandas as pd
+    stem = "answers-rerank-31b" if name == "competition" else "answers-outside-rerank-31b"
+    path = Path.home() / "AI/var/staging/gemma/publish/dataset" / f"{stem}.parquet"
+    return set(pd.read_parquet(path)["prompt_hash"])
+
+
+def cmd_export(a) -> int:
+    work = STAGING
+    work.mkdir(parents=True, exist_ok=True)
+    rows, ok = [], True
+    for name in SETS:
+        part = export_set(name, work)
+        got, want = {r["key"] for r in part}, published_keys(name)
+        print(f"{name}: {len(part)} prompts, {len(got & want)}/{len(want)} keys match the published "
+              f"prompt_hash column ({len(got - want)} extra)")
+        ok &= got == want
+        rows += part
+    if not ok:
+        print("SELF-CHECK FAILED: not writing prompts", file=sys.stderr)
+        return 1
+    Path(a.out).write_text("".join(json.dumps(r) + "\n" for r in rows))
+    print(f"wrote {len(rows)} prompts to {a.out}")
+    return 0
+
+
+def write_cache_entry(cache: Path, key: str, answer: str, seconds: float, usage) -> None:
+    (cache / f"{key}.json").write_text(json.dumps({"answer": answer, "seconds": seconds, "usage": usage}))
+
+
+def cmd_fill(a) -> int:
+    cache = Path(a.cache)
+    cache.mkdir(parents=True, exist_ok=True)
+    n = 0
+    for line in Path(a.answers).open():
+        if line.strip():
+            r = json.loads(line)
+            write_cache_entry(cache, r["key"], r["answer"], r["seconds"], r.get("usage"))
+            n += 1
+    print(f"filled {n} answers into {cache}")
+    return 0
+
+
+def cmd_fill_published(a) -> int:
+    """Rebuild the cache from the published answer parquets (route check for `score`)."""
+    import pandas as pd
+    cache = Path(a.cache)
+    cache.mkdir(parents=True, exist_ok=True)
+    for stem in ("answers-rerank-31b", "answers-outside-rerank-31b"):
+        df = pd.read_parquet(Path.home() / "AI/var/staging/gemma/publish/dataset" / f"{stem}.parquet")
+        for r in df.itertuples():
+            usage = {"prompt_tokens": int(r.prompt_tokens), "completion_tokens": int(r.completion_tokens),
+                     "total_tokens": int(r.total_tokens)}
+            write_cache_entry(cache, r.prompt_hash, r.answer, float(r.seconds), usage)
+    print(f"filled {len(list(cache.glob('*.json')))} published answers into {cache}")
+    return 0
+
+
+def score_set(name: str, cache: Path, work: Path) -> dict:
+    labels, data, _ = SETS[name]
+    out = work / f"score-{name}"
+    out.mkdir(parents=True, exist_ok=True)
+    link = out / "rerank_cache"
+    if link.is_symlink() or link.exists():
+        link.unlink()
+    link.symlink_to(cache.resolve())
+    _run_rerank(labels, out, data, DEAD_URL)
+    return json.loads((out / "rerank.json").read_text())
+
+
+def cmd_score(a) -> int:
+    work = Path(a.work)
+    work.mkdir(parents=True, exist_ok=True)
+    results = {}
+    for name in SETS:
+        s = score_set(name, Path(a.cache), work)
+        results[name] = s
+        print(f"{name} ({s['tasks']} tasks)")
+        for arm in ("base", "rerank"):
+            print("  %-6s " % arm + "  ".join(
+                "hit@%d %.3f [%.3f, %.3f]" % (k, *s[arm][f"hit@{k}"]) for k in (1, 5, 10)))
+        print("  paired rerank-base hit@1 %.3f [%.3f, %.3f]" % tuple(s["delta_hit@1"]))
+    (work / "score.json").write_text(json.dumps(results, indent=1) + "\n")
+    return 0
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser()
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    sub.add_parser("export").add_argument("--out", required=True)
+    p = sub.add_parser("fill")
+    p.add_argument("--answers", required=True)
+    p.add_argument("--cache", required=True)
+    sub.add_parser("fill-published").add_argument("--cache", required=True)
+    p = sub.add_parser("score")
+    p.add_argument("--cache", required=True)
+    p.add_argument("--work", default=str(STAGING / "score"))
+    a = ap.parse_args(argv)
+    os.chdir(LANE)
+    return {"export": cmd_export, "fill": cmd_fill, "fill-published": cmd_fill_published,
+            "score": cmd_score}[a.cmd](a)
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+
+CELL 27 code count=None
+%%writefile loc/derived.py
+"""Writeup numbers that no results-*.json stores, recomputed from per-task rows.
+
+    python -m loc.derived [--root DIR] [--out results-derived.json]
+
+DIR (default: the working directory) holds the run outputs under out/ and the dataset
+under data/ (untracked); the committed results-*.json are read from DIR as well. Paired
+intervals use loc.retrieval.bootstrap (2,000 resamples, seed 0), like loc.report.
+Each entry: {"value", "source", "method"}; a number whose inputs are missing is left out.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+from math import comb
+from pathlib import Path
+from statistics import median
+
+from loc.anisotropy import geometry
+from loc.retrieval import bootstrap
+
+RUN = "out/v2"  # the run directory whose rows match the committed results-*.json
+
+
+def rows(path: Path) -> dict[str, dict]:
+    return {r["instance_id"]: r for r in map(json.loads, path.read_text().splitlines()) if r}
+
+
+def points(ci) -> list[float]:
+    return [round(100 * x, 1) for x in ci]
+
+
+def exact_p(wins: int, losses: int) -> float:
+    """Two-sided exact sign test on the discordant pairs."""
+    n = wins + losses
+    tail = sum(comb(n, i) for i in range(min(wins, losses) + 1)) / 2 ** n
+    return min(1.0, 2 * tail)
+
+
+def paired_hit1(snippet: dict, names: dict) -> dict:
+    """Snippet-prompt minus names-only-prompt hit@1, paired per task."""
+    d = [int(snippet[k]["rerank"]["hit@1"]) - int(names[k]["rerank"]["hit@1"]) for k in snippet]
+    return {"tasks": len(d), "delta_pts": points(bootstrap(d)),
+            "only_snippet": d.count(1), "only_names": d.count(-1),
+            "p": round(exact_p(d.count(1), d.count(-1)), 3)}
+
+
+def gain_where_unnamed(names: dict, closed: dict) -> dict:
+    """Names-only rerank gain over base hit@1 on tasks the closed-book probe misses."""
+    miss = [k for k in names if not closed[k]["closed_hit"]]
+    d = [int(names[k]["rerank"]["hit@1"]) - int(names[k]["base"]["hit@1"]) for k in miss]
+    return {"tasks": len(d), "delta_pts": points(bootstrap(d))}
+
+
+def median_prompt_tokens(cache: Path) -> float:
+    usage = [json.loads(f.read_text()).get("usage") or {} for f in cache.glob("*.json")]
+    return median(u["prompt_tokens"] for u in usage if "prompt_tokens" in u)
+
+
+def tokens_per_task(cache: Path, tasks: int) -> dict:
+    calls = [json.loads(f.read_text()).get("tokens_evaluated") for f in cache.glob("*.json")]
+    total = sum(c for c in calls if c)
+    return {"calls": len(calls), "calls_per_task": len(calls) / tasks, "total": total,
+            "per_task": round(total / tasks)}
+
+
+def reproduced(old: dict, new: dict) -> dict:
+    return {"checked": len(new), "same_answer": sum(old[k]["answer"] == new[k]["answer"] for k in new),
+            "same_hit1": sum(old[k]["rerank"]["hit@1"] == new[k]["rerank"]["hit@1"] for k in new)}
+
+
+def repair_exits(rows: list, call_cap: int = 40) -> dict:
+    """How the repair runs ended, infrastructure errors excluded. An unresolved run is out of
+    budget when the harness stopped it (session timeout, turn limit) or it used every tool call;
+    otherwise it ended within budget, with a failing or an empty patch."""
+    runs = [r for r in rows if not r.get("infrastructure_error")]
+    lost = [r for r in runs if not r["resolved"]]
+
+    def stop(r):
+        err = str(r.get("agent_error") or "")
+        if "timeout" in err:
+            return "timeout"
+        if "turns" in err:
+            return "turn_limit"
+        if (r.get("tool_calls") or 0) >= call_cap:
+            return "call_cap"
+        return None
+
+    within = [r for r in lost if stop(r) is None]
+    arms = sorted({r["arm"] for r in runs})
+    return {"runs": len(runs), "unresolved": len(lost),
+            "within_budget_failing_patch": sum(1 for r in within if r["patch_chars"] > 0),
+            "within_budget_empty_patch": sum(1 for r in within if r["patch_chars"] == 0),
+            "out_of_budget": len(lost) - len(within),
+            **{k: sum(1 for r in lost if stop(r) == k) for k in ("timeout", "turn_limit", "call_cap")},
+            "resolved_by_arm": {a: sum(1 for r in runs if r["arm"] == a and r["resolved"]) for a in arms}}
+
+
+def entry(value, source: str, method: str) -> dict:
+    return {"value": value, "source": source, "method": method}
+
+
+def build(root: Path) -> dict:
+    run, out = root / RUN, {}
+    load = lambda name: json.loads((root / name).read_text())
+
+    def add(key, make):
+        try:
+            out[key] = make()
+        except (FileNotFoundError, ImportError, IndexError, KeyError) as err:
+            print(f"skipped {key}: {err!r}")
+
+    def tokens():
+        tasks = sum(load("results-swerankllm.json")[s]["tasks"] for s in ("competition", "outside"))
+        v = tokens_per_task(run / "swerankllm-small/cache", tasks)
+        return entry(v, f"{RUN}/swerankllm-small/cache/*.json tokens_evaluated; results-swerankllm.json "
+                     "competition.tasks + outside.tasks",
+                     "sum of tokens_evaluated over all window calls / 174 tasks (870 calls = 5 per task)")
+    add("swerankllm_prompt_tokens_per_task", tokens)
+
+    medians = {"names_competition": "names-31b", "names_outside": "outside/names-31b",
+               "snippet_competition": "rerank-31b", "snippet_outside": "outside/rerank-31b"}
+    for key, name in medians.items():
+        add(f"median_prompt_tokens_{key}", lambda name=name: entry(
+            median_prompt_tokens(run / name / "rerank_cache"), f"{RUN}/{name}/rerank_cache/*.json usage.prompt_tokens",
+            "median prompt_tokens over the cached calls, one per task"))
+
+    pairs = {"competition": ("rerank-31b", "names-31b", "closed-31b"),
+             "outside": ("outside/rerank-31b", "outside/names-31b", "outside/closed-31b")}
+    for label, (snip, names, closed) in pairs.items():
+        add(f"names_vs_snippet_hit1_{label}", lambda s=snip, n=names: entry(
+            paired_hit1(rows(run / s / "rerank_per_task.jsonl"), rows(run / n / "rerank_per_task.jsonl")),
+            f"{RUN}/{s} and {RUN}/{n} rerank_per_task.jsonl rerank.hit@1",
+            "snippet minus names-only hit@1 per task; delta in points with 95% bootstrap CI "
+            "(2,000, seed 0); p exact two-sided sign test on discordant tasks"))
+        add(f"names_rerank_gain_unnamed_{label}", lambda n=names, c=closed: entry(
+            gain_where_unnamed(rows(run / n / "rerank_per_task.jsonl"), rows(run / c / "closed_per_task.jsonl")),
+            f"{RUN}/{n} rerank_per_task.jsonl base/rerank hit@1; {RUN}/{c} closed_per_task.jsonl closed_hit",
+            "names-only rerank minus base hit@1 on tasks where closed_hit is false; points, bootstrap CI"))
+    add("llamacpp_repro_snippet", lambda: entry(
+        reproduced(rows(run / "rerank-31b/rerank_per_task.jsonl"),
+                   rows(root / "out/v3b-names-only/repro-snippet/rerank_per_task.jsonl")),
+        f"out/v3b-names-only/repro-snippet and {RUN}/rerank-31b rerank_per_task.jsonl answer, rerank.hit@1",
+        "rerun 12-line answers compared with the original per task"))
+
+    for label, name in (("competition", "results-closed-31b.json"), ("outside", "results-outside-closed-31b.json")):
+        add(f"closed_31b_minus_issue_identifiers_{label}", lambda name=name: entry(
+            points(load(name)["closed_minus_seeds"]), f"{name} closed_minus_seeds",
+            "stored paired bootstrap interval of closed-book hit@5 minus issue-identifier hit@5, in points"))
+
+    def aniso():
+        first: dict[str, Path] = {}
+        for p in sorted((root / "data/embeddings").glob("*.npz")):
+            first.setdefault(p.stem.split("_")[0], p)
+        geo = {r: geometry(p) for r, p in sorted(first.items())}
+        return entry({r: {"median_cosine": round(c, 3), "pc1_share": round(s, 3)} for r, (_, c, s) in geo.items()},
+                     "data/embeddings/*.npz (first file per repository)",
+                     "loc.anisotropy.geometry: median cosine of 20,000 random node pairs (seed 0); "
+                     "variance share of the first principal component")
+    add("embedding_anisotropy_by_repo", aniso)
+
+    def cosine():
+        from loc.harness import get_graph, get_similar_nodes, resolve_node_name
+        data = root / "data"
+        stem = sorted((data / "graphs").glob("requests_*.json"))[0].stem
+        kw = dict(graph_dir=str(data / "graphs"), embeddings_dir=str(data / "embeddings"))
+        anchor = resolve_node_name("session", get_graph(stem, **kw))
+        hits = get_similar_nodes(anchor, repo_name=stem, k=2, **kw)
+        return entry({"graph": stem, "anchor": anchor,
+                      "neighbours": {h["node_name"]: round(h["similarity"], 4) for h in hits}},
+                     "data/graphs and data/embeddings, first requests_* graph",
+                     "first-build name resolver for 'session', then get_similar_nodes on the anchor, k=2")
+    add("session_neighbour_cosine", cosine)
+
+    for key, path, what in (("repair_exits_colab", "out/repair-colab-full2/results.json", "Table 4 runs, 13 tasks x 5"),
+                            ("repair_exits_kaggle", "out/repair-discordant-kaggle/results.json",
+                             "Kaggle rerun, 13 tasks x 1, competition model files and wheelhouse")):
+        add(key, lambda path=path, what=what: entry(repair_exits(load(path)["rows"]), path,
+                                                    f"{what}: repair_exits, call cap 40 (harness budget: 480 s, 40 tool calls, 100 turns)"))
+    return out
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--root", default=".")
+    ap.add_argument("--out", default="results-derived.json")
+    args = ap.parse_args()
+    result = build(Path(args.root))
+    Path(args.out).write_text(json.dumps(result, indent=1) + "\n")
+    print(json.dumps(result, indent=1))
+
+
+if __name__ == "__main__":
+    main()
+
+CELL 28 markdown count=None
+## Source provenance
+
+Exact embedded module hashes, the prompt protocol hash, and the recorded prediction text. A saved Git history is provenance; it does not establish an independently witnessed public registration timestamp.
+
+CELL 29 code count=None
+import json
+SOURCE_MANIFEST = {'loc/harness.py': '7fd751a609f0ea405da3be18d94f7c2f36abbb915949f90da9b693f0fec57c61', 'loc/labels.py': 'db66e19469792940ac24553c9cb924aa16dd56baa07d247f9d9db35ae3016462', 'loc/build_labels.py': 'edda58a154c753532f007429567951a93b2a367d6cf23ef1386edd8fb9cbf532', 'loc/retrieval.py': '31fcff50ffbeb7882d7fb392e07702141f4aed02fddf7718e30e4e9994c3d7cd', 'loc/sweep.py': 'c861ff324297d50561cdff3bff0511234352cfbd34a896ba39b2fefb689c811e', 'loc/anisotropy.py': 'f89e291a88724208361ed4d711712a52066113c8ca6d814a7be26aa69d6efb2b', 'loc/toolcheck.py': '1bf207a36915bc819207912e3eb9860f8b8630013548551cac198292c5ab8f2d', 'loc/rerank.py': '107ba8a7f5153146818ad8b43b3ce6f0bfbcdfd670029b5d95713b47b90f51d1', 'loc/rebuild.py': 'b6514aad5cefdca63c8d296641b6f9bd137d44cccfd0db5b3465983702f6ac09', 'loc/report.py': '94e7b6b4b5f963acc401ab3021930ff889f430a91a8ff9eb645662354e5e0d9e', 'loc/paired.py': '4741684652a810db099ac852386411764317b9242989fba03e72244f682b380f', 'loc/crossencoder.py': '2f23217384efa3b12f8dd32170c3dbc6d3cce9ad527e46af0ed4b7c4ab48d3e3', 'loc/coderank.py': '75b4fde2c9acf51c79fbd18f304c5281101eb51b83eea4f8a035aab04ebfd6b4', 'loc/robustness.py': '45461f48b32c9c689ca8700f29bddb7e3d65d9446c7cf009dd996581935716fc', 'loc/swerankllm.py': '0435f10bc7918d1a5d0960662309414a9a4bd23090e028ff6e0e1c3b4f215fd8', 'loc/repository_robustness.py': 'c7fe42c2c3b66ae04fe1e0c9b5703332488b716d7725d1068904a1c2c66144d9', 'loc/figure.py': 'f461d9e3e8557f689d36eda71fe18a457c782e299e47d2a013a5755cfd40dd06', 'loc/toolcheck_0211.py': '43d62dd71e9e29a7d7687e3da43df3bb849946a66d97219bf58529adc2b33676', 'loc/dataset_io.py': '7f974fe7cafde27805e0091a6750e2b0e053debb1c0a0a7af38a0ebf5afd9b7b', 'loc/repair_table.py': '6af78dda30b0d6bc2309ed9fdefba0e14aaaafb1c78d8a28cc1805b33102a49b', 'loc/vllm_rerank.py': '98a3bc3364ca2baa98eb52e314d9e7f094a2768c4ee0e97b48d5ad1e83423b85', 'loc/derived.py': '9cbaf4286a63640a2c7dc8c74f9bd7045153f9f357886a3148359408d9d756eb', 'PREREG.md': 'a8b039b1b1f84295710c2db0a63b678acdd283cd704dba51505566496117bd46'}
+PROMPT_PROTOCOL = {'TOP': 30, 'SNIPPET_LINES': 12, 'ISSUE_CHARS': 6000, 'PROMPT': 'You are localising a bug fix in the Python repository {repo}.\n\nIssue:\n<issue>\n{issue}\n</issue>\n\nCandidate definitions (qualified name, then the first lines of source):\n{candidates}\n\nWhich candidates would a correct fix edit? Return JSON with the candidate numbers,\nmost likely first, at most 10, for example {{"candidates": [7, 2, 15]}}.', 'SCHEMA': {'type': 'object', 'additionalProperties': False, 'required': ['candidates'], 'properties': {'candidates': {'type': 'array', 'maxItems': 10, 'items': {'type': 'integer', 'minimum': 1}}}}}
+PROMPT_PROTOCOL_SHA256 = '250d61e1490cde6a86d27c58d163174fccb0511deaf8cef2725bce1dde06eb38'
+RESULTS.mkdir(parents=True, exist_ok=True)
+(RESULTS / 'source-manifest.json').write_text(json.dumps({'sources': SOURCE_MANIFEST, 'prompt_protocol': PROMPT_PROTOCOL, 'prompt_protocol_sha256': PROMPT_PROTOCOL_SHA256}, indent=2))
+(RESULTS / 'PREREG.md').write_text('# Pre-registered predictions for the outside-repository test\n\nCommitted before `loc/rebuild.py` and `loc/retrieval.py` run on the outside set. The\narms below were chosen after looking at the 118 competition tasks, so those results are\nexploratory. This set is the confirmatory test.\n\n## Data\n\nSWE-bench Lite test split, the 57 tasks from pytest, sphinx, pylint, xarray, seaborn,\nflask and astropy (none of them in the competition). Graphs rebuilt by `loc/rebuild.py`;\ngold labels from the same `loc/labels.py`. Tasks with no gold node are dropped and\ncounted. No arm, parameter or package list changes after this commit; a bug fix that\nchanges numbers is reported as such, with both results.\n\n## Primary prediction\n\n**P1.** `seeds_then_bm25_src` beats `bm25` on hit@10, paired bootstrap over tasks\n(2,000 resamples, seed 0), with the 95% interval of the difference above zero.\n\n## Secondary predictions\n\n- **P2.** `bm25_src` beats `bm25` on hit@10 (interval above zero).\n- **P3.** `seeds` alone reaches hit@10 of at least 0.15 (issue text names an edited\n  definition often enough to matter).\n- **P4.** `seeds_1hop` is within 3 points of `seeds` on hit@10 (one call hop adds little).\n\n## What counts as failure\n\nIf P1\'s interval includes zero, the writeup says the recipe did not transfer, reports\nboth sets side by side, and drops "generalises" from every claim. P2-P4 are reported\nwhichever way they fall.\n\n## Addendum, before the outside run: the Gemma 4 reranker\n\nAdded after the reranker\'s exploratory result on the competition tasks (hit@1 0.21 to\n0.45) and before any outside task is rebuilt or scored.\n\n- **P5.** Reranking the top 30 of `seeds_then_bm25_src` with Gemma 4 31B (QAT Q4_0,\n  thinking off, JSON-constrained, prompt and settings as committed in `loc/rerank.py`)\n  raises hit@1 over its base arm, 95% interval of the paired difference above zero.\n')
+print('prompt protocol sha256:', PROMPT_PROTOCOL_SHA256)
+
+CELL 30 markdown count=None
+## Repair experiment (Table 4)
+
+Resolve counts of the three candidate orders on 13 tasks with 5 repetitions, the paired sign test and the task-bootstrap interval, recomputed from the recorded runs.
+
+CELL 31 code count=None
+# Table 4 from the 195 recorded repair runs (13 tasks, 5 repetitions, 3 arms): per-arm resolves,
+# the paired sign test and the task-bootstrap interval, all recomputed by loc/repair_table.py.
+import json
+from loc import repair_table
+repair_data = json.loads(find("repair-runs.json").read_text())
+repair_rows = repair_data["rows"] if isinstance(repair_data, dict) else repair_data
+assert len(repair_rows) == 195, len(repair_rows)
+repair_lines, repair_summary = repair_table.summarise(repair_rows)
+print("\n".join(repair_lines))
+s = repair_summary
+assert s["runs_per_arm"] == 65 and len({r["id"] for r in repair_rows}) == 13
+assert s["resolved"] == {"lexical": 21, "rerank": 24, "oracle": 24}, s["resolved"]
+assert s["tasks_resolved_once"] == {"lexical": 5, "rerank": 6, "oracle": 6}, s["tasks_resolved_once"]
+assert (s["rerank_only"], s["lexical_only"]) == (6, 3), (s["rerank_only"], s["lexical_only"])
+assert round(s["sign_p"], 2) == 0.51, s["sign_p"]
+assert s["rerank_minus_lexical_points"] == 4.6, s["rerank_minus_lexical_points"]
+assert s["rerank_minus_lexical_95"] == [-3.1, 12.3], s["rerank_minus_lexical_95"]  # 10,000 draws over 13 tasks, seed 20261020
+RESULTS.mkdir(parents=True, exist_ok=True)
+(RESULTS / "results-repair.json").write_text(json.dumps(repair_summary, indent=1))
+print("Table 4 and its paired statistics reproduced")
+
+CELL 32 markdown count=None
+## Repair experiment on Kaggle's stack
+
+The same 13 tasks, one run per arm, with the competition's model files and wheelhouse.
+
+CELL 33 code count=None
+# The same 13 tasks, one run per arm, on Kaggle's own stack: the competition's model files and wheelhouse.
+import json
+from loc import repair_table
+kaggle_data = json.loads(find("repair-runs-kaggle.json").read_text())
+kaggle_rows = kaggle_data["rows"] if isinstance(kaggle_data, dict) else kaggle_data
+assert not [r for r in kaggle_rows if r.get("infrastructure_error")]
+kaggle_lines, kaggle_summary = repair_table.summarise(kaggle_rows)
+print("\n".join(kaggle_lines))
+assert kaggle_summary["runs_per_arm"] == 13, kaggle_summary["runs_per_arm"]
+assert kaggle_summary["resolved"] == {"lexical": 4, "rerank": 3, "oracle": 4}, kaggle_summary["resolved"]
+kaggle_pairs = {"both": 0, "neither": 0, "lexical_only": 0, "rerank_only": 0}
+by_task = {}
+for r in kaggle_rows:
+    by_task.setdefault(r["id"], {})[r["arm"]] = bool(r["resolved"])
+for arms_ in by_task.values():
+    kaggle_pairs["both" if arms_["lexical"] and arms_["rerank"] else "lexical_only" if arms_["lexical"]
+                 else "rerank_only" if arms_["rerank"] else "neither"] += 1
+assert kaggle_pairs == {"both": 2, "neither": 8, "lexical_only": 2, "rerank_only": 1}, kaggle_pairs
+assert (kaggle_summary["rerank_only"], kaggle_summary["lexical_only"]) == (1, 2)
+RESULTS.mkdir(parents=True, exist_ok=True)
+(RESULTS / "results-repair-kaggle.json").write_text(json.dumps({"summary": kaggle_summary, "pairs": kaggle_pairs}, indent=1))
+print("Kaggle-stack repair run reproduced")
+
+CELL 34 markdown count=None
+## Repair exits
+
+How the unresolved runs of both repair experiments ended, counted by `loc.derived.repair_exits` and compared with the published counts.
+
+CELL 35 code count=None
+# How the unresolved repair runs ended, from the same recorded runs: out of budget (session timeout, turn limit,
+# every tool call used) or within budget with a failing patch. Call cap 40, as in the harness budget.
+import json
+from loc import derived
+exits_colab_expected = {"runs": 195, "unresolved": 126, "within_budget_failing_patch": 67, "within_budget_empty_patch": 0, "out_of_budget": 59, "timeout": 29, "turn_limit": 8, "call_cap": 22, "resolved_by_arm": {"lexical": 21, "oracle": 24, "rerank": 24}}
+exits_kaggle_expected = {"runs": 39, "unresolved": 28, "within_budget_failing_patch": 13, "within_budget_empty_patch": 0, "out_of_budget": 15, "timeout": 10, "turn_limit": 0, "call_cap": 5, "resolved_by_arm": {"lexical": 4, "oracle": 4, "rerank": 3}}
+exits_colab = derived.repair_exits(repair_rows)
+exits_kaggle = derived.repair_exits(kaggle_rows)
+assert exits_colab == exits_colab_expected, exits_colab
+assert exits_kaggle == exits_kaggle_expected, exits_kaggle
+RESULTS.mkdir(parents=True, exist_ok=True)
+(RESULTS / "results-repair-exits.json").write_text(json.dumps({"colab": exits_colab, "kaggle": exits_kaggle}, indent=1))
+print("Repair exits reproduced: Colab", exits_colab["unresolved"], "unresolved,", exits_colab["out_of_budget"], "out of budget;",
+      "Kaggle", exits_kaggle["unresolved"], "unresolved,", exits_kaggle["out_of_budget"], "out of budget")
+
+CELL 36 markdown count=None
+## Data
+
+The competition's tasks, graphs and embeddings are linked in place; the four repositories are cloned at their public upstream history.
+
+CELL 37 code count=None
+data = WORK / "data"
+data.mkdir(exist_ok=True)
+for name in ("tasks.jsonl", "graphs", "embeddings"):
+    link = data / name
+    if not link.exists():
+        link.symlink_to(COMP / name)
+# The dataset ships flat tables; unpack them into the folders the measuring code reads.
+from loc.dataset_io import unpack
+SWE_CACHE = WORK / "swerankllm-cache"
+if not (data / "outside").exists():
+    unpack(EXTRA, WORK / "out", data / "outside", SWE_CACHE)
+
+# Upstream clones give the source at each task's base commit, for mapping patch lines to definitions.
+UPSTREAM = {"fastapi": "https://github.com/fastapi/fastapi.git", "rich": "https://github.com/Textualize/rich.git",
+            "requests": "https://github.com/psf/requests.git", "httpx": "https://github.com/encode/httpx.git"}
+(data / "repos").mkdir(exist_ok=True)
+for name, url in UPSTREAM.items():
+    dest = data / "repos" / name
+    if not dest.exists():
+        local = os.environ.get("GEMMALOC_REPOS")
+        if local:
+            dest.symlink_to(Path(local) / name)
+        else:
+            # requests has historical objects that fail git's fsck; they are never read here.
+            subprocess.run(["git", "-c", "transfer.fsckObjects=false", "-c", "fetch.fsckObjects=false",
+                            "clone", "-q", url, str(dest)], check=True)
+print(sorted(p.name for p in (data / "repos").iterdir()))
+
+CELL 38 markdown count=None
+## Edit-site labels
+
+Every line a gold patch touches is mapped to the innermost definition around it at the base commit. A task is labelled when at least one edited definition exists as a graph node.
+
+CELL 39 code count=None
+!{sys.executable} -m loc.build_labels data/tasks.jsonl data/graphs data/repos out/ | tail -20
+
+CELL 40 markdown count=None
+## What `search_similar_code` returns
+
+The harness's own resolver and neighbour search, called on a sentence, two common words and a symbol.
+
+CELL 41 code count=None
+!{sys.executable} -m loc.toolcheck data
+
+CELL 42 markdown count=None
+## `search_similar_code` in the 9 October build
+
+In swegemma 0.2.11 a query that names no symbol falls back to keyword scoring. Each task is queried with its issue title and the top 10 are scored against the labels, beside BM25 on the same tasks.
+
+CELL 43 code count=None
+import importlib.util, importlib.metadata, json
+SWEGEMMA = Path(importlib.util.find_spec('swegemma').submodule_search_locations[0])
+print('swegemma', importlib.metadata.version('swegemma'))
+subprocess.run([sys.executable, '-m', 'loc.toolcheck_0211', str(SWEGEMMA), 'out/labels.jsonl', 'out/toolcheck-0211'], check=True, stdout=subprocess.DEVNULL)
+expected_tool = {'tasks': 118, 'query': 'issue title', 'k': 10, 'non_empty': 116, 'tool_hit@10': [0.314, 0.229, 0.398], 'bm25_hit@10': [0.288, 0.203, 0.365], 'bm25_src_hit@10': [0.398, 0.314, 0.483], 'bm25_title_hit@10': [0.373, 0.288, 0.466], 'bm25_src_title_hit@10': [0.5, 0.407, 0.585], 'tool_minus_bm25': [0.025, -0.068, 0.127], 'tool_minus_bm25_src': [-0.085, -0.186, 0.009], 'tool_minus_bm25_title': [-0.059, -0.144, 0.025], 'tool_minus_bm25_src_title': [-0.186, -0.28, -0.093]}
+observed_tool = json.loads(Path('out/toolcheck-0211/summary.json').read_text())
+assert observed_tool == expected_tool, observed_tool
+print(json.dumps(observed_tool, indent=1))
+
+CELL 44 markdown count=None
+## Embedding geometry
+
+CELL 45 code count=None
+!{sys.executable} -m loc.anisotropy data/embeddings
+
+CELL 46 markdown count=None
+## Retrieval arms
+
+Eight arms on the competition set and on the outside set. The outside graphs have no embeddings, so the two embedding arms there only repeat the seeds.
+
+CELL 47 code count=None
+!{sys.executable} -m loc.retrieval out/labels.jsonl out/retrieval data > /dev/null
+!{sys.executable} -m loc.retrieval data/outside/labels.jsonl out/outside/retrieval data/outside > /dev/null
+
+CELL 48 markdown count=None
+## BM25 grid
+
+k1 and b scored on the evaluation tasks themselves: the best cell is an oracle upper bound for the baseline.
+
+CELL 49 code count=None
+!{sys.executable} -m loc.sweep out/labels.jsonl data > out/sweep.txt
+!{sys.executable} -m loc.sweep data/outside/labels.jsonl data/outside > out/outside/sweep.txt
+
+CELL 50 markdown count=None
+## Gemma 4 rerank, call-edge variant, names-only prompt and memorisation probe
+
+CELL 51 code count=None
+import json
+OUT = WORK / "out"
+print(len(list(OUT.glob("**/rerank_cache/*.json"))), "cached Gemma 4 answers")
+
+CELL 52 code count=None
+URL = LIVE_URL or "http://127.0.0.1:9"  # port 9 refuses at once, so a cache miss fails loudly
+runs = [
+    ("out/labels.jsonl", "out/rerank-31b", []),
+    ("out/labels.jsonl", "out/rerank-26b", []),
+    ("out/labels.jsonl", "out/edges-26b", ["--edges"]),
+    ("out/labels.jsonl", "out/closed-26b", ["--closed"]),
+    ("data/outside/labels.jsonl", "out/outside/rerank-31b", ["--data", "data/outside"]),
+    ("data/outside/labels.jsonl", "out/outside/rerank-26b", ["--data", "data/outside"]),
+    ("data/outside/labels.jsonl", "out/outside/edges-26b", ["--edges", "--data", "data/outside"]),
+    ("data/outside/labels.jsonl", "out/outside/closed-26b", ["--closed", "--data", "data/outside"]),
+    ("out/labels.jsonl", "out/names-31b", ["--names-only"]),
+    ("data/outside/labels.jsonl", "out/outside/names-31b", ["--names-only", "--data", "data/outside"]),
+    ("out/labels.jsonl", "out/closed-31b", ["--closed"]),
+    ("data/outside/labels.jsonl", "out/outside/closed-31b", ["--closed", "--data", "data/outside"]),
+]
+for labels, out, extra in runs:
+    done = subprocess.run([sys.executable, "-m", "loc.rerank", labels, out, "--url", URL, *extra],
+                          capture_output=True, text=True)
+    print(out, "ok" if done.returncode == 0 else "FAILED\n" + done.stderr[-2000:])
+    assert done.returncode == 0
+
+CELL 53 markdown count=None
+## Every number in the writeup
+
+CELL 54 code count=None
+!{sys.executable} -m loc.report out | tee out/report.txt
+for f in ["out/report.txt", "out/coverage.json", *glob.glob("out/**/*.json", recursive=True)]:
+    if "rerank_cache" not in f:
+        (RESULTS / f).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy(f, RESULTS / f)
+assert "all published numbers reproduced" in Path("out/report.txt").read_text()
+
+CELL 55 markdown count=None
+## Counts behind the repair argument and the prompt sizes
+
+Which candidate order puts an edited node first in the recorded repair runs, how the 31B rerank moved hit@1 on the 13 selected tasks, and the median prompt tokens of the cached calls.
+
+CELL 56 code count=None
+# The counts behind the Section 2.5 argument, from the recorded repair runs and the labels: how often each arm's
+# first candidate is an edited node, which tasks no arm resolved, and how the 31B rerank moved hit@1 on the 13 tasks.
+import json
+from collections import defaultdict
+labels_by_id = {r["instance_id"]: r for r in map(json.loads, Path("out/labels.jsonl").read_text().splitlines())}
+gold_first = {a: {"tasks": set(), "runs": 0} for a in ("lexical", "rerank", "oracle")}
+resolved_in_any = defaultdict(bool)
+for r in repair_rows:
+    if r["ordered_ids"][0] in labels_by_id[r["id"]]["nodes"]:
+        gold_first[r["arm"]]["tasks"].add(r["id"])
+        gold_first[r["arm"]]["runs"] += 1
+    resolved_in_any[r["id"]] |= bool(r["resolved"])
+repair_rank = {"gold_first": {a: {"tasks": len(v["tasks"]), "runs": v["runs"]} for a, v in gold_first.items()},
+               "tasks_resolved_in_no_arm": sum(not v for v in resolved_in_any.values())}
+selected = set(resolved_in_any)
+per_task = {r["instance_id"]: r for r in map(json.loads, Path("out/rerank-31b/rerank_per_task.jsonl").read_text().splitlines())}
+repair_rank["hit1_moved_on_selected"] = {
+    "up": sum(per_task[i]["rerank"]["hit@1"] and not per_task[i]["base"]["hit@1"] for i in selected),
+    "down": sum(per_task[i]["base"]["hit@1"] and not per_task[i]["rerank"]["hit@1"] for i in selected)}
+assert repair_rank["gold_first"] == {"lexical": {"tasks": 1, "runs": 5}, "rerank": {"tasks": 12, "runs": 60},
+                                     "oracle": {"tasks": 13, "runs": 65}}, repair_rank["gold_first"]
+assert repair_rank["tasks_resolved_in_no_arm"] == 7, repair_rank["tasks_resolved_in_no_arm"]
+assert repair_rank["hit1_moved_on_selected"] == {"up": 12, "down": 1}, repair_rank["hit1_moved_on_selected"]
+RESULTS.mkdir(parents=True, exist_ok=True)
+(RESULTS / "results-repair-rank.json").write_text(json.dumps(repair_rank, indent=1))
+print("Gold-first counts reproduced:", repair_rank)
+
+CELL 57 code count=None
+# Prompt-token medians of the 31B calls and the SweRankLLM-Small prompt tokens, from the usage the answer caches record.
+import json
+from statistics import median
+from loc import derived
+token_runs = {"competition_snippet": "rerank-31b", "outside_snippet": "outside/rerank-31b",
+              "competition_names": "names-31b", "outside_names": "outside/names-31b"}
+token_medians = {}
+for key, name in token_runs.items():
+    usage = [json.loads(f.read_text())["usage"] for f in (OUT / name / "rerank_cache").glob("*.json")]
+    token_medians[key] = {"calls": len(usage), "prompt": median(u["prompt_tokens"] for u in usage),
+                          "completion": median(u["completion_tokens"] for u in usage)}
+swe_tokens = derived.tokens_per_task(SWE_CACHE, 174)
+assert {k: round(v["prompt"], -1) for k, v in token_medians.items()} == {
+    "competition_snippet": 3970, "outside_snippet": 4920, "competition_names": 620, "outside_names": 1070}, token_medians
+assert (swe_tokens["calls"], round(swe_tokens["per_task"], -3)) == (870, 34000), swe_tokens
+RESULTS.mkdir(parents=True, exist_ok=True)
+(RESULTS / "results-tokens.json").write_text(json.dumps({"medians": token_medians, "swerankllm": swe_tokens}, indent=1))
+print("Token medians reproduced:", {k: v["prompt"] for k, v in token_medians.items()}, "SweRankLLM per task:", swe_tokens["per_task"])
+
+CELL 58 markdown count=None
+## Paired differences and a non-LLM control
+
+Paired bootstrap differences between arms, per-repository counts, and `cross-encoder/ms-marco-MiniLM-L-6-v2` reordering the same 30 candidates the LLM saw (CPU, downloaded from the Hugging Face Hub). Both are compared with the committed results.
+
+CELL 59 code count=None
+EXPECTED = {"results-paired.json": {"competition": {"tasks": 118, "pairs": {"tool_similar_minus_seeds": {"hit@10": {"seeds": 0.237, "tool_similar": 0.254, "delta": [0.017, 0.0, 0.042]}, "hit@50": {"seeds": 0.237, "tool_similar": 0.288, "delta": [0.051, 0.017, 0.093]}}, "seeds_1hop_minus_seeds": {"hit@10": {"seeds": 0.237, "seeds_1hop": 0.254, "delta": [0.017, 0.0, 0.042]}, "hit@50": {"seeds": 0.237, "seeds_1hop": 0.28, "delta": [0.042, 0.008, 0.085]}}}, "per_repo_hit@1": {"rerank-31b": {"fastapi [long line omitted]
+import json
+shutil.copy("out/sweep.txt", "out/results-bm25-sweep.txt")
+shutil.copy("out/outside/sweep.txt", "out/results-outside-bm25-sweep.txt")
+!{sys.executable} -m loc.paired out out/results-paired.json
+!{sys.executable} -m loc.crossencoder out/results-crossencoder.json --set competition out/labels.jsonl data out/rerank-31b out/rerank-26b --set outside data/outside/labels.jsonl data/outside out/outside/rerank-31b out/outside/rerank-26b > /dev/null
+
+def leaves(x, path=""):
+    if isinstance(x, dict):
+        for k, v in x.items():
+            yield from leaves(v, f"{path}/{k}")
+    elif isinstance(x, list):
+        for i, v in enumerate(x):
+            yield from leaves(v, f"{path}/{i}")
+    else:
+        yield path, round(x, 4) if isinstance(x, float) else x
+
+moved = []
+for name, want in EXPECTED.items():
+    got = json.loads(Path("out", name).read_text())
+    for block in got.values():
+        block.pop("per_task_first_rank", None)
+    got_leaves, want_leaves = dict(leaves(got)), dict(leaves(want))
+    moved += [(name, k, want_leaves[k], got_leaves.get(k)) for k in want_leaves if got_leaves.get(k) != want_leaves[k]]
+    shutil.copy(Path("out", name), RESULTS / name)
+for row in moved[:20]:
+    print("MOVED", *row)
+assert not moved, f"{len(moved)} control numbers moved"
+print("paired differences and cross-encoder control reproduced")
+
+CELL 60 markdown count=None
+## Repository sensitivity (post hoc)
+
+Resample whole repositories and leave each repository out in turn. These checks use the paired counts recomputed above. Four competition and seven outside repositories are too few to establish representative generalisation; the intervals describe resampling the observed repositories. No new model inference is involved.
+
+CELL 61 code count=None
+import subprocess
+subprocess.run([sys.executable, '-m', 'loc.repository_robustness', 'out/results-paired.json', 'out/results-repository-robustness.json'], check=True)
+expected_sensitivity = {'competition': {'rerank-31b': {'repositories': 4, 'tasks': 118, 'base_hit1': 0.211864406779661, 'rerank_hit1': 0.4491525423728814, 'micro_delta': 0.23728813559322035, 'macro_delta': 0.21388888888888888, 'cluster_bootstrap_95': [0.20833333333333334, 0.38461538461538464], 'leave_one_repository_out_delta': {'fastapi': 0.25862068965517243, 'httpx': 0.23931623931623933, 'requests': 0.2169811320754717, 'rich': 0.2465753424657534}, 'positive_repositories': 3, 'tied_repositories': 1, 'negative_repositories': 0}, 'rerank-26b': {'repositories': 4, 'tasks': 118, 'base_hit1': 0.211864406779661, 'rerank_hit1': 0.4067796610169492, 'micro_delta': 0.19491525423728814, 'macro_delta': 0.17083333333333334, 'cluster_bootstrap_95': [0.13043478260869565, 0.3076923076923077], 'leave_one_repository_out_delta': {'fastapi': 0.1724137931034483, 'httpx': 0.19658119658119658, 'requests': 0.1792452830188679, 'rich': 0.2328767123287671}, 'positive_repositories': 3, 'tied_repositories': 1, 'negative_repositories': 0}}, 'outside': {'rerank-31b': {'repositories': 7, 'tasks': 56, 'base_hit1': 0.07142857142857142, 'rerank_hit1': 0.35714285714285715, 'micro_delta': 0.2857142857142857, 'macro_delta': 0.32440476190476186, 'cluster_bootstrap_95': [0.1864406779661017, 0.45652173913043476], 'leave_one_repository_out_delta': {'astropy': 0.24, 'flask': 0.2830188679245283, 'pylint': 0.28, 'pytest': 0.3, 'seaborn': 0.2692307692307692, 'sphinx': 0.325, 'xarray': 0.3137254901960784}, 'positive_repositories': 6, 'tied_repositories': 1, 'negative_repositories': 0}, 'rerank-26b': {'repositories': 7, 'tasks': 56, 'base_hit1': 0.07142857142857142, 'rerank_hit1': 0.375, 'micro_delta': 0.30357142857142855, 'macro_delta': 0.3482142857142857, 'cluster_bootstrap_95': [0.18840579710144928, 0.5208333333333334], 'leave_one_repository_out_delta': {'astropy': 0.24, 'flask': 0.3018867924528302, 'pylint': 0.3, 'pytest': 0.35, 'seaborn': 0.28846153846153844, 'sphinx': 0.325, 'xarray': 0.3333333333333333}, 'positive_repositories': 6, 'tied_repositories': 1, 'negative_repositories': 0}}}
+observed_sensitivity = json.loads(Path('out/results-repository-robustness.json').read_text())
+assert observed_sensitivity['datasets'] == expected_sensitivity, 'Repository sensitivity results changed'
+shutil.copy('out/results-repository-robustness.json', RESULTS / 'results-repository-robustness.json')
+print('repository sensitivity reproduced from recomputed paired counts')
+
+CELL 62 markdown count=None
+## Code-trained control and robustness
+
+Two bi-encoders trained for issue-to-code search, `nomic-ai/CodeRankEmbed` and `Salesforce/SweRankEmbed-Small` (pinned revisions, CPU, downloaded from the Hugging Face Hub), order the same 30 candidates the LLM saw. Then exact McNemar tests on the rerank's wins and losses, and the outside set split at the median SWE-bench Lite issue date. Both are compared with the committed results. The encoder vectors are replayed from the dataset by the hash of each exact encoder input, and three tasks per set are re-encoded on CPU and must match.
+
+CELL 63 code count=None
+EXPECTED = {"results-coderank.json": {"competition": {"tasks": 118, "models": {"coderankembed": ["nomic-ai/CodeRankEmbed", "3c4b60807d71f79b43f3c4363786d9493691f8b1"], "swerankembed_small": ["Salesforce/SweRankEmbed-Small", "745d2a06103a66d3cfa600aa52fc0d3523010daa"]}, "top": 30, "max_tokens": 1024, "score": "dot (model card); cos is a sensitivity check", "base": {"hit@1": [0.212, 0.144, 0.288], "hit@3": [0.347, 0.271, 0.441], "hit@5": [0.415, 0.331, 0.5], "hit@10": [0.475, 0.39, 0.559], "hit@20 [long line omitted]
+# The encoders' remote code needs transformers 4.x; 5.x dropped get_extended_attention_mask.
+!{sys.executable} -m pip install -q "transformers==4.57.6"
+!{sys.executable} -m loc.coderank out/results-coderank.json --cache {EXTRA}/coderank-vectors.parquet --require-cache --verify-tasks 3 --set competition out/labels.jsonl data out/rerank-31b out/rerank-26b --set outside data/outside/labels.jsonl data/outside out/outside/rerank-31b out/outside/rerank-26b > /dev/null
+!{sys.executable} -m loc.robustness out/results-robustness.json out
+moved = []
+for name, want in EXPECTED.items():
+    got = json.loads(Path("out", name).read_text())
+    for block in got.values():
+        block.pop("per_task_first_rank", None)
+    got_leaves, want_leaves = dict(leaves(got)), dict(leaves(want))
+    moved += [(name, k, want_leaves[k], got_leaves.get(k)) for k in want_leaves if got_leaves.get(k) != want_leaves[k]]
+    shutil.copy(Path("out", name), RESULTS / name)
+for row in moved[:20]:
+    print("MOVED", *row)
+assert not moved, f"{len(moved)} control numbers moved"
+print("code-trained control and robustness checks reproduced")
+
+CELL 64 markdown count=None
+## A trained listwise reranker
+
+`Salesforce/SweRankLLM-Small` (Qwen2.5-Coder-7B fine-tuned for issue localisation, CC-BY-NC-4.0, used only as a measured baseline) orders the same 30 candidates with its released protocol: windows of 10 moved bottom-up in steps of 5, greedy decoding. Its answers were produced locally with a Q8_0 GGUF under llama-server and are replayed here from the dataset; the model's own chat template renders each prompt, so the prompt hashes check that nothing changed.
+
+CELL 65 code count=None
+EXPECTED = {"results-swerankllm.json": {"competition": {"tasks": 118, "model": ["Salesforce/SweRankLLM-Small", "5f124b0dd0bb916d5919aa6f81b5b7817f7c991d"], "top": 30, "window": 10, "step": 5, "doc_tokens": 1024, "median_seconds": 26.13794994354248, "base": {"hit@1": [0.212, 0.144, 0.288], "hit@3": [0.347, 0.271, 0.441], "hit@5": [0.415, 0.331, 0.5], "hit@10": [0.475, 0.39, 0.559], "hit@20": [0.508, 0.424, 0.593], "hit@50": [0.653, 0.568, 0.737]}, "swerankllm_small": {"hit@1": [0.441, 0.347, 0.525], "hit@3": [0.534, 0.441, 0.619], "hit@5": [0.559, 0.466, 0.644], "hit@10": [0.568, 0.475, 0.653], "hit@20": [0.585, 0.492, 0.669], "hit@50": [0.653, 0.568, 0.737]}, "rerank_31b": {"hit@1": [0.449, 0.364, 0.542], "hit@3": [0.508, 0.415, 0.602], "hit@5": [0.525, 0.432, 0.61], "hit@10": [0.534, 0.441, 0.619], "hit@20": [0.534, 0.441, 0.619], "hit@50": [0.653, 0.568, 0.737]}, "rerank_26b": {"hit@1": [0.407, 0.322, 0.492], "hit@3": [0.466, 0.381, 0.551], "hit@5": [0.492, 0.407, 0.576], "hit@10": [0.525, 0.432, 0.61], "hit@20": [0.534, 0.441, 0.619], "hit@50": [0.653, 0.568, 0.737]}, "swerankllm_small_minus_base": {"hit@1": [0.229, 0.144, 0.314], "hit@5": [0.144, 0.076, 0.212], "hit@10": [0.093, 0.042, 0.153]}, "swerankllm_small_minus_rerank_31b": {"hit@1": [-0.008, -0.076, 0.068], "hit@5": [0.034, -0.017, 0.085], "hit@10": [0.034, -0.017, 0.085]}, "swerankllm_small_minus_rerank_26b": {"hit@1": [0.034, -0.034, 0.102], "hit@5": [0.068, 0.008, 0.127], "hit@10": [0.042, -0.008, 0.093]}}, "outside": {"tasks": 56, "model": ["Salesforce/SweRankLLM-Small", "5f124b0dd0bb916d5919aa6f81b5b7817f7c991d"], "top": 30, "window": 10, "step": 5, "doc_tokens": 1024, "median_seconds": 36.404881954193115, "base": {"hit@1": [0.071, 0.018, 0.143], "hit@3": [0.179, 0.089, 0.286], "hit@5": [0.25, 0.143, 0.357], "hit@10": [0.429, 0.304, 0.554], "hit@20": [0.518, 0.375, 0.643], "hit@50": [0.589, 0.464, 0.714]}, "swerankllm_small": {"hit@1": [0.286, 0.179, 0.411], "hit@3": [0.375, 0.25, 0.5], "hit@5": [0.393, 0.268, 0.518], "hit@10": [0.446, 0.321, 0.571], "hit@20": [0.536, 0.411, 0.661], "hit@50": [0.589, 0.464, 0.714]}, "rerank_31b": {"hit@1": [0.357, 0.232, 0.482], "hit@3": [0.464, 0.339, 0.589], "hit@5": [0.482, 0.357, 0.607], "hit@10": [0.5, 0.375, 0.625], "hit@20": [0.536, 0.411, 0.661], "hit@50": [0.589, 0.464, 0.714]}, "rerank_26b": {"hit@1": [0.375, 0.25, 0.5], "hit@3": [0.429, 0.304, 0.554], "hit@5": [0.446, 0.321, 0.571], "hit@10": [0.518, 0.393, 0.643], "hit@20": [0.536, 0.411, 0.661], "hit@50": [0.589, 0.464, 0.714]}, "swerankllm_small_minus_base": {"hit@1": [0.214, 0.071, 0.357], "hit@5": [0.143, 0.018, 0.268], "hit@10": [0.018, -0.071, 0.125]}, "swerankllm_small_minus_rerank_31b": {"hit@1": [-0.071, -0.214, 0.071], "hit@5": [-0.089, -0.196, 0.0], "hit@10": [-0.054, -0.143, 0.036]}, "swerankllm_small_minus_rerank_26b": {"hit@1": [-0.089, -0.232, 0.054], "hit@5": [-0.054, -0.161, 0.054], "hit@10": [-0.071, -0.161, 0.0]}}}}
+# Answers come from the dataset cache (prompt hash -> answer); only the tokenizer is downloaded.
+# A cache miss tries port 9, which refuses at once, so a changed prompt fails loudly.
+SWE_URL = LIVE_URL or "http://127.0.0.1:9"
+!{sys.executable} -m loc.swerankllm out/results-swerankllm.json --cache {SWE_CACHE} --url {SWE_URL} --set competition out/labels.jsonl data out/rerank-31b out/rerank-26b --set outside data/outside/labels.jsonl data/outside out/outside/rerank-31b out/outside/rerank-26b > /dev/null
+moved = []
+for name, want in EXPECTED.items():
+    got = json.loads(Path("out", name).read_text())
+    for block in got.values():
+        block.pop("per_task_first_rank", None)
+    got_leaves, want_leaves = dict(leaves(got)), dict(leaves(want))
+    moved += [(name, k, want_leaves[k], got_leaves.get(k)) for k in want_leaves if got_leaves.get(k) != want_leaves[k]]
+    shutil.copy(Path("out", name), RESULTS / name)
+for row in moved[:20]:
+    print("MOVED", *row)
+assert not moved, f"{len(moved)} control numbers moved"
+print("trained listwise reranker control reproduced")
+
+CELL 66 markdown count=None
+## Replication on vLLM
+
+The 31B rerank prompts answered again by a vLLM server (`answers-vllm-31b.jsonl`), scored by the code path that scored the published run, and compared answer by answer with the cached GGUF answers.
+
+CELL 67 code count=None
+# The vLLM 31B answers are filled into the rerank answer cache and scored by the same loc.rerank code path;
+# a cache miss would need a server and fails at once.
+import json
+from loc import vllm_rerank
+vllm_rows = [json.loads(line) for line in find("answers-vllm-31b.jsonl").read_text().splitlines() if line.strip()]
+vllm_cache = WORK / "vllm-cache"
+vllm_cache.mkdir(parents=True, exist_ok=True)
+for r in vllm_rows:
+    vllm_rerank.write_cache_entry(vllm_cache, r["key"], r["answer"], r["seconds"], r.get("usage"))
+vllm_scores = {name: vllm_rerank.score_set(name, vllm_cache, WORK / "vllm-score") for name in ("competition", "outside")}
+want = {"competition": ([0.212, 0.144, 0.288], [0.458, 0.373, 0.551], [0.246, 0.161, 0.331]),
+        "outside": ([0.071, 0.018, 0.143], [0.393, 0.268, 0.518], [0.321, 0.214, 0.446])}
+for name, (base, rerank, delta) in want.items():
+    got = vllm_scores[name]
+    assert [round(x, 3) for x in got["base"]["hit@1"]] == base, (name, got["base"]["hit@1"])
+    assert [round(x, 3) for x in got["rerank"]["hit@1"]] == rerank, (name, got["rerank"]["hit@1"])
+    assert [round(x, 3) for x in got["delta_hit@1"]] == delta, (name, got["delta_hit@1"])
+# Agreement with the GGUF answers cached under the same prompt hash.
+def _candidates(answer):
+    return json.loads(answer)["candidates"]
+vllm_agreement = {"prompts": 0, "same_first_pick": 0, "identical_answers": 0}
+for r in vllm_rows:
+    folder = OUT / "rerank-31b" if r["set"] == "competition" else OUT / "outside" / "rerank-31b"
+    gguf = _candidates(json.loads((folder / "rerank_cache" / f"{r['key']}.json").read_text())["answer"])
+    vllm = _candidates(r["answer"])
+    vllm_agreement["prompts"] += 1
+    vllm_agreement["same_first_pick"] += gguf[:1] == vllm[:1]
+    vllm_agreement["identical_answers"] += gguf == vllm
+assert vllm_agreement == {"prompts": 174, "same_first_pick": 161, "identical_answers": 135}, vllm_agreement
+RESULTS.mkdir(parents=True, exist_ok=True)
+(RESULTS / "results-vllm-31b.json").write_text(json.dumps({"scores": vllm_scores, "agreement": vllm_agreement}, indent=1))
+print("vLLM 31B replication reproduced:", vllm_agreement)
+
+CELL 68 markdown count=None
+## Figure 1
+
+Paired hit@1 gains recomputed from the task-level first ranks, including losses. Outside 26B-A4B and SweRankLLM runs are post hoc. The exported JSON records input and image hashes.
+
+CELL 69 code count=None
+from loc.figure import build as build_figure
+figure_manifest = build_figure(Path('out/results-swerankllm.json'), RESULTS)
+from IPython.display import Image, display
+display(Image(filename=str(RESULTS / 'figure-1.png')))
+print('Figure 1: all six task-level gains checked')

@@ -1,0 +1,11 @@
+pulled leoprovorov/score-to-gemma-4 -> /home/kento/work/kaggle/Gemma4/docs/notebooks/gemma-4-developer-agent/leoprovorov__score-to-gemma-4
+pulled prvsiyan/gemma-and-the-shape-of-doubt
+pulled victorzhong0110/gemma4-submission-pack-upstream-v8 -> /home/kento/work/kaggle/Gemma4/docs/notebooks/gemma-4-developer-agent/victorzhong0110__gemma4-submission-pack-upstream-v8
+pulled evgendvorkin/can-gemma-4-become-a-software-engineer
+pulled denpugovkin/gemma-4-same-check-before-and-after
+pulled boristown/gemma-4-e2b-lora-fine-tuning-swe-agent-baseline -> /home/kento/work/kaggle/Gemma4/docs/notebooks/gemma-4-developer-agent/boristown__gemma-4-e2b-lora-fine-tuning-swe-agent-baseline
+pulled robinamirbahar/gemma-4-loop-breaker-adk-agent -> /home/kento/work/kaggle/Gemma4/docs/notebooks/gemma-4-developer-agent/robinamirbahar__gemma-4-loop-breaker-adk-agent
+pulled linyeegiong/gemma-4-agent-trace-analytics-local-eval -> /home/kento/work/kaggle/Gemma4/docs/notebooks/gemma-4-developer-agent/linyeegiong__gemma-4-agent-trace-analytics-local-eval
+pulled leoprovorov/single-agent-anytime-patch
+pulled ryanholbrook/gemma-4-developer-agent-small-model-leaderboard
+pulled denpugovkin/can-gemma-4-fix-an-unseen-repo-31b-qlora-study

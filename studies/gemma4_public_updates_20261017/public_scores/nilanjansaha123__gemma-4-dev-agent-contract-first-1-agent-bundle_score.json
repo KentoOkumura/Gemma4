@@ -1,0 +1,62 @@
+{
+  "retrieved_at": "2026-10-17T09:26:49.850862+00:00",
+  "request": {
+    "kernelIds": [
+      138074216
+    ],
+    "wantOutputFiles": false,
+    "unauthorizedAccessBehavior": "RETURN_NOTHING",
+    "deletedAccessBehavior": "RETURN_NOTHING",
+    "excludeResultsFilesOutputs": true,
+    "includeInvalidDataSources": false,
+    "outputFileTypes": []
+  },
+  "data": {
+    "kernels": [
+      {
+        "author": {
+          "id": 22504024,
+          "displayName": "Nilanjan_Saha123",
+          "userName": "nilanjansaha123",
+          "thumbnailUrl": "https://storage.googleapis.com/kaggle-avatars/thumbnails/default-thumb.png",
+          "profileUrl": "/nilanjansaha123",
+          "performanceTier": "CONTRIBUTOR",
+          "thumbnailName": "default-thumb.png"
+        },
+        "dataSources": [
+          {
+            "reference": {
+              "sourceId": 149921
+            },
+            "name": "Google - The Gemma 4 Developer Agent Competition",
+            "dataSourceUrl": "/competitions/gemma-4-developer-agent",
+            "thumbnailUrl": "https://storage.googleapis.com/kaggle-competitions/kaggle/149921/logos/thumb76_76.png?GoogleAccessId=web-data@kaggle-161607.iam.gserviceaccount.com&Expires=1792274994&Signature=kCXmQMMwDRjwRg2LFawEQLNXvfzacHnrUlWc2QTK%2F1cCRV%2FBjNdoHs3Rtt9txjewZhNtdwYgvI8lH07L6pmFuUKEBfphdXS0ZUgbPI%2ByGhWpckIUMyDf9P5hVbEiUhE0Ts5jggNLtjzbbxcRJB624eeBQ3CX4h1%2FWlFe%2BnOT12r1RafwoX3DQ%2B8%2Fy6Cg5u3tSg9zAYLp5pl5rmUAzWIeTErleQ%2Fpr0Ht0iIURuVjPMfVftczFbRR%2Bmaai0xwX%2Fjd0eOqzhqFidxBy3TYGPJgnaJrfnmUwYh9A1jaacP3M3qQWhZgvd55jHCEDtcmxOgMZMN5F28v7UgcsNq9fipiLA%3D%3D&t=2026-08-07-17-13-03"
+          }
+        ],
+        "id": 138074216,
+        "scriptVersionId": 357147785,
+        "languageName": "Python",
+        "aceLanguageName": "python",
+        "isNotebook": true,
+        "bestPublicScore": 0.18,
+        "lastRunExecutionTimeSeconds": 26,
+        "title": "Gemma 4 Dev Agent:contract-first 1-agent bundle",
+        "totalViews": 51,
+        "totalVotes": 2,
+        "totalLines": 385,
+        "currentUrlSlug": "gemma-4-dev-agent-contract-first-1-agent-bundle",
+        "scriptVersionDateCreated": "2026-10-10T19:23:36.293Z",
+        "dateEvaluated": "2026-10-10T19:23:37.627Z",
+        "hasLinkedSubmission": true,
+        "cardImageUrl": "https://www.kaggleusercontent.com/kf/357147785/eyJhbGciOiJkaXIiLCJlbmMiOiJBMTI4Q0JDLUhTMjU2In0..F6agXq0Zlc-AeOnAoZ1icA.txepvfoZ5VevA8jtdxIBxMvnkmsWD6vnk3FBdlnpYn6l43GrnZv0UfrkpCbdHM1fYPw8LAYBgnsnD7vwGk4eoXKRIOHeT9B_C3IRXQbh_drYeH8Vzz577IRCjsczkq_l2fSQDC3BXv_2ZhJ7sn3QS05itPKYDrnZ-0DPn3WcCQDGnl9YGcWDyLZ73bUa5nYehS8UwZ5LgVmzDWhIStC_1YtW_2HCyp_K8vt9oAjCi8OKOW3HvwOHK9qZopnZRH0qjjCeUnCfrBEOG4-zLeEHqLNqC2_LxCL_if1QZAaQFfWEyu-dBXLeDJC0q6P530f7YWoeuEkfsd1O4YWhWGC6chaNXfloFwDeZFApWM7r9E8VmgCyom-cJN3Gt40Itr38PeezXog1hyhamKOpuCvjW-ofUySi2QqoigYLTCJ_TknaO53iPMuGwF9C_VrTvpLs0YFEsI8YdG23ofVflqfga5nxeM2gSqnVOBoiPAJqRPJCkfr7ecfBc5NMHlEJG5UY15hgbZeA_tUTN9sU0pyhMcLWWoklwmpxQSMJ4k2bNf2VngiWNYs-7-84yd5lvG00fkhDP68FbtyckOMvWhNS1HNnwNiFe-Kj1TBzfKGdG6BEZv7A1ENqlc7XxWAAk4sGlkFnbu9JzDucAbzGJZx3ZA.wK6bJCaVY02QtTfD6tbKZA/__results___files/__results___11_0.png",
+        "lastRunTime": "2026-10-10T19:23:37.627Z",
+        "scriptUrl": "/code/nilanjansaha123/gemma-4-dev-agent-contract-first-1-agent-bundle",
+        "scriptCommentsUrl": "/code/nilanjansaha123/gemma-4-dev-agent-contract-first-1-agent-bundle/comments",
+        "scriptInputUrl": "/code/nilanjansaha123/gemma-4-dev-agent-contract-first-1-agent-bundle/input",
+        "scriptEditUrl": "/code/nilanjansaha123/gemma-4-dev-agent-contract-first-1-agent-bundle/edit",
+        "hasDataOutputFiles": true,
+        "dateCreated": "2026-10-10T19:19:45.641406400Z"
+      }
+    ]
+  }
+}

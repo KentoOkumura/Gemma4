@@ -1,0 +1,15 @@
+{
+  "ref": "leoprovorov/single-agent-anytime-patch",
+  "url": "https://www.kaggle.com/code/leoprovorov/single-agent-anytime-patch",
+  "retrieved_at": "2026-10-26T10:23:35.566644+00:00",
+  "listing": {
+    "ref": "leoprovorov/single-agent-anytime-patch",
+    "title": "♫ Single Agent Anytime Patch ",
+    "author": "AlekseiProvorov",
+    "lastRunTime": "2026-10-22 23:05:26.757000",
+    "totalVotes": "17"
+  },
+  "result": "pulled leoprovorov/single-agent-anytime-patch",
+  "path": "docs/notebooks/gemma-4-developer-agent/leoprovorov__single-agent-anytime-patch/snapshots/20261026/single-agent-anytime-patch.ipynb",
+  "sha256": "9689224fbc5ac465f9c425944ec264d65e520ab574c007625da8ec939610db8c"
+}

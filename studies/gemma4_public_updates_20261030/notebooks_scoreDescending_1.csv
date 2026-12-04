@@ -1,0 +1,102 @@
+Warning: Looks like you're using an outdated `kaggle` version (installed: 2.2.4), please consider upgrading to the latest version (2.2.5)
+ref,title,author,lastRunTime,totalVotes
+flexonafft/gemma-4-budget-aware-coding-agent-v2,Gemma 4 | Budget - Aware Coding Agent v2,Igor Zharov,2026-10-13 10:14:40.733000,396
+prvsiyan/gemma-and-the-shape-of-doubt,Gemma and the Shape of Doubt,prvsiyan,2026-10-28 19:23:52.927000,106
+leoprovorov/score-to-gemma-4,Score To🪩| Gemma 4,AlekseiProvorov,2026-10-29 19:01:50.807000,32
+jvnhonglei/gemma-4-superagent-reproduction,Gemma 4 SuperAgent Reproduction,sont,2026-10-14 05:33:08.933000,74
+victorzhong0110/gemma4-submission-pack-upstream-v8,gemma4-submission-pack-upstream-v8,Victor Zhong,2026-10-25 13:08:57.947000,0
+evgendvorkin/can-gemma-4-become-a-software-engineer,🐈‍⬛ Can Gemma 4 Become a Software Engineer?,Дворкин Евгений Владимирович,2026-10-29 16:58:50.033000,26
+dmitriigluzdov/gemma-4-task-soundness-serving-and-evaluation,"Gemma 4: Task Soundness, Serving and Evaluation",Dmitrii Gluzdov,2026-10-20 17:38:51.047000,113
+verracodeguacas/gemma-4-agent-budget-fit-single-agent,Gemma 4 Agent: Budget-Fit Single Agent,Wilmer E. Henao,2026-10-05 01:35:46.230000,226
+honghanhhh/gemma-4-baseline-lb-0-24,Gemma 4 Baseline | LB 0.24,Hanh Tran,2026-10-23 08:11:35.553000,64
+samvalladares/gemma-4-agent-budget-fit-single-agent,Gemma 4 Agent: Budget-Fit Single Agent,Hibachi Fried Rice,2026-10-11 18:42:37.357000,50
+nilanjansaha123/gemma-4-dev-agent-contract-first-1-agent-bundle,Gemma 4 Dev Agent:contract-first 1-agent bundle,Nilanjan_Saha123,2026-10-10 19:23:37.627000,4
+spiritofvishwakarma/gemma4-agent1,gemma4-agent1,Aditya Vishwakarma,2026-10-29 13:47:02.780000,1
+nilanjansaha123/gemma-4-v5,Gemma 4 v5,Nilanjan_Saha123,2026-10-12 21:51:00.333000,5
+lynnsakurai/gemma-4-budget-fit-agent-w-bounded-rescue,Gemma 4: Budget-Fit Agent w/ Bounded Rescue,Arlene,2026-10-24 08:36:08.807000,28
+dmitriigluzdov/gemma-4-public-agent-ideas-and-evidence,Gemma 4: Public Agent Ideas and Evidence,Dmitrii Gluzdov,2026-10-25 14:05:20.980000,40
+shorooghahmadi/gemma-4-budget-aware-agent-v10-v2,Gemma 4 Budget-Aware Agent V10-V2,Shoroogh Ahmadi,2026-10-25 07:20:26.190000,1
+leoprovorov/single-agent-anytime-patch,♫ Single Agent Anytime Patch ,AlekseiProvorov,2026-10-27 18:56:22.863000,17
+nihilisticneuralnet/gemma-4-developer-agent-direct-code-verifier,Gemma 4 Developer Agent: Direct Code Verifier,parthenos,2026-10-15 01:21:32.187000,15
+matterhorn3838/gemma-4-superagent,Gemma 4 SuperAgent,Matterhorn3838,2026-10-09 09:21:56.163000,67
+juna1013/gemma4-agent-submission,gemma4-agent-submission,Juna1013,2026-10-06 12:07:35.577000,28
+hanifnoerrofiq/patchsmith-gemma-4-developer-agent,Patchsmith | Gemma 4 Developer Agent,Hanif Noer Rofiq,2026-10-18 12:28:42.807000,5
+yiyu0716/g4-pack-yiyu-v19-fixed-trace-t7p5,g4-pack-yiyu-v19-fixed-trace-t7p5,yiyu0716,2026-10-08 09:06:21.760000,6
+lambdaderta/single-agent-tuning,Single-Agent tuning,lyambdadelta,2026-10-17 15:54:07.567000,3
+ozertuu/gemma-4-gold-submit,gemma-4-gold-submit,Ertuğrul Özer,2026-10-13 01:34:12.443000,1
+kaiwalyaatulraut/google-the-gemma-4,Google - The Gemma 4,KAIWALYA RAUT,2026-10-29 09:58:44.487000,1
+davis0178/gemma-4-agent-baseline,Gemma 4 Agent Baseline,Davis,2026-10-19 14:02:58.577000,17
+xiuchisun/gemma-4-agent-budget-fit-31b-mainline,Gemma 4 Agent Budget-Fit 31B Mainline,xiuchi sun,2026-10-22 08:09:32.697000,2
+yuvrajlamba01/gemma-4-developer-agent-sota-autonomous-swe-agent,Gemma 4 Developer Agent SOTA Autonomous SWE Agent,YuvrajLamba01,2026-10-22 12:05:50.063000,0
+boristown/03-kaggle-agent-optimization,03_kaggle_agent_optimization,暗黑AGI,2026-10-24 12:52:54.927000,9
+shorooghahmadi/budget-aware-v10-heredoc-edits,Budget-Aware V10 + Heredoc Edits,Shoroogh Ahmadi,2026-10-23 07:34:34.813000,0
+zhukovoleksiy/gemma-4-walkthrough-findings-submission,"Gemma 4 | Walkthrough, Findings & Submission",Oleksii Zhukov,2026-10-15 22:31:57.447000,96
+matterhorn3838/gemma-gemini-the-ultimate-duo,Gemma + Gemini - The Ultimate Duo,Matterhorn3838,2026-10-10 21:09:04.553000,40
+zhongyanxu/gemma-4-walkthrough-first-submission,Gemma 4 | Walkthrough & First Submission,Deian,2026-10-20 17:06:56.420000,0
+leoprovorov/gemma-4-the-complete-guide-expanded-full,📘Gemma-4 | The Complete Guide. Expanded full,AlekseiProvorov,2026-10-29 12:19:19.053000,16
+jingshuifu/gemma-4-dev-agent-budget-fit-v1,Gemma 4 Dev Agent: Budget-Fit v1,Jingshui Fu,2026-10-13 10:25:52.400000,1
+jingshuifu/gemma-4-dev-agent-lb024,Gemma 4 Dev Agent lb024,Jingshui Fu,2026-10-14 07:16:59.700000,1
+denpugovkin/gemma-4-same-check-before-and-after,"Gemma 4 | Same Check, Before and After",Den Pugovkin,2026-10-29 11:42:00.493000,5
+johnsonhk88/gemma-4-developer-agent-competition,Gemma 4 Developer Agent Competition,Johnson chong,2026-10-28 13:02:30.717000,0
+haosky1/gemma-4-dev-agent-contract-first-1-agent-bundle,Gemma 4 Dev Agent:contract-first 1-agent bundle,HaoSky1,2026-10-24 12:19:34.570000,0
+masumhuq/gemma4-saf-v11-run,gemma4-saf-v11-run,Masum Huq,2026-10-27 23:26:51.123000,0
+dheerajkr1a1a/gemma-4-idris-v24-e07-replica-byte-verified,Gemma 4 Idris v24 E07 replica (byte-verified),DHEERAJ KUMAR,2026-10-28 05:50:12.080000,0
+shipship/gemma-4-baseline-lb-0-24-fork,Gemma 4 Baseline LB 0.24 Fork,ship ship,2026-10-28 15:19:30.737000,2
+alfira17/the-gemma-4-developer-agent-competition,The Gemma 4 Developer Agent Competition,AILEFEIRE MUHATI,2026-10-24 08:04:35.550000,4
+kozykappa/gemma-4-robust-single-agent,Gemma 4 | Robust Single-Agent,Kozykorpesh,2026-10-25 16:11:46.363000,6
+lucifer19/agentic-counterexample-lab,Agentic | Counterexample Lab,Agent Trainer,2026-10-07 15:26:08.077000,12
+spiritofvishwakarma/gemma4-agent,gemma4-agent,Aditya Vishwakarma,2026-10-22 02:39:30.447000,0
+sushanthtiruvaipati/gemma4-swe-agent-v11-matterhorn,gemma4-swe-agent-v11-matterhorn,Sushanth Tiruvaipati,2026-10-13 06:17:01.947000,0
+ozertuu/gemma-4-v4-submit,gemma-4-v4-submit,Ertuğrul Özer,2026-10-17 01:39:24.537000,0
+icfoer/gemma4-developer-agent-lora-200-test,Gemma4_developer_agent_lora_200_test,icfoer,2026-10-19 19:49:19.050000,1
+rainycloudss/gemma-4-agent-apex-v16-tdd-reproducer,Gemma 4 Agent Apex V16 TDD Reproducer,rainy-cloudss,2026-10-18 19:10:23.993000,0
+victorzhong0110/gemma4-submission-pack-flexonafft-v10,gemma4-submission-pack-flexonafft-v10,Victor Zhong,2026-10-29 16:26:59.463000,2
+lucifer19/black-cat-swe-agent-pack-instinct,🐈‍⬛ Black Cat SWE Agent | Pack Instinct,Agent Trainer,2026-10-03 15:59:23.510000,142
+romanrozen/gemma-eda-baseline-for-a-start-lb-top-1,"GEMMA: EDA, Baseline for a start | LB TOP 1",Roman Rozen,2026-09-23 19:14:08.027000,235
+mizeroluckygall/pathfinder-gemma-4-agent-eda-baseline,Pathfinder  | Gemma 4 Agent: EDA + Baseline+,Mizero Lucky Gall,2026-09-25 19:41:46.330000,54
+kaitofukami/gemma4-agent-v8-shell,gemma4-agent-v8-shell,Kaito Fukami,2026-10-04 03:48:16.607000,2
+hitarthjain0/gemma-4-apex-budget-fit-single-agent,Gemma 4 Apex: Budget-Fit Single Agent,Hitarth Jain,2026-10-08 18:16:03.093000,4
+shorooghahmadi/gemma-4-budget-aware-agent-v10,Gemma 4 Budget-Aware Agent V10,Shoroogh Ahmadi,2026-10-22 07:05:37.750000,1
+nihilisticneuralnet/0-10-gemma-4-developer-agent-submission,[0.10]: Gemma 4 Developer Agent Submission,parthenos,2026-09-25 14:51:49.003000,26
+msama01/gemma-4-developer-agent-eda,GEMMA 4 developer agent EDA,Maram Ali,2026-09-26 13:57:42.033000,10
+hsiaosuan/gemma-developer-agent-0-13-submission,Gemma Developer Agent: 0.13 Submission,hsiaosuan,2026-10-04 04:11:45.303000,17
+navyaminocha/gemma4-pipeline,Gemma4-Pipeline,Navya Minocha,2026-10-29 19:37:47.477000,0
+mizeroluckygall/gemma-4-agent-eda-agent-validator,Gemma 4 Agent 🌟EDA + Agent + Validator,Mizero Lucky Gall,2026-09-25 06:24:30.270000,3
+twangygarlic449/gemma-super-basic,Gemma | Super Basic,TwangyGarlic449,2026-09-24 16:46:32.393000,9
+ahmadalalony/gemma-4-starter-inside-the-harness-e-63dd0e,🔬 Gemma 4 Starter | Inside the Harness + E 63dd0e,Ahmad Alalony,2026-09-30 08:56:43.883000,0
+kevlarzanderchi/gemma4-prompt-improvement-agent,Gemma4 Prompt Improvement Agent,KevlarZanderChi,2026-10-02 00:29:16.807000,1
+jek1wantaufik/gemma-4-developer-agent-lean,Gemma 4 Developer Agent - Lean,Jeki Wan Taufik,2026-10-02 02:11:43.060000,4
+liujiahua2358/gemma-4-v0-walkthrough-first-submission,Gemma 4-V0 | Walkthrough & First Submission,Liujiahua,2026-10-03 09:16:01.837000,1
+nilanjansaha123/gemma-4-agent-eda-adk-starter,🐈‍⬛ Gemma 4 Agent: EDA & ADK Starter,Nilanjan_Saha123,2026-09-25 09:23:42.003000,3
+harishyadav0506/black-cat-swe-agent,Black Cat SWE Agent ,Harish Yadav,2026-09-26 07:48:14.240000,1
+ckskaggle/g4ca-basv1-0,G4CA_Basv1.0,Chandan Kumar Barada,2026-09-29 17:34:14.367000,4
+tharunkumar369/gemma-4-developer-agent-top-1-master-baseline,Gemma 4 Developer Agent Top 1 Master Baseline,K.THARUN KUMAR,2026-09-28 10:33:37.260000,0
+lucifer19/agentic-verified-checkout-v2,Agentic | Verified Checkout v2,Agent Trainer,2026-10-06 21:31:36.320000,2
+starksource/getting-started-gemma-4-developer-agent,Getting Started - Gemma 4 Developer Agent,Soham Milind Petkar,2026-10-21 06:34:55.303000,0
+kiza123123/judgeguard-gemma-4-autonomous-developer-agent,JudgeGuard: Gemma 4 Autonomous Developer Agent,Kizabgd123,2026-10-16 05:04:08.390000,3
+spiritofvishwakarma/gemma4-small-agents,gemma4-small-agents,Aditya Vishwakarma,2026-10-29 11:53:32.353000,0
+ccuuuuy/dante-agent,Dante Agent,Dante,2026-10-09 06:54:47.267000,0
+haideptry/gemma-develop-first-try,Gemma develop first try,haideptry,2026-10-01 11:17:48.347000,26
+rishavae/gemma4,Gemma4,Rishav Yadav,2026-09-24 06:26:53.450000,3
+koushikkumardinda/gemma-4-developer-agent-end-to-end-adk-starter,Gemma 4 Developer Agent: End-to-End ADK Starter,KOUSHIK KUMAR DINDA,2026-09-26 04:36:21.523000,3
+tomaszszyrowski/gemma4-day1-baseline,Gemma4 Day1 Baseline,tomasz szyrowski,2026-09-27 14:39:27.153000,2
+eeshsaxena/gemma4-baseline-agent,Gemma4 Baseline Agent,Eesh,2026-09-30 07:27:14.697000,1
+taylorclark637/gemmagraph-swe-offline-code-graph-developer-agent,GemmaGraph-SWE: Offline Code-Graph Developer Agent,Taylor Clark,2026-10-10 04:36:15.897000,0
+nursrijan/gemma-4-swe-agent-complete-eda-adk-starter-kit,Gemma 4 SWE Agent: Complete EDA & ADK Starter Kit,Nur Srijan,2026-09-23 16:47:59.803000,53
+foysalemonshanto/gemma4-agent-advanced-eda,Gemma4 Agent Advanced EDA,FOYSAL,2026-09-23 17:22:12.210000,3
+yuki16/gemma4-devagent-graphtools-submission-v2,Gemma4_DevAgent_GraphTools_Submission_v2,yuki16,2026-09-24 02:46:54.463000,2
+avikdas567/dual-space-spectral-graph-swe-agent-for-gemma-4,Dual-Space Spectral Graph SWE Agent for Gemma 4,Avik Das,2026-09-24 09:04:08.407000,22
+chaitanyajamble/google-the-gemma-4-developer-agent-2,Google - The Gemma 4 Developer Agent 2,Chaitanya Jamble,2026-09-24 06:56:02.227000,4
+busyaprime/119-of-129-sound-the-gemma-4-grader-rebuilt,"119 of 129 sound: the Gemma 4 grader, rebuilt",Akmal Xodarev (Busya PRIME),2026-09-26 15:40:46.413000,6
+nursrijan/gemma-4-devagent-graph-reasoning-and-swe-engine,Gemma 4 DevAgent - Graph Reasoning and SWE Engine,Nur Srijan,2026-09-24 16:07:13.263000,3
+tuynnguynee/notebook057a67b5a8,notebook057a67b5a8,Tuyên Nguyễn ,2026-09-24 11:21:40.967000,2
+chaitanyajamble/the-gemma-4-developer-agent-google,The Gemma 4 Developer Agent- Google,Chaitanya Jamble,2026-09-24 12:17:05.513000,6
+tuyennguyen21pt/mainmainmain,mainmainmain,Tuyên Nguyễn,2026-09-26 01:13:07.857000,8
+woldywei/gemma4-graph-coverage-audit,Gemma4 Graph Coverage Audit,woldy,2026-09-24 14:53:33.253000,2
+woldywei/gemma4-graph-localization-bench,Gemma4 Graph Localization Bench,woldy,2026-09-24 14:59:36.310000,2
+woldywei/gemma4-repaired-graphs-regen,Gemma4 Repaired Graphs Regen,woldy,2026-09-24 15:14:07.853000,2
+woldywei/gemma4-localization-repaired,Gemma4 Localization Repaired,woldy,2026-09-24 16:10:12.040000,3
+ryanholbrook/getting-started-gemma-4-developer-agent,Getting Started - Gemma 4 Developer Agent,Ryan Holbrook,2026-10-12 21:17:01.633000,2067
+woldywei/gemma4-rq4-query-encoding,Gemma4 RQ4 Query Encoding,woldy,2026-09-24 16:47:45.510000,2
+sayandeepghosh/gemma-4-paper-track-async-codegraph-resource,Gemma 4 Paper Track Async Codegraph Resource,Sayandeep Ghosh,2026-09-24 19:08:21.560000,2
+zzgtylors/graphloc-can-gemma-4-pick-the-code-to-change,GraphLoc: can Gemma 4 pick the code to change?,zzgtylors,2026-09-25 14:19:52.043000,1

@@ -1,0 +1,93 @@
+{"notebooks": {"dateRun": 371, "scoreDescending": 200, "voteCount": 100}, "topics": 279}
+751104 2026-10-20 19:12:03.947000 🌟Bonus Prize: Small Model Development ($10,000)
+751707 2026-10-22 15:01:25.535000 -p no:anyio and four other scorer conventions make about a quarter of real fixes unpassable
+751339 2026-10-21 13:18:53.695000 "Notebook Threw Exception" on a non-LoRA submission that validates and compiles locally
+753524 2026-10-28 12:48:48.691000 How noisy is the public score? 58 tasks, 1 task = 0.017 (simulation + leaderboard stats)
+753793 2026-10-29 10:16:52.407000 Is LoRA really helpful?
+752848 2026-10-26 15:09:24.994000 Why does nobody have a score of over 0.24?
+753613 2026-10-28 18:58:37.297000 This Competition stinks
+753624 2026-10-28 19:18:06.705000 Graph and embedding generation pipeline 
+751311 2026-10-21 10:30:59.727000 Request to hosts: inference kernels
+753521 2026-10-28 12:38:01.418000 Scorer's vLLM 0.19.1 drops Gemma 4 tool calls emitted before the thought channel closes (MRE)
+752875 2026-10-26 16:33:56.859000 RUNNING FOR 21 hr . NOW WHAT IS HAPPENING ? 
+753499 2026-10-28 10:54:12.237000 Test-set problem statements: issue text or PR description?
+753488 2026-10-28 08:59:10.398000 want to fine tune the gemma 4 31B model but need computing no worrires 
+753389 2026-10-28 01:39:36.890000 Looking for a big-box teammate — Gemma 4 Developer Agent
+753388 2026-10-28 01:39:03.447000 Anyone Have Success Loading LoRAs onto Gemma E4B?
+753084 2026-10-27 04:21:37.425000 Submission still running after 24+ hours, is this normal?
+753277 2026-10-27 19:05:35.541000 Gemma's Copying Bug: A One-Tensor Repair
+753225 2026-10-27 16:33:15.798000 Compaction summary call ignores the submission's temperature, top_p and top_k
+751487 2026-10-21 20:32:20 Local eval in a scorer-like sandbox: gold patches pass on 127/129 public tasks (was 52)
+753058 2026-10-27 02:16:55.730000 Request to rerun submission #57646906 ("Notebook Timeout" after 25h in queue — exact same zip succeeded the day before as #57611023)
+752797 2026-10-26 11:01:52.467000 Lora finetuning
+752693 2026-10-25 23:19:14.807000 Interested in teaming up? Please read our public Gemma smoke-test Code first
+751674 2026-10-22 12:57:46.742000 How can we test the same Docker isolation used by the scorer 
+752672 2026-10-25 21:14:17.433000 Local notebook evaluation imports the installed package instead of the snapshot for some repos
+752671 2026-10-25 20:53:07.504000 Check your agent config locally before you submit
+752128 2026-10-23 18:46:50.812000  E4B submission returned "Submission Scoring Error: incorrect format"
+752513 2026-10-25 07:02:46.445000 Rerunning "Notebook threw exception" notebooks
+752511 2026-10-25 06:54:50.314000 Practical lessons: keeping a Gemma 4 agent inside time and tool-call budgets (what we changed after a timeout)
+752490 2026-10-25 05:02:48.175000 Scorer sandbox/runtime parity and traceback request for unchanged 31B baseline
+752312 2026-10-24 11:33:31.731000 Upvote if you have no success with LoRA so far, downvote otherwise
+752017 2026-10-23 12:55:44.413000 Current scorer contract: charged time limit, compaction settings, and repository split
+751760 2026-10-22 17:58:28.624000 Difficult part in this competition is dealing with wheels, agree or not?
+752282 2026-10-24 08:09:46.638000 The submission with directory entries fails
+752239 2026-10-24 03:12:20.575000 LoRA adapters on smaller variants (12B / E4B / E2B): confirmed on the scorer’s vLLM 0.19.1?
+752220 2026-10-24 00:37:25.436000 Two Final Submissions: is the private score the better of the two?
+751973 2026-10-23 09:15:01.183000 Our whole entry is public: configs, local runs, hidden scores (Apache-2.0)
+751986 2026-10-23 10:34:56.680000 Ay update on the search_similar_code tool ?
+751959 2026-10-23 07:44:58.697000 [Open Benchmark Suite - 10.0 Usability] Trap-25 Bug Traps, 300 SWE Loop Pairs & W4A16 <|think|> Budget Sweep for Gemma 4 Agents
+751944 2026-10-23 06:05:23.483000 training datasets for SWE agents
+751872 2026-10-23 00:05:56.258000 Two consecutive "unhandled error" submissions with a prompt-only bundle that is byte-identical to a public 0.17–0.24 recipe — could a host share the traceback?
+750974 2026-10-20 11:01:52.730000 31B vs 12B vs E4B with the same agent files: a local comparison
+751596 2026-10-22 05:40:02.089000 SFT / distillation LoRAs on Gemma 4 31B: loss falls a lot, solve rate doesn’t move. What would you try next?
+751560 2026-10-22 01:16:43.894000 Request: let skill scripts reach the code-graph data
+750345 2026-10-17 21:01:41.218000 Calibrating in a notebook? About a third of the fastapi tasks cannot pass there (missing test dependencies)
+750713 2026-10-19 16:32:03.309000 Fine-tuning Gemma 4 31B on 1,500 agent trajectories: LoRA scaling, budgets, and why my adapter lost to the base model
+750961 2026-10-20 09:47:41.170000 Has anyone achieved reliable gains from LoRA trajectory SFT on Gemma 4 coding agents?
+751264 2026-10-21 06:47:07.753000 ServerStartupError: Inference server did not become healthy within 1200s.
+750887 2026-10-20 02:07:21.938000 Submission with a skill scored 0.00 with no error
+750905 2026-10-20 04:32:39.634000 Submission stuck in judging
+750350 2026-10-17 21:45:13.070000 Submission with a skill scored 0.00 with no error: do skills still work on the scorer?
+750933 2026-10-20 07:04:28.582000 Day 1 of doing this competition on 4090 
+750907 2026-10-20 04:39:28.259000 Looking for 1–2 teammates — TPU eval engine that matches the scorer + LoRA pipeline (0.17)
+750753 2026-10-19 18:17:43.880000 Bug Report with 5 Issues
+750270 2026-10-17 14:31:04.351000 How to format the training data for SFT ?
+750597 2026-10-19 05:47:26.902000 If training Gemma4 31b, which checkpoint are people using: unquantized or the competition checkpoint? 
+750496 2026-10-18 15:14:35.615000 Architectural Questions for 0.22 - 0.24+ Single-Agent Configurations
+750670 2026-10-19 12:58:43.179000 Submission 57367196: Notebook Threw Exception - request for failing stage
+750622 2026-10-19 07:53:22.006000 Submission 57361964 got “Submission Scoring Error” — is it covered by the queue recovery?
+750521 2026-10-18 17:28:24.746000 Different public scores from an identical submission ZIP - reproducibility question
+750573 2026-10-18 23:45:17.154000 OOD-45: 45 post-release tasks to check if your agent's local score carries over
+750509 2026-10-18 16:27:24.085000 Scorer test environment: published image resolves 0/64 fastapi reference patches
+750493 2026-10-18 14:46:13.199000 Notebook threw exception errors 😭😔
+750490 2026-10-18 13:57:10.191000 budget warning from harness - can it be given for all tool responses?
+750253 2026-10-17 13:22:54.990000 [Observation] Pytest 8 Incompatibility with Legacy `httpbin` Fixture in `psf/requests` Tasks
+750175 2026-10-17 04:50:05.912000  Does patch verification include existing regression tests outside test_patch?
+750169 2026-10-17 04:02:24.959000 Notebook Timeout
+TOP VOTES
+ryanholbrook/getting-started-gemma-4-developer-agent 2026-10-12 21:17:01.633000 2067
+flexonafft/gemma-4-budget-aware-coding-agent-v2 2026-10-13 10:14:40.733000 396
+romanrozen/gemma-eda-baseline-for-a-start-lb-top-1 2026-09-23 19:14:08.027000 235
+verracodeguacas/gemma-4-agent-budget-fit-single-agent 2026-10-05 01:35:46.230000 226
+lucifer19/black-cat-swe-agent-pack-instinct 2026-10-03 15:59:23.510000 142
+dmitriigluzdov/gemma-4-task-soundness-serving-and-evaluation 2026-10-20 17:38:51.047000 113
+prvsiyan/gemma-and-the-shape-of-doubt 2026-10-28 19:23:52.927000 106
+zhukovoleksiy/gemma-4-walkthrough-findings-submission 2026-10-15 22:31:57.447000 96
+jvnhonglei/gemma-4-superagent-reproduction 2026-10-14 05:33:08.933000 74
+matterhorn3838/gemma-4-superagent 2026-10-09 09:21:56.163000 67
+honghanhhh/gemma-4-baseline-lb-0-24 2026-10-23 08:11:35.553000 64
+mizeroluckygall/pathfinder-gemma-4-agent-eda-baseline 2026-09-25 19:41:46.330000 54
+nursrijan/gemma-4-swe-agent-complete-eda-adk-starter-kit 2026-09-23 16:47:59.803000 53
+ryanholbrook/gemma-4-developer-agent-small-model-leaderboard 2026-10-28 23:57:00.847000 50
+samvalladares/gemma-4-agent-budget-fit-single-agent 2026-10-11 18:42:37.357000 50
+manuelgagofernandez/google-the-gemma-4-developer-agent-competition 2026-09-24 23:08:43.890000 45
+dmitriigluzdov/gemma-4-public-agent-ideas-and-evidence 2026-10-25 14:05:20.980000 40
+matterhorn3838/gemma-gemini-the-ultimate-duo 2026-10-10 21:09:04.553000 40
+hitarthjain0/gemma-4-patch-berserker-evaluate-then-submit 2026-10-11 11:38:49.333000 32
+leoprovorov/gemma-4-the-complete-guide-expanded 2026-10-12 18:44:19.463000 32
+leoprovorov/score-to-gemma-4 2026-10-29 19:01:50.807000 32
+lynnsakurai/gemma-4-budget-fit-agent-w-bounded-rescue 2026-10-24 08:36:08.807000 28
+juna1013/gemma4-agent-submission 2026-10-06 12:07:35.577000 28
+avikdas567/gemma-4-ast-graph-augmented-swe-multi-agent-system 2026-09-26 15:46:26.540000 26
+nihilisticneuralnet/0-10-gemma-4-developer-agent-submission 2026-09-25 14:51:49.003000 26

@@ -1,0 +1,62 @@
+{
+  "retrieved_at": "2026-10-17T09:26:55.761676+00:00",
+  "request": {
+    "kernelIds": [
+      136903560
+    ],
+    "wantOutputFiles": false,
+    "unauthorizedAccessBehavior": "RETURN_NOTHING",
+    "deletedAccessBehavior": "RETURN_NOTHING",
+    "excludeResultsFilesOutputs": true,
+    "includeInvalidDataSources": false,
+    "outputFileTypes": []
+  },
+  "data": {
+    "kernels": [
+      {
+        "author": {
+          "id": 35698864,
+          "displayName": "Juna1013",
+          "userName": "juna1013",
+          "thumbnailUrl": "https://storage.googleapis.com/kaggle-avatars/thumbnails/35698864-kg.jpg?t=2026-07-19-14-04-17",
+          "profileUrl": "/juna1013",
+          "performanceTier": "CONTRIBUTOR",
+          "thumbnailName": "35698864-kg.jpg?t=2026-07-19-14-04-17"
+        },
+        "dataSources": [
+          {
+            "reference": {
+              "sourceId": 149921
+            },
+            "name": "Google - The Gemma 4 Developer Agent Competition",
+            "dataSourceUrl": "/competitions/gemma-4-developer-agent",
+            "thumbnailUrl": "https://storage.googleapis.com/kaggle-competitions/kaggle/149921/logos/thumb76_76.png?GoogleAccessId=web-data@kaggle-161607.iam.gserviceaccount.com&Expires=1792274994&Signature=kCXmQMMwDRjwRg2LFawEQLNXvfzacHnrUlWc2QTK%2F1cCRV%2FBjNdoHs3Rtt9txjewZhNtdwYgvI8lH07L6pmFuUKEBfphdXS0ZUgbPI%2ByGhWpckIUMyDf9P5hVbEiUhE0Ts5jggNLtjzbbxcRJB624eeBQ3CX4h1%2FWlFe%2BnOT12r1RafwoX3DQ%2B8%2Fy6Cg5u3tSg9zAYLp5pl5rmUAzWIeTErleQ%2Fpr0Ht0iIURuVjPMfVftczFbRR%2Bmaai0xwX%2Fjd0eOqzhqFidxBy3TYGPJgnaJrfnmUwYh9A1jaacP3M3qQWhZgvd55jHCEDtcmxOgMZMN5F28v7UgcsNq9fipiLA%3D%3D&t=2026-08-07-17-13-03"
+          }
+        ],
+        "id": 136903560,
+        "scriptVersionId": 355744946,
+        "languageName": "Python",
+        "aceLanguageName": "python",
+        "isNotebook": true,
+        "bestPublicScore": 0.17,
+        "lastRunExecutionTimeSeconds": 25,
+        "medal": "BRONZE",
+        "title": "gemma4-agent-submission",
+        "totalViews": 428,
+        "totalVotes": 28,
+        "totalLines": 458,
+        "currentUrlSlug": "gemma4-agent-submission",
+        "scriptVersionDateCreated": "2026-10-06T12:07:34.263Z",
+        "dateEvaluated": "2026-10-06T12:07:35.577Z",
+        "hasLinkedSubmission": true,
+        "lastRunTime": "2026-10-06T12:07:35.577Z",
+        "scriptUrl": "/code/juna1013/gemma4-agent-submission",
+        "scriptCommentsUrl": "/code/juna1013/gemma4-agent-submission/comments",
+        "scriptInputUrl": "/code/juna1013/gemma4-agent-submission/input",
+        "scriptEditUrl": "/code/juna1013/gemma4-agent-submission/edit",
+        "hasDataOutputFiles": true,
+        "dateCreated": "2026-10-03T11:50:22.687330800Z"
+      }
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "ref": "dariushafshar/gemma-4-most-run-public-config-averages-10-58",
+  "url": "https://www.kaggle.com/code/dariushafshar/gemma-4-most-run-public-config-averages-10-58",
+  "retrieved_at": "2026-10-26T10:24:22.146735+00:00",
+  "listing": {
+    "ref": "dariushafshar/gemma-4-most-run-public-config-averages-10-58",
+    "title": "Gemma 4: Most-Run Public Config Averages 10/58",
+    "author": "Dariush Afshar",
+    "lastRunTime": "2026-10-22 12:40:36.737000",
+    "totalVotes": "1"
+  },
+  "result": "pulled dariushafshar/gemma-4-most-run-public-config-averages-10-58 -> /home/kento/work/kaggle/Gemma4/docs/notebooks/gemma-4-developer-agent/dariushafshar__gemma-4-most-run-public-config-averages-10-58",
+  "path": "docs/notebooks/gemma-4-developer-agent/dariushafshar__gemma-4-most-run-public-config-averages-10-58/gemma-4-most-run-public-config-averages-10-58.ipynb",
+  "sha256": "5f76d4e02f64cd883ba38164ac66ed7e52e653ab168d04f8faea688692c45fa8"
+}

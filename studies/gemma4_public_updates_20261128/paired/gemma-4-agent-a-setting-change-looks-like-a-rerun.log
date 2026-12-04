@@ -1,0 +1,62 @@
+[{"stream_name":"stderr","time":8.840806953,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.840891523,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.840898694,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.840901554,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":9.611262555,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.611299404,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.611305467,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.611308463,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":13.861858199,"data":"582 agent runs, 81 distinct public tasks, 8 paired tests\n"}
+,{"stream_name":"stdout","time":13.861892615,"data":"41 submissions, 35 scored\n"}
+,{"stream_name":"stdout","time":14.060022507,"data":"all 81 task ids are among the 129 public tasks in /kaggle/input/gemma-4-developer-agent/tasks.jsonl\n"}
+,{"stream_name":"stdout","time":14.117539217,"data":"tool self-checks passed\n"}
+,{"stream_name":"stdout","time":14.286571449,"data":"8 paired tests, 291 task pairs, 582 agent runs\n"}
+,{"stream_name":"stdout","time":14.67206688,"data":"\n"}
+,{"stream_name":"stdout","time":14.672106451,"data":"fast: runs = cardsampling (8/23), preamble (8/24), t20_run1 (17/43), t20_run2 (18/43), think1024 (10/23), think2048 (7/20)\n"}
+,{"stream_name":"stdout","time":14.691135091,"data":"fast: pooled rerun discordance 26 of 352 task comparisons = 0.074\n"}
+,{"stream_name":"stdout","time":14.691173163,"data":"fast: 43 tasks with 2+ runs: never resolved 22, always resolved 14, flipping 7\n"}
+,{"stream_name":"stdout","time":14.69117891,"data":"\n"}
+,{"stream_name":"stdout","time":14.691182968,"data":"t20: runs = qfix (18/43), t20_run1 (20/43), t20_run2 (19/43)\n"}
+,{"stream_name":"stdout","time":14.701627546,"data":"t20: pooled rerun discordance 16 of 129 task comparisons = 0.124\n"}
+,{"stream_name":"stdout","time":14.701666206,"data":"t20: 43 tasks with 2+ runs: never resolved 20, always resolved 15, flipping 8\n"}
+,{"stream_name":"stdout","time":14.701672459,"data":"\n"}
+,{"stream_name":"stdout","time":14.701676214,"data":"rerun (A/A) discordance, both bundles: 42 of 481 = 0.087\n"}
+,{"stream_name":"stdout","time":14.701680243,"data":"rerun discordance, two Modal runs only: 6 of 86 = 0.070\n"}
+,{"stream_name":"stdout","time":14.701684306,"data":"control-vs-arm (A/B) discordance, six tests: 20 of 195 = 0.103\n"}
+,{"stream_name":"stdout","time":14.701688302,"data":"A/B against A/A discordance, Fisher exact p = 0.56 (task comparisons within a bundle are not independent; read as descriptive)\n"}
+,{"stream_name":"stdout","time":15.512633628,"data":"rich_3480: fast resolved 0 of 6 runs, mean 504 s; bundles with the timeout-20 line resolved 4 of 4, mean 352 s\n"}
+,{"stream_name":"stdout","time":15.512673014,"data":"rich_3480, with against without the line: Fisher exact p = 0.0048\n"}
+,{"stream_name":"stdout","time":15.512679952,"data":"\n"}
+,{"stream_name":"stdout","time":15.512683973,"data":"hidden-set budget: 12 h / about 120 tasks = 360 s per task, sandbox setup included\n"}
+,{"stream_name":"stdout","time":15.748961487,"data":"calls above 1,000 completion tokens: 5.5% of calls, 24.1% of call seconds (r = 0.78)\n"}
+,{"stream_name":"stdout","time":15.74903687,"data":"adapter serving cost per call: cold +8.3%, warm +11.3%\n"}
+,{"stream_name":"stdout","time":15.95116703,"data":"Fisher exact p = 0.0008. Easy tasks get edited early, so this is an association, not the effect of editing early.\n"}
+,{"stream_name":"stdout","time":15.951203134,"data":"The prompt that tried to force it: 0 of 24 resolved, 22 runs left no diff, mean 50 s and 1.6 tool calls per run\n"}
+,{"stream_name":"stdout","time":16.054260014,"data":"identical files redrawn: 6 bundles, 27 scored draws, pooled SD 1.33 tasks (21 degrees of freedom)\n"}
+,{"stream_name":"stdout","time":16.054296586,"data":"the four 31B v2-family bundles alone: 21 scored draws, pooled SD 1.46 tasks\n"}
+,{"stream_name":"stdout","time":16.054301865,"data":"fast: local flip variance 2.27 on 43 tasks -\u003e SD 1.51 tasks; scaled to 58 tasks: 1.75\n"}
+,{"stream_name":"stdout","time":16.054306737,"data":"t20: local flip variance 2.67 on 43 tasks -\u003e SD 1.63 tasks; scaled to 58 tasks: 1.90\n"}
+,{"stream_name":"stdout","time":16.054311248,"data":"for comparison, independent coin flips at a 0.16 rate would give SD 2.79 tasks\n"}
+,{"stream_name":"stdout","time":16.054315218,"data":"\n"}
+,{"stream_name":"stdout","time":16.054319054,"data":"board, t20 against fast: means 9.45 vs 8.75 tasks over 11 and 4 draws, Welch p = 0.49\n"}
+,{"stream_name":"stdout","time":16.175744366,"data":"runtime failures, thinking 4096 against 1024: Fisher exact p = 0.55\n"}
+,{"stream_name":"stdout","time":16.695404835,"data":"one pass over 43 paired tasks has 80% power only for a gain of 0.250 or more: 10.8 of 43 tasks, 14.5 of 58\n"}
+,{"stream_name":"stdout","time":16.695443468,"data":"t20_run1: observed 3 vs 0 discordant on 43 pairs, exact p = 0.25\n"}
+,{"stream_name":"stdout","time":16.695448827,"data":"t20_pooled: observed 6 vs 2 discordant on 86 pairs, exact p = 0.29\n"}
+,{"stream_name":"stdout","time":17.055753936,"data":"apply_changes self-check passed\n"}
+,{"stream_name":"stdout","time":17.141206007,"data":"43 numbers quoted in the text match the values computed above\n"}
+,{"stream_name":"stderr","time":20.816988626,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":20.817019472,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":21.002235697,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":21.002279714,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":22.011832001,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":22.133397489,"data":"[NbConvertApp] Writing 580446 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":25.445048726,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":26.340433724,"data":"[NbConvertApp] Support files will be in __results___files/\n"}
+,{"stream_name":"stderr","time":26.34047103,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":26.340791022,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":26.340977673,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":26.341198633,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":26.341548255,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":26.341890443,"data":"[NbConvertApp] Writing 629580 bytes to __results__.html\n"}
+]

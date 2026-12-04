@@ -1,0 +1,5 @@
+Configuration,Resolved / 31,Mean (s),95th percentile (s),Agent timeouts,Other agent errors,120 × mean (h)
+Budget-fit single agent,9/31,348.99204639552704,489.317279453855,6,0,11.633068213184234
+Budget-aware prompt,9/31,359.58612916955065,489.77865586429834,6,1,11.986204305651688
+Budget-fit + edit-fallback and file-shortlist tools,8/31,373.66890144044714,489.6322867902927,9,0,12.455630048014905
+Budget-aware + edit-fallback and file-shortlist tools,8/31,390.51387790656617,491.66209356766194,13,0,13.017129263552205

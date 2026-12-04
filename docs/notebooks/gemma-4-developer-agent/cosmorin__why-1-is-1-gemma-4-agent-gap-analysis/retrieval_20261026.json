@@ -1,0 +1,15 @@
+{
+  "ref": "cosmorin/why-1-is-1-gemma-4-agent-gap-analysis",
+  "url": "https://www.kaggle.com/code/cosmorin/why-1-is-1-gemma-4-agent-gap-analysis",
+  "retrieved_at": "2026-10-26T10:24:33.064400+00:00",
+  "listing": {
+    "ref": "cosmorin/why-1-is-1-gemma-4-agent-gap-analysis",
+    "title": "Why #1 Is #1 — Gemma 4 Agent Gap Analysis",
+    "author": "cosmorin",
+    "lastRunTime": "2026-10-25 14:02:54.013000",
+    "totalVotes": "0"
+  },
+  "result": "pulled cosmorin/why-1-is-1-gemma-4-agent-gap-analysis -> /home/kento/work/kaggle/Gemma4/docs/notebooks/gemma-4-developer-agent/cosmorin__why-1-is-1-gemma-4-agent-gap-analysis",
+  "path": "docs/notebooks/gemma-4-developer-agent/cosmorin__why-1-is-1-gemma-4-agent-gap-analysis/why-1-is-1-gemma-4-agent-gap-analysis.ipynb",
+  "sha256": "8bd2a9fcbbbc73537802058a6d89e130d7cb12b621b7b56214424a922e8d9fa3"
+}

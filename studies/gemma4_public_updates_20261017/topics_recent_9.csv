@@ -1,0 +1,22 @@
+id,title,authorName,commentCount,votes,postDate
+744924,Test on a Small Public Sample and Share Full Logs,,3,2,2026-10-01 13:19:46.431000
+744678,"""'>' not supported between instances of 'int' and 'str'"". Is this same for everyone?",,4,2,2026-09-30 18:50:40.605000
+744965,gpu outage causing submission failure ,,0,2,2026-10-01 16:42:49.828000
+744941,Public code sharing via a Notebook or Dataset linked from a paper-track Writeup,,0,0,2026-10-01 14:38:48.413000
+744813,"Submission 56722466 (2026-10-01 00:00 UTC) also ended with ""Notebook Threw Exception"" and no score. ",,1,3,2026-10-01 02:48:53.926000
+744861,"Same submission failed twice with ""Notebook Threw Exception"" within minutes (Sep 30 and Oct 1), no adapters",,1,2,2026-10-01 08:10:21.082000
+743531,Local Models (E4B/E2B) possible? Separate LB likely?,,5,5,2026-09-26 06:45:03.051000
+744889,Does patch validation import the edited src/ package for Requests tasks?,,0,0,2026-10-01 09:03:30.881000
+744805,"Submission 56740049: Notebook Threw Exception, no score, prompt-text-only change",,0,6,2026-10-01 01:57:50.965000
+744802,Submission 56739788: Notebook Threw Exception after successful official-harness smoke,,0,3,2026-10-01 01:35:56.834000
+744611,How are you running local evaluations?,,1,2,2026-09-30 14:27:08.057000
+744153,Get an error trying to submit a zip,,1,3,2026-09-28 20:05:58.908000
+744566,thinking_budget and seed are missing from HTTP requests in my wheelhouse test,,3,1,2026-09-30 10:12:12.580000
+744577,ONLY ONE search_similar_code call can blow your context up,,2,1,2026-09-30 11:02:21.025000
+743186,"Suggestions on infra for post training, SFT, and RL?",,2,4,2026-09-25 06:08:35.794000
+744319,How well do your CV and LB correlate?,,4,11,2026-09-29 11:32:01.507000
+744589,is the harness compatible with TPU build ?,,0,1,2026-09-30 12:25:27.615000
+744133,We can submit skills correct ?,,3,0,2026-09-28 18:58:01.396000
+744355,Official images per task?,,0,2,2026-09-29 14:13:47.549000
+744258,Does one scoring run cover both hidden partitions (~240 tasks) in the 12-hour window?,,1,0,2026-09-29 05:46:51.416000
+Next Page Token = 10

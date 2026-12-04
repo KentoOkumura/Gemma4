@@ -1,0 +1,69 @@
+{
+  "task_ids": [
+    "requests_7309",
+    "fastapi_14349",
+    "fastapi_13713",
+    "requests_6589"
+  ],
+  "events": [
+    {
+      "kernel_version": 9,
+      "instance_id": "requests_7309",
+      "request_id": "chatcmpl-a87691b041c07a87",
+      "recorded_at": "2026-10-21T04:58:48.279526+00:00",
+      "kind": "confirmed_parser_hang"
+    },
+    {
+      "kernel_version": 10,
+      "instance_id": "fastapi_14349",
+      "request_id": "chatcmpl-b59446e0261031ac",
+      "recorded_at": "2026-10-21T09:18:00.861402+00:00",
+      "kind": "nonprogress_guard_triggered",
+      "started_at": "2026-10-21T09:12:32.172857+00:00",
+      "finished_at": "2026-10-21T09:19:19.537296+00:00",
+      "started_file": "artifacts/kaggle_inference_v10/artifacts/full_generation_v6/budget_control_local_edit/tasks/1ea6a6f177aea8bb147a2a16/agent/attempt_001/started.json",
+      "started_sha256": "202af652eb5b43d8886c0e06fe01cba21bcb883965ebee22bc9832c868159aa9",
+      "result_sha256": "15b422370fd32c25ce404a6135f15d59b89041f965e04e4b19c37e23eae75922"
+    },
+    {
+      "kernel_version": 10,
+      "instance_id": "fastapi_13713",
+      "request_id": "chatcmpl-b5f077559f0a5e0f",
+      "recorded_at": "2026-10-21T11:50:57.412920+00:00",
+      "kind": "nonprogress_guard_triggered",
+      "started_at": "2026-10-21T11:47:23.499365+00:00",
+      "finished_at": "2026-10-21T11:55:27.563339+00:00",
+      "started_file": "artifacts/kaggle_inference_v10/artifacts/full_generation_v6/budget_control_local_edit/tasks/e7a527e36f119787a228610e/agent/attempt_001/started.json",
+      "started_sha256": "dcec5282e757486ed64186b5fcb4f6126ddffa56056331797d757b099621a3f6",
+      "result_sha256": "1e8b0a7254e73c8c0f872afe1cc1197c9f74c4652b5cac31c880785b4f783ad5"
+    },
+    {
+      "kernel_version": 10,
+      "instance_id": "requests_6589",
+      "request_id": "chatcmpl-9d8cdc183bd9e4df",
+      "recorded_at": "2026-10-21T14:49:37.600023+00:00",
+      "kind": "nonprogress_guard_triggered",
+      "started_at": "2026-10-21T14:48:01.056941+00:00",
+      "finished_at": "2026-10-21T14:55:09.606368+00:00",
+      "started_file": "artifacts/kaggle_inference_v10/artifacts/full_generation_v6/budget_control_local_edit/tasks/84199ee14dafea13274b8dd8/agent/attempt_001/started.json",
+      "started_sha256": "86179d7aaf099b666c03edb1ebe70500129f7b2bad2d491c842aaa91988b9c6c",
+      "result_sha256": "efa3b8731122f44a6ea62f9ab8ea88ed3703a7d1ab9bb4775bcf5e0f9cfc11c6"
+    },
+    {
+      "kernel_version": 10,
+      "instance_id": "requests_6589",
+      "request_id": "chatcmpl-95348803719b6226",
+      "recorded_at": "2026-10-21T14:52:54.616816+00:00",
+      "kind": "nonprogress_guard_triggered",
+      "started_at": "2026-10-21T14:48:01.056941+00:00",
+      "finished_at": "2026-10-21T14:55:09.606368+00:00",
+      "started_file": "artifacts/kaggle_inference_v10/artifacts/full_generation_v6/budget_control_local_edit/tasks/84199ee14dafea13274b8dd8/agent/attempt_001/started.json",
+      "started_sha256": "86179d7aaf099b666c03edb1ebe70500129f7b2bad2d491c842aaa91988b9c6c",
+      "result_sha256": "efa3b8731122f44a6ea62f9ab8ea88ed3703a7d1ab9bb4775bcf5e0f9cfc11c6"
+    }
+  ],
+  "selection": "Confirmed v9 parser hang and v10 nonprogress guard events only",
+  "v10_raw_capture": "artifacts/kaggle_inference_v10/artifacts/full_generation_v6/budget_control_local_edit/sessions/2026-10-21T06-33-34.318665+00-00/raw_calls/capture-197.jsonl",
+  "v10_raw_capture_sha256": "a10e7509f1e4229f272fbdb47b0056b860eac9d4a91c8e357de3a2b0571285c4",
+  "v9_fixture_sha256": "3a7929c3fddba420adb6bd0151f21b1b6c089e22f81cf90f742fd2db63bdc434"
+}

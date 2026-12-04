@@ -1,0 +1,15 @@
+{
+  "ref": "fatayomichael/gemma4-code-graph-audit-and-localization-benchmark",
+  "url": "https://www.kaggle.com/code/fatayomichael/gemma4-code-graph-audit-and-localization-benchmark",
+  "retrieved_at": "2026-10-17T09:08:08.208248+00:00",
+  "listing": {
+    "ref": "fatayomichael/gemma4-code-graph-audit-and-localization-benchmark",
+    "title": "Gemma4 code graph audit and localization benchmark",
+    "author": "Fatayo Michael",
+    "lastRunTime": "2026-10-15 15:41:17.390000",
+    "totalVotes": "0"
+  },
+  "result": "pulled fatayomichael/gemma4-code-graph-audit-and-localization-benchmark -> /home/kento/work/kaggle/Gemma4/docs/notebooks/gemma-4-developer-agent/fatayomichael__gemma4-code-graph-audit-and-localization-benchmark",
+  "path": "docs/notebooks/gemma-4-developer-agent/fatayomichael__gemma4-code-graph-audit-and-localization-benchmark/gemma4-code-graph-audit-and-localization-benchmark.ipynb",
+  "sha256": "f8d1d68f4f840d9ba1942efd79bf9a56dcae035b938116d36fd32911309abbad"
+}

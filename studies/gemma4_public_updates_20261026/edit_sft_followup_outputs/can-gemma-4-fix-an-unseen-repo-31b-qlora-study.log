@@ -1,0 +1,629 @@
+[{"stream_name":"stderr","time":12.557959749,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":12.558046552,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":12.558051602,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":12.558054218,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":13.35942396,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":13.359464743,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":13.359470864,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":13.359474701,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":14.885560768,"data":"Notebook revision: bounded-training-file-upload-2026-09-28\n"}
+,{"stream_name":"stdout","time":14.885622853,"data":"Development issues: 129 | repositories: {'fastapi/fastapi': 67, 'psf/requests': 13, 'Textualize/rich': 48, 'encode/httpx': 1}\n"}
+,{"stream_name":"stdout","time":21.537674986,"data":"Processing /kaggle/input/datasets/metric/gemma-4-developer-agent-wheelhouse/adk_submission-0.2.11-py3-none-any.whl\n"}
+,{"stream_name":"stdout","time":21.740135969,"data":"Processing /kaggle/input/datasets/metric/gemma-4-developer-agent-wheelhouse/adk_submission-0.2.11-py3-none-any.whl\n"}
+,{"stream_name":"stdout","time":21.754988344,"data":"Collecting unsloth==2026.9.11\n"}
+,{"stream_name":"stdout","time":21.812179699,"data":"  Downloading unsloth-2026.9.11-py3-none-any.whl.metadata (81 kB)\n"}
+,{"stream_name":"stdout","time":21.854245077,"data":"     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 81.1/81.1 kB 1.8 MB/s eta 0:00:00\n"}
+,{"stream_name":"stdout","time":21.957193306,"data":"Collecting unsloth==2026.9.11\n"}
+,{"stream_name":"stdout","time":21.957234637,"data":"  Downloading unsloth-2026.9.11-py3-none-any.whl.metadata (81 kB)\n"}
+,{"stream_name":"stdout","time":21.95724313,"data":"     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 81.1/81.1 kB 1.8 MB/s eta 0:00:00\n"}
+,{"stream_name":"stdout","time":22.51713958,"data":"Collecting unsloth_zoo==2026.9.7\n"}
+,{"stream_name":"stdout","time":22.532030593,"data":"  Downloading unsloth_zoo-2026.9.7-py3-none-any.whl.metadata (33 kB)\n"}
+,{"stream_name":"stdout","time":22.692731442,"data":"Collecting transformers==5.5.0\n"}
+,{"stream_name":"stdout","time":22.70762726,"data":"  Downloading transformers-5.5.0-py3-none-any.whl.metadata (32 kB)\n"}
+,{"stream_name":"stdout","time":22.71926228,"data":"Collecting unsloth_zoo==2026.9.7\n"}
+,{"stream_name":"stdout","time":22.719290704,"data":"  Downloading unsloth_zoo-2026.9.7-py3-none-any.whl.metadata (33 kB)\n"}
+,{"stream_name":"stdout","time":22.719294905,"data":"Collecting transformers==5.5.0\n"}
+,{"stream_name":"stdout","time":22.719297392,"data":"  Downloading transformers-5.5.0-py3-none-any.whl.metadata (32 kB)\n"}
+,{"stream_name":"stdout","time":22.877029529,"data":"Collecting trl==0.24.0\n"}
+,{"stream_name":"stdout","time":22.8926059,"data":"  Downloading trl-0.24.0-py3-none-any.whl.metadata (11 kB)\n"}
+,{"stream_name":"stdout","time":23.003086607,"data":"Collecting google-adk==1.36.1\n"}
+,{"stream_name":"stdout","time":23.017877084,"data":"  Downloading google_adk-1.36.1-py3-none-any.whl.metadata (15 kB)\n"}
+,{"stream_name":"stdout","time":23.079003024,"data":"Collecting trl==0.24.0\n"}
+,{"stream_name":"stdout","time":23.079032203,"data":"  Downloading trl-0.24.0-py3-none-any.whl.metadata (11 kB)\n"}
+,{"stream_name":"stdout","time":23.079037716,"data":"Collecting google-adk==1.36.1\n"}
+,{"stream_name":"stdout","time":23.079041593,"data":"  Downloading google_adk-1.36.1-py3-none-any.whl.metadata (15 kB)\n"}
+,{"stream_name":"stdout","time":23.121295026,"data":"Requirement already satisfied: wheel\u003e=0.42.0 in /usr/local/lib/python3.12/dist-packages (from unsloth==2026.9.11) (0.47.0)\n"}
+,{"stream_name":"stdout","time":23.12238402,"data":"Requirement already satisfied: packaging in /usr/local/lib/python3.12/dist-packages (from unsloth==2026.9.11) (26.1)\n"}
+,{"stream_name":"stdout","time":23.124510225,"data":"Requirement already satisfied: torch\u003c2.13.0,\u003e=2.4.0 in /usr/local/lib/python3.12/dist-packages (from unsloth==2026.9.11) (2.10.0+cu128)\n"}
+,{"stream_name":"stdout","time":23.125613662,"data":"Requirement already satisfied: torchvision in /usr/local/lib/python3.12/dist-packages (from unsloth==2026.9.11) (0.25.0+cu128)\n"}
+,{"stream_name":"stdout","time":23.131810113,"data":"Requirement already satisfied: numpy in /usr/local/lib/python3.12/dist-packages (from unsloth==2026.9.11) (2.0.2)\n"}
+,{"stream_name":"stdout","time":23.134857447999998,"data":"Requirement already satisfied: tqdm in /usr/local/lib/python3.12/dist-packages (from unsloth==2026.9.11) (4.67.3)\n"}
+,{"stream_name":"stdout","time":23.136533361,"data":"Requirement already satisfied: psutil in /usr/local/lib/python3.12/dist-packages (from unsloth==2026.9.11) (5.9.5)\n"}
+,{"stream_name":"stdout","time":23.224659815,"data":"Collecting tyro (from unsloth==2026.9.11)\n"}
+,{"stream_name":"stdout","time":23.248707436,"data":"  Downloading tyro-1.0.16-py3-none-any.whl.metadata (12 kB)\n"}
+,{"stream_name":"stdout","time":23.269665409,"data":"Requirement already satisfied: protobuf in /usr/local/lib/python3.12/dist-packages (from unsloth==2026.9.11) (5.29.5)\n"}
+,{"stream_name":"stdout","time":23.323267009,"data":"Requirement already satisfied: wheel\u003e=0.42.0 in /usr/local/lib/python3.12/dist-packages (from unsloth==2026.9.11) (0.47.0)\n"}
+,{"stream_name":"stdout","time":23.323287969,"data":"Requirement already satisfied: packaging in /usr/local/lib/python3.12/dist-packages (from unsloth==2026.9.11) (26.1)\n"}
+,{"stream_name":"stdout","time":23.323292829,"data":"Requirement already satisfied: torch\u003c2.13.0,\u003e=2.4.0 in /usr/local/lib/python3.12/dist-packages (from unsloth==2026.9.11) (2.10.0+cu128)\n"}
+,{"stream_name":"stdout","time":23.323477338,"data":"Requirement already satisfied: torchvision in /usr/local/lib/python3.12/dist-packages (from unsloth==2026.9.11) (0.25.0+cu128)\n"}
+,{"stream_name":"stdout","time":23.323485069,"data":"Requirement already satisfied: numpy in /usr/local/lib/python3.12/dist-packages (from unsloth==2026.9.11) (2.0.2)\n"}
+,{"stream_name":"stdout","time":23.323488845,"data":"Requirement already satisfied: tqdm in /usr/local/lib/python3.12/dist-packages (from unsloth==2026.9.11) (4.67.3)\n"}
+,{"stream_name":"stdout","time":23.323492773,"data":"Requirement already satisfied: psutil in /usr/local/lib/python3.12/dist-packages (from unsloth==2026.9.11) (5.9.5)\n"}
+,{"stream_name":"stdout","time":23.323508579,"data":"Collecting tyro (from unsloth==2026.9.11)\n"}
+,{"stream_name":"stdout","time":23.323512734,"data":"  Downloading tyro-1.0.16-py3-none-any.whl.metadata (12 kB)\n"}
+,{"stream_name":"stdout","time":23.323516418,"data":"Requirement already satisfied: protobuf in /usr/local/lib/python3.12/dist-packages (from unsloth==2026.9.11) (5.29.5)\n"}
+,{"stream_name":"stdout","time":23.358878991,"data":"Collecting xformers\u003e=0.0.27.post2 (from unsloth==2026.9.11)\n"}
+,{"stream_name":"stdout","time":23.374096446,"data":"  Downloading xformers-0.0.35-py39-none-manylinux_2_28_x86_64.whl.metadata (1.2 kB)\n"}
+,{"stream_name":"stdout","time":23.446683209,"data":"Collecting bitsandbytes!=0.46.0,!=0.48.0,\u003e=0.45.5 (from unsloth==2026.9.11)\n"}
+,{"stream_name":"stdout","time":23.461260678,"data":"  Downloading bitsandbytes-0.50.2-py3-none-manylinux_2_24_x86_64.whl.metadata (10 kB)\n"}
+,{"stream_name":"stdout","time":23.479991483,"data":"Requirement already satisfied: triton\u003e=3.0.0 in /usr/local/lib/python3.12/dist-packages (from unsloth==2026.9.11) (3.6.0)\n"}
+,{"stream_name":"stdout","time":23.481444573,"data":"Requirement already satisfied: sentencepiece\u003e=0.2.0 in /usr/local/lib/python3.12/dist-packages (from unsloth==2026.9.11) (0.2.1)\n"}
+,{"stream_name":"stdout","time":23.560900013,"data":"Collecting xformers\u003e=0.0.27.post2 (from unsloth==2026.9.11)\n"}
+,{"stream_name":"stdout","time":23.560925326,"data":"  Downloading xformers-0.0.35-py39-none-manylinux_2_28_x86_64.whl.metadata (1.2 kB)\n"}
+,{"stream_name":"stdout","time":23.560930807,"data":"Collecting bitsandbytes!=0.46.0,!=0.48.0,\u003e=0.45.5 (from unsloth==2026.9.11)\n"}
+,{"stream_name":"stdout","time":23.560934722,"data":"  Downloading bitsandbytes-0.50.2-py3-none-manylinux_2_24_x86_64.whl.metadata (10 kB)\n"}
+,{"stream_name":"stdout","time":23.560938452,"data":"Requirement already satisfied: triton\u003e=3.0.0 in /usr/local/lib/python3.12/dist-packages (from unsloth==2026.9.11) (3.6.0)\n"}
+,{"stream_name":"stdout","time":23.56094253,"data":"Requirement already satisfied: sentencepiece\u003e=0.2.0 in /usr/local/lib/python3.12/dist-packages (from unsloth==2026.9.11) (0.2.1)\n"}
+,{"stream_name":"stdout","time":23.574320079,"data":"Collecting datasets!=4.0.*,!=4.1.0,\u003c4.4.0,\u003e=3.4.1 (from unsloth==2026.9.11)\n"}
+,{"stream_name":"stdout","time":23.589712076,"data":"  Downloading datasets-4.3.0-py3-none-any.whl.metadata (18 kB)\n"}
+,{"stream_name":"stdout","time":23.626736264,"data":"Requirement already satisfied: accelerate\u003e=0.34.1 in /usr/local/lib/python3.12/dist-packages (from unsloth==2026.9.11) (1.13.0)\n"}
+,{"stream_name":"stdout","time":23.628362416999998,"data":"Requirement already satisfied: peft!=0.11.0,\u003e=0.18.0 in /usr/local/lib/python3.12/dist-packages (from unsloth==2026.9.11) (0.19.1)\n"}
+,{"stream_name":"stdout","time":23.63030419,"data":"Requirement already satisfied: huggingface_hub\u003e=0.34.0 in /usr/local/lib/python3.12/dist-packages (from unsloth==2026.9.11) (1.11.0)\n"}
+,{"stream_name":"stdout","time":23.717781482,"data":"Collecting hf_transfer (from unsloth==2026.9.11)\n"}
+,{"stream_name":"stdout","time":23.732829807,"data":"  Downloading hf_transfer-0.1.9-cp38-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (1.7 kB)\n"}
+,{"stream_name":"stdout","time":23.749193597,"data":"Requirement already satisfied: diffusers in /usr/local/lib/python3.12/dist-packages (from unsloth==2026.9.11) (0.37.1)\n"}
+,{"stream_name":"stdout","time":23.776522751,"data":"Collecting datasets!=4.0.*,!=4.1.0,\u003c4.4.0,\u003e=3.4.1 (from unsloth==2026.9.11)\n"}
+,{"stream_name":"stdout","time":23.776555942999998,"data":"  Downloading datasets-4.3.0-py3-none-any.whl.metadata (18 kB)\n"}
+,{"stream_name":"stdout","time":23.776561561,"data":"Requirement already satisfied: accelerate\u003e=0.34.1 in /usr/local/lib/python3.12/dist-packages (from unsloth==2026.9.11) (1.13.0)\n"}
+,{"stream_name":"stdout","time":23.776566028,"data":"Requirement already satisfied: peft!=0.11.0,\u003e=0.18.0 in /usr/local/lib/python3.12/dist-packages (from unsloth==2026.9.11) (0.19.1)\n"}
+,{"stream_name":"stdout","time":23.776580025,"data":"Requirement already satisfied: huggingface_hub\u003e=0.34.0 in /usr/local/lib/python3.12/dist-packages (from unsloth==2026.9.11) (1.11.0)\n"}
+,{"stream_name":"stdout","time":23.776583863,"data":"Collecting hf_transfer (from unsloth==2026.9.11)\n"}
+,{"stream_name":"stdout","time":23.776587244,"data":"  Downloading hf_transfer-0.1.9-cp38-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (1.7 kB)\n"}
+,{"stream_name":"stdout","time":23.776590798,"data":"Requirement already satisfied: diffusers in /usr/local/lib/python3.12/dist-packages (from unsloth==2026.9.11) (0.37.1)\n"}
+,{"stream_name":"stdout","time":23.839244853,"data":"Requirement already satisfied: typer\u003e=0.12.0 in /usr/local/lib/python3.12/dist-packages (from unsloth==2026.9.11) (0.24.2)\n"}
+,{"stream_name":"stdout","time":23.841866314,"data":"Requirement already satisfied: pydantic in /usr/local/lib/python3.12/dist-packages (from unsloth==2026.9.11) (2.12.3)\n"}
+,{"stream_name":"stdout","time":23.843083694,"data":"Requirement already satisfied: pyyaml in /usr/local/lib/python3.12/dist-packages (from unsloth==2026.9.11) (6.0.3)\n"}
+,{"stream_name":"stdout","time":23.844108237,"data":"Requirement already satisfied: nest-asyncio in /usr/local/lib/python3.12/dist-packages (from unsloth==2026.9.11) (1.6.0)\n"}
+,{"stream_name":"stdout","time":23.894192365,"data":"Collecting structlog\u003e=24.1.0 (from unsloth==2026.9.11)\n"}
+,{"stream_name":"stdout","time":23.908127519,"data":"  Downloading structlog-26.1.0-py3-none-any.whl.metadata (9.7 kB)\n"}
+,{"stream_name":"stdout","time":23.929812733,"data":"Requirement already satisfied: click\u003e=8.0 in /usr/local/lib/python3.12/dist-packages (from unsloth==2026.9.11) (8.3.3)\n"}
+,{"stream_name":"stdout","time":23.931471609,"data":"Requirement already satisfied: rich in /usr/local/lib/python3.12/dist-packages (from unsloth==2026.9.11) (13.9.4)\n"}
+,{"stream_name":"stdout","time":23.991649532,"data":"Collecting torchao\u003e=0.13.0 (from unsloth_zoo==2026.9.7)\n"}
+,{"stream_name":"stdout","time":24.007341762,"data":"  Downloading torchao-0.18.0-cp310-abi3-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (21 kB)\n"}
+,{"stream_name":"stdout","time":24.041201969,"data":"Requirement already satisfied: typer\u003e=0.12.0 in /usr/local/lib/python3.12/dist-packages (from unsloth==2026.9.11) (0.24.2)\n"}
+,{"stream_name":"stdout","time":24.041270155,"data":"Requirement already satisfied: pydantic in /usr/local/lib/python3.12/dist-packages (from unsloth==2026.9.11) (2.12.3)\n"}
+,{"stream_name":"stdout","time":24.041280397,"data":"Requirement already satisfied: pyyaml in /usr/local/lib/python3.12/dist-packages (from unsloth==2026.9.11) (6.0.3)\n"}
+,{"stream_name":"stdout","time":24.041285495,"data":"Requirement already satisfied: nest-asyncio in /usr/local/lib/python3.12/dist-packages (from unsloth==2026.9.11) (1.6.0)\n"}
+,{"stream_name":"stdout","time":24.041289819,"data":"Collecting structlog\u003e=24.1.0 (from unsloth==2026.9.11)\n"}
+,{"stream_name":"stdout","time":24.041294378,"data":"  Downloading structlog-26.1.0-py3-none-any.whl.metadata (9.7 kB)\n"}
+,{"stream_name":"stdout","time":24.041303874,"data":"Requirement already satisfied: click\u003e=8.0 in /usr/local/lib/python3.12/dist-packages (from unsloth==2026.9.11) (8.3.3)\n"}
+,{"stream_name":"stdout","time":24.041307598,"data":"Requirement already satisfied: rich in /usr/local/lib/python3.12/dist-packages (from unsloth==2026.9.11) (13.9.4)\n"}
+,{"stream_name":"stdout","time":24.041310449,"data":"Collecting torchao\u003e=0.13.0 (from unsloth_zoo==2026.9.7)\n"}
+,{"stream_name":"stdout","time":24.041313336,"data":"  Downloading torchao-0.18.0-cp310-abi3-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (21 kB)\n"}
+,{"stream_name":"stdout","time":24.077570015,"data":"Collecting cut_cross_entropy (from unsloth_zoo==2026.9.7)\n"}
+,{"stream_name":"stdout","time":24.093747515,"data":"  Downloading cut_cross_entropy-25.1.1-py3-none-any.whl.metadata (9.3 kB)\n"}
+,{"stream_name":"stdout","time":24.204258263,"data":"Requirement already satisfied: pillow in /usr/local/lib/python3.12/dist-packages (from unsloth_zoo==2026.9.7) (11.3.0)\n"}
+,{"stream_name":"stdout","time":24.206198296,"data":"Requirement already satisfied: regex in /usr/local/lib/python3.12/dist-packages (from unsloth_zoo==2026.9.7) (2025.11.3)\n"}
+,{"stream_name":"stdout","time":24.279738105,"data":"Collecting cut_cross_entropy (from unsloth_zoo==2026.9.7)\n"}
+,{"stream_name":"stdout","time":24.279759231,"data":"  Downloading cut_cross_entropy-25.1.1-py3-none-any.whl.metadata (9.3 kB)\n"}
+,{"stream_name":"stdout","time":24.279765553,"data":"Requirement already satisfied: pillow in /usr/local/lib/python3.12/dist-packages (from unsloth_zoo==2026.9.7) (11.3.0)\n"}
+,{"stream_name":"stdout","time":24.279770445,"data":"Requirement already satisfied: regex in /usr/local/lib/python3.12/dist-packages (from unsloth_zoo==2026.9.7) (2025.11.3)\n"}
+,{"stream_name":"stdout","time":24.403567434,"data":"Collecting msgspec (from unsloth_zoo==2026.9.7)\n"}
+,{"stream_name":"stdout","time":24.417862748,"data":"  Downloading msgspec-0.21.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (5.8 kB)\n"}
+,{"stream_name":"stdout","time":24.435884707,"data":"Requirement already satisfied: typing_extensions in /usr/local/lib/python3.12/dist-packages (from unsloth_zoo==2026.9.7) (4.15.0)\n"}
+,{"stream_name":"stdout","time":24.436978297,"data":"Requirement already satisfied: filelock in /usr/local/lib/python3.12/dist-packages (from unsloth_zoo==2026.9.7) (3.29.0)\n"}
+,{"stream_name":"stdout","time":24.465144895,"data":"Requirement already satisfied: tokenizers\u003c=0.23.0,\u003e=0.22.0 in /usr/local/lib/python3.12/dist-packages (from transformers==5.5.0) (0.22.2)\n"}
+,{"stream_name":"stdout","time":24.466993298,"data":"Requirement already satisfied: safetensors\u003e=0.4.3 in /usr/local/lib/python3.12/dist-packages (from transformers==5.5.0) (0.7.0)\n"}
+,{"stream_name":"stdout","time":24.586423963,"data":"Requirement already satisfied: aiosqlite\u003e=0.21 in /usr/local/lib/python3.12/dist-packages (from google-adk==1.36.1) (0.22.1)\n"}
+,{"stream_name":"stdout","time":24.58762605,"data":"Requirement already satisfied: anyio\u003c5,\u003e=4.9 in /usr/local/lib/python3.12/dist-packages (from google-adk==1.36.1) (4.13.0)\n"}
+,{"stream_name":"stdout","time":24.588977714,"data":"Requirement already satisfied: authlib\u003c2,\u003e=1.6.6 in /usr/local/lib/python3.12/dist-packages (from google-adk==1.36.1) (1.6.11)\n"}
+,{"stream_name":"stdout","time":24.591542769,"data":"Requirement already satisfied: fastapi\u003c1,\u003e=0.124.1 in /usr/local/lib/python3.12/dist-packages (from google-adk==1.36.1) (0.136.1)\n"}
+,{"stream_name":"stdout","time":24.592869107,"data":"Requirement already satisfied: google-api-python-client\u003c3,\u003e=2.157 in /usr/local/lib/python3.12/dist-packages (from google-adk==1.36.1) (2.194.0)\n"}
+,{"stream_name":"stdout","time":24.594469973,"data":"Requirement already satisfied: google-auth\u003e=2.47 in /usr/local/lib/python3.12/dist-packages (from google-auth[pyopenssl]\u003e=2.47-\u003egoogle-adk==1.36.1) (2.47.0)\n"}
+,{"stream_name":"stdout","time":24.598709213,"data":"Requirement already satisfied: google-cloud-aiplatform\u003c2,\u003e=1.148.1 in /usr/local/lib/python3.12/dist-packages (from google-cloud-aiplatform[agent-engines]\u003c2,\u003e=1.148.1-\u003egoogle-adk==1.36.1) (1.148.1)\n"}
+,{"stream_name":"stdout","time":24.601908287,"data":"Requirement already satisfied: google-cloud-bigquery\u003e=2.2 in /usr/local/lib/python3.12/dist-packages (from google-adk==1.36.1) (3.41.0)\n"}
+,{"stream_name":"stdout","time":24.605682626,"data":"Collecting msgspec (from unsloth_zoo==2026.9.7)\n"}
+,{"stream_name":"stdout","time":24.60570691,"data":"  Downloading msgspec-0.21.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (5.8 kB)\n"}
+,{"stream_name":"stdout","time":24.605712233,"data":"Requirement already satisfied: typing_extensions in /usr/local/lib/python3.12/dist-packages (from unsloth_zoo==2026.9.7) (4.15.0)\n"}
+,{"stream_name":"stdout","time":24.605717105,"data":"Requirement already satisfied: filelock in /usr/local/lib/python3.12/dist-packages (from unsloth_zoo==2026.9.7) (3.29.0)\n"}
+,{"stream_name":"stdout","time":24.605731237,"data":"Requirement already satisfied: tokenizers\u003c=0.23.0,\u003e=0.22.0 in /usr/local/lib/python3.12/dist-packages (from transformers==5.5.0) (0.22.2)\n"}
+,{"stream_name":"stdout","time":24.605735961,"data":"Requirement already satisfied: safetensors\u003e=0.4.3 in /usr/local/lib/python3.12/dist-packages (from transformers==5.5.0) (0.7.0)\n"}
+,{"stream_name":"stdout","time":24.60573995,"data":"Requirement already satisfied: aiosqlite\u003e=0.21 in /usr/local/lib/python3.12/dist-packages (from google-adk==1.36.1) (0.22.1)\n"}
+,{"stream_name":"stdout","time":24.605743918,"data":"Requirement already satisfied: anyio\u003c5,\u003e=4.9 in /usr/local/lib/python3.12/dist-packages (from google-adk==1.36.1) (4.13.0)\n"}
+,{"stream_name":"stdout","time":24.605748089,"data":"Requirement already satisfied: authlib\u003c2,\u003e=1.6.6 in /usr/local/lib/python3.12/dist-packages (from google-adk==1.36.1) (1.6.11)\n"}
+,{"stream_name":"stdout","time":24.605751849,"data":"Requirement already satisfied: fastapi\u003c1,\u003e=0.124.1 in /usr/local/lib/python3.12/dist-packages (from google-adk==1.36.1) (0.136.1)\n"}
+,{"stream_name":"stdout","time":24.605755358,"data":"Requirement already satisfied: google-api-python-client\u003c3,\u003e=2.157 in /usr/local/lib/python3.12/dist-packages (from google-adk==1.36.1) (2.194.0)\n"}
+,{"stream_name":"stdout","time":24.605759078,"data":"Requirement already satisfied: google-auth\u003e=2.47 in /usr/local/lib/python3.12/dist-packages (from google-auth[pyopenssl]\u003e=2.47-\u003egoogle-adk==1.36.1) (2.47.0)\n"}
+,{"stream_name":"stdout","time":24.605763414,"data":"Requirement already satisfied: google-cloud-aiplatform\u003c2,\u003e=1.148.1 in /usr/local/lib/python3.12/dist-packages (from google-cloud-aiplatform[agent-engines]\u003c2,\u003e=1.148.1-\u003egoogle-adk==1.36.1) (1.148.1)\n"}
+,{"stream_name":"stdout","time":24.605768591,"data":"Requirement already satisfied: google-cloud-bigquery\u003e=2.2 in /usr/local/lib/python3.12/dist-packages (from google-adk==1.36.1) (3.41.0)\n"}
+,{"stream_name":"stdout","time":24.674911039,"data":"Collecting google-cloud-bigquery-storage\u003e=2 (from google-adk==1.36.1)\n"}
+,{"stream_name":"stdout","time":24.692326242,"data":"  Downloading google_cloud_bigquery_storage-2.41.0-py3-none-any.whl.metadata (9.8 kB)\n"}
+,{"stream_name":"stdout","time":24.709959326,"data":"Requirement already satisfied: google-cloud-bigtable\u003e=2.32 in /usr/local/lib/python3.12/dist-packages (from google-adk==1.36.1) (2.36.0)\n"}
+,{"stream_name":"stdout","time":24.711410689,"data":"Requirement already satisfied: google-cloud-dataplex\u003c3,\u003e=1.7 in /usr/local/lib/python3.12/dist-packages (from google-adk==1.36.1) (2.18.0)\n"}
+,{"stream_name":"stdout","time":24.712830436,"data":"Requirement already satisfied: google-cloud-discoveryengine\u003c0.14,\u003e=0.13.12 in /usr/local/lib/python3.12/dist-packages (from google-adk==1.36.1) (0.13.12)\n"}
+,{"stream_name":"stdout","time":24.714504732,"data":"Requirement already satisfied: google-cloud-pubsub\u003c3,\u003e=2 in /usr/local/lib/python3.12/dist-packages (from google-adk==1.36.1) (2.37.0)\n"}
+,{"stream_name":"stdout","time":24.715946201,"data":"Requirement already satisfied: google-cloud-secret-manager\u003c3,\u003e=2.22 in /usr/local/lib/python3.12/dist-packages (from google-adk==1.36.1) (2.27.0)\n"}
+,{"stream_name":"stdout","time":24.717630449,"data":"Requirement already satisfied: google-cloud-spanner\u003c4,\u003e=3.56 in /usr/local/lib/python3.12/dist-packages (from google-adk==1.36.1) (3.65.0)\n"}
+,{"stream_name":"stdout","time":24.719037703,"data":"Requirement already satisfied: google-cloud-speech\u003c3,\u003e=2.30 in /usr/local/lib/python3.12/dist-packages (from google-adk==1.36.1) (2.38.0)\n"}
+,{"stream_name":"stdout","time":24.720737483,"data":"Requirement already satisfied: google-cloud-storage\u003c4,\u003e=2.18 in /usr/local/lib/python3.12/dist-packages (from google-adk==1.36.1) (3.10.1)\n"}
+,{"stream_name":"stdout","time":24.802659892,"data":"Collecting google-genai\u003c3,\u003e=2.9 (from google-adk==1.36.1)\n"}
+,{"stream_name":"stdout","time":24.816517379,"data":"  Downloading google_genai-2.25.0-py3-none-any.whl.metadata (56 kB)\n"}
+,{"stream_name":"stdout","time":24.837511092,"data":"     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 56.3/56.3 kB 2.5 MB/s eta 0:00:00\n"}
+,{"stream_name":"stdout","time":24.846258318,"data":"Requirement already satisfied: graphviz\u003c1,\u003e=0.20.2 in /usr/local/lib/python3.12/dist-packages (from google-adk==1.36.1) (0.21)\n"}
+,{"stream_name":"stdout","time":24.847681919,"data":"Requirement already satisfied: httpx\u003c1,\u003e=0.27 in /usr/local/lib/python3.12/dist-packages (from google-adk==1.36.1) (0.28.1)\n"}
+,{"stream_name":"stdout","time":24.849151827,"data":"Requirement already satisfied: jsonschema\u003c5,\u003e=4.23 in /usr/local/lib/python3.12/dist-packages (from google-adk==1.36.1) (4.26.0)\n"}
+,{"stream_name":"stdout","time":24.85056055,"data":"Requirement already satisfied: mcp\u003c2,\u003e=1.24 in /usr/local/lib/python3.12/dist-packages (from google-adk==1.36.1) (1.27.0)\n"}
+,{"stream_name":"stdout","time":24.851649378,"data":"Requirement already satisfied: opentelemetry-api\u003c=1.41.1,\u003e=1.36 in /usr/local/lib/python3.12/dist-packages (from google-adk==1.36.1) (1.38.0)\n"}
+,{"stream_name":"stdout","time":24.852974667,"data":"Requirement already satisfied: opentelemetry-exporter-gcp-logging\u003c=1.12.0a0,\u003e=1.9.0a0 in /usr/local/lib/python3.12/dist-packages (from google-adk==1.36.1) (1.11.0a0)\n"}
+,{"stream_name":"stdout","time":24.854245622,"data":"Requirement already satisfied: opentelemetry-exporter-gcp-monitoring\u003c2,\u003e=1.9.0a0 in /usr/local/lib/python3.12/dist-packages (from google-adk==1.36.1) (1.11.0a0)\n"}
+,{"stream_name":"stdout","time":24.855411865,"data":"Requirement already satisfied: opentelemetry-exporter-gcp-trace\u003c2,\u003e=1.9 in /usr/local/lib/python3.12/dist-packages (from google-adk==1.36.1) (1.11.0)\n"}
+,{"stream_name":"stdout","time":24.856568394,"data":"Requirement already satisfied: opentelemetry-exporter-otlp-proto-http\u003e=1.36 in /usr/local/lib/python3.12/dist-packages (from google-adk==1.36.1) (1.38.0)\n"}
+,{"stream_name":"stdout","time":24.857800316,"data":"Requirement already satisfied: opentelemetry-resourcedetector-gcp\u003c2,\u003e=1.9.0a0 in /usr/local/lib/python3.12/dist-packages (from google-adk==1.36.1) (1.11.0a0)\n"}
+,{"stream_name":"stdout","time":24.858955288,"data":"Requirement already satisfied: opentelemetry-sdk\u003c=1.41.1,\u003e=1.36 in /usr/local/lib/python3.12/dist-packages (from google-adk==1.36.1) (1.38.0)\n"}
+,{"stream_name":"stdout","time":24.860112182,"data":"Requirement already satisfied: pyarrow\u003e=14 in /usr/local/lib/python3.12/dist-packages (from google-adk==1.36.1) (24.0.0)\n"}
+,{"stream_name":"stdout","time":24.86247907,"data":"Requirement already satisfied: python-dateutil\u003c3,\u003e=2.9.0.post0 in /usr/local/lib/python3.12/dist-packages (from google-adk==1.36.1) (2.9.0.post0)\n"}
+,{"stream_name":"stdout","time":24.864544792,"data":"Requirement already satisfied: python-dotenv\u003c2,\u003e=1 in /usr/local/lib/python3.12/dist-packages (from google-adk==1.36.1) (1.2.2)\n"}
+,{"stream_name":"stdout","time":24.866887501,"data":"Requirement already satisfied: requests\u003c3,\u003e=2.32.4 in /usr/local/lib/python3.12/dist-packages (from google-adk==1.36.1) (2.32.4)\n"}
+,{"stream_name":"stdout","time":24.868645299,"data":"Requirement already satisfied: sqlalchemy\u003c3,\u003e=2 in /usr/local/lib/python3.12/dist-packages (from google-adk==1.36.1) (2.0.49)\n"}
+,{"stream_name":"stdout","time":24.870324616,"data":"Requirement already satisfied: sqlalchemy-spanner\u003e=1.14 in /usr/local/lib/python3.12/dist-packages (from google-adk==1.36.1) (1.17.3)\n"}
+,{"stream_name":"stdout","time":24.871843573,"data":"Requirement already satisfied: starlette\u003c1,\u003e=0.49.1 in /usr/local/lib/python3.12/dist-packages (from google-adk==1.36.1) (0.52.1)\n"}
+,{"stream_name":"stdout","time":24.873050749,"data":"Requirement already satisfied: tenacity\u003c10,\u003e=9 in /usr/local/lib/python3.12/dist-packages (from google-adk==1.36.1) (9.1.4)\n"}
+,{"stream_name":"stdout","time":24.87493653,"data":"Requirement already satisfied: tzlocal\u003c6,\u003e=5.3 in /usr/local/lib/python3.12/dist-packages (from google-adk==1.36.1) (5.3.1)\n"}
+,{"stream_name":"stdout","time":24.876437862,"data":"Requirement already satisfied: uvicorn\u003c1,\u003e=0.34 in /usr/local/lib/python3.12/dist-packages (from google-adk==1.36.1) (0.46.0)\n"}
+,{"stream_name":"stdout","time":24.877308108,"data":"Collecting google-cloud-bigquery-storage\u003e=2 (from google-adk==1.36.1)\n"}
+,{"stream_name":"stdout","time":24.877324358,"data":"  Downloading google_cloud_bigquery_storage-2.41.0-py3-none-any.whl.metadata (9.8 kB)\n"}
+,{"stream_name":"stdout","time":24.87732895,"data":"Requirement already satisfied: google-cloud-bigtable\u003e=2.32 in /usr/local/lib/python3.12/dist-packages (from google-adk==1.36.1) (2.36.0)\n"}
+,{"stream_name":"stdout","time":24.877333899,"data":"Requirement already satisfied: google-cloud-dataplex\u003c3,\u003e=1.7 in /usr/local/lib/python3.12/dist-packages (from google-adk==1.36.1) (2.18.0)\n"}
+,{"stream_name":"stdout","time":24.87733791,"data":"Requirement already satisfied: google-cloud-discoveryengine\u003c0.14,\u003e=0.13.12 in /usr/local/lib/python3.12/dist-packages (from google-adk==1.36.1) (0.13.12)\n"}
+,{"stream_name":"stdout","time":24.877342008,"data":"Requirement already satisfied: google-cloud-pubsub\u003c3,\u003e=2 in /usr/local/lib/python3.12/dist-packages (from google-adk==1.36.1) (2.37.0)\n"}
+,{"stream_name":"stdout","time":24.877346086,"data":"Requirement already satisfied: google-cloud-secret-manager\u003c3,\u003e=2.22 in /usr/local/lib/python3.12/dist-packages (from google-adk==1.36.1) (2.27.0)\n"}
+,{"stream_name":"stdout","time":24.877349604,"data":"Requirement already satisfied: google-cloud-spanner\u003c4,\u003e=3.56 in /usr/local/lib/python3.12/dist-packages (from google-adk==1.36.1) (3.65.0)\n"}
+,{"stream_name":"stdout","time":24.877353277,"data":"Requirement already satisfied: google-cloud-speech\u003c3,\u003e=2.30 in /usr/local/lib/python3.12/dist-packages (from google-adk==1.36.1) (2.38.0)\n"}
+,{"stream_name":"stdout","time":24.877357051,"data":"Requirement already satisfied: google-cloud-storage\u003c4,\u003e=2.18 in /usr/local/lib/python3.12/dist-packages (from google-adk==1.36.1) (3.10.1)\n"}
+,{"stream_name":"stdout","time":24.877361373,"data":"Collecting google-genai\u003c3,\u003e=2.9 (from google-adk==1.36.1)\n"}
+,{"stream_name":"stdout","time":24.877374385,"data":"  Downloading google_genai-2.25.0-py3-none-any.whl.metadata (56 kB)\n"}
+,{"stream_name":"stdout","time":24.877378413,"data":"     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 56.3/56.3 kB 2.5 MB/s eta 0:00:00\n"}
+,{"stream_name":"stdout","time":24.87738339,"data":"Requirement already satisfied: graphviz\u003c1,\u003e=0.20.2 in /usr/local/lib/python3.12/dist-packages (from google-adk==1.36.1) (0.21)\n"}
+,{"stream_name":"stdout","time":24.877387672,"data":"Requirement already satisfied: httpx\u003c1,\u003e=0.27 in /usr/local/lib/python3.12/dist-packages (from google-adk==1.36.1) (0.28.1)\n"}
+,{"stream_name":"stdout","time":24.877391713,"data":"Requirement already satisfied: jsonschema\u003c5,\u003e=4.23 in /usr/local/lib/python3.12/dist-packages (from google-adk==1.36.1) (4.26.0)\n"}
+,{"stream_name":"stdout","time":24.877396334,"data":"Requirement already satisfied: mcp\u003c2,\u003e=1.24 in /usr/local/lib/python3.12/dist-packages (from google-adk==1.36.1) (1.27.0)\n"}
+,{"stream_name":"stdout","time":24.877400002999998,"data":"Requirement already satisfied: opentelemetry-api\u003c=1.41.1,\u003e=1.36 in /usr/local/lib/python3.12/dist-packages (from google-adk==1.36.1) (1.38.0)\n"}
+,{"stream_name":"stdout","time":24.877404184,"data":"Requirement already satisfied: opentelemetry-exporter-gcp-logging\u003c=1.12.0a0,\u003e=1.9.0a0 in /usr/local/lib/python3.12/dist-packages (from google-adk==1.36.1) (1.11.0a0)\n"}
+,{"stream_name":"stdout","time":24.877408665,"data":"Requirement already satisfied: opentelemetry-exporter-gcp-monitoring\u003c2,\u003e=1.9.0a0 in /usr/local/lib/python3.12/dist-packages (from google-adk==1.36.1) (1.11.0a0)\n"}
+,{"stream_name":"stdout","time":24.877412847,"data":"Requirement already satisfied: opentelemetry-exporter-gcp-trace\u003c2,\u003e=1.9 in /usr/local/lib/python3.12/dist-packages (from google-adk==1.36.1) (1.11.0)\n"}
+,{"stream_name":"stdout","time":24.877416904,"data":"Requirement already satisfied: opentelemetry-exporter-otlp-proto-http\u003e=1.36 in /usr/local/lib/python3.12/dist-packages (from google-adk==1.36.1) (1.38.0)\n"}
+,{"stream_name":"stdout","time":24.877421425,"data":"Requirement already satisfied: opentelemetry-resourcedetector-gcp\u003c2,\u003e=1.9.0a0 in /usr/local/lib/python3.12/dist-packages (from google-adk==1.36.1) (1.11.0a0)\n"}
+,{"stream_name":"stdout","time":24.877425961,"data":"Requirement already satisfied: opentelemetry-sdk\u003c=1.41.1,\u003e=1.36 in /usr/local/lib/python3.12/dist-packages (from google-adk==1.36.1) (1.38.0)\n"}
+,{"stream_name":"stdout","time":24.877430098,"data":"Requirement already satisfied: pyarrow\u003e=14 in /usr/local/lib/python3.12/dist-packages (from google-adk==1.36.1) (24.0.0)\n"}
+,{"stream_name":"stdout","time":24.877434177,"data":"Requirement already satisfied: python-dateutil\u003c3,\u003e=2.9.0.post0 in /usr/local/lib/python3.12/dist-packages (from google-adk==1.36.1) (2.9.0.post0)\n"}
+,{"stream_name":"stdout","time":24.877437763,"data":"Requirement already satisfied: python-dotenv\u003c2,\u003e=1 in /usr/local/lib/python3.12/dist-packages (from google-adk==1.36.1) (1.2.2)\n"}
+,{"stream_name":"stdout","time":24.87744206,"data":"Requirement already satisfied: requests\u003c3,\u003e=2.32.4 in /usr/local/lib/python3.12/dist-packages (from google-adk==1.36.1) (2.32.4)\n"}
+,{"stream_name":"stdout","time":24.877445939,"data":"Requirement already satisfied: sqlalchemy\u003c3,\u003e=2 in /usr/local/lib/python3.12/dist-packages (from google-adk==1.36.1) (2.0.49)\n"}
+,{"stream_name":"stdout","time":24.877449615,"data":"Requirement already satisfied: sqlalchemy-spanner\u003e=1.14 in /usr/local/lib/python3.12/dist-packages (from google-adk==1.36.1) (1.17.3)\n"}
+,{"stream_name":"stdout","time":24.877457834,"data":"Requirement already satisfied: starlette\u003c1,\u003e=0.49.1 in /usr/local/lib/python3.12/dist-packages (from google-adk==1.36.1) (0.52.1)\n"}
+,{"stream_name":"stdout","time":24.877463619,"data":"Requirement already satisfied: tenacity\u003c10,\u003e=9 in /usr/local/lib/python3.12/dist-packages (from google-adk==1.36.1) (9.1.4)\n"}
+,{"stream_name":"stdout","time":24.877471542,"data":"Requirement already satisfied: tzlocal\u003c6,\u003e=5.3 in /usr/local/lib/python3.12/dist-packages (from google-adk==1.36.1) (5.3.1)\n"}
+,{"stream_name":"stdout","time":24.879383082,"data":"Requirement already satisfied: watchdog\u003c7,\u003e=6 in /usr/local/lib/python3.12/dist-packages (from google-adk==1.36.1) (6.0.0)\n"}
+,{"stream_name":"stdout","time":24.880707856,"data":"Requirement already satisfied: websockets\u003c16,\u003e=15.0.1 in /usr/local/lib/python3.12/dist-packages (from google-adk==1.36.1) (15.0.1)\n"}
+,{"stream_name":"stdout","time":24.910511147,"data":"Requirement already satisfied: idna\u003e=2.8 in /usr/local/lib/python3.12/dist-packages (from anyio\u003c5,\u003e=4.9-\u003egoogle-adk==1.36.1) (3.13)\n"}
+,{"stream_name":"stdout","time":24.913853079,"data":"Requirement already satisfied: cryptography in /usr/local/lib/python3.12/dist-packages (from authlib\u003c2,\u003e=1.6.6-\u003egoogle-adk==1.36.1) (43.0.3)\n"}
+,{"stream_name":"stdout","time":24.981803666,"data":"Collecting dill\u003c0.4.1,\u003e=0.3.0 (from datasets!=4.0.*,!=4.1.0,\u003c4.4.0,\u003e=3.4.1-\u003eunsloth==2026.9.11)\n"}
+,{"stream_name":"stdout","time":24.995720395,"data":"  Downloading dill-0.4.0-py3-none-any.whl.metadata (10 kB)\n"}
+,{"stream_name":"stdout","time":25.021342565,"data":"Requirement already satisfied: pandas in /usr/local/lib/python3.12/dist-packages (from datasets!=4.0.*,!=4.1.0,\u003c4.4.0,\u003e=3.4.1-\u003eunsloth==2026.9.11) (2.3.3)\n"}
+,{"stream_name":"stdout","time":25.025135531,"data":"Requirement already satisfied: xxhash in /usr/local/lib/python3.12/dist-packages (from datasets!=4.0.*,!=4.1.0,\u003c4.4.0,\u003e=3.4.1-\u003eunsloth==2026.9.11) (3.6.0)\n"}
+,{"stream_name":"stdout","time":25.026386771,"data":"Requirement already satisfied: multiprocess\u003c0.70.17 in /usr/local/lib/python3.12/dist-packages (from datasets!=4.0.*,!=4.1.0,\u003c4.4.0,\u003e=3.4.1-\u003eunsloth==2026.9.11) (0.70.16)\n"}
+,{"stream_name":"stdout","time":25.028763013,"data":"Requirement already satisfied: fsspec\u003c=2025.9.0,\u003e=2023.1.0 in /usr/local/lib/python3.12/dist-packages (from fsspec[http]\u003c=2025.9.0,\u003e=2023.1.0-\u003edatasets!=4.0.*,!=4.1.0,\u003c4.4.0,\u003e=3.4.1-\u003eunsloth==2026.9.11) (2025.3.0)\n"}
+,{"stream_name":"stdout","time":25.0392654,"data":"Requirement already satisfied: typing-inspection\u003e=0.4.2 in /usr/local/lib/python3.12/dist-packages (from fastapi\u003c1,\u003e=0.124.1-\u003egoogle-adk==1.36.1) (0.4.2)\n"}
+,{"stream_name":"stdout","time":25.040527615,"data":"Requirement already satisfied: annotated-doc\u003e=0.0.2 in /usr/local/lib/python3.12/dist-packages (from fastapi\u003c1,\u003e=0.124.1-\u003egoogle-adk==1.36.1) (0.0.4)\n"}
+,{"stream_name":"stdout","time":25.044863606,"data":"Requirement already satisfied: httplib2\u003c1.0.0,\u003e=0.19.0 in /usr/local/lib/python3.12/dist-packages (from google-api-python-client\u003c3,\u003e=2.157-\u003egoogle-adk==1.36.1) (0.31.2)\n"}
+,{"stream_name":"stdout","time":25.046538625,"data":"Requirement already satisfied: google-auth-httplib2\u003c1.0.0,\u003e=0.2.0 in /usr/local/lib/python3.12/dist-packages (from google-api-python-client\u003c3,\u003e=2.157-\u003egoogle-adk==1.36.1) (0.3.1)\n"}
+,{"stream_name":"stdout","time":25.047874198,"data":"Requirement already satisfied: google-api-core!=2.0.*,!=2.1.*,!=2.2.*,!=2.3.0,\u003c3.0.0,\u003e=1.31.5 in /usr/local/lib/python3.12/dist-packages (from google-api-python-client\u003c3,\u003e=2.157-\u003egoogle-adk==1.36.1) (2.30.3)\n"}
+,{"stream_name":"stdout","time":25.049044752,"data":"Requirement already satisfied: uritemplate\u003c5,\u003e=3.0.1 in /usr/local/lib/python3.12/dist-packages (from google-api-python-client\u003c3,\u003e=2.157-\u003egoogle-adk==1.36.1) (4.2.0)\n"}
+,{"stream_name":"stdout","time":25.055016921,"data":"Requirement already satisfied: pyasn1-modules\u003e=0.2.1 in /usr/local/lib/python3.12/dist-packages (from google-auth\u003e=2.47-\u003egoogle-auth[pyopenssl]\u003e=2.47-\u003egoogle-adk==1.36.1) (0.4.2)\n"}
+,{"stream_name":"stdout","time":25.056255932,"data":"Requirement already satisfied: rsa\u003c5,\u003e=3.1.4 in /usr/local/lib/python3.12/dist-packages (from google-auth\u003e=2.47-\u003egoogle-auth[pyopenssl]\u003e=2.47-\u003egoogle-adk==1.36.1) (4.9.1)\n"}
+,{"stream_name":"stdout","time":25.063370693,"data":"Requirement already satisfied: pyopenssl\u003e=20.0.0 in /usr/local/lib/python3.12/dist-packages (from google-auth[pyopenssl]\u003e=2.47-\u003egoogle-adk==1.36.1) (24.2.1)\n"}
+,{"stream_name":"stdout","time":25.079015602,"data":"Requirement already satisfied: uvicorn\u003c1,\u003e=0.34 in /usr/local/lib/python3.12/dist-packages (from google-adk==1.36.1) (0.46.0)\n"}
+,{"stream_name":"stdout","time":25.079034676,"data":"Requirement already satisfied: watchdog\u003c7,\u003e=6 in /usr/local/lib/python3.12/dist-packages (from google-adk==1.36.1) (6.0.0)\n"}
+,{"stream_name":"stdout","time":25.079040161,"data":"Requirement already satisfied: websockets\u003c16,\u003e=15.0.1 in /usr/local/lib/python3.12/dist-packages (from google-adk==1.36.1) (15.0.1)\n"}
+,{"stream_name":"stdout","time":25.079043836,"data":"Requirement already satisfied: idna\u003e=2.8 in /usr/local/lib/python3.12/dist-packages (from anyio\u003c5,\u003e=4.9-\u003egoogle-adk==1.36.1) (3.13)\n"}
+,{"stream_name":"stdout","time":25.079047747,"data":"Requirement already satisfied: cryptography in /usr/local/lib/python3.12/dist-packages (from authlib\u003c2,\u003e=1.6.6-\u003egoogle-adk==1.36.1) (43.0.3)\n"}
+,{"stream_name":"stdout","time":25.07905225,"data":"Collecting dill\u003c0.4.1,\u003e=0.3.0 (from datasets!=4.0.*,!=4.1.0,\u003c4.4.0,\u003e=3.4.1-\u003eunsloth==2026.9.11)\n"}
+,{"stream_name":"stdout","time":25.07905684,"data":"  Downloading dill-0.4.0-py3-none-any.whl.metadata (10 kB)\n"}
+,{"stream_name":"stdout","time":25.079060953,"data":"Requirement already satisfied: pandas in /usr/local/lib/python3.12/dist-packages (from datasets!=4.0.*,!=4.1.0,\u003c4.4.0,\u003e=3.4.1-\u003eunsloth==2026.9.11) (2.3.3)\n"}
+,{"stream_name":"stdout","time":25.079064845,"data":"Requirement already satisfied: xxhash in /usr/local/lib/python3.12/dist-packages (from datasets!=4.0.*,!=4.1.0,\u003c4.4.0,\u003e=3.4.1-\u003eunsloth==2026.9.11) (3.6.0)\n"}
+,{"stream_name":"stdout","time":25.079068431,"data":"Requirement already satisfied: multiprocess\u003c0.70.17 in /usr/local/lib/python3.12/dist-packages (from datasets!=4.0.*,!=4.1.0,\u003c4.4.0,\u003e=3.4.1-\u003eunsloth==2026.9.11) (0.70.16)\n"}
+,{"stream_name":"stdout","time":25.079072218,"data":"Requirement already satisfied: fsspec\u003c=2025.9.0,\u003e=2023.1.0 in /usr/local/lib/python3.12/dist-packages (from fsspec[http]\u003c=2025.9.0,\u003e=2023.1.0-\u003edatasets!=4.0.*,!=4.1.0,\u003c4.4.0,\u003e=3.4.1-\u003eunsloth==2026.9.11) (2025.3.0)\n"}
+,{"stream_name":"stdout","time":25.079076683,"data":"Requirement already satisfied: typing-inspection\u003e=0.4.2 in /usr/local/lib/python3.12/dist-packages (from fastapi\u003c1,\u003e=0.124.1-\u003egoogle-adk==1.36.1) (0.4.2)\n"}
+,{"stream_name":"stdout","time":25.079081797,"data":"Requirement already satisfied: annotated-doc\u003e=0.0.2 in /usr/local/lib/python3.12/dist-packages (from fastapi\u003c1,\u003e=0.124.1-\u003egoogle-adk==1.36.1) (0.0.4)\n"}
+,{"stream_name":"stdout","time":25.079094178,"data":"Requirement already satisfied: httplib2\u003c1.0.0,\u003e=0.19.0 in /usr/local/lib/python3.12/dist-packages (from google-api-python-client\u003c3,\u003e=2.157-\u003egoogle-adk==1.36.1) (0.31.2)\n"}
+,{"stream_name":"stdout","time":25.079099688,"data":"Requirement already satisfied: google-auth-httplib2\u003c1.0.0,\u003e=0.2.0 in /usr/local/lib/python3.12/dist-packages (from google-api-python-client\u003c3,\u003e=2.157-\u003egoogle-adk==1.36.1) (0.3.1)\n"}
+,{"stream_name":"stdout","time":25.079103923,"data":"Requirement already satisfied: google-api-core!=2.0.*,!=2.1.*,!=2.2.*,!=2.3.0,\u003c3.0.0,\u003e=1.31.5 in /usr/local/lib/python3.12/dist-packages (from google-api-python-client\u003c3,\u003e=2.157-\u003egoogle-adk==1.36.1) (2.30.3)\n"}
+,{"stream_name":"stdout","time":25.079108532,"data":"Requirement already satisfied: uritemplate\u003c5,\u003e=3.0.1 in /usr/local/lib/python3.12/dist-packages (from google-api-python-client\u003c3,\u003e=2.157-\u003egoogle-adk==1.36.1) (4.2.0)\n"}
+,{"stream_name":"stdout","time":25.079112977,"data":"Requirement already satisfied: pyasn1-modules\u003e=0.2.1 in /usr/local/lib/python3.12/dist-packages (from google-auth\u003e=2.47-\u003egoogle-auth[pyopenssl]\u003e=2.47-\u003egoogle-adk==1.36.1) (0.4.2)\n"}
+,{"stream_name":"stdout","time":25.079117348,"data":"Requirement already satisfied: rsa\u003c5,\u003e=3.1.4 in /usr/local/lib/python3.12/dist-packages (from google-auth\u003e=2.47-\u003egoogle-auth[pyopenssl]\u003e=2.47-\u003egoogle-adk==1.36.1) (4.9.1)\n"}
+,{"stream_name":"stdout","time":25.07912188,"data":"Requirement already satisfied: pyopenssl\u003e=20.0.0 in /usr/local/lib/python3.12/dist-packages (from google-auth[pyopenssl]\u003e=2.47-\u003egoogle-adk==1.36.1) (24.2.1)\n"}
+,{"stream_name":"stdout","time":25.098529186,"data":"Requirement already satisfied: proto-plus\u003c2.0.0,\u003e=1.22.3 in /usr/local/lib/python3.12/dist-packages (from google-cloud-aiplatform\u003c2,\u003e=1.148.1-\u003egoogle-cloud-aiplatform[agent-engines]\u003c2,\u003e=1.148.1-\u003egoogle-adk==1.36.1) (1.27.2)\n"}
+,{"stream_name":"stdout","time":25.101922579,"data":"Requirement already satisfied: google-cloud-resource-manager\u003c3.0.0,\u003e=1.3.3 in /usr/local/lib/python3.12/dist-packages (from google-cloud-aiplatform\u003c2,\u003e=1.148.1-\u003egoogle-cloud-aiplatform[agent-engines]\u003c2,\u003e=1.148.1-\u003egoogle-adk==1.36.1) (1.17.0)\n"}
+,{"stream_name":"stdout","time":25.111029455,"data":"INFO: pip is looking at multiple versions of google-cloud-aiplatform to determine which version is compatible with other requirements. This could take a while.\n"}
+,{"stream_name":"stdout","time":25.24403215,"data":"Collecting google-cloud-aiplatform\u003c2,\u003e=1.148.1 (from google-cloud-aiplatform[agent-engines]\u003c2,\u003e=1.148.1-\u003egoogle-adk==1.36.1)\n"}
+,{"stream_name":"stdout","time":25.257933483,"data":"  Downloading google_cloud_aiplatform-1.165.1-py2.py3-none-any.whl.metadata (52 kB)\n"}
+,{"stream_name":"stdout","time":25.279544052,"data":"     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 52.3/52.3 kB 2.2 MB/s eta 0:00:00\n"}
+,{"stream_name":"stdout","time":25.300751755,"data":"Requirement already satisfied: proto-plus\u003c2.0.0,\u003e=1.22.3 in /usr/local/lib/python3.12/dist-packages (from google-cloud-aiplatform\u003c2,\u003e=1.148.1-\u003egoogle-cloud-aiplatform[agent-engines]\u003c2,\u003e=1.148.1-\u003egoogle-adk==1.36.1) (1.27.2)\n"}
+,{"stream_name":"stdout","time":25.300770792,"data":"Requirement already satisfied: google-cloud-resource-manager\u003c3.0.0,\u003e=1.3.3 in /usr/local/lib/python3.12/dist-packages (from google-cloud-aiplatform\u003c2,\u003e=1.148.1-\u003egoogle-cloud-aiplatform[agent-engines]\u003c2,\u003e=1.148.1-\u003egoogle-adk==1.36.1) (1.17.0)\n"}
+,{"stream_name":"stdout","time":25.300785604,"data":"INFO: pip is looking at multiple versions of google-cloud-aiplatform to determine which version is compatible with other requirements. This could take a while.\n"}
+,{"stream_name":"stdout","time":25.300790622,"data":"Collecting google-cloud-aiplatform\u003c2,\u003e=1.148.1 (from google-cloud-aiplatform[agent-engines]\u003c2,\u003e=1.148.1-\u003egoogle-adk==1.36.1)\n"}
+,{"stream_name":"stdout","time":25.300794482,"data":"  Downloading google_cloud_aiplatform-1.165.1-py2.py3-none-any.whl.metadata (52 kB)\n"}
+,{"stream_name":"stdout","time":25.300798037,"data":"     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 52.3/52.3 kB 2.2 MB/s eta 0:00:00\n"}
+,{"stream_name":"stdout","time":25.4085641,"data":"Requirement already satisfied: certifi\u003e=2023.7.22 in /usr/local/lib/python3.12/dist-packages (from google-cloud-aiplatform\u003c2,\u003e=1.148.1-\u003egoogle-cloud-aiplatform[agent-engines]\u003c2,\u003e=1.148.1-\u003egoogle-adk==1.36.1) (2026.4.22)\n"}
+,{"stream_name":"stdout","time":25.423068687,"data":"Requirement already satisfied: docstring_parser\u003c1 in /usr/local/lib/python3.12/dist-packages (from google-cloud-aiplatform\u003c2,\u003e=1.148.1-\u003egoogle-cloud-aiplatform[agent-engines]\u003c2,\u003e=1.148.1-\u003egoogle-adk==1.36.1) (0.18.0)\n"}
+,{"stream_name":"stdout","time":25.460257626,"data":"INFO: pip is looking at multiple versions of google-cloud-aiplatform[agent-engines] to determine which version is compatible with other requirements. This could take a while.\n"}
+,{"stream_name":"stdout","time":25.50017326,"data":"Requirement already satisfied: cloudpickle\u003c4.0,\u003e=3.0 in /usr/local/lib/python3.12/dist-packages (from google-cloud-aiplatform[agent-engines]\u003c2,\u003e=1.148.1-\u003egoogle-adk==1.36.1) (3.1.2)\n"}
+,{"stream_name":"stdout","time":25.501632109,"data":"Requirement already satisfied: google-cloud-logging\u003c4 in /usr/local/lib/python3.12/dist-packages (from google-cloud-aiplatform[agent-engines]\u003c2,\u003e=1.148.1-\u003egoogle-adk==1.36.1) (3.15.0)\n"}
+,{"stream_name":"stdout","time":25.505618717,"data":"Requirement already satisfied: aiohttp in /usr/local/lib/python3.12/dist-packages (from google-cloud-aiplatform[agent-engines]\u003c2,\u003e=1.148.1-\u003egoogle-adk==1.36.1) (3.13.5)\n"}
+,{"stream_name":"stdout","time":25.514814729,"data":"Requirement already satisfied: google-cloud-core\u003c3.0.0,\u003e=2.4.1 in /usr/local/lib/python3.12/dist-packages (from google-cloud-bigquery\u003e=2.2-\u003egoogle-adk==1.36.1) (2.5.1)\n"}
+,{"stream_name":"stdout","time":25.516041064,"data":"Requirement already satisfied: google-resumable-media\u003c3.0.0,\u003e=2.0.0 in /usr/local/lib/python3.12/dist-packages (from google-cloud-bigquery\u003e=2.2-\u003egoogle-adk==1.36.1) (2.8.2)\n"}
+,{"stream_name":"stdout","time":25.524079824,"data":"Requirement already satisfied: grpcio\u003c2.0.0,\u003e=1.59.0 in /usr/local/lib/python3.12/dist-packages (from google-cloud-bigquery-storage\u003e=2-\u003egoogle-adk==1.36.1) (1.81.1)\n"}
+,{"stream_name":"stdout","time":25.610623386,"data":"Requirement already satisfied: certifi\u003e=2023.7.22 in /usr/local/lib/python3.12/dist-packages (from google-cloud-aiplatform\u003c2,\u003e=1.148.1-\u003egoogle-cloud-aiplatform[agent-engines]\u003c2,\u003e=1.148.1-\u003egoogle-adk==1.36.1) (2026.4.22)\n"}
+,{"stream_name":"stdout","time":25.610646904,"data":"Requirement already satisfied: docstring_parser\u003c1 in /usr/local/lib/python3.12/dist-packages (from google-cloud-aiplatform\u003c2,\u003e=1.148.1-\u003egoogle-cloud-aiplatform[agent-engines]\u003c2,\u003e=1.148.1-\u003egoogle-adk==1.36.1) (0.18.0)\n"}
+,{"stream_name":"stdout","time":25.610653174,"data":"INFO: pip is looking at multiple versions of google-cloud-aiplatform[agent-engines] to determine which version is compatible with other requirements. This could take a while.\n"}
+,{"stream_name":"stdout","time":25.610664745,"data":"Requirement already satisfied: cloudpickle\u003c4.0,\u003e=3.0 in /usr/local/lib/python3.12/dist-packages (from google-cloud-aiplatform[agent-engines]\u003c2,\u003e=1.148.1-\u003egoogle-adk==1.36.1) (3.1.2)\n"}
+,{"stream_name":"stdout","time":25.610669244,"data":"Requirement already satisfied: google-cloud-logging\u003c4 in /usr/local/lib/python3.12/dist-packages (from google-cloud-aiplatform[agent-engines]\u003c2,\u003e=1.148.1-\u003egoogle-adk==1.36.1) (3.15.0)\n"}
+,{"stream_name":"stdout","time":25.610673428,"data":"Requirement already satisfied: aiohttp in /usr/local/lib/python3.12/dist-packages (from google-cloud-aiplatform[agent-engines]\u003c2,\u003e=1.148.1-\u003egoogle-adk==1.36.1) (3.13.5)\n"}
+,{"stream_name":"stdout","time":25.61067754,"data":"Requirement already satisfied: google-cloud-core\u003c3.0.0,\u003e=2.4.1 in /usr/local/lib/python3.12/dist-packages (from google-cloud-bigquery\u003e=2.2-\u003egoogle-adk==1.36.1) (2.5.1)\n"}
+,{"stream_name":"stdout","time":25.610681736,"data":"Requirement already satisfied: google-resumable-media\u003c3.0.0,\u003e=2.0.0 in /usr/local/lib/python3.12/dist-packages (from google-cloud-bigquery\u003e=2.2-\u003egoogle-adk==1.36.1) (2.8.2)\n"}
+,{"stream_name":"stdout","time":25.610685974,"data":"Requirement already satisfied: grpcio\u003c2.0.0,\u003e=1.59.0 in /usr/local/lib/python3.12/dist-packages (from google-cloud-bigquery-storage\u003e=2-\u003egoogle-adk==1.36.1) (1.81.1)\n"}
+,{"stream_name":"stdout","time":25.947332176,"data":"Collecting protobuf (from unsloth==2026.9.11)\n"}
+,{"stream_name":"stdout","time":25.961754468,"data":"  Downloading protobuf-6.33.6-cp39-abi3-manylinux2014_x86_64.whl.metadata (593 bytes)\n"}
+,{"stream_name":"stdout","time":25.99006851,"data":"Requirement already satisfied: grpc-google-iam-v1\u003c1.0.0,\u003e=0.12.4 in /usr/local/lib/python3.12/dist-packages (from google-cloud-bigtable\u003e=2.32-\u003egoogle-adk==1.36.1) (0.14.4)\n"}
+,{"stream_name":"stdout","time":25.991932843,"data":"Requirement already satisfied: google-crc32c\u003c2.0.0dev,\u003e=1.5.0 in /usr/local/lib/python3.12/dist-packages (from google-cloud-bigtable\u003e=2.32-\u003egoogle-adk==1.36.1) (1.8.0)\n"}
+,{"stream_name":"stdout","time":26.056996516,"data":"Requirement already satisfied: grpcio-status\u003e=1.33.2 in /usr/local/lib/python3.12/dist-packages (from google-cloud-pubsub\u003c3,\u003e=2-\u003egoogle-adk==1.36.1) (1.71.2)\n"}
+,{"stream_name":"stdout","time":26.076046311,"data":"Requirement already satisfied: sqlparse\u003e=0.4.4 in /usr/local/lib/python3.12/dist-packages (from google-cloud-spanner\u003c4,\u003e=3.56-\u003egoogle-adk==1.36.1) (0.5.5)\n"}
+,{"stream_name":"stdout","time":26.078374431,"data":"Requirement already satisfied: grpc-interceptor\u003e=0.15.4 in /usr/local/lib/python3.12/dist-packages (from google-cloud-spanner\u003c4,\u003e=3.56-\u003egoogle-adk==1.36.1) (0.15.4)\n"}
+,{"stream_name":"stdout","time":26.0804973,"data":"Requirement already satisfied: opentelemetry-semantic-conventions\u003e=0.43b0 in /usr/local/lib/python3.12/dist-packages (from google-cloud-spanner\u003c4,\u003e=3.56-\u003egoogle-adk==1.36.1) (0.59b0)\n"}
+,{"stream_name":"stdout","time":26.082406256,"data":"Requirement already satisfied: google-cloud-monitoring\u003e=2.16.0 in /usr/local/lib/python3.12/dist-packages (from google-cloud-spanner\u003c4,\u003e=3.56-\u003egoogle-adk==1.36.1) (2.30.0)\n"}
+,{"stream_name":"stdout","time":26.084192491,"data":"Requirement already satisfied: mmh3\u003e=4.1.0 in /usr/local/lib/python3.12/dist-packages (from google-cloud-spanner\u003c4,\u003e=3.56-\u003egoogle-adk==1.36.1) (5.2.1)\n"}
+,{"stream_name":"stdout","time":26.107036099,"data":"INFO: pip is looking at multiple versions of google-genai to determine which version is compatible with other requirements. This could take a while.\n"}
+,{"stream_name":"stdout","time":26.114182576,"data":"Collecting google-genai\u003c3,\u003e=2.9 (from google-adk==1.36.1)\n"}
+,{"stream_name":"stdout","time":26.128654616,"data":"  Downloading google_genai-2.24.0-py3-none-any.whl.metadata (56 kB)\n"}
+,{"stream_name":"stdout","time":26.149550413,"data":"Collecting protobuf (from unsloth==2026.9.11)\n"}
+,{"stream_name":"stdout","time":26.149574642,"data":"  Downloading protobuf-6.33.6-cp39-abi3-manylinux2014_x86_64.whl.metadata (593 bytes)\n"}
+,{"stream_name":"stdout","time":26.149593632,"data":"Requirement already satisfied: grpc-google-iam-v1\u003c1.0.0,\u003e=0.12.4 in /usr/local/lib/python3.12/dist-packages (from google-cloud-bigtable\u003e=2.32-\u003egoogle-adk==1.36.1) (0.14.4)\n"}
+,{"stream_name":"stdout","time":26.14959909,"data":"Requirement already satisfied: google-crc32c\u003c2.0.0dev,\u003e=1.5.0 in /usr/local/lib/python3.12/dist-packages (from google-cloud-bigtable\u003e=2.32-\u003egoogle-adk==1.36.1) (1.8.0)\n"}
+,{"stream_name":"stdout","time":26.149603911,"data":"Requirement already satisfied: grpcio-status\u003e=1.33.2 in /usr/local/lib/python3.12/dist-packages (from google-cloud-pubsub\u003c3,\u003e=2-\u003egoogle-adk==1.36.1) (1.71.2)\n"}
+,{"stream_name":"stdout","time":26.149608654,"data":"Requirement already satisfied: sqlparse\u003e=0.4.4 in /usr/local/lib/python3.12/dist-packages (from google-cloud-spanner\u003c4,\u003e=3.56-\u003egoogle-adk==1.36.1) (0.5.5)\n"}
+,{"stream_name":"stdout","time":26.149613352,"data":"Requirement already satisfied: grpc-interceptor\u003e=0.15.4 in /usr/local/lib/python3.12/dist-packages (from google-cloud-spanner\u003c4,\u003e=3.56-\u003egoogle-adk==1.36.1) (0.15.4)\n"}
+,{"stream_name":"stdout","time":26.149617894,"data":"Requirement already satisfied: opentelemetry-semantic-conventions\u003e=0.43b0 in /usr/local/lib/python3.12/dist-packages (from google-cloud-spanner\u003c4,\u003e=3.56-\u003egoogle-adk==1.36.1) (0.59b0)\n"}
+,{"stream_name":"stdout","time":26.149622752,"data":"Requirement already satisfied: google-cloud-monitoring\u003e=2.16.0 in /usr/local/lib/python3.12/dist-packages (from google-cloud-spanner\u003c4,\u003e=3.56-\u003egoogle-adk==1.36.1) (2.30.0)\n"}
+,{"stream_name":"stdout","time":26.149627289,"data":"Requirement already satisfied: mmh3\u003e=4.1.0 in /usr/local/lib/python3.12/dist-packages (from google-cloud-spanner\u003c4,\u003e=3.56-\u003egoogle-adk==1.36.1) (5.2.1)\n"}
+,{"stream_name":"stdout","time":26.149631217,"data":"INFO: pip is looking at multiple versions of google-genai to determine which version is compatible with other requirements. This could take a while.\n"}
+,{"stream_name":"stdout","time":26.149635336,"data":"Collecting google-genai\u003c3,\u003e=2.9 (from google-adk==1.36.1)\n"}
+,{"stream_name":"stdout","time":26.149639766,"data":"  Downloading google_genai-2.24.0-py3-none-any.whl.metadata (56 kB)\n"}
+,{"stream_name":"stdout","time":26.15299778,"data":"     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 56.3/56.3 kB 2.1 MB/s eta 0:00:00\n"}
+,{"stream_name":"stdout","time":26.182664297,"data":"  Downloading google_genai-2.23.0-py3-none-any.whl.metadata (56 kB)\n"}
+,{"stream_name":"stdout","time":26.218002881,"data":"     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 56.5/56.5 kB 1.4 MB/s eta 0:00:00\n"}
+,{"stream_name":"stdout","time":26.247108384,"data":"  Downloading google_genai-2.22.0-py3-none-any.whl.metadata (56 kB)\n"}
+,{"stream_name":"stdout","time":26.274233461,"data":"     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 56.5/56.5 kB 1.9 MB/s eta 0:00:00\n"}
+,{"stream_name":"stdout","time":26.305408523,"data":"  Downloading google_genai-2.21.0-py3-none-any.whl.metadata (56 kB)\n"}
+,{"stream_name":"stdout","time":26.332160244,"data":"     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 56.5/56.5 kB 1.9 MB/s eta 0:00:00\n"}
+,{"stream_name":"stdout","time":26.354681283,"data":"     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 56.3/56.3 kB 2.1 MB/s eta 0:00:00\n"}
+,{"stream_name":"stdout","time":26.354703505,"data":"  Downloading google_genai-2.23.0-py3-none-any.whl.metadata (56 kB)\n"}
+,{"stream_name":"stdout","time":26.354707036,"data":"     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 56.5/56.5 kB 1.4 MB/s eta 0:00:00\n"}
+,{"stream_name":"stdout","time":26.354742026,"data":"  Downloading google_genai-2.22.0-py3-none-any.whl.metadata (56 kB)\n"}
+,{"stream_name":"stdout","time":26.354746441,"data":"     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 56.5/56.5 kB 1.9 MB/s eta 0:00:00\n"}
+,{"stream_name":"stdout","time":26.35475178,"data":"  Downloading google_genai-2.21.0-py3-none-any.whl.metadata (56 kB)\n"}
+,{"stream_name":"stdout","time":26.354755316,"data":"     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 56.5/56.5 kB 1.9 MB/s eta 0:00:00\n"}
+,{"stream_name":"stdout","time":26.360949296,"data":"  Downloading google_genai-2.20.0-py3-none-any.whl.metadata (56 kB)\n"}
+,{"stream_name":"stdout","time":26.388474715,"data":"     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 56.5/56.5 kB 1.8 MB/s eta 0:00:00\n"}
+,{"stream_name":"stdout","time":26.417057264,"data":"  Downloading google_genai-2.19.0-py3-none-any.whl.metadata (56 kB)\n"}
+,{"stream_name":"stdout","time":26.439063085,"data":"     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 56.5/56.5 kB 2.3 MB/s eta 0:00:00\n"}
+,{"stream_name":"stdout","time":26.468876276,"data":"  Downloading google_genai-2.18.1-py3-none-any.whl.metadata (56 kB)\n"}
+,{"stream_name":"stdout","time":26.490160856,"data":"     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 56.5/56.5 kB 2.4 MB/s eta 0:00:00\n"}
+,{"stream_name":"stdout","time":26.499713258,"data":"INFO: pip is still looking at multiple versions of google-genai to determine which version is compatible with other requirements. This could take a while.\n"}
+,{"stream_name":"stdout","time":26.52004324,"data":"  Downloading google_genai-2.18.0-py3-none-any.whl.metadata (56 kB)\n"}
+,{"stream_name":"stdout","time":26.541599327,"data":"     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 56.5/56.5 kB 2.4 MB/s eta 0:00:00\n"}
+,{"stream_name":"stdout","time":26.562847907,"data":"  Downloading google_genai-2.20.0-py3-none-any.whl.metadata (56 kB)\n"}
+,{"stream_name":"stdout","time":26.562869703,"data":"     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 56.5/56.5 kB 1.8 MB/s eta 0:00:00\n"}
+,{"stream_name":"stdout","time":26.562887338,"data":"  Downloading google_genai-2.19.0-py3-none-any.whl.metadata (56 kB)\n"}
+,{"stream_name":"stdout","time":26.562891535,"data":"     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 56.5/56.5 kB 2.3 MB/s eta 0:00:00\n"}
+,{"stream_name":"stdout","time":26.56290801,"data":"  Downloading google_genai-2.18.1-py3-none-any.whl.metadata (56 kB)\n"}
+,{"stream_name":"stdout","time":26.562912556,"data":"     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 56.5/56.5 kB 2.4 MB/s eta 0:00:00\n"}
+,{"stream_name":"stdout","time":26.562917226,"data":"INFO: pip is still looking at multiple versions of google-genai to determine which version is compatible with other requirements. This could take a while.\n"}
+,{"stream_name":"stdout","time":26.562921368,"data":"  Downloading google_genai-2.18.0-py3-none-any.whl.metadata (56 kB)\n"}
+,{"stream_name":"stdout","time":26.562925598,"data":"     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 56.5/56.5 kB 2.4 MB/s eta 0:00:00\n"}
+,{"stream_name":"stdout","time":26.570734338,"data":"  Downloading google_genai-2.17.0-py3-none-any.whl.metadata (56 kB)\n"}
+,{"stream_name":"stdout","time":26.59197531,"data":"     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 56.5/56.5 kB 2.4 MB/s eta 0:00:00\n"}
+,{"stream_name":"stdout","time":26.62161487,"data":"  Downloading google_genai-2.16.0-py3-none-any.whl.metadata (56 kB)\n"}
+,{"stream_name":"stdout","time":26.638203306,"data":"     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 56.4/56.4 kB 3.2 MB/s eta 0:00:00\n"}
+,{"stream_name":"stdout","time":26.668062924,"data":"  Downloading google_genai-2.15.0-py3-none-any.whl.metadata (55 kB)\n"}
+,{"stream_name":"stdout","time":26.687965458,"data":"     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 55.8/55.8 kB 2.6 MB/s eta 0:00:00\n"}
+,{"stream_name":"stdout","time":26.717436717,"data":"  Downloading google_genai-2.14.0-py3-none-any.whl.metadata (55 kB)\n"}
+,{"stream_name":"stdout","time":26.739019527,"data":"     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 55.8/55.8 kB 2.3 MB/s eta 0:00:00\n"}
+,{"stream_name":"stdout","time":26.748993052,"data":"INFO: This is taking longer than usual. You might need to provide the dependency resolver with stricter constraints to reduce runtime. See https://pip.pypa.io/warnings/backtracking for guidance. If you want to abort this run, press Ctrl + C.\n"}
+,{"stream_name":"stdout","time":26.76960985,"data":"  Downloading google_genai-2.13.0-py3-none-any.whl.metadata (55 kB)\n"}
+,{"stream_name":"stdout","time":26.772707859,"data":"  Downloading google_genai-2.17.0-py3-none-any.whl.metadata (56 kB)\n"}
+,{"stream_name":"stdout","time":26.773654245,"data":"     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 56.5/56.5 kB 2.4 MB/s eta 0:00:00\n"}
+,{"stream_name":"stdout","time":26.773666366,"data":"  Downloading google_genai-2.16.0-py3-none-any.whl.metadata (56 kB)\n"}
+,{"stream_name":"stdout","time":26.773670211,"data":"     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 56.4/56.4 kB 3.2 MB/s eta 0:00:00\n"}
+,{"stream_name":"stdout","time":26.773674468,"data":"  Downloading google_genai-2.15.0-py3-none-any.whl.metadata (55 kB)\n"}
+,{"stream_name":"stdout","time":26.773678388,"data":"     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 55.8/55.8 kB 2.6 MB/s eta 0:00:00\n"}
+,{"stream_name":"stdout","time":26.773693063,"data":"  Downloading google_genai-2.14.0-py3-none-any.whl.metadata (55 kB)\n"}
+,{"stream_name":"stdout","time":26.773697674,"data":"     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 55.8/55.8 kB 2.3 MB/s eta 0:00:00\n"}
+,{"stream_name":"stdout","time":26.773701738,"data":"INFO: This is taking longer than usual. You might need to provide the dependency resolver with stricter constraints to reduce runtime. See https://pip.pypa.io/warnings/backtracking for guidance. If you want to abort this run, press Ctrl + C.\n"}
+,{"stream_name":"stdout","time":26.77370578,"data":"  Downloading google_genai-2.13.0-py3-none-any.whl.metadata (55 kB)\n"}
+,{"stream_name":"stdout","time":26.790906488,"data":"     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 55.8/55.8 kB 2.4 MB/s eta 0:00:00\n"}
+,{"stream_name":"stdout","time":26.819775973,"data":"  Downloading google_genai-2.12.1-py3-none-any.whl.metadata (55 kB)\n"}
+,{"stream_name":"stdout","time":26.841149628,"data":"     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 55.8/55.8 kB 2.4 MB/s eta 0:00:00\n"}
+,{"stream_name":"stdout","time":26.878530208,"data":"  Downloading google_genai-2.12.0-py3-none-any.whl.metadata (55 kB)\n"}
+,{"stream_name":"stdout","time":26.900594665,"data":"     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 55.8/55.8 kB 2.3 MB/s eta 0:00:00\n"}
+,{"stream_name":"stdout","time":26.929874572,"data":"  Downloading google_genai-2.11.0-py3-none-any.whl.metadata (55 kB)\n"}
+,{"stream_name":"stdout","time":26.951922854,"data":"     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 55.8/55.8 kB 2.3 MB/s eta 0:00:00\n"}
+,{"stream_name":"stdout","time":26.981167288,"data":"  Downloading google_genai-2.10.0-py3-none-any.whl.metadata (53 kB)\n"}
+,{"stream_name":"stdout","time":26.992760931,"data":"     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 55.8/55.8 kB 2.4 MB/s eta 0:00:00\n"}
+,{"stream_name":"stdout","time":26.992786203,"data":"  Downloading google_genai-2.12.1-py3-none-any.whl.metadata (55 kB)\n"}
+,{"stream_name":"stdout","time":26.992791218,"data":"     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 55.8/55.8 kB 2.4 MB/s eta 0:00:00\n"}
+,{"stream_name":"stdout","time":26.992795714,"data":"  Downloading google_genai-2.12.0-py3-none-any.whl.metadata (55 kB)\n"}
+,{"stream_name":"stdout","time":26.992799815,"data":"     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 55.8/55.8 kB 2.3 MB/s eta 0:00:00\n"}
+,{"stream_name":"stdout","time":26.992804663,"data":"  Downloading google_genai-2.11.0-py3-none-any.whl.metadata (55 kB)\n"}
+,{"stream_name":"stdout","time":26.992809076,"data":"     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 55.8/55.8 kB 2.3 MB/s eta 0:00:00\n"}
+,{"stream_name":"stdout","time":26.992813943,"data":"  Downloading google_genai-2.10.0-py3-none-any.whl.metadata (53 kB)\n"}
+,{"stream_name":"stdout","time":27.008171388,"data":"     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 53.5/53.5 kB 1.7 MB/s eta 0:00:00\n"}
+,{"stream_name":"stdout","time":27.038201128,"data":"  Downloading google_genai-2.9.0-py3-none-any.whl.metadata (53 kB)\n"}
+,{"stream_name":"stdout","time":27.059280884,"data":"     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 53.5/53.5 kB 2.3 MB/s eta 0:00:00\n"}
+,{"stream_name":"stdout","time":27.20634838,"data":"Collecting google-cloud-storage\u003c4,\u003e=2.18 (from google-adk==1.36.1)\n"}
+,{"stream_name":"stdout","time":27.209970661,"data":"     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 53.5/53.5 kB 1.7 MB/s eta 0:00:00\n"}
+,{"stream_name":"stdout","time":27.210024672,"data":"  Downloading google_genai-2.9.0-py3-none-any.whl.metadata (53 kB)\n"}
+,{"stream_name":"stdout","time":27.210031366,"data":"     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 53.5/53.5 kB 2.3 MB/s eta 0:00:00\n"}
+,{"stream_name":"stdout","time":27.210036646,"data":"Collecting google-cloud-storage\u003c4,\u003e=2.18 (from google-adk==1.36.1)\n"}
+,{"stream_name":"stdout","time":27.221688931,"data":"  Downloading google_cloud_storage-3.15.0-py3-none-any.whl.metadata (14 kB)\n"}
+,{"stream_name":"stdout","time":27.424215632,"data":"  Downloading google_cloud_storage-3.15.0-py3-none-any.whl.metadata (14 kB)\n"}
+,{"stream_name":"stdout","time":27.483814015,"data":"  Downloading google_cloud_storage-3.14.1-py3-none-any.whl.metadata (14 kB)\n"}
+,{"stream_name":"stdout","time":27.685824524,"data":"  Downloading google_cloud_storage-3.14.1-py3-none-any.whl.metadata (14 kB)\n"}
+,{"stream_name":"stdout","time":27.736444379,"data":"  Downloading google_cloud_storage-3.13.1-py3-none-any.whl.metadata (14 kB)\n"}
+,{"stream_name":"stdout","time":27.938382375,"data":"  Downloading google_cloud_storage-3.13.1-py3-none-any.whl.metadata (14 kB)\n"}
+,{"stream_name":"stdout","time":27.981734152,"data":"  Downloading google_cloud_storage-3.13.0-py3-none-any.whl.metadata (15 kB)\n"}
+,{"stream_name":"stdout","time":28.183674852,"data":"  Downloading google_cloud_storage-3.13.0-py3-none-any.whl.metadata (15 kB)\n"}
+,{"stream_name":"stdout","time":28.234107381,"data":"  Downloading google_cloud_storage-3.12.1-py3-none-any.whl.metadata (15 kB)\n"}
+,{"stream_name":"stdout","time":28.436352647,"data":"  Downloading google_cloud_storage-3.12.1-py3-none-any.whl.metadata (15 kB)\n"}
+,{"stream_name":"stdout","time":28.486141007,"data":"  Downloading google_cloud_storage-3.12.0-py3-none-any.whl.metadata (15 kB)\n"}
+,{"stream_name":"stdout","time":28.688377519,"data":"  Downloading google_cloud_storage-3.12.0-py3-none-any.whl.metadata (15 kB)\n"}
+,{"stream_name":"stdout","time":28.739510414,"data":"  Downloading google_cloud_storage-3.11.0-py3-none-any.whl.metadata (15 kB)\n"}
+,{"stream_name":"stdout","time":28.941737806,"data":"  Downloading google_cloud_storage-3.11.0-py3-none-any.whl.metadata (15 kB)\n"}
+,{"stream_name":"stdout","time":28.994128181,"data":"  Downloading google_cloud_storage-3.10.1-py3-none-any.whl.metadata (15 kB)\n"}
+,{"stream_name":"stdout","time":29.196020136,"data":"  Downloading google_cloud_storage-3.10.1-py3-none-any.whl.metadata (15 kB)\n"}
+,{"stream_name":"stdout","time":29.244912087,"data":"  Downloading google_cloud_storage-3.10.0-py3-none-any.whl.metadata (15 kB)\n"}
+,{"stream_name":"stdout","time":29.446744261,"data":"  Downloading google_cloud_storage-3.10.0-py3-none-any.whl.metadata (15 kB)\n"}
+,{"stream_name":"stdout","time":29.49646238,"data":"  Downloading google_cloud_storage-3.9.0-py3-none-any.whl.metadata (15 kB)\n"}
+,{"stream_name":"stdout","time":29.698267234,"data":"  Downloading google_cloud_storage-3.9.0-py3-none-any.whl.metadata (15 kB)\n"}
+,{"stream_name":"stdout","time":29.75092369,"data":"  Downloading google_cloud_storage-3.8.0-py3-none-any.whl.metadata (14 kB)\n"}
+,{"stream_name":"stdout","time":29.952824323,"data":"  Downloading google_cloud_storage-3.8.0-py3-none-any.whl.metadata (14 kB)\n"}
+,{"stream_name":"stdout","time":30.003134078,"data":"  Downloading google_cloud_storage-3.7.0-py3-none-any.whl.metadata (14 kB)\n"}
+,{"stream_name":"stdout","time":30.205406195,"data":"  Downloading google_cloud_storage-3.7.0-py3-none-any.whl.metadata (14 kB)\n"}
+,{"stream_name":"stdout","time":30.271405733,"data":"  Downloading google_cloud_storage-3.6.0-py3-none-any.whl.metadata (13 kB)\n"}
+,{"stream_name":"stdout","time":30.473304904,"data":"  Downloading google_cloud_storage-3.6.0-py3-none-any.whl.metadata (13 kB)\n"}
+,{"stream_name":"stdout","time":30.509599949,"data":"  Downloading google_cloud_storage-3.5.0-py3-none-any.whl.metadata (13 kB)\n"}
+,{"stream_name":"stdout","time":30.711427267,"data":"  Downloading google_cloud_storage-3.5.0-py3-none-any.whl.metadata (13 kB)\n"}
+,{"stream_name":"stdout","time":30.746920042,"data":"  Downloading google_cloud_storage-3.4.1-py3-none-any.whl.metadata (13 kB)\n"}
+,{"stream_name":"stdout","time":30.949058969,"data":"  Downloading google_cloud_storage-3.4.1-py3-none-any.whl.metadata (13 kB)\n"}
+,{"stream_name":"stdout","time":30.99753103,"data":"  Downloading google_cloud_storage-3.4.0-py3-none-any.whl.metadata (13 kB)\n"}
+,{"stream_name":"stdout","time":31.199616092,"data":"  Downloading google_cloud_storage-3.4.0-py3-none-any.whl.metadata (13 kB)\n"}
+,{"stream_name":"stdout","time":31.267955243,"data":"  Downloading google_cloud_storage-3.3.1-py3-none-any.whl.metadata (13 kB)\n"}
+,{"stream_name":"stdout","time":31.470239211,"data":"  Downloading google_cloud_storage-3.3.1-py3-none-any.whl.metadata (13 kB)\n"}
+,{"stream_name":"stdout","time":31.518463098,"data":"  Downloading google_cloud_storage-3.3.0-py3-none-any.whl.metadata (13 kB)\n"}
+,{"stream_name":"stdout","time":31.720318797,"data":"  Downloading google_cloud_storage-3.3.0-py3-none-any.whl.metadata (13 kB)\n"}
+,{"stream_name":"stdout","time":31.760067167,"data":"  Downloading google_cloud_storage-3.2.0-py3-none-any.whl.metadata (13 kB)\n"}
+,{"stream_name":"stdout","time":31.961867596,"data":"  Downloading google_cloud_storage-3.2.0-py3-none-any.whl.metadata (13 kB)\n"}
+,{"stream_name":"stdout","time":31.997714029,"data":"  Downloading google_cloud_storage-3.1.1-py3-none-any.whl.metadata (13 kB)\n"}
+,{"stream_name":"stdout","time":32.199583966,"data":"  Downloading google_cloud_storage-3.1.1-py3-none-any.whl.metadata (13 kB)\n"}
+,{"stream_name":"stdout","time":32.236057566,"data":"  Downloading google_cloud_storage-3.1.0-py2.py3-none-any.whl.metadata (12 kB)\n"}
+,{"stream_name":"stdout","time":32.437763381,"data":"  Downloading google_cloud_storage-3.1.0-py2.py3-none-any.whl.metadata (12 kB)\n"}
+,{"stream_name":"stdout","time":32.475123653,"data":"  Downloading google_cloud_storage-3.0.0-py2.py3-none-any.whl.metadata (12 kB)\n"}
+,{"stream_name":"stdout","time":32.676973728,"data":"  Downloading google_cloud_storage-3.0.0-py2.py3-none-any.whl.metadata (12 kB)\n"}
+,{"stream_name":"stdout","time":32.720454123,"data":"  Downloading google_cloud_storage-2.19.0-py2.py3-none-any.whl.metadata (9.1 kB)\n"}
+,{"stream_name":"stdout","time":32.922166219,"data":"  Downloading google_cloud_storage-2.19.0-py2.py3-none-any.whl.metadata (9.1 kB)\n"}
+,{"stream_name":"stdout","time":32.962861488,"data":"  Downloading google_cloud_storage-2.18.2-py2.py3-none-any.whl.metadata (9.1 kB)\n"}
+,{"stream_name":"stdout","time":33.16475096,"data":"  Downloading google_cloud_storage-2.18.2-py2.py3-none-any.whl.metadata (9.1 kB)\n"}
+,{"stream_name":"stdout","time":33.205804519,"data":"  Downloading google_cloud_storage-2.18.1-py2.py3-none-any.whl.metadata (9.1 kB)\n"}
+,{"stream_name":"stdout","time":33.407667774,"data":"  Downloading google_cloud_storage-2.18.1-py2.py3-none-any.whl.metadata (9.1 kB)\n"}
+,{"stream_name":"stdout","time":33.447522181,"data":"  Downloading google_cloud_storage-2.18.0-py2.py3-none-any.whl.metadata (9.1 kB)\n"}
+,{"stream_name":"stdout","time":33.649285036,"data":"  Downloading google_cloud_storage-2.18.0-py2.py3-none-any.whl.metadata (9.1 kB)\n"}
+,{"stream_name":"stdout","time":33.745781233,"data":"Collecting google-cloud-speech\u003c3,\u003e=2.30 (from google-adk==1.36.1)\n"}
+,{"stream_name":"stdout","time":33.759578314,"data":"  Downloading google_cloud_speech-2.40.0-py3-none-any.whl.metadata (9.5 kB)\n"}
+,{"stream_name":"stdout","time":33.947889541,"data":"Collecting google-cloud-speech\u003c3,\u003e=2.30 (from google-adk==1.36.1)\n"}
+,{"stream_name":"stdout","time":33.947920192,"data":"  Downloading google_cloud_speech-2.40.0-py3-none-any.whl.metadata (9.5 kB)\n"}
+,{"stream_name":"stdout","time":39.190313679,"data":"  Downloading google_cloud_speech-2.39.0-py3-none-any.whl.metadata (9.5 kB)\n"}
+,{"stream_name":"stdout","time":39.39240149,"data":"  Downloading google_cloud_speech-2.39.0-py3-none-any.whl.metadata (9.5 kB)\n"}
+,{"stream_name":"stdout","time":44.672062628,"data":"  Downloading google_cloud_speech-2.38.0-py3-none-any.whl.metadata (9.6 kB)\n"}
+,{"stream_name":"stdout","time":44.874077087,"data":"  Downloading google_cloud_speech-2.38.0-py3-none-any.whl.metadata (9.6 kB)\n"}
+,{"stream_name":"stdout","time":50.13675861,"data":"  Downloading google_cloud_speech-2.37.0-py3-none-any.whl.metadata (9.8 kB)\n"}
+,{"stream_name":"stdout","time":50.345225294,"data":"  Downloading google_cloud_speech-2.37.0-py3-none-any.whl.metadata (9.8 kB)\n"}
+,{"stream_name":"stdout","time":55.640691035,"data":"  Downloading google_cloud_speech-2.36.1-py3-none-any.whl.metadata (9.8 kB)\n"}
+,{"stream_name":"stdout","time":55.843150151,"data":"  Downloading google_cloud_speech-2.36.1-py3-none-any.whl.metadata (9.8 kB)\n"}
+,{"stream_name":"stdout","time":61.068915708,"data":"  Downloading google_cloud_speech-2.36.0-py3-none-any.whl.metadata (9.8 kB)\n"}
+,{"stream_name":"stdout","time":61.271731544,"data":"  Downloading google_cloud_speech-2.36.0-py3-none-any.whl.metadata (9.8 kB)\n"}
+,{"stream_name":"stdout","time":66.556012019,"data":"  Downloading google_cloud_speech-2.35.0-py3-none-any.whl.metadata (9.8 kB)\n"}
+,{"stream_name":"stdout","time":66.758368071,"data":"  Downloading google_cloud_speech-2.35.0-py3-none-any.whl.metadata (9.8 kB)\n"}
+,{"stream_name":"stdout","time":72.003566595,"data":"  Downloading google_cloud_speech-2.34.0-py3-none-any.whl.metadata (9.8 kB)\n"}
+,{"stream_name":"stdout","time":72.205859768,"data":"  Downloading google_cloud_speech-2.34.0-py3-none-any.whl.metadata (9.8 kB)\n"}
+,{"stream_name":"stdout","time":77.398116723,"data":"  Downloading google_cloud_speech-2.33.0-py3-none-any.whl.metadata (9.6 kB)\n"}
+,{"stream_name":"stdout","time":77.600657094,"data":"  Downloading google_cloud_speech-2.33.0-py3-none-any.whl.metadata (9.6 kB)\n"}
+,{"stream_name":"stdout","time":82.842571372,"data":"  Downloading google_cloud_speech-2.32.0-py3-none-any.whl.metadata (9.5 kB)\n"}
+,{"stream_name":"stdout","time":83.050498908,"data":"  Downloading google_cloud_speech-2.32.0-py3-none-any.whl.metadata (9.5 kB)\n"}
+,{"stream_name":"stdout","time":88.372918773,"data":"  Downloading google_cloud_speech-2.31.1-py3-none-any.whl.metadata (9.5 kB)\n"}
+,{"stream_name":"stdout","time":88.575147887,"data":"  Downloading google_cloud_speech-2.31.1-py3-none-any.whl.metadata (9.5 kB)\n"}
+,{"stream_name":"stdout","time":93.967312935,"data":"  Downloading google_cloud_speech-2.31.0-py2.py3-none-any.whl.metadata (5.3 kB)\n"}
+,{"stream_name":"stdout","time":94.090997844,"data":"INFO: pip is looking at multiple versions of google-cloud-speech to determine which version is compatible with other requirements. This could take a while.\n"}
+,{"stream_name":"stdout","time":94.113281583,"data":"  Downloading google_cloud_speech-2.30.0-py2.py3-none-any.whl.metadata (5.3 kB)\n"}
+,{"stream_name":"stdout","time":94.16961839,"data":"  Downloading google_cloud_speech-2.31.0-py2.py3-none-any.whl.metadata (5.3 kB)\n"}
+,{"stream_name":"stdout","time":94.169651166,"data":"INFO: pip is looking at multiple versions of google-cloud-speech to determine which version is compatible with other requirements. This could take a while.\n"}
+,{"stream_name":"stdout","time":94.169654898,"data":"  Downloading google_cloud_speech-2.30.0-py2.py3-none-any.whl.metadata (5.3 kB)\n"}
+,{"stream_name":"stdout","time":94.239719465,"data":"Collecting google-cloud-spanner\u003c4,\u003e=3.56 (from google-adk==1.36.1)\n"}
+,{"stream_name":"stdout","time":94.254118415,"data":"  Downloading google_cloud_spanner-3.71.0-py3-none-any.whl.metadata (16 kB)\n"}
+,{"stream_name":"stdout","time":94.44176584,"data":"Collecting google-cloud-spanner\u003c4,\u003e=3.56 (from google-adk==1.36.1)\n"}
+,{"stream_name":"stdout","time":94.441793982,"data":"  Downloading google_cloud_spanner-3.71.0-py3-none-any.whl.metadata (16 kB)\n"}
+,{"stream_name":"stdout","time":160.579998304,"data":"  Downloading google_cloud_spanner-3.70.0-py3-none-any.whl.metadata (16 kB)\n"}
+,{"stream_name":"stdout","time":160.79426613,"data":"  Downloading google_cloud_spanner-3.70.0-py3-none-any.whl.metadata (16 kB)\n"}
+,{"stream_name":"stdout","time":226.625504478,"data":"  Downloading google_cloud_spanner-3.69.1-py3-none-any.whl.metadata (16 kB)\n"}
+,{"stream_name":"stdout","time":226.84015791,"data":"  Downloading google_cloud_spanner-3.69.1-py3-none-any.whl.metadata (16 kB)\n"}
+,{"stream_name":"stdout","time":292.416373633,"data":"INFO: pip is still looking at multiple versions of google-cloud-speech to determine which version is compatible with other requirements. This could take a while.\n"}
+,{"stream_name":"stdout","time":292.443532372,"data":"  Downloading google_cloud_spanner-3.69.0-py3-none-any.whl.metadata (16 kB)\n"}
+,{"stream_name":"stdout","time":292.624868718,"data":"INFO: pip is still looking at multiple versions of google-cloud-speech to determine which version is compatible with other requirements. This could take a while.\n"}
+,{"stream_name":"stdout","time":292.62489981,"data":"  Downloading google_cloud_spanner-3.69.0-py3-none-any.whl.metadata (16 kB)\n"}
+,{"stream_name":"stdout","time":358.541251573,"data":"  Downloading google_cloud_spanner-3.68.0-py3-none-any.whl.metadata (16 kB)\n"}
+,{"stream_name":"stdout","time":358.755989897,"data":"  Downloading google_cloud_spanner-3.68.0-py3-none-any.whl.metadata (16 kB)\n"}
+,{"stream_name":"stdout","time":424.444636912,"data":"  Downloading google_cloud_spanner-3.67.0-py3-none-any.whl.metadata (15 kB)\n"}
+,{"stream_name":"stdout","time":424.653300141,"data":"  Downloading google_cloud_spanner-3.67.0-py3-none-any.whl.metadata (15 kB)\n"}
+,{"stream_name":"stdout","time":490.705419525,"data":"INFO: This is taking longer than usual. You might need to provide the dependency resolver with stricter constraints to reduce runtime. See https://pip.pypa.io/warnings/backtracking for guidance. If you want to abort this run, press Ctrl + C.\n"}
+,{"stream_name":"stdout","time":490.736842388,"data":"  Downloading google_cloud_spanner-3.66.0-py3-none-any.whl.metadata (15 kB)\n"}
+,{"stream_name":"stdout","time":490.914473612,"data":"INFO: This is taking longer than usual. You might need to provide the dependency resolver with stricter constraints to reduce runtime. See https://pip.pypa.io/warnings/backtracking for guidance. If you want to abort this run, press Ctrl + C.\n"}
+,{"stream_name":"stdout","time":490.914517592,"data":"  Downloading google_cloud_spanner-3.66.0-py3-none-any.whl.metadata (15 kB)\n"}
+,{"stream_name":"stdout","time":555.67530827,"data":"  Downloading google_cloud_spanner-3.65.0-py3-none-any.whl.metadata (16 kB)\n"}
+,{"stream_name":"stdout","time":555.889717785,"data":"  Downloading google_cloud_spanner-3.65.0-py3-none-any.whl.metadata (16 kB)\n"}
+,{"stream_name":"stdout","time":620.12513259,"data":"  Downloading google_cloud_spanner-3.64.0-py3-none-any.whl.metadata (11 kB)\n"}
+,{"stream_name":"stdout","time":620.338532349,"data":"  Downloading google_cloud_spanner-3.64.0-py3-none-any.whl.metadata (11 kB)\n"}
+,{"stream_name":"stdout","time":684.654031813,"data":"  Downloading google_cloud_spanner-3.63.0-py3-none-any.whl.metadata (11 kB)\n"}
+,{"stream_name":"stdout","time":684.863244935,"data":"  Downloading google_cloud_spanner-3.63.0-py3-none-any.whl.metadata (11 kB)\n"}
+,{"stream_name":"stdout","time":749.132958528,"data":"  Downloading google_cloud_spanner-3.62.0-py3-none-any.whl.metadata (11 kB)\n"}
+,{"stream_name":"stdout","time":749.342333619,"data":"  Downloading google_cloud_spanner-3.62.0-py3-none-any.whl.metadata (11 kB)\n"}
+,{"stream_name":"stdout","time":813.547382301,"data":"  Downloading google_cloud_spanner-3.61.0-py3-none-any.whl.metadata (11 kB)\n"}
+,{"stream_name":"stdout","time":813.756672347,"data":"  Downloading google_cloud_spanner-3.61.0-py3-none-any.whl.metadata (11 kB)\n"}
+,{"stream_name":"stdout","time":878.101391134,"data":"  Downloading google_cloud_spanner-3.60.0-py3-none-any.whl.metadata (11 kB)\n"}
+,{"stream_name":"stdout","time":878.316155948,"data":"  Downloading google_cloud_spanner-3.60.0-py3-none-any.whl.metadata (11 kB)\n"}
+,{"stream_name":"stdout","time":942.23754342,"data":"  Downloading google_cloud_spanner-3.59.0-py3-none-any.whl.metadata (11 kB)\n"}
+,{"stream_name":"stdout","time":942.446694496,"data":"  Downloading google_cloud_spanner-3.59.0-py3-none-any.whl.metadata (11 kB)\n"}
+,{"stream_name":"stdout","time":1004.866041993,"data":"  Downloading google_cloud_spanner-3.58.0-py3-none-any.whl.metadata (11 kB)\n"}
+,{"stream_name":"stdout","time":1005.075070497,"data":"  Downloading google_cloud_spanner-3.58.0-py3-none-any.whl.metadata (11 kB)\n"}
+,{"stream_name":"stdout","time":1067.324351434,"data":"  Downloading google_cloud_spanner-3.57.0-py3-none-any.whl.metadata (11 kB)\n"}
+,{"stream_name":"stdout","time":1067.533386187,"data":"  Downloading google_cloud_spanner-3.57.0-py3-none-any.whl.metadata (11 kB)\n"}
+,{"stream_name":"stdout","time":1130.37654371,"data":"  Downloading google_cloud_spanner-3.56.0-py3-none-any.whl.metadata (11 kB)\n"}
+,{"stream_name":"stdout","time":1130.585588715,"data":"  Downloading google_cloud_spanner-3.56.0-py3-none-any.whl.metadata (11 kB)\n"}
+,{"stream_name":"stdout","time":1193.06330353,"data":"Collecting google-cloud-secret-manager\u003c3,\u003e=2.22 (from google-adk==1.36.1)\n"}
+,{"stream_name":"stdout","time":1193.076768418,"data":"  Downloading google_cloud_secret_manager-2.30.0-py3-none-any.whl.metadata (9.5 kB)\n"}
+,{"stream_name":"stdout","time":1193.272237071,"data":"Collecting google-cloud-secret-manager\u003c3,\u003e=2.22 (from google-adk==1.36.1)\n"}
+,{"stream_name":"stdout","time":1193.27227987,"data":"  Downloading google_cloud_secret_manager-2.30.0-py3-none-any.whl.metadata (9.5 kB)\n"}
+,{"stream_name":"stdout","time":2304.409505781,"data":"  Downloading google_cloud_secret_manager-2.29.0-py3-none-any.whl.metadata (9.6 kB)\n"}
+,{"stream_name":"stdout","time":2304.624099168,"data":"  Downloading google_cloud_secret_manager-2.29.0-py3-none-any.whl.metadata (9.6 kB)\n"}
+,{"stream_name":"stdout","time":3409.074268755,"data":"  Downloading google_cloud_secret_manager-2.28.0-py3-none-any.whl.metadata (9.6 kB)\n"}
+,{"stream_name":"stdout","time":3409.284452496,"data":"  Downloading google_cloud_secret_manager-2.28.0-py3-none-any.whl.metadata (9.6 kB)\n"}
+,{"stream_name":"stdout","time":4510.187584565,"data":"  Downloading google_cloud_secret_manager-2.27.0-py3-none-any.whl.metadata (9.6 kB)\n"}
+,{"stream_name":"stdout","time":4510.3973202,"data":"  Downloading google_cloud_secret_manager-2.27.0-py3-none-any.whl.metadata (9.6 kB)\n"}
+,{"stream_name":"stdout","time":5615.08167659,"data":"  Downloading google_cloud_secret_manager-2.26.0-py3-none-any.whl.metadata (9.8 kB)\n"}
+,{"stream_name":"stdout","time":5615.291330048,"data":"  Downloading google_cloud_secret_manager-2.26.0-py3-none-any.whl.metadata (9.8 kB)\n"}
+,{"stream_name":"stdout","time":6724.060777388,"data":"  Downloading google_cloud_secret_manager-2.25.0-py3-none-any.whl.metadata (9.8 kB)\n"}
+,{"stream_name":"stdout","time":6724.277562574,"data":"  Downloading google_cloud_secret_manager-2.25.0-py3-none-any.whl.metadata (9.8 kB)\n"}
+,{"stream_name":"stdout","time":7836.847723542,"data":"  Downloading google_cloud_secret_manager-2.24.0-py3-none-any.whl.metadata (9.7 kB)\n"}
+,{"stream_name":"stdout","time":7837.057211412,"data":"  Downloading google_cloud_secret_manager-2.24.0-py3-none-any.whl.metadata (9.7 kB)\n"}
+,{"stream_name":"stdout","time":8947.675466174,"data":"  Downloading google_cloud_secret_manager-2.23.3-py3-none-any.whl.metadata (9.4 kB)\n"}
+,{"stream_name":"stdout","time":8947.890065481,"data":"  Downloading google_cloud_secret_manager-2.23.3-py3-none-any.whl.metadata (9.4 kB)\n"}
+,{"stream_name":"stdout","time":10054.476730016,"data":"  Downloading google_cloud_secret_manager-2.23.2-py3-none-any.whl.metadata (9.5 kB)\n"}
+,{"stream_name":"stdout","time":10054.686276448,"data":"  Downloading google_cloud_secret_manager-2.23.2-py3-none-any.whl.metadata (9.5 kB)\n"}
+,{"stream_name":"stdout","time":11159.87074045,"data":"  Downloading google_cloud_secret_manager-2.23.1-py2.py3-none-any.whl.metadata (5.3 kB)\n"}
+,{"stream_name":"stdout","time":11159.910766205,"data":"INFO: pip is looking at multiple versions of google-cloud-secret-manager to determine which version is compatible with other requirements. This could take a while.\n"}
+,{"stream_name":"stdout","time":11159.933068824,"data":"  Downloading google_cloud_secret_manager-2.23.0-py2.py3-none-any.whl.metadata (5.3 kB)\n"}
+,{"stream_name":"stdout","time":11159.973701317,"data":"  Downloading google_cloud_secret_manager-2.22.1-py2.py3-none-any.whl.metadata (5.3 kB)\n"}
+,{"stream_name":"stdout","time":11160.02061649,"data":"  Downloading google_cloud_secret_manager-2.22.0-py2.py3-none-any.whl.metadata (5.3 kB)\n"}
+,{"stream_name":"stdout","time":11160.081015193,"data":"  Downloading google_cloud_secret_manager-2.23.1-py2.py3-none-any.whl.metadata (5.3 kB)\n"}
+,{"stream_name":"stdout","time":11160.081037405,"data":"INFO: pip is looking at multiple versions of google-cloud-secret-manager to determine which version is compatible with other requirements. This could take a while.\n"}
+,{"stream_name":"stdout","time":11160.081041979,"data":"  Downloading google_cloud_secret_manager-2.23.0-py2.py3-none-any.whl.metadata (5.3 kB)\n"}
+,{"stream_name":"stdout","time":11160.081045193,"data":"  Downloading google_cloud_secret_manager-2.22.1-py2.py3-none-any.whl.metadata (5.3 kB)\n"}
+,{"stream_name":"stdout","time":11160.081048381,"data":"  Downloading google_cloud_secret_manager-2.22.0-py2.py3-none-any.whl.metadata (5.3 kB)\n"}
+,{"stream_name":"stdout","time":11160.2027456,"data":"Collecting google-cloud-pubsub\u003c3,\u003e=2 (from google-adk==1.36.1)\n"}
+,{"stream_name":"stdout","time":11160.216183585,"data":"  Downloading google_cloud_pubsub-2.41.0-py3-none-any.whl.metadata (14 kB)\n"}
+,{"stream_name":"stdout","time":11160.404973779,"data":"Collecting google-cloud-pubsub\u003c3,\u003e=2 (from google-adk==1.36.1)\n"}
+,{"stream_name":"stdout","time":11160.404992819,"data":"  Downloading google_cloud_pubsub-2.41.0-py3-none-any.whl.metadata (14 kB)\n"}
+,{"stream_name":"stderr","time":18275.853888895,"data":"ERROR: Exception:\n"}
+,{"stream_name":"stderr","time":18275.853938533,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":18275.853945082,"data":"  File \"/usr/local/lib/python3.12/dist-packages/pip/_internal/cli/base_command.py\", line 179, in exc_logging_wrapper\n"}
+,{"stream_name":"stderr","time":18275.853950461,"data":"    status = run_func(*args)\n"}
+,{"stream_name":"stderr","time":18275.853954898,"data":"             ^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":18275.85395949,"data":"  File \"/usr/local/lib/python3.12/dist-packages/pip/_internal/cli/req_command.py\", line 67, in wrapper\n"}
+,{"stream_name":"stderr","time":18275.853963717,"data":"    return func(self, options, args)\n"}
+,{"stream_name":"stderr","time":18275.853968563,"data":"           ^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":18275.853973069,"data":"  File \"/usr/local/lib/python3.12/dist-packages/pip/_internal/commands/install.py\", line 377, in run\n"}
+,{"stream_name":"stderr","time":18275.853978971,"data":"    requirement_set = resolver.resolve(\n"}
+,{"stream_name":"stderr","time":18275.853984228,"data":"                      ^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":18275.85398931,"data":"  File \"/usr/local/lib/python3.12/dist-packages/pip/_internal/resolution/resolvelib/resolver.py\", line 95, in resolve\n"}
+,{"stream_name":"stderr","time":18275.853994859,"data":"    result = self._result = resolver.resolve(\n"}
+,{"stream_name":"stderr","time":18275.853999929,"data":"                            ^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":18275.854004949,"data":"  File \"/usr/local/lib/python3.12/dist-packages/pip/_vendor/resolvelib/resolvers.py\", line 546, in resolve\n"}
+,{"stream_name":"stderr","time":18275.854009772,"data":"    state = resolution.resolve(requirements, max_rounds=max_rounds)\n"}
+,{"stream_name":"stderr","time":18275.854077985,"data":"            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":18275.854086287,"data":"  File \"/usr/local/lib/python3.12/dist-packages/pip/_vendor/resolvelib/resolvers.py\", line 457, in resolve\n"}
+,{"stream_name":"stderr","time":18275.854091973,"data":"    raise ResolutionTooDeep(max_rounds)\n"}
+,{"stream_name":"stderr","time":18275.854097347,"data":"pip._vendor.resolvelib.resolvers.ResolutionTooDeep: 200000\n"}
+,{"stream_name":"stderr","time":18276.030025813,"data":"ERROR: Exception:\n"}
+,{"stream_name":"stderr","time":18276.030055335,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":18276.030060771,"data":"  File \"/usr/local/lib/python3.12/dist-packages/pip/_internal/cli/base_command.py\", line 179, in exc_logging_wrapper\n"}
+,{"stream_name":"stderr","time":18276.030067586,"data":"    status = run_func(*args)\n"}
+,{"stream_name":"stderr","time":18276.030074438,"data":"             ^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":18276.030077695,"data":"  File \"/usr/local/lib/python3.12/dist-packages/pip/_internal/cli/req_command.py\", line 67, in wrapper\n"}
+,{"stream_name":"stderr","time":18276.0300809,"data":"    return func(self, options, args)\n"}
+,{"stream_name":"stderr","time":18276.030083895,"data":"           ^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":18276.030094748,"data":"  File \"/usr/local/lib/python3.12/dist-packages/pip/_internal/commands/install.py\", line 377, in run\n"}
+,{"stream_name":"stderr","time":18276.030097425,"data":"    requirement_set = resolver.resolve(\n"}
+,{"stream_name":"stderr","time":18276.030099622,"data":"                      ^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":18276.03010188,"data":"  File \"/usr/local/lib/python3.12/dist-packages/pip/_internal/resolution/resolvelib/resolver.py\", line 95, in resolve\n"}
+,{"stream_name":"stderr","time":18276.030104222,"data":"    result = self._result = resolver.resolve(\n"}
+,{"stream_name":"stderr","time":18276.030106425,"data":"                            ^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":18276.030108636,"data":"  File \"/usr/local/lib/python3.12/dist-packages/pip/_vendor/resolvelib/resolvers.py\", line 546, in resolve\n"}
+,{"stream_name":"stderr","time":18276.030111091,"data":"    state = resolution.resolve(requirements, max_rounds=max_rounds)\n"}
+,{"stream_name":"stderr","time":18276.030113353,"data":"            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":18276.030115655,"data":"  File \"/usr/local/lib/python3.12/dist-packages/pip/_vendor/resolvelib/resolvers.py\", line 457, in resolve\n"}
+,{"stream_name":"stderr","time":18276.03011801,"data":"    raise ResolutionTooDeep(max_rounds)\n"}
+,{"stream_name":"stderr","time":18276.030120271,"data":"pip._vendor.resolvelib.resolvers.ResolutionTooDeep: 200000\n"}
+,{"stream_name":"stderr","time":18276.03012253,"data":"\n"}
+,{"stream_name":"stderr","time":18276.030124656,"data":"ERROR: Exception:\n"}
+,{"stream_name":"stderr","time":18276.030126793,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":18276.030129076,"data":"  File \"/usr/local/lib/python3.12/dist-packages/pip/_internal/cli/base_command.py\", line 179, in exc_logging_wrapper\n"}
+,{"stream_name":"stderr","time":18276.03013142,"data":"    status = run_func(*args)\n"}
+,{"stream_name":"stderr","time":18276.03013363,"data":"             ^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":18276.030135769,"data":"  File \"/usr/local/lib/python3.12/dist-packages/pip/_internal/cli/req_command.py\", line 67, in wrapper\n"}
+,{"stream_name":"stderr","time":18276.030138169,"data":"    return func(self, options, args)\n"}
+,{"stream_name":"stderr","time":18276.03014035,"data":"           ^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":18276.030142608,"data":"  File \"/usr/local/lib/python3.12/dist-packages/pip/_internal/commands/install.py\", line 377, in run\n"}
+,{"stream_name":"stderr","time":18276.030144896,"data":"    requirement_set = resolver.resolve(\n"}
+,{"stream_name":"stderr","time":18276.030147059,"data":"                      ^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":18276.030149252,"data":"  File \"/usr/local/lib/python3.12/dist-packages/pip/_internal/resolution/resolvelib/resolver.py\", line 95, in resolve\n"}
+,{"stream_name":"stderr","time":18276.03015199,"data":"    result = self._result = resolver.resolve(\n"}
+,{"stream_name":"stderr","time":18276.03015459,"data":"                            ^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":18276.03015781,"data":"  File \"/usr/local/lib/python3.12/dist-packages/pip/_vendor/resolvelib/resolvers.py\", line 546, in resolve\n"}
+,{"stream_name":"stderr","time":18276.030160242,"data":"    state = resolution.resolve(requirements, max_rounds=max_rounds)\n"}
+,{"stream_name":"stderr","time":18276.030162501,"data":"            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":18276.030164721,"data":"  File \"/usr/local/lib/python3.12/dist-packages/pip/_vendor/resolvelib/resolvers.py\", line 457, in resolve\n"}
+,{"stream_name":"stderr","time":18276.03016957,"data":"    raise ResolutionTooDeep(max_rounds)\n"}
+,{"stream_name":"stderr","time":18276.030171914,"data":"pip._vendor.resolvelib.resolvers.ResolutionTooDeep: 200000\n"}
+,{"stream_name":"stderr","time":18276.271703177,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":18276.271727901,"data":"  File \"\u003cstring\u003e\", line 1, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":18276.27173302,"data":"  File \"/usr/local/lib/python3.12/dist-packages/papermill/execute.py\", line 131, in execute_notebook\n"}
+,{"stream_name":"stderr","time":18276.271889129,"data":"    raise_for_execution_errors(nb, output_path)\n"}
+,{"stream_name":"stderr","time":18276.271903078,"data":"  File \"/usr/local/lib/python3.12/dist-packages/papermill/execute.py\", line 251, in raise_for_execution_errors\n"}
+,{"stream_name":"stderr","time":18276.272104542,"data":"    raise error\n"}
+,{"stream_name":"stderr","time":18276.272274564,"data":"papermill.exceptions.PapermillExecutionError: \n"}
+,{"stream_name":"stderr","time":18276.272289785,"data":"---------------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":18276.27229385,"data":"Exception encountered at \"In [2]\":\n"}
+,{"stream_name":"stderr","time":18276.272297834,"data":"---------------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":18276.272301378,"data":"CalledProcessError                        Traceback (most recent call last)\n"}
+,{"stream_name":"stderr","time":18276.272305567,"data":"/tmp/ipykernel_23/2346629147.py in \u003ccell line: 0\u003e()\n"}
+,{"stream_name":"stderr","time":18276.272309984,"data":"     10            'unsloth==2026.9.11', 'unsloth_zoo==2026.9.7',\n"}
+,{"stream_name":"stderr","time":18276.272314441,"data":"     11            'transformers==5.5.0', 'trl==0.24.0', 'google-adk==1.36.1', str(wheels[0])]\n"}
+,{"stream_name":"stderr","time":18276.272318774,"data":"---\u003e 12 subprocess.run(install, check=True)\n"}
+,{"stream_name":"stderr","time":18276.272323061,"data":"     13 \n"}
+,{"stream_name":"stderr","time":18276.272326525,"data":"     14 import yaml\n"}
+,{"stream_name":"stderr","time":18276.272329818,"data":"\n"}
+,{"stream_name":"stderr","time":18276.272333116,"data":"/usr/lib/python3.12/subprocess.py in run(input, capture_output, timeout, check, *popenargs, **kwargs)\n"}
+,{"stream_name":"stderr","time":18276.27233663,"data":"    569         retcode = process.poll()\n"}
+,{"stream_name":"stderr","time":18276.272340221,"data":"    570         if check and retcode:\n"}
+,{"stream_name":"stderr","time":18276.272343469,"data":"--\u003e 571             raise CalledProcessError(retcode, process.args,\n"}
+,{"stream_name":"stderr","time":18276.272346929,"data":"    572                                      output=stdout, stderr=stderr)\n"}
+,{"stream_name":"stderr","time":18276.272350354,"data":"    573     return CompletedProcess(process.args, retcode, stdout, stderr)\n"}
+,{"stream_name":"stderr","time":18276.272353674,"data":"\n"}
+,{"stream_name":"stderr","time":18276.272357192,"data":"CalledProcessError: Command '['/usr/bin/python3', '-m', 'pip', 'install', '--disable-pip-version-check', 'unsloth==2026.9.11', 'unsloth_zoo==2026.9.7', 'transformers==5.5.0', 'trl==0.24.0', 'google-adk==1.36.1', '/kaggle/input/datasets/metric/gemma-4-developer-agent-wheelhouse/adk_submission-0.2.11-py3-none-any.whl']' returned non-zero exit status 2.\n"}
+,{"stream_name":"stderr","time":18276.272362523,"data":"\n"}
+,{"stream_name":"stderr","time":18278.681479366,"data":"/usr/local/lib/python3.12/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":18278.681532899,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":18278.907356655,"data":"/usr/local/lib/python3.12/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":18278.907381094,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":18279.823627006,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":18280.129943178,"data":"[NbConvertApp] Writing 102736 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":18282.639981589,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":18283.620506501,"data":"[NbConvertApp] Writing 524035 bytes to __results__.html\n"}
+]

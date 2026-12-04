@@ -1,0 +1,15 @@
+{
+  "ref": "linyeegiong/gemma-4-agent-trace-analytics-local-eval",
+  "url": "https://www.kaggle.com/code/linyeegiong/gemma-4-agent-trace-analytics-local-eval",
+  "retrieved_at": "2026-10-29T22:02:29.399973+00:00",
+  "listing": {
+    "ref": "linyeegiong/gemma-4-agent-trace-analytics-local-eval",
+    "title": "Gemma 4: Agent Trace Analytics & Local Eval",
+    "author": "LinYeegiong",
+    "lastRunTime": "2026-10-28 08:15:11.513000",
+    "totalVotes": "3"
+  },
+  "result": "pulled linyeegiong/gemma-4-agent-trace-analytics-local-eval -> /home/kento/work/kaggle/Gemma4/docs/notebooks/gemma-4-developer-agent/linyeegiong__gemma-4-agent-trace-analytics-local-eval",
+  "path": "docs/notebooks/gemma-4-developer-agent/linyeegiong__gemma-4-agent-trace-analytics-local-eval/gemma-4-agent-trace-analytics-local-eval.ipynb",
+  "sha256": "055d41895e9f33bf6d51141a857b82bf9bcb679dcf3ffda197aa4ca74c3541e0"
+}

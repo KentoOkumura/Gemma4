@@ -1,0 +1,60 @@
+{
+  "retrieved_at": "2026-10-17T09:26:57.186810+00:00",
+  "request": {
+    "kernelIds": [
+      137638310
+    ],
+    "wantOutputFiles": false,
+    "unauthorizedAccessBehavior": "RETURN_NOTHING",
+    "deletedAccessBehavior": "RETURN_NOTHING",
+    "excludeResultsFilesOutputs": true,
+    "includeInvalidDataSources": false,
+    "outputFileTypes": []
+  },
+  "data": {
+    "kernels": [
+      {
+        "author": {
+          "id": 28612228,
+          "displayName": "yiyu0716",
+          "userName": "yiyu0716",
+          "thumbnailUrl": "https://storage.googleapis.com/kaggle-avatars/thumbnails/28612228-kg.jpeg?t=2025-10-19-13-34-49",
+          "profileUrl": "/yiyu0716",
+          "performanceTier": "EXPERT",
+          "thumbnailName": "28612228-kg.jpeg?t=2025-10-19-13-34-49"
+        },
+        "dataSources": [
+          {
+            "reference": {
+              "sourceId": 149921
+            },
+            "name": "Google - The Gemma 4 Developer Agent Competition",
+            "dataSourceUrl": "/competitions/gemma-4-developer-agent",
+            "thumbnailUrl": "https://storage.googleapis.com/kaggle-competitions/kaggle/149921/logos/thumb76_76.png?GoogleAccessId=web-data@kaggle-161607.iam.gserviceaccount.com&Expires=1792274994&Signature=kCXmQMMwDRjwRg2LFawEQLNXvfzacHnrUlWc2QTK%2F1cCRV%2FBjNdoHs3Rtt9txjewZhNtdwYgvI8lH07L6pmFuUKEBfphdXS0ZUgbPI%2ByGhWpckIUMyDf9P5hVbEiUhE0Ts5jggNLtjzbbxcRJB624eeBQ3CX4h1%2FWlFe%2BnOT12r1RafwoX3DQ%2B8%2Fy6Cg5u3tSg9zAYLp5pl5rmUAzWIeTErleQ%2Fpr0Ht0iIURuVjPMfVftczFbRR%2Bmaai0xwX%2Fjd0eOqzhqFidxBy3TYGPJgnaJrfnmUwYh9A1jaacP3M3qQWhZgvd55jHCEDtcmxOgMZMN5F28v7UgcsNq9fipiLA%3D%3D&t=2026-08-07-17-13-03"
+          }
+        ],
+        "id": 137638310,
+        "scriptVersionId": 356344238,
+        "languageName": "Python",
+        "aceLanguageName": "python",
+        "bestPublicScore": 0.17,
+        "lastRunExecutionTimeSeconds": 11,
+        "title": "g4-pack-yiyu-v19-fixed-trace-t7p5",
+        "totalViews": 216,
+        "totalVotes": 4,
+        "totalLines": 16,
+        "currentUrlSlug": "g4-pack-yiyu-v19-fixed-trace-t7p5",
+        "scriptVersionDateCreated": "2026-10-08T09:06:20.380Z",
+        "dateEvaluated": "2026-10-08T09:06:21.760Z",
+        "hasLinkedSubmission": true,
+        "lastRunTime": "2026-10-08T09:06:21.760Z",
+        "scriptUrl": "/code/yiyu0716/g4-pack-yiyu-v19-fixed-trace-t7p5",
+        "scriptCommentsUrl": "/code/yiyu0716/g4-pack-yiyu-v19-fixed-trace-t7p5/comments",
+        "scriptInputUrl": "/code/yiyu0716/g4-pack-yiyu-v19-fixed-trace-t7p5/input",
+        "scriptEditUrl": "/code/yiyu0716/g4-pack-yiyu-v19-fixed-trace-t7p5/edit",
+        "hasDataOutputFiles": true,
+        "dateCreated": "2026-10-08T09:06:19.661895800Z"
+      }
+    ]
+  }
+}

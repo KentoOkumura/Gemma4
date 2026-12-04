@@ -1,0 +1,324 @@
+{
+  "retrieved_at": "2026-10-17T09:28:13.817513+00:00",
+  "request": {
+    "authorUserName": "dmitriigluzdov",
+    "kernelSlug": "gemma-4-public-agent-ideas-and-evidence",
+    "kernelVersionId": 0,
+    "tab": "code"
+  },
+  "data": {
+    "kernel": {
+      "id": 138777062,
+      "title": "Gemma 4: Public Agent Ideas and Evidence",
+      "currentRunId": 359282691,
+      "mostRecentRunId": 359282691,
+      "url": "/code/dmitriigluzdov/gemma-4-public-agent-ideas-and-evidence",
+      "upvoteCount": 9,
+      "viewCount": 163,
+      "forkCount": 4,
+      "bestPublicScore": 0.18,
+      "author": {
+        "id": 34249579,
+        "displayName": "Dmitrii Gluzdov",
+        "userName": "dmitriigluzdov",
+        "thumbnailUrl": "https://storage.googleapis.com/kaggle-avatars/thumbnails/34249579-kg.png?t=2026-07-06-04-04-57",
+        "profileUrl": "/dmitriigluzdov",
+        "performanceTier": "EXPERT",
+        "progressionOptOut": false
+      },
+      "updatedTime": "2026-10-17T08:03:09.726666700Z",
+      "selfLink": "/kernels/138777062",
+      "dockerImagePinningType": "DOCKER_IMAGE_PINNING_TYPE_ORIGINAL",
+      "originalDockerImageId": 31480,
+      "medal": "BRONZE",
+      "slug": "gemma-4-public-agent-ideas-and-evidence",
+      "hasLinkedSubmission": true,
+      "canToggleVisibility": true
+    },
+    "kernelRun": {
+      "id": 359282691,
+      "kernelId": 138777062,
+      "status": "COMPLETE",
+      "kernelVersionType": "BATCH",
+      "sourceType": "EDITOR_TYPE_NOTEBOOK",
+      "language": "LANGUAGE_PYTHON",
+      "title": "Gemma 4: Public Agent Ideas and Evidence",
+      "dateCreated": "2026-10-17T08:03:07.740Z",
+      "dateEvaluated": "2026-10-17T08:03:09.727Z",
+      "workerUptimeSeconds": 372,
+      "workerIpAddress": "172.23.3.179   ",
+      "workerIpAddressExternal": "34.158.98.192  ",
+      "scriptLanguageId": 9,
+      "scriptLanguageName": "IPython Notebook HTML",
+      "renderedOutputUrl": "https://www.kaggleusercontent.com/kf/359282691/eyJhbGciOiJkaXIiLCJlbmMiOiJBMTI4Q0JDLUhTMjU2In0..-WBhaECQplnQR_QtE3G-Uw.j8ELg_lHfYDKoua98N43Op156QTQl1-oA0c1VGwOkKelclwNcaZUajQk02URwfcXRBybGDHZvCPd0hlqjpYQZDUnO84_rK0gPF3cfxm7SZCm0_QSuEBuwaiefx9gs3L2rtPdcUIsAyDQw_AvlJyV7NfVRj_urTlqqWjyCk8cd5Q5kR9cH-nYTrwqR8Vj8m4Je5B0_QgsfCAGTz_FhSOFDz3CtPqQs0Vouv6PX5EvV-HP6gV-HQGTy6ks2n4rK0Fl7xxGqbSL8hjVfakiHthFPqU_Rof8eeTJZU6fufATPTknOIh-fU3t0lBN6iOmuqjyc-hojCpc1l08As7lDYQOac9yZyI6RJAb-DoUttqNlXFedUbgPVEzGY7woWRXLWmHBl9cNlXuIcl3dVa-GCD4tYfNqlkPjTulgKXYwQ5e2dxr4I2KwbnDMSukcb5TvX1Y6OsF5C5rAc_31XhUiuFpXe9szYZP7r5TLcA1lIzgcJ6PXZ00-BcqLyUAmyf2lWwTLeiTbykYS9fqwqQyT9YZFvl4N6tA12Co62gRn3KQGobNKwaZOgKAqCIWMliRWad6VI80MgKnZj1TLT7wi73KJq7hXoQ4kFq_3YPXynKYX_TssFxSw3SgIjnUvkSe-_dQohkDwH37bF7c3-SOpk0O9w.EFiQwC9ZW8p6JeCUlA_lRA/__results__.html?sharingControls=true",
+      "isolatorResults": "<results><dockerfile_url>gcr.io/kaggle-images/python@sha256:81b1e7c4b4f0f2a7e0a33943c95754b1b7af6b30d65221633a284b6b601cd84a</dockerfile_url><docker_image_digest>81b1e7c4b4f0f2a7e0a33943c95754b1b7af6b30d65221633a284b6b601cd84a</docker_image_digest><docker_image_id>sha256:d0e14871a98b53b7f7c9422e687599b80d4c7ada8df408fcd66dc9918811bbf4</docker_image_id><docker_image_name>gcr.io/kaggle-images/python@sha256:81b1e7c4b4f0f2a7e0a33943c95754b1b7af6b30d65221633a284b6b601cd84a</docker_image_name><exit_code>0</exit_code><output_size_bytes>568474</output_size_bytes><run_time_seconds>26.2316514</run_time_seconds><used_all_space>false</used_all_space><timeout_exceeded>false</timeout_exceeded><out_of_memory>false</out_of_memory><invalid_path_errors>false</invalid_path_errors><succeeded>true</succeeded><was_killed>false</was_killed><infra_container_error>false</infra_container_error></results>",
+      "runInfo": {
+        "dockerfileUrl": "https://github.com/Kaggle/docker-python/blob/main/Dockerfile.tmpl",
+        "dockerHubUrl": "https://gcr.io/kaggle-images/python@sha256:81b1e7c4b4f0f2a7e0a33943c95754b1b7af6b30d65221633a284b6b601cd84a",
+        "dockerImageDigest": "81b1e7c4b4f0f2a7e0a33943c95754b1b7af6b30d65221633a284b6b601cd84a",
+        "dockerImageId": "sha256:d0e14871a98b53b7f7c9422e687599b80d4c7ada8df408fcd66dc9918811bbf4",
+        "dockerImageName": "gcr.io/kaggle-images/python@sha256:81b1e7c4b4f0f2a7e0a33943c95754b1b7af6b30d65221633a284b6b601cd84a",
+        "outputSizeBytes": 568474,
+        "runTimeSeconds": 26.2316514,
+        "succeeded": true
+      },
+      "dockerImageVersionId": 31480,
+      "dataSources": [
+        {
+          "sourceId": 149921,
+          "databundleVersionId": 21830830,
+          "mountSlug": "competitions/gemma-4-developer-agent"
+        },
+        {
+          "sourceType": "DATA_SOURCE_TYPE_DATASET_VERSION",
+          "sourceId": 20744049,
+          "datasetId": 12312610,
+          "mountSlug": "datasets/dmitriigluzdov/gemma-4-task-soundness-and-local-results"
+        },
+        {
+          "sourceType": "DATA_SOURCE_TYPE_DATASET_VERSION",
+          "sourceId": 20744086,
+          "datasetId": 12312635,
+          "mountSlug": "datasets/dmitriigluzdov/gemma-4-serving-and-lora-verification-kit"
+        }
+      ],
+      "useNewKernelsBackend": true,
+      "authorUserId": 34249579,
+      "kernelVersionNumber": 3
+    },
+    "author": {
+      "id": 34249579,
+      "displayName": "Dmitrii Gluzdov",
+      "userName": "dmitriigluzdov",
+      "thumbnailUrl": "https://storage.googleapis.com/kaggle-avatars/thumbnails/34249579-kg.png?t=2026-07-06-04-04-57",
+      "profileUrl": "/dmitriigluzdov",
+      "performanceTier": "EXPERT",
+      "progressionOptOut": false
+    },
+    "baseUrl": "/code/dmitriigluzdov/gemma-4-public-agent-ideas-and-evidence",
+    "collaborators": {
+      "owner": {
+        "userId": 34249579,
+        "profileUrl": "/dmitriigluzdov",
+        "thumbnailUrl": "https://storage.googleapis.com/kaggle-avatars/thumbnails/34249579-kg.png?t=2026-07-06-04-04-57",
+        "name": "Dmitrii Gluzdov",
+        "slug": "dmitriigluzdov",
+        "userTier": "EXPERT",
+        "type": "OWNER",
+        "progressionOptOut": false
+      }
+    },
+    "initialTab": "code",
+    "outputFiles": [
+      {
+        "kernelSessionId": 359282691,
+        "kernelId": 138777062,
+        "name": "archive_validation.json",
+        "contentLength": 798,
+        "fullPath": "archive_validation.json",
+        "downloadUrl": "https://www.kaggleusercontent.com/kf/359282691/eyJhbGciOiJkaXIiLCJlbmMiOiJBMTI4Q0JDLUhTMjU2In0..Vh6JiN0HWSylG8vfqb7PtA.YEVhGNc6xcThrxsvYX9SY7gt4hMgxeWVlAa2bcV5Klf2HcKqZHh72V9cspK0N5ouZPJ8ydp5aUOUZYSeuCtVPRAb49KUViwtLBF70JG-8ctpIg3zKOZk8_qx7LRzLI0oYDMvQIkChqcVzb_G3LuuJE-XCMQcZWhsSxE-ULyUs6tztPun8GZk8R-yNrYRkmVO69H0hj7lS3sjH0eDAR3-11KR32VoD_-YPSqCiCVVEASYT2VK08dsk_AdSYQ1kNhjtQPVX1jGC5ABhTDfC1oDN_l5hYwP4aptMdBc9kLAg7f0a5G6P3z-dZjgZaSSxpbCaTQEE3AREYxe9LWxKznobI2-w9e_N0wJ1UE3qdmgAHgB_1YsTFotOA5m1GurWYW5Dz7N04-7iyMEnZHJfu9eKkvvTCvYr1NyDJBL3NZ3U6Nmb6rbQHERyZHI-7x1GO-MXbgq_GG8JYl5TO-XbKV4uC1oTu9EkPDxaYuHx6ayMKLIOH02kl_fPJnE0gT4RJsbttS7diL37mpAARKJLM8OVOuNqWr2QL2BwThxiFxt_rMR-80500dVhnSwJ4pDc_ejri16UhD862PlL5ZyopA0aESVVJB9j7-Pi3DYQl8F9buBvs13qO1Vl3s5rDWaQztN5lN4a5jdijCPtYiU8ljtwA.Tk-spo5qTKLo-ESRN3GW2A/archive_validation.json",
+        "fileType": ".json"
+      },
+      {
+        "kernelSessionId": 359282691,
+        "kernelId": 138777062,
+        "name": "figure_1_public_idea_map.png",
+        "contentLength": 219507,
+        "fullPath": "figure_1_public_idea_map.png",
+        "downloadUrl": "https://www.kaggleusercontent.com/kf/359282691/eyJhbGciOiJkaXIiLCJlbmMiOiJBMTI4Q0JDLUhTMjU2In0..2-kyQHW6ECGOjUZV3q9_yA.rDDEhPhoC4digDCZvBR3XuoG2bGArkxTnVUZhpXviwXQJH7kYKR7YILzwswikzRyLo08GsDw-RIbenDnFRMUc9dMlvH9jvt0eF8166As64JEU43UDjSIJj_ZpY5EO7KhgBOyfPE0ruH3ftfdkVXR8UULR3t8S1AiSGWF6lcKvHOCt-8r8EwZ3F3eoXyG8SfidklgM7rWTMvdCSQmrXzAe8MnsyZtm5BiblGky6XkZnYFAsCnf4fF1snlRnlitZB480hbPU8q9rnWKKBMq23ZQzncC38dPE1Ot_mf9ENl1tw51uqNsn0xIWimLCj6MJ2y06YAhnbWeJD6cW1jeGwm2JUaZcQgbDvJw3IGz47CGZ3_4ge-t3e_EgmxWZj6MluuZjojm8zbmxmy7Qpo73Gnx7t14AY4rVtvzDbtqn-e8toy0_4qRlhNAWl6SxypBoEievOk3pETjWs7CfTSNgib6mdfwvjcgJMztOseoH27MyFRHT5zxA072876q3jEJj3DKCozwzbIkRAHQr5CP-rlz4SQ1igc872ZzpSb7boFZF_9U2opeFYw3X3IKHWruc1lgFeLGuLz9dtnrwn6Rw7NROczp17Qdrel8KHAhEswztZQ6hj5mGm0I7DWl3BNtXAtO8cCX3wU8X1nCH__Rnximg.3keygzsJfswnk2JMo71mfA/figure_1_public_idea_map.png",
+        "fileType": ".png"
+      },
+      {
+        "kernelSessionId": 359282691,
+        "kernelId": 138777062,
+        "name": "figure_2_budget_fit_lineage.png",
+        "contentLength": 178421,
+        "fullPath": "figure_2_budget_fit_lineage.png",
+        "downloadUrl": "https://www.kaggleusercontent.com/kf/359282691/eyJhbGciOiJkaXIiLCJlbmMiOiJBMTI4Q0JDLUhTMjU2In0..XxP6WQ_Sf1wznvmaSs3RwA.yTnYx_kU9sV8hwdR503QlQStoQzGzaQO47TUIkezI0ZgPiAFn4aIOs46CfgUAxbzA4FUVzDPgEWXhUvN6YW-oPthli5uio3UkZmnmpYcM0doV16P20JB3u2H3h2e6abU0G0G8KMXgM0eSNMu17cLj1wsKO4vTh4K331XBgfd4x3vkIB4Gfze9yeyuKECPt_HDRSoO2dGm12KP12WKhitPKe_U_RXdSTI7EQ1oDb4YoeDn4Jm6QjRFmAbwSQp0izHBnqW19vSWJuWcSGrT6yVfwdu9DRAH387uA5BIGVSvTN094DutWaSCnmTie3t6IbtlklRU2ATlwQ4BzrhdlB-edyI2tHwcDx2E5jW6WytN-hsvDEzea-ljQ4jZafBxRv7S3GOqVNdjhjV2lAfQyOC7IzALhmHCXLRp61VHuyFVOCXz8_RCLbwFN0jx9StyxlH_HDmCfHUMHFOOXRywpEPd-7uIe-9z7tKAAno2PtHPZXTlRU0YLXltjnoLMmkl6uZp-pz_q4bXRMO7XVVgmpHBh94jBnSOo5YYKhNnyDsdWOHQ2B-ILCZ1iMlWjHDhiGuTNVojLfMOnjmmXgL2m-i7z0iQds3o0YCeKFWpg2SNDMH9OzyumTFi0Etg4XB2OQpLcOGXa8J14pS986rT0K4cA.hDcV3oUDVx_o7Asrtj3G3A/figure_2_budget_fit_lineage.png",
+        "fileType": ".png"
+      },
+      {
+        "kernelSessionId": 359282691,
+        "kernelId": 138777062,
+        "name": "figure_3_quality_and_time.png",
+        "contentLength": 161338,
+        "fullPath": "figure_3_quality_and_time.png",
+        "downloadUrl": "https://www.kaggleusercontent.com/kf/359282691/eyJhbGciOiJkaXIiLCJlbmMiOiJBMTI4Q0JDLUhTMjU2In0..PNJ4O0y0ercKNv9YI0j0iw.FKDMG3iKOO_ac8p4ZKsXXhP-0dt8FGkZzlSmGQBnzDIVLqTpyo8vNmUQKh7PeQtPc_g1DlAkoVtGRC3rtR51ByXnsjISvyvSg-Eq5yOuCzH2t6Mt3ogeOhpVHAkJLhdGcohhSkZlT51F9W8RqhjIUaucVlbSVKxfRDHFWGlZk6PMQMrx53CfJb2SWu3CLngj5NmV3zHkEUjnKDE9YTOspsmgkD-qsa5aZz-WTYr9pVwe-jxg8f8Zbot_785IRsV51toNiJdDn71i47p8rzUx9zURXbjm4JjMb_wvXoo593fPgqA1LNCbykudfHSjUO7Qty8K8SSni1WHaZLcdwMQE4nJSL67ORdRc7lW5yP134gQn-5An4tBcWRRh7Q-k6ZdjVfz4UPFxCTEQDlW8mHng_iG-ZL1Nsk5LGUTM9ow07GSSCzNZE5VnVImFYYxIs-nPDBMYdqxkZDO6k_pzx4hY1mwyDi2h9BryFv8nKjRZxYwcmR3j02-ycdLkDThxA_sLhev7EWpOy2RMB17F0kK_QN7jdAcyvagqpxOvJm4eqM1HVWqfJLmMSoIpN_CtWE_zDDLVgDu1kknXjsH0OHsl0nhdPJCMAdEUJzvvdz8qlq_qLWevtLKWWyoWUPsVbapIrsEyYVSOhXRJyVyTbl7eQ.uaGC5AeTcSBsrIymqEcJlA/figure_3_quality_and_time.png",
+        "fileType": ".png"
+      },
+      {
+        "kernelSessionId": 359282691,
+        "kernelId": 138777062,
+        "name": "local_screen_summary.csv",
+        "contentLength": 519,
+        "fullPath": "local_screen_summary.csv",
+        "downloadUrl": "https://www.kaggleusercontent.com/kf/359282691/eyJhbGciOiJkaXIiLCJlbmMiOiJBMTI4Q0JDLUhTMjU2In0..Pfmdl4Yg93QzLq0F_myBgQ.g-f-nrCO_xqqAObppNUVaYlDqQ9zPas6H_DJ3BWQkcCOSzO6iG8ODVTOmK83szi-n4SvVM-F8yn3z3-A9FAl6DOiDIJzKdgio1WpXVopXrtiQMyxHBchgjZr0mPukjfJqekXQFITJl-6VJhzR1AaZyWuFu7n28YeBnyKhxlrlU1GbikYuMxZrhVQVUFURi8Rz3sAZG00fEmqczWPN_q7A59ApWRMkIsB69HZIYUgQ8Unti3eVzSp2Pitegt0in3Tpl7zdlTO3mshFLBIQMXEi3kPeqQ2MngqV1M-w0PH7pcBenJEw7JQAZksQQNcJ3hYvfJ-jG_9SrEM8_SdlkOLS53TQp0An4KjSnAzBFofIVStkCBwDz61QXmKW4Mz6ZZQbcS6_ChyzQ72nsBWaxDH2tzyXa5i07qyHN1T6ae9AZLq6qqIDq8GpDEoVS8co5sMmhwmcTLw-7O1TEn_F-y5og1NTyoaOumrw6XP1gfdZibLnR37jbFixfpZ3vV9YXcmzcBBGp7XgUWOyopuDZtU50QChUF2wVnsHxq5s0w5gugjkKn_NHW3Mi16_tq6BJcbl7UO_4iIX0wxhIFRAEebuPJ3cwBN3q8MnvExHV1e75IEHWMNvCcY4KmrFlWhwkkdyaAkopoQceC9KiGc-ucp6w.WmHegJGRZHgoXZFvwwMzCw/local_screen_summary.csv",
+        "fileType": ".csv"
+      },
+      {
+        "kernelSessionId": 359282691,
+        "kernelId": 138777062,
+        "name": "mechanism_family_summary.csv",
+        "contentLength": 258,
+        "fullPath": "mechanism_family_summary.csv",
+        "downloadUrl": "https://www.kaggleusercontent.com/kf/359282691/eyJhbGciOiJkaXIiLCJlbmMiOiJBMTI4Q0JDLUhTMjU2In0..ea9NYY8zUd8eQwILIp0f4A.9PbkabN0Zqq2ThhdKV_1T1mVLoPbo2U5R0mSpBZynQah8UAb7C1KubGdE3ZaPxQm7HQBX2kwsOcPxUOybaJ3xT-G6ZeyEcs6IlZ7XKnHDQn34ul5GwPECAeBvnIeemTJnlPBOQC10iBXyNTbjE80mTDLPAD8C73IlETsVGeiBrCUfBROPqs0Y5eh70aQkhfc1-wO09I5VMkj9ZL9XwFlBoKtPX48Um1TnCm-Eldnndm1tzTGgB4aHEswBYKo-lAr4cVDk39GjKNmFYTthXy8euzbgbHlbMszW7p9eFS5VaTL_R-rW6EeXsXXkmwBfLdHuqgIKNu7kA7DM0pnbcOPJROzcewzGWpLVkWf3q7vU917sUD_E4oLdgVOGUdf4thGOQaw2tkhLexGvJDIcyBWAXyCYrzzPstzx4PC1w_SYS_YLlurZ5i4Y_jCYLH5kt4GIgVk3bZC68-iBJddB02737QogZTuDMvHEiWm-GzDBqP9JVnnA89BAOUYs8gkGYUXsfs0stxdImz87aePKouPotrc9ZPpGQoBXheTokImNYYrb08iFKp4y4kNgWVon94_ZjB5ps_4bB6TW5snh5hyjRi5kj57UoTrrR5xmUfWJPbE1iHq_UnhCGRLroY4gesiAW9hfFdtgFNDa4h2242eBw.9WMajdnqrZvY4x9mq8vquw/mechanism_family_summary.csv",
+        "fileType": ".csv"
+      },
+      {
+        "kernelSessionId": 359282691,
+        "kernelId": 138777062,
+        "name": "paired_comparisons.csv",
+        "contentLength": 248,
+        "fullPath": "paired_comparisons.csv",
+        "downloadUrl": "https://www.kaggleusercontent.com/kf/359282691/eyJhbGciOiJkaXIiLCJlbmMiOiJBMTI4Q0JDLUhTMjU2In0..D7GdguTDCHn6SslF25mIPw.ee2kGasmUvJazNBDIUARgSBJ_qCHY9zDmXRAl7_OPx53h0kTKLqeSkD5UHsifBKE6JhRq1d0Cfp1SF6x96LhZn-ndvobtYksvHAVJi1KeTahZBwQX6qvzZZeuTLr3czWtfG4gR4vArx_s-FnjDarOkPq-_svWUDkdrtr75hTs45nPScc3vy-UQ8Gg9XMvRfMyDpDD_T_Xwoos3UWfEjsGiN7qbknAOHzndmG8f8UlzTDwAKY2hD0XB2jbHPPf_ZeJugWFtFg-s5FhhS6HC8P2wBTGNycUW_p7HPL4_ugRfFYTlugcHJ4wLECzy084LCrlWfn_560ZOiAgqt9jxTBiGBrYdbQIBkWC0vxuScvucHw_c9FYiUJ18LMsJIV5uGBAAIGSACWmiSf9xYU0i8s68p9ENUDNTXzNy7sMjeRkqcxJuVfH9UX97JC0ZTc1H--FY-JgTjvGuIbJ7joaezdzD5w9_B0fqg41h-gfwkxqbODKdznaiv0cJjZ4_FzRzfglCIjIrel8Hb9pOfhWKpBaWpQf4F4G10seu2Il_jiUjh-JmjwX0wWTBpvUjRIPPja6V92dYS6p2KSjbsH8SIbDzVYYbx62D-cTc3ldEvPTqWUrF7Qs5MWKgHNQiulbpeOnIRLJ6MVRciZ-iSnv07asg.h0jvwgo7OHkiqEYqISIFsQ/paired_comparisons.csv",
+        "fileType": ".csv"
+      },
+      {
+        "kernelSessionId": 359282691,
+        "kernelId": 138777062,
+        "name": "submission.sha256",
+        "contentLength": 81,
+        "fullPath": "submission.sha256",
+        "downloadUrl": "https://www.kaggleusercontent.com/kf/359282691/eyJhbGciOiJkaXIiLCJlbmMiOiJBMTI4Q0JDLUhTMjU2In0..Yu3Q4NbIE56CdoZX89-lSQ.IeEn-5q2kRJeRBbPv1SZscmkCKeAYddMVeaDSuvEUoXTrscy-g-oi7YK7P4lEnAh5nrTk1VCpzBq7mUJw6Ga1Go__AOI1K6iIpZ1B60aPfTJH03SKu_Flic7-zYB8Nl7COrdAESj0nOMxgkMwRwXKi8TrGUkHVdqBfkYFCNVBG80hfPFHIgizw710ulIgj_i0W7CL0wZvMpOeqR5AK6_fA8nwnAVqvDVgwBWhtgEyLiiF8ZvZfgACnEsswQ49TzS6J_RVSWiqTERyDM7aM24wsILLQXO_hAabeo3uMB_VNj6a6XMTytVfso-ddvjvLsfLIWTaiRV8gRuBBSS3LbBT0Ja3lcgyKfcoEZDa6hMdgpZhPFWXT6OpvmgoxRTuJTbMrBLbmv3OSODx2uyT4dUy0G1J7K8rJqenv0pLGyfu7FhgfBT6a9_evBx6fczNIcOJ2JI74DzzWZtW5pB8_XmlC9e6k2vgukbDrdEJD9lxNixuquzO0MFyROIfUPMSZgaDpTHeDkTsV86rDaSaWljDR5m-Q63oSypHTOkGOOueS4r9MN-lM9pff8aKqjlwYtmumfXvjY385JB-C282Bi77HFQTiFsUUw948daUGMcBTJaFbg9A8msn0dxSCzvgGk46zoKLt9LF8r-to2h22slzw.UprIh2JhOFvDJOYveQ5Rug/submission.sha256",
+        "fileType": ".sha256"
+      },
+      {
+        "kernelSessionId": 359282691,
+        "kernelId": 138777062,
+        "name": "submission.zip",
+        "contentLength": 7304,
+        "fullPath": "submission.zip",
+        "downloadUrl": "https://www.kaggleusercontent.com/kf/359282691/eyJhbGciOiJkaXIiLCJlbmMiOiJBMTI4Q0JDLUhTMjU2In0..zwy37ynSDJw7yVlh7fYsRQ.RnsMgjRiuSAv91dcWEDedYLe3hAllXQodik6x9AOhYqYo14hzyiTxhvk8xSd9Yj5Chhz3tEzYGaqlzMM-wj3ysAls9BxafT1QavTOvvYSAwfmy-x-IhBT1QyYiA9yaOB17J0sEHN2tQiGkQ_E3DJB8Jc0oya3tXUOvsRg1de1mGoLgea2bxayL1RznBgbi5oG6yYciptuMKRlbWZFjt5MJl98TBSdDLGfZ29kYZQD3gAvL7zOzf0ThguBZo3DrnI_q8lUN7I16oiQaipJlCwR72uhQAfbXVQ_ReX18sz3dSfz7m5VVm_0-_4MIKHQXaPrbrqGkPi5XU4gHbtdJPupREz40y7e4hkAQQpOWeczR-_UkCw4KhN9t1mbS_sK6d0gKAc3p8ktH-cZWJ_GwKGgy8kyxzq95f5jLDEK9F2F7CGbd2OL15-HQiAyQTM9epfwBtOnvnJEU7NS66L60Ym4oL28I_njmHTsElO_vx2jem0oSVgQY_J4f6IC4LYUzVaQ93_f4kRklV5OuirLB2SuMgxnLSPthPlz5Ahw5fCvLf7ssKV2aM1sa4hUKD2em59EPK9FlbLqgjDw3w3fvSkCZA5Px00gaFZ_JTq_Y22rJB9ElEdL-UjS0gyatwmSnBVJHPqA9KrkqMiscnAC6070Q.fTAF_uN9GLEFTvxTbpYuTQ/submission.zip",
+        "fileType": ""
+      }
+    ],
+    "dataSources": [
+      {
+        "sourceId": 149921,
+        "databundleVersionId": 21830830,
+        "mountSlug": "competitions/gemma-4-developer-agent"
+      },
+      {
+        "sourceType": "DATA_SOURCE_TYPE_DATASET_VERSION",
+        "sourceId": 20744049,
+        "datasetId": 12312610,
+        "mountSlug": "datasets/dmitriigluzdov/gemma-4-task-soundness-and-local-results"
+      },
+      {
+        "sourceType": "DATA_SOURCE_TYPE_DATASET_VERSION",
+        "sourceId": 20744086,
+        "datasetId": 12312635,
+        "mountSlug": "datasets/dmitriigluzdov/gemma-4-serving-and-lora-verification-kit"
+      }
+    ],
+    "renderableDataSources": [
+      {
+        "reference": {
+          "sourceType": "DATA_SOURCE_TYPE_DATASET_VERSION",
+          "sourceId": 20744049
+        },
+        "name": "Gemma 4 Task Soundness and Local Results",
+        "dataSourceUrl": "/datasets/dmitriigluzdov/gemma-4-task-soundness-and-local-results",
+        "thumbnailUrl": "https://storage.googleapis.com/kaggle-datasets-images/12312610/20659646/aab1dfeaba3088548c3cb19bdd8b1dc7/dataset-thumbnail.png?t=2026-10-13-05-04-27"
+      },
+      {
+        "reference": {
+          "sourceType": "DATA_SOURCE_TYPE_DATASET_VERSION",
+          "sourceId": 20744086
+        },
+        "name": "Gemma 4 Serving and LoRA Verification Kit",
+        "dataSourceUrl": "/datasets/dmitriigluzdov/gemma-4-serving-and-lora-verification-kit",
+        "thumbnailUrl": "https://storage.googleapis.com/kaggle-datasets-images/12312635/20659624/98dcdbc4b85532a06fd0927499fa5b34/dataset-thumbnail.png?t=2026-10-13-05-04-34"
+      },
+      {
+        "reference": {
+          "sourceId": 149921
+        },
+        "name": "Google - The Gemma 4 Developer Agent Competition",
+        "dataSourceUrl": "/competitions/gemma-4-developer-agent",
+        "thumbnailUrl": "https://storage.googleapis.com/kaggle-competitions/kaggle/149921/logos/thumb76_76.png?GoogleAccessId=web-data@kaggle-161607.iam.gserviceaccount.com&Expires=1792274994&Signature=kCXmQMMwDRjwRg2LFawEQLNXvfzacHnrUlWc2QTK%2F1cCRV%2FBjNdoHs3Rtt9txjewZhNtdwYgvI8lH07L6pmFuUKEBfphdXS0ZUgbPI%2ByGhWpckIUMyDf9P5hVbEiUhE0Ts5jggNLtjzbbxcRJB624eeBQ3CX4h1%2FWlFe%2BnOT12r1RafwoX3DQ%2B8%2Fy6Cg5u3tSg9zAYLp5pl5rmUAzWIeTErleQ%2Fpr0Ht0iIURuVjPMfVftczFbRR%2Bmaai0xwX%2Fjd0eOqzhqFidxBy3TYGPJgnaJrfnmUwYh9A1jaacP3M3qQWhZgvd55jHCEDtcmxOgMZMN5F28v7UgcsNq9fipiLA%3D%3D&t=2026-08-07-17-13-03"
+      }
+    ],
+    "downloadAllFilesUrl": "/code/svzip/359282691",
+    "submission": {
+      "id": 57302563,
+      "sourceScriptVersionId": 359282691
+    },
+    "bestSubmissionScore": {
+      "scoreFormatted": "0.18",
+      "kernelVersionNumber": 1,
+      "kernelSessionUrl": "/code/dmitriigluzdov/gemma-4-public-agent-ideas-and-evidence?scriptVersionId=358528774"
+    },
+    "menuLinks": [
+      {
+        "href": "/code/dmitriigluzdov/gemma-4-public-agent-ideas-and-evidence/code",
+        "tab": "code",
+        "text": "Code",
+        "title": "Code"
+      },
+      {
+        "href": "/code/dmitriigluzdov/gemma-4-public-agent-ideas-and-evidence/notebook",
+        "tab": "notebook",
+        "text": "Notebook",
+        "title": "Notebook"
+      },
+      {
+        "href": "/code/dmitriigluzdov/gemma-4-public-agent-ideas-and-evidence/execution",
+        "showOnMobile": false,
+        "tab": "execution",
+        "text": "Execution Info",
+        "title": "Execution Info"
+      },
+      {
+        "href": "/code/dmitriigluzdov/gemma-4-public-agent-ideas-and-evidence/log",
+        "showOnMobile": false,
+        "tab": "log",
+        "text": "Log",
+        "title": "Log"
+      },
+      {
+        "count": 0,
+        "href": "/code/dmitriigluzdov/gemma-4-public-agent-ideas-and-evidence/data",
+        "tab": "data",
+        "text": "Input",
+        "title": "Input"
+      },
+      {
+        "href": "/code/dmitriigluzdov/gemma-4-public-agent-ideas-and-evidence/output",
+        "showOnMobile": false,
+        "tab": "output",
+        "text": "Output",
+        "title": "Output"
+      },
+      {
+        "count": 0,
+        "href": "/code/dmitriigluzdov/gemma-4-public-agent-ideas-and-evidence/comments",
+        "showZeroCountExplicitly": true,
+        "tab": "comments",
+        "text": "Comments",
+        "title": "Comments"
+      }
+    ],
+    "voteButton": {
+      "totalVotes": 9,
+      "medalVotes": 5,
+      "canUpvote": true,
+      "currentUserInfo": {
+        "id": 2374911,
+        "displayName": "scratchpad",
+        "userName": "scratchpad",
+        "thumbnailUrl": "https://storage.googleapis.com/kaggle-avatars/thumbnails/default-thumb.png",
+        "profileUrl": "/scratchpad",
+        "performanceTier": "CONTRIBUTOR"
+      },
+      "showVoters": true,
+      "alwaysShowVoters": true,
+      "kernelId": 138777062
+    },
+    "showSharingControls": true,
+    "moderationStatus": "PRIVATED_MODERATION_STATUS_NO_ABUSE",
+    "description": "",
+    "totalVersionCount": 3,
+    "currentVersionNumber": 3
+  }
+}

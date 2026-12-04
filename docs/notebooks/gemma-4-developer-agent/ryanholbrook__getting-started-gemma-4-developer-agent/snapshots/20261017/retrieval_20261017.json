@@ -1,0 +1,15 @@
+{
+  "ref": "ryanholbrook/getting-started-gemma-4-developer-agent",
+  "url": "https://www.kaggle.com/code/ryanholbrook/getting-started-gemma-4-developer-agent",
+  "retrieved_at": "2026-10-17T09:08:26.768315+00:00",
+  "listing": {
+    "ref": "ryanholbrook/getting-started-gemma-4-developer-agent",
+    "title": "Getting Started - Gemma 4 Developer Agent",
+    "author": "Ryan Holbrook",
+    "lastRunTime": "2026-10-12 21:17:01.633000",
+    "totalVotes": "1519"
+  },
+  "result": "pulled ryanholbrook/getting-started-gemma-4-developer-agent",
+  "path": "docs/notebooks/gemma-4-developer-agent/ryanholbrook__getting-started-gemma-4-developer-agent/snapshots/20261017/getting-started-gemma-4-developer-agent.ipynb",
+  "sha256": "8e7d84a326acae509fb596163ba085831961b588b86d51af31e037c5319b917c"
+}

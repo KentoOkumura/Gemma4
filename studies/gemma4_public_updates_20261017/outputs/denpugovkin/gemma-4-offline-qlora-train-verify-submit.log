@@ -1,0 +1,258 @@
+[{"stream_name":"stdout","time":3.095314462,"data":"Looking in links: /kaggle/input/pm-138794218-at-10-16-2026-07-02-17\n"}
+,{"stream_name":"stdout","time":3.148239049,"data":"Processing /kaggle/input/pm-138794218-at-10-16-2026-07-02-17/unsloth-2026.9.11-py3-none-any.whl\n"}
+,{"stream_name":"stdout","time":4.556582289,"data":"Processing /kaggle/input/pm-138794218-at-10-16-2026-07-02-17/unsloth_zoo-2026.9.7-py3-none-any.whl\n"}
+,{"stream_name":"stdout","time":4.670599154,"data":"Processing /kaggle/input/pm-138794218-at-10-16-2026-07-02-17/transformers-5.5.0-py3-none-any.whl\n"}
+,{"stream_name":"stdout","time":5.10716241,"data":"Processing /kaggle/input/pm-138794218-at-10-16-2026-07-02-17/trl-0.24.0-py3-none-any.whl\n"}
+,{"stream_name":"stdout","time":5.196240262,"data":"Requirement already satisfied: wheel\u003e=0.42.0 in /usr/local/lib/python3.13/dist-packages (from unsloth==2026.9.11) (0.48.0)\n"}
+,{"stream_name":"stdout","time":5.197294871,"data":"Requirement already satisfied: packaging in /usr/local/lib/python3.13/dist-packages (from unsloth==2026.9.11) (26.3)\n"}
+,{"stream_name":"stdout","time":5.199472362,"data":"Requirement already satisfied: torch\u003c2.13.0,\u003e=2.4.0 in /usr/local/lib/python3.13/dist-packages (from unsloth==2026.9.11) (2.11.0+cu128)\n"}
+,{"stream_name":"stdout","time":5.200709041,"data":"Requirement already satisfied: torchvision in /usr/local/lib/python3.13/dist-packages (from unsloth==2026.9.11) (0.26.0+cu128)\n"}
+,{"stream_name":"stdout","time":5.207305567,"data":"Requirement already satisfied: numpy in /usr/local/lib/python3.13/dist-packages (from unsloth==2026.9.11) (2.1.3)\n"}
+,{"stream_name":"stdout","time":5.210625253,"data":"Requirement already satisfied: tqdm in /usr/local/lib/python3.13/dist-packages (from unsloth==2026.9.11) (4.67.3)\n"}
+,{"stream_name":"stdout","time":5.212346628,"data":"Requirement already satisfied: psutil in /usr/local/lib/python3.13/dist-packages (from unsloth==2026.9.11) (5.9.5)\n"}
+,{"stream_name":"stdout","time":5.222079513,"data":"Processing /kaggle/input/pm-138794218-at-10-16-2026-07-02-17/tyro-1.0.16-py3-none-any.whl (from unsloth==2026.9.11)\n"}
+,{"stream_name":"stdout","time":5.263496972,"data":"Requirement already satisfied: protobuf in /usr/local/lib/python3.13/dist-packages (from unsloth==2026.9.11) (5.29.5)\n"}
+,{"stream_name":"stdout","time":5.27412452,"data":"Processing /kaggle/input/pm-138794218-at-10-16-2026-07-02-17/xformers-0.0.35-py39-none-manylinux_2_28_x86_64.whl (from unsloth==2026.9.11)\n"}
+,{"stream_name":"stdout","time":5.374505328,"data":"Processing /kaggle/input/pm-138794218-at-10-16-2026-07-02-17/bitsandbytes-0.50.2-py3-none-manylinux_2_24_x86_64.whl (from unsloth==2026.9.11)\n"}
+,{"stream_name":"stdout","time":6.647894957,"data":"Requirement already satisfied: triton\u003e=3.0.0 in /usr/local/lib/python3.13/dist-packages (from unsloth==2026.9.11) (3.6.0)\n"}
+,{"stream_name":"stdout","time":6.650376016,"data":"Requirement already satisfied: sentencepiece\u003e=0.2.0 in /usr/local/lib/python3.13/dist-packages (from unsloth==2026.9.11) (0.2.2)\n"}
+,{"stream_name":"stdout","time":6.662733495,"data":"Processing /kaggle/input/pm-138794218-at-10-16-2026-07-02-17/datasets-4.3.0-py3-none-any.whl (from unsloth==2026.9.11)\n"}
+,{"stream_name":"stdout","time":6.726013923,"data":"Requirement already satisfied: accelerate\u003e=0.34.1 in /usr/local/lib/python3.13/dist-packages (from unsloth==2026.9.11) (1.14.0)\n"}
+,{"stream_name":"stdout","time":6.727638583,"data":"Requirement already satisfied: peft!=0.11.0,\u003e=0.18.0 in /usr/local/lib/python3.13/dist-packages (from unsloth==2026.9.11) (0.20.0)\n"}
+,{"stream_name":"stdout","time":6.729731073,"data":"Requirement already satisfied: huggingface_hub\u003e=0.34.0 in /usr/local/lib/python3.13/dist-packages (from unsloth==2026.9.11) (1.29.0)\n"}
+,{"stream_name":"stdout","time":6.73994051,"data":"Processing /kaggle/input/pm-138794218-at-10-16-2026-07-02-17/hf_transfer-0.1.9-cp38-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (from unsloth==2026.9.11)\n"}
+,{"stream_name":"stdout","time":6.8255435460000005,"data":"Requirement already satisfied: diffusers in /usr/local/lib/python3.13/dist-packages (from unsloth==2026.9.11) (0.40.0)\n"}
+,{"stream_name":"stdout","time":6.829779713,"data":"Requirement already satisfied: typer\u003e=0.12.0 in /usr/local/lib/python3.13/dist-packages (from unsloth==2026.9.11) (0.27.2)\n"}
+,{"stream_name":"stdout","time":6.832776429,"data":"Requirement already satisfied: pydantic in /usr/local/lib/python3.13/dist-packages (from unsloth==2026.9.11) (2.13.5)\n"}
+,{"stream_name":"stdout","time":6.833831708,"data":"Requirement already satisfied: pyyaml in /usr/local/lib/python3.13/dist-packages (from unsloth==2026.9.11) (6.0.3)\n"}
+,{"stream_name":"stdout","time":6.834852888,"data":"Requirement already satisfied: nest-asyncio in /usr/local/lib/python3.13/dist-packages (from unsloth==2026.9.11) (1.6.0)\n"}
+,{"stream_name":"stdout","time":6.845781176,"data":"Processing /kaggle/input/pm-138794218-at-10-16-2026-07-02-17/structlog-26.1.0-py3-none-any.whl (from unsloth==2026.9.11)\n"}
+,{"stream_name":"stdout","time":6.854848524,"data":"Requirement already satisfied: click\u003e=8.0 in /usr/local/lib/python3.13/dist-packages (from unsloth==2026.9.11) (8.5.0)\n"}
+,{"stream_name":"stdout","time":6.856503894,"data":"Requirement already satisfied: rich in /usr/local/lib/python3.13/dist-packages (from unsloth==2026.9.11) (13.9.4)\n"}
+,{"stream_name":"stdout","time":6.876716607,"data":"Processing /kaggle/input/pm-138794218-at-10-16-2026-07-02-17/torchao-0.18.0-cp310-abi3-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (from unsloth_zoo==2026.9.7)\n"}
+,{"stream_name":"stdout","time":7.010713634,"data":"Processing /kaggle/input/pm-138794218-at-10-16-2026-07-02-17/cut_cross_entropy-25.1.1-py3-none-any.whl (from unsloth_zoo==2026.9.7)\n"}
+,{"stream_name":"stdout","time":7.029968727,"data":"Requirement already satisfied: pillow in /usr/local/lib/python3.13/dist-packages (from unsloth_zoo==2026.9.7) (12.3.0)\n"}
+,{"stream_name":"stdout","time":7.032142831,"data":"Requirement already satisfied: regex in /usr/local/lib/python3.13/dist-packages (from unsloth_zoo==2026.9.7) (2025.11.3)\n"}
+,{"stream_name":"stdout","time":7.044237726,"data":"Processing /kaggle/input/pm-138794218-at-10-16-2026-07-02-17/msgspec-0.22.0-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (from unsloth_zoo==2026.9.7)\n"}
+,{"stream_name":"stdout","time":7.082486156,"data":"Requirement already satisfied: typing_extensions in /usr/local/lib/python3.13/dist-packages (from unsloth_zoo==2026.9.7) (4.16.0)\n"}
+,{"stream_name":"stdout","time":7.083535025,"data":"Requirement already satisfied: filelock in /usr/local/lib/python3.13/dist-packages (from unsloth_zoo==2026.9.7) (3.32.5)\n"}
+,{"stream_name":"stdout","time":7.120843513,"data":"Processing /kaggle/input/pm-138794218-at-10-16-2026-07-02-17/tokenizers-0.22.2-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (from transformers==5.5.0)\n"}
+,{"stream_name":"stdout","time":7.245644796,"data":"Requirement already satisfied: safetensors\u003e=0.4.3 in /usr/local/lib/python3.13/dist-packages (from transformers==5.5.0) (0.8.0)\n"}
+,{"stream_name":"stdout","time":7.294326735,"data":"Requirement already satisfied: pyarrow\u003e=21.0.0 in /usr/local/lib/python3.13/dist-packages (from datasets!=4.0.*,!=4.1.0,\u003c4.4.0,\u003e=3.4.1-\u003eunsloth==2026.9.11) (23.0.1)\n"}
+,{"stream_name":"stdout","time":7.304895125,"data":"Processing /kaggle/input/pm-138794218-at-10-16-2026-07-02-17/dill-0.4.0-py3-none-any.whl (from datasets!=4.0.*,!=4.1.0,\u003c4.4.0,\u003e=3.4.1-\u003eunsloth==2026.9.11)\n"}
+,{"stream_name":"stdout","time":7.319722514,"data":"Requirement already satisfied: pandas in /usr/local/lib/python3.13/dist-packages (from datasets!=4.0.*,!=4.1.0,\u003c4.4.0,\u003e=3.4.1-\u003eunsloth==2026.9.11) (2.3.3)\n"}
+,{"stream_name":"stdout","time":7.321014559,"data":"Requirement already satisfied: requests\u003e=2.32.2 in /usr/local/lib/python3.13/dist-packages (from datasets!=4.0.*,!=4.1.0,\u003c4.4.0,\u003e=3.4.1-\u003eunsloth==2026.9.11) (2.34.2)\n"}
+,{"stream_name":"stdout","time":7.322431078,"data":"Requirement already satisfied: httpx\u003c1.0.0 in /usr/local/lib/python3.13/dist-packages (from datasets!=4.0.*,!=4.1.0,\u003c4.4.0,\u003e=3.4.1-\u003eunsloth==2026.9.11) (0.28.1)\n"}
+,{"stream_name":"stdout","time":7.325613115,"data":"Requirement already satisfied: xxhash in /usr/local/lib/python3.13/dist-packages (from datasets!=4.0.*,!=4.1.0,\u003c4.4.0,\u003e=3.4.1-\u003eunsloth==2026.9.11) (4.0.1)\n"}
+,{"stream_name":"stdout","time":7.335661667,"data":"Processing /kaggle/input/pm-138794218-at-10-16-2026-07-02-17/multiprocess-0.70.16-py312-none-any.whl (from datasets!=4.0.*,!=4.1.0,\u003c4.4.0,\u003e=3.4.1-\u003eunsloth==2026.9.11)\n"}
+,{"stream_name":"stdout","time":7.351657203,"data":"Processing /kaggle/input/pm-138794218-at-10-16-2026-07-02-17/fsspec-2025.9.0-py3-none-any.whl (from fsspec[http]\u003c=2025.9.0,\u003e=2023.1.0-\u003edatasets!=4.0.*,!=4.1.0,\u003c4.4.0,\u003e=3.4.1-\u003eunsloth==2026.9.11)\n"}
+,{"stream_name":"stdout","time":7.399977628,"data":"Requirement already satisfied: hf-xet\u003c2.0.0,\u003e=1.5.2 in /usr/local/lib/python3.13/dist-packages (from huggingface_hub\u003e=0.34.0-\u003eunsloth==2026.9.11) (1.6.0)\n"}
+,{"stream_name":"stdout","time":7.451877107,"data":"Requirement already satisfied: setuptools\u003c82 in /usr/local/lib/python3.13/dist-packages (from torch\u003c2.13.0,\u003e=2.4.0-\u003eunsloth==2026.9.11) (81.0.0)\n"}
+,{"stream_name":"stdout","time":7.453635877,"data":"Requirement already satisfied: sympy\u003e=1.13.3 in /usr/local/lib/python3.13/dist-packages (from torch\u003c2.13.0,\u003e=2.4.0-\u003eunsloth==2026.9.11) (1.14.0)\n"}
+,{"stream_name":"stdout","time":7.455286111,"data":"Requirement already satisfied: networkx\u003e=2.5.1 in /usr/local/lib/python3.13/dist-packages (from torch\u003c2.13.0,\u003e=2.4.0-\u003eunsloth==2026.9.11) (3.6.1)\n"}
+,{"stream_name":"stdout","time":7.456427249,"data":"Requirement already satisfied: jinja2 in /usr/local/lib/python3.13/dist-packages (from torch\u003c2.13.0,\u003e=2.4.0-\u003eunsloth==2026.9.11) (3.1.6)\n"}
+,{"stream_name":"stdout","time":7.459373778,"data":"Requirement already satisfied: cuda-toolkit==12.8.1 in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==12.8.1; platform_system == \"Linux\"-\u003etorch\u003c2.13.0,\u003e=2.4.0-\u003eunsloth==2026.9.11) (12.8.1)\n"}
+,{"stream_name":"stdout","time":7.461526456,"data":"Requirement already satisfied: cuda-bindings\u003c13,\u003e=12.9.4 in /usr/local/lib/python3.13/dist-packages (from torch\u003c2.13.0,\u003e=2.4.0-\u003eunsloth==2026.9.11) (12.9.7)\n"}
+,{"stream_name":"stdout","time":7.462957116,"data":"Requirement already satisfied: nvidia-cudnn-cu12==9.19.0.56 in /usr/local/lib/python3.13/dist-packages (from torch\u003c2.13.0,\u003e=2.4.0-\u003eunsloth==2026.9.11) (9.19.0.56)\n"}
+,{"stream_name":"stdout","time":7.464466708,"data":"Requirement already satisfied: nvidia-cusparselt-cu12==0.7.1 in /usr/local/lib/python3.13/dist-packages (from torch\u003c2.13.0,\u003e=2.4.0-\u003eunsloth==2026.9.11) (0.7.1)\n"}
+,{"stream_name":"stdout","time":7.466175289,"data":"Requirement already satisfied: nvidia-nccl-cu12==2.28.9 in /usr/local/lib/python3.13/dist-packages (from torch\u003c2.13.0,\u003e=2.4.0-\u003eunsloth==2026.9.11) (2.28.9)\n"}
+,{"stream_name":"stdout","time":7.4676197460000004,"data":"Requirement already satisfied: nvidia-nvshmem-cu12==3.4.5 in /usr/local/lib/python3.13/dist-packages (from torch\u003c2.13.0,\u003e=2.4.0-\u003eunsloth==2026.9.11) (3.4.5)\n"}
+,{"stream_name":"stdout","time":7.496054501,"data":"Requirement already satisfied: nvidia-cublas-cu12==12.8.4.1.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==12.8.1; platform_system == \"Linux\"-\u003etorch\u003c2.13.0,\u003e=2.4.0-\u003eunsloth==2026.9.11) (12.8.4.1)\n"}
+,{"stream_name":"stdout","time":7.497634561,"data":"Requirement already satisfied: nvidia-cuda-runtime-cu12==12.8.90.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==12.8.1; platform_system == \"Linux\"-\u003etorch\u003c2.13.0,\u003e=2.4.0-\u003eunsloth==2026.9.11) (12.8.90)\n"}
+,{"stream_name":"stdout","time":7.499082757,"data":"Requirement already satisfied: nvidia-cufft-cu12==11.3.3.83.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==12.8.1; platform_system == \"Linux\"-\u003etorch\u003c2.13.0,\u003e=2.4.0-\u003eunsloth==2026.9.11) (11.3.3.83)\n"}
+,{"stream_name":"stdout","time":7.500570684,"data":"Requirement already satisfied: nvidia-cufile-cu12==1.13.1.3.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==12.8.1; platform_system == \"Linux\"-\u003etorch\u003c2.13.0,\u003e=2.4.0-\u003eunsloth==2026.9.11) (1.13.1.3)\n"}
+,{"stream_name":"stdout","time":7.502115718,"data":"Requirement already satisfied: nvidia-cuda-cupti-cu12==12.8.90.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==12.8.1; platform_system == \"Linux\"-\u003etorch\u003c2.13.0,\u003e=2.4.0-\u003eunsloth==2026.9.11) (12.8.90)\n"}
+,{"stream_name":"stdout","time":7.503642254,"data":"Requirement already satisfied: nvidia-curand-cu12==10.3.9.90.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==12.8.1; platform_system == \"Linux\"-\u003etorch\u003c2.13.0,\u003e=2.4.0-\u003eunsloth==2026.9.11) (10.3.9.90)\n"}
+,{"stream_name":"stdout","time":7.505194243,"data":"Requirement already satisfied: nvidia-cusolver-cu12==11.7.3.90.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==12.8.1; platform_system == \"Linux\"-\u003etorch\u003c2.13.0,\u003e=2.4.0-\u003eunsloth==2026.9.11) (11.7.3.90)\n"}
+,{"stream_name":"stdout","time":7.506694149,"data":"Requirement already satisfied: nvidia-cusparse-cu12==12.5.8.93.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==12.8.1; platform_system == \"Linux\"-\u003etorch\u003c2.13.0,\u003e=2.4.0-\u003eunsloth==2026.9.11) (12.5.8.93)\n"}
+,{"stream_name":"stdout","time":7.50823707,"data":"Requirement already satisfied: nvidia-nvjitlink-cu12==12.8.93.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==12.8.1; platform_system == \"Linux\"-\u003etorch\u003c2.13.0,\u003e=2.4.0-\u003eunsloth==2026.9.11) (12.8.93)\n"}
+,{"stream_name":"stdout","time":7.510076091,"data":"Requirement already satisfied: nvidia-cuda-nvrtc-cu12==12.8.93.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==12.8.1; platform_system == \"Linux\"-\u003etorch\u003c2.13.0,\u003e=2.4.0-\u003eunsloth==2026.9.11) (12.8.93)\n"}
+,{"stream_name":"stdout","time":7.511732477,"data":"Requirement already satisfied: nvidia-nvtx-cu12==12.8.90.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==12.8.1; platform_system == \"Linux\"-\u003etorch\u003c2.13.0,\u003e=2.4.0-\u003eunsloth==2026.9.11) (12.8.90)\n"}
+,{"stream_name":"stdout","time":7.55082639,"data":"Requirement already satisfied: shellingham\u003e=1.3.0 in /usr/local/lib/python3.13/dist-packages (from typer\u003e=0.12.0-\u003eunsloth==2026.9.11) (1.5.4)\n"}
+,{"stream_name":"stdout","time":7.552691241,"data":"Requirement already satisfied: annotated-doc\u003e=0.0.2 in /usr/local/lib/python3.13/dist-packages (from typer\u003e=0.12.0-\u003eunsloth==2026.9.11) (0.0.5)\n"}
+,{"stream_name":"stdout","time":7.5569633320000005,"data":"Requirement already satisfied: markdown-it-py\u003e=2.2.0 in /usr/local/lib/python3.13/dist-packages (from rich-\u003eunsloth==2026.9.11) (4.2.0)\n"}
+,{"stream_name":"stdout","time":7.558187982,"data":"Requirement already satisfied: pygments\u003c3.0.0,\u003e=2.13.0 in /usr/local/lib/python3.13/dist-packages (from rich-\u003eunsloth==2026.9.11) (2.21.0)\n"}
+,{"stream_name":"stdout","time":7.583668726,"data":"Requirement already satisfied: importlib_metadata in /usr/local/lib/python3.13/dist-packages (from diffusers-\u003eunsloth==2026.9.11) (8.9.0)\n"}
+,{"stream_name":"stdout","time":7.610792022,"data":"Requirement already satisfied: annotated-types\u003e=0.6.0 in /usr/local/lib/python3.13/dist-packages (from pydantic-\u003eunsloth==2026.9.11) (0.8.0)\n"}
+,{"stream_name":"stdout","time":7.612050128,"data":"Requirement already satisfied: pydantic-core==2.46.5 in /usr/local/lib/python3.13/dist-packages (from pydantic-\u003eunsloth==2026.9.11) (2.46.5)\n"}
+,{"stream_name":"stdout","time":7.613582962,"data":"Requirement already satisfied: typing-inspection\u003e=0.4.2 in /usr/local/lib/python3.13/dist-packages (from pydantic-\u003eunsloth==2026.9.11) (0.4.4)\n"}
+,{"stream_name":"stdout","time":7.630791005,"data":"Requirement already satisfied: docstring-parser\u003e=0.16 in /usr/local/lib/python3.13/dist-packages (from tyro-\u003eunsloth==2026.9.11) (0.18.0)\n"}
+,{"stream_name":"stdout","time":7.631892847,"data":"Requirement already satisfied: typeguard\u003e=4.0.0 in /usr/local/lib/python3.13/dist-packages (from tyro-\u003eunsloth==2026.9.11) (4.6.0)\n"}
+,{"stream_name":"stdout","time":7.640931483,"data":"Requirement already satisfied: cuda-pathfinder~=1.1 in /usr/local/lib/python3.13/dist-packages (from cuda-bindings\u003c13,\u003e=12.9.4-\u003etorch\u003c2.13.0,\u003e=2.4.0-\u003eunsloth==2026.9.11) (1.8.0)\n"}
+,{"stream_name":"stdout","time":7.6659595849999995,"data":"Requirement already satisfied: aiohttp!=4.0.0a0,!=4.0.0a1 in /usr/local/lib/python3.13/dist-packages (from fsspec[http]\u003c=2025.9.0,\u003e=2023.1.0-\u003edatasets!=4.0.*,!=4.1.0,\u003c4.4.0,\u003e=3.4.1-\u003eunsloth==2026.9.11) (3.14.3)\n"}
+,{"stream_name":"stdout","time":7.672378348,"data":"Requirement already satisfied: anyio in /usr/local/lib/python3.13/dist-packages (from httpx\u003c1.0.0-\u003edatasets!=4.0.*,!=4.1.0,\u003c4.4.0,\u003e=3.4.1-\u003eunsloth==2026.9.11) (4.14.2)\n"}
+,{"stream_name":"stdout","time":7.673522724,"data":"Requirement already satisfied: certifi in /usr/local/lib/python3.13/dist-packages (from httpx\u003c1.0.0-\u003edatasets!=4.0.*,!=4.1.0,\u003c4.4.0,\u003e=3.4.1-\u003eunsloth==2026.9.11) (2026.7.22)\n"}
+,{"stream_name":"stdout","time":7.675559925,"data":"Requirement already satisfied: httpcore==1.* in /usr/local/lib/python3.13/dist-packages (from httpx\u003c1.0.0-\u003edatasets!=4.0.*,!=4.1.0,\u003c4.4.0,\u003e=3.4.1-\u003eunsloth==2026.9.11) (1.0.9)\n"}
+,{"stream_name":"stdout","time":7.677062157,"data":"Requirement already satisfied: idna in /usr/local/lib/python3.13/dist-packages (from httpx\u003c1.0.0-\u003edatasets!=4.0.*,!=4.1.0,\u003c4.4.0,\u003e=3.4.1-\u003eunsloth==2026.9.11) (3.19)\n"}
+,{"stream_name":"stdout","time":7.681957806,"data":"Requirement already satisfied: h11\u003e=0.16 in /usr/local/lib/python3.13/dist-packages (from httpcore==1.*-\u003ehttpx\u003c1.0.0-\u003edatasets!=4.0.*,!=4.1.0,\u003c4.4.0,\u003e=3.4.1-\u003eunsloth==2026.9.11) (0.16.0)\n"}
+,{"stream_name":"stdout","time":7.687992644,"data":"Requirement already satisfied: mdurl~=0.1 in /usr/local/lib/python3.13/dist-packages (from markdown-it-py\u003e=2.2.0-\u003erich-\u003eunsloth==2026.9.11) (0.1.2)\n"}
+,{"stream_name":"stdout","time":7.70619154,"data":"Requirement already satisfied: charset_normalizer\u003c4,\u003e=2 in /usr/local/lib/python3.13/dist-packages (from requests\u003e=2.32.2-\u003edatasets!=4.0.*,!=4.1.0,\u003c4.4.0,\u003e=3.4.1-\u003eunsloth==2026.9.11) (3.4.9)\n"}
+,{"stream_name":"stdout","time":7.708099498,"data":"Requirement already satisfied: urllib3\u003c3,\u003e=1.26 in /usr/local/lib/python3.13/dist-packages (from requests\u003e=2.32.2-\u003edatasets!=4.0.*,!=4.1.0,\u003c4.4.0,\u003e=3.4.1-\u003eunsloth==2026.9.11) (2.8.0)\n"}
+,{"stream_name":"stdout","time":7.722278758,"data":"Requirement already satisfied: mpmath\u003c1.4,\u003e=1.1.0 in /usr/local/lib/python3.13/dist-packages (from sympy\u003e=1.13.3-\u003etorch\u003c2.13.0,\u003e=2.4.0-\u003eunsloth==2026.9.11) (1.3.0)\n"}
+,{"stream_name":"stdout","time":7.7330842749999995,"data":"Requirement already satisfied: zipp\u003e=3.20 in /usr/local/lib/python3.13/dist-packages (from importlib_metadata-\u003ediffusers-\u003eunsloth==2026.9.11) (4.1.0)\n"}
+,{"stream_name":"stdout","time":7.736539835,"data":"Requirement already satisfied: MarkupSafe\u003e=2.0 in /usr/local/lib/python3.13/dist-packages (from jinja2-\u003etorch\u003c2.13.0,\u003e=2.4.0-\u003eunsloth==2026.9.11) (3.0.3)\n"}
+,{"stream_name":"stdout","time":7.754855398,"data":"Requirement already satisfied: python-dateutil\u003e=2.8.2 in /usr/local/lib/python3.13/dist-packages (from pandas-\u003edatasets!=4.0.*,!=4.1.0,\u003c4.4.0,\u003e=3.4.1-\u003eunsloth==2026.9.11) (2.9.0.post0)\n"}
+,{"stream_name":"stdout","time":7.756710211,"data":"Requirement already satisfied: pytz\u003e=2020.1 in /usr/local/lib/python3.13/dist-packages (from pandas-\u003edatasets!=4.0.*,!=4.1.0,\u003c4.4.0,\u003e=3.4.1-\u003eunsloth==2026.9.11) (2025.2)\n"}
+,{"stream_name":"stdout","time":7.757757574,"data":"Requirement already satisfied: tzdata\u003e=2022.7 in /usr/local/lib/python3.13/dist-packages (from pandas-\u003edatasets!=4.0.*,!=4.1.0,\u003c4.4.0,\u003e=3.4.1-\u003eunsloth==2026.9.11) (2026.3)\n"}
+,{"stream_name":"stdout","time":7.770067507,"data":"Requirement already satisfied: aiohappyeyeballs\u003e=2.5.0 in /usr/local/lib/python3.13/dist-packages (from aiohttp!=4.0.0a0,!=4.0.0a1-\u003efsspec[http]\u003c=2025.9.0,\u003e=2023.1.0-\u003edatasets!=4.0.*,!=4.1.0,\u003c4.4.0,\u003e=3.4.1-\u003eunsloth==2026.9.11) (2.7.1)\n"}
+,{"stream_name":"stdout","time":7.771303552,"data":"Requirement already satisfied: aiosignal\u003e=1.4.0 in /usr/local/lib/python3.13/dist-packages (from aiohttp!=4.0.0a0,!=4.0.0a1-\u003efsspec[http]\u003c=2025.9.0,\u003e=2023.1.0-\u003edatasets!=4.0.*,!=4.1.0,\u003c4.4.0,\u003e=3.4.1-\u003eunsloth==2026.9.11) (1.4.0)\n"}
+,{"stream_name":"stdout","time":7.772724428,"data":"Requirement already satisfied: attrs\u003e=17.3.0 in /usr/local/lib/python3.13/dist-packages (from aiohttp!=4.0.0a0,!=4.0.0a1-\u003efsspec[http]\u003c=2025.9.0,\u003e=2023.1.0-\u003edatasets!=4.0.*,!=4.1.0,\u003c4.4.0,\u003e=3.4.1-\u003eunsloth==2026.9.11) (26.1.0)\n"}
+,{"stream_name":"stdout","time":7.774625542,"data":"Requirement already satisfied: frozenlist\u003e=1.1.1 in /usr/local/lib/python3.13/dist-packages (from aiohttp!=4.0.0a0,!=4.0.0a1-\u003efsspec[http]\u003c=2025.9.0,\u003e=2023.1.0-\u003edatasets!=4.0.*,!=4.1.0,\u003c4.4.0,\u003e=3.4.1-\u003eunsloth==2026.9.11) (1.8.0)\n"}
+,{"stream_name":"stdout","time":7.775946871,"data":"Requirement already satisfied: multidict\u003c7.0,\u003e=4.5 in /usr/local/lib/python3.13/dist-packages (from aiohttp!=4.0.0a0,!=4.0.0a1-\u003efsspec[http]\u003c=2025.9.0,\u003e=2023.1.0-\u003edatasets!=4.0.*,!=4.1.0,\u003c4.4.0,\u003e=3.4.1-\u003eunsloth==2026.9.11) (6.7.1)\n"}
+,{"stream_name":"stdout","time":7.777768849,"data":"Requirement already satisfied: propcache\u003e=0.2.0 in /usr/local/lib/python3.13/dist-packages (from aiohttp!=4.0.0a0,!=4.0.0a1-\u003efsspec[http]\u003c=2025.9.0,\u003e=2023.1.0-\u003edatasets!=4.0.*,!=4.1.0,\u003c4.4.0,\u003e=3.4.1-\u003eunsloth==2026.9.11) (0.5.2)\n"}
+,{"stream_name":"stdout","time":7.7826650090000005,"data":"Requirement already satisfied: yarl\u003c2.0,\u003e=1.17.0 in /usr/local/lib/python3.13/dist-packages (from aiohttp!=4.0.0a0,!=4.0.0a1-\u003efsspec[http]\u003c=2025.9.0,\u003e=2023.1.0-\u003edatasets!=4.0.*,!=4.1.0,\u003c4.4.0,\u003e=3.4.1-\u003eunsloth==2026.9.11) (1.24.5)\n"}
+,{"stream_name":"stdout","time":7.806486646,"data":"Requirement already satisfied: six\u003e=1.5 in /usr/local/lib/python3.13/dist-packages (from python-dateutil\u003e=2.8.2-\u003epandas-\u003edatasets!=4.0.*,!=4.1.0,\u003c4.4.0,\u003e=3.4.1-\u003eunsloth==2026.9.11) (1.17.0)\n"}
+,{"stream_name":"stdout","time":10.085695529,"data":"Installing collected packages: torchao, structlog, msgspec, hf_transfer, fsspec, dill, tyro, multiprocess, tokenizers, datasets, xformers, transformers, cut_cross_entropy, bitsandbytes, trl, unsloth_zoo, unsloth\n"}
+,{"stream_name":"stdout","time":10.085989513,"data":"  Attempting uninstall: torchao\n"}
+,{"stream_name":"stdout","time":10.221351863,"data":"    Found existing installation: torchao 0.10.0\n"}
+,{"stream_name":"stdout","time":10.279108319,"data":"    Uninstalling torchao-0.10.0:\n"}
+,{"stream_name":"stdout","time":10.551643507,"data":"      Successfully uninstalled torchao-0.10.0\n"}
+,{"stream_name":"stdout","time":11.822285994,"data":"  Attempting uninstall: fsspec\n"}
+,{"stream_name":"stdout","time":12.014070528,"data":"    Found existing installation: fsspec 2025.12.0\n"}
+,{"stream_name":"stdout","time":12.027760315,"data":"    Uninstalling fsspec-2025.12.0:\n"}
+,{"stream_name":"stdout","time":12.071342495,"data":"      Successfully uninstalled fsspec-2025.12.0\n"}
+,{"stream_name":"stdout","time":12.244951598,"data":"  Attempting uninstall: dill\n"}
+,{"stream_name":"stdout","time":12.6486404,"data":"    Found existing installation: dill 0.4.1\n"}
+,{"stream_name":"stdout","time":12.656426233,"data":"    Uninstalling dill-0.4.1:\n"}
+,{"stream_name":"stdout","time":12.713270014,"data":"      Successfully uninstalled dill-0.4.1\n"}
+,{"stream_name":"stdout","time":13.000377475,"data":"  Attempting uninstall: multiprocess\n"}
+,{"stream_name":"stdout","time":13.445970182,"data":"    Found existing installation: multiprocess 0.70.19\n"}
+,{"stream_name":"stdout","time":13.457307638,"data":"    Uninstalling multiprocess-0.70.19:\n"}
+,{"stream_name":"stdout","time":13.495063607,"data":"      Successfully uninstalled multiprocess-0.70.19\n"}
+,{"stream_name":"stdout","time":13.663653729,"data":"  Attempting uninstall: tokenizers\n"}
+,{"stream_name":"stdout","time":13.995292966,"data":"    Found existing installation: tokenizers 0.23.1\n"}
+,{"stream_name":"stdout","time":14.004852281,"data":"    Uninstalling tokenizers-0.23.1:\n"}
+,{"stream_name":"stdout","time":14.052667467,"data":"      Successfully uninstalled tokenizers-0.23.1\n"}
+,{"stream_name":"stdout","time":14.139423481,"data":"  Attempting uninstall: datasets\n"}
+,{"stream_name":"stdout","time":14.283779755,"data":"    Found existing installation: datasets 4.8.5\n"}
+,{"stream_name":"stdout","time":14.311930473,"data":"    Uninstalling datasets-4.8.5:\n"}
+,{"stream_name":"stdout","time":14.406832618,"data":"      Successfully uninstalled datasets-4.8.5\n"}
+,{"stream_name":"stdout","time":14.99338594,"data":"  Attempting uninstall: transformers\n"}
+,{"stream_name":"stdout","time":15.211050968,"data":"    Found existing installation: transformers 5.16.1\n"}
+,{"stream_name":"stdout","time":15.613556714,"data":"    Uninstalling transformers-5.16.1:\n"}
+,{"stream_name":"stdout","time":17.522517317,"data":"      Successfully uninstalled transformers-5.16.1\n"}
+,{"stream_name":"stderr","time":32.770787524,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stderr","time":32.770825635,"data":"bigframes 2.48.0 requires google-cloud-bigquery-storage\u003c3.0.0,\u003e=2.30.0, which is not installed.\n"}
+,{"stream_name":"stderr","time":32.770831705,"data":"pathos 0.3.5 requires dill\u003e=0.4.1, but you have dill 0.4.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":32.770835953,"data":"pathos 0.3.5 requires multiprocess\u003e=0.70.19, but you have multiprocess 0.70.16 which is incompatible.\n"}
+,{"stream_name":"stderr","time":32.77084046,"data":"s3fs 2025.12.0 requires fsspec==2025.12.0, but you have fsspec 2025.9.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":32.770844016,"data":"gcsfs 2025.12.0 requires fsspec==2025.12.0, but you have fsspec 2025.9.0 which is incompatible.\n"}
+,{"stream_name":"stdout","time":32.771233188,"data":"Successfully installed bitsandbytes-0.50.2 cut_cross_entropy-25.1.1 datasets-4.3.0 dill-0.4.0 fsspec-2025.9.0 hf_transfer-0.1.9 msgspec-0.22.0 multiprocess-0.70.16 structlog-26.1.0 tokenizers-0.22.2 torchao-0.18.0 transformers-5.5.0 trl-0.24.0 tyro-1.0.16 unsloth-2026.9.11 unsloth_zoo-2026.9.7 xformers-0.0.35\n"}
+,{"stream_name":"stderr","time":38.098351656,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":38.098410437,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":38.098417693,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":38.098422771,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":38.663164985,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":38.663205915,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":38.663213359,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":38.663218783,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":40.347478339,"data":"Notebook revision: offline-notebook-training-2026-10-15-diff-v4\n"}
+,{"stream_name":"stdout","time":40.347517521,"data":"Frozen public issues: 129 | repositories: {'fastapi/fastapi': 67, 'encode/httpx': 1, 'psf/requests': 13, 'Textualize/rich': 48}\n"}
+,{"stream_name":"stdout","time":40.347525706,"data":"Frozen Input SHA-256: 532229b84e079383ad6a67893492c6ee2942e7287b269fa65319cf08876e236d\n"}
+,{"stream_name":"stdout","time":40.524835832,"data":"Offline training dependencies: {'unsloth': '2026.9.11', 'unsloth_zoo': '2026.9.7', 'transformers': '5.5.0', 'trl': '0.24.0', 'pydantic': '2.13.5', 'PyYAML': '6.0.3', 'bitsandbytes': '0.50.2', 'peft': '0.20.0', 'datasets': '4.3.0', 'safetensors': '0.8.0'}\n"}
+,{"stream_name":"stdout","time":40.656197699,"data":"Official ADK 0.2.13 config audit passed; explicit episode limits: {'evaluation': {'timeout_seconds': 300, 'max_tool_calls': 40, 'max_time_minutes': 3, 'max_turns': 80}}\n"}
+,{"stream_name":"stdout","time":40.701556895,"data":"Usable examples: 96\n"}
+,{"stream_name":"stdout","time":42.037275995,"data":"Exact cross-split issue/context duplicates removed: 0\n"}
+,{"stream_name":"stdout","time":42.037300796,"data":"Train: 58 from ['fastapi/fastapi', 'psf/requests']\n"}
+,{"stream_name":"stdout","time":42.037305499,"data":"Validation: 38 from Textualize/rich\n"}
+,{"stream_name":"stdout","time":42.037309362,"data":"Frozen public issue pair: ['rich_2725', 'rich_2943', 'rich_3006', 'rich_3043', 'rich_3052', 'rich_3061', 'rich_3063', 'rich_3064', 'rich_3067', 'rich_3105', 'rich_3130', 'rich_3180', 'rich_3278', 'rich_3296', 'rich_3454', 'rich_3468']\n"}
+,{"stream_name":"stdout","time":42.132513275,"data":"Offline training checkpoint: /kaggle/input/datasets/mitahi1810/gemma-4-31b-it-unsloth-bnb-4bit/gemma-4-31B-it-unsloth-bnb-4bit | provenance: attached frozen model Input; config hash only, weight shards and upstream revision not independently verified\n"}
+,{"stream_name":"stdout","time":42.132547002,"data":"GPU memory, MiB: [15360, 15360] | model placement: balanced across GPUs\n"}
+,{"stream_name":"stdout","time":42.132551951,"data":"Offline model: /kaggle/input/datasets/mitahi1810/gemma-4-31b-it-unsloth-bnb-4bit/gemma-4-31B-it-unsloth-bnb-4bit | scratch free GiB: 1069.5\n"}
+,{"stream_name":"stdout","time":53.955547721,"data":"🦥 Unsloth: Will patch your computer to enable 2x faster free finetuning.\n"}
+,{"stream_name":"stdout","time":76.224446436,"data":"🦥 Unsloth Zoo will now patch everything to make training faster!\n"}
+,{"stream_name":"stdout","time":82.016336081,"data":"==((====))==  Unsloth 2026.9.11: Fast Gemma4 patching. Transformers: 5.5.0.\n"}
+,{"stream_name":"stdout","time":82.016373392,"data":"   \\\\   /|    Tesla T4. Num GPUs = 2. Max memory: 14.562 GB. Platform: Linux.\n"}
+,{"stream_name":"stdout","time":82.016380041,"data":"O^O/ \\_/ \\    Torch: 2.11.0+cu128. CUDA: 7.5. CUDA Toolkit: 12.8. Triton: 3.6.0\n"}
+,{"stream_name":"stdout","time":82.016384932,"data":"\\        /    Bfloat16 = FALSE. FA [Xformers = 0.0.35. FA2 = False]\n"}
+,{"stream_name":"stdout","time":82.016389731,"data":" \"-____-\"     Free license: http://github.com/unslothai/unsloth\n"}
+,{"stream_name":"stdout","time":82.016394495,"data":"Unsloth: Using float16 precision for gemma4 won't work! Using float32.\n"}
+,{"stream_name":"stdout","time":288.970187774,"data":"Model device map: {'model.language_model.embed_tokens': 0, 'lm_head': 0, 'model.language_model.layers.0': 0, 'model.language_model.layers.1': 0, 'model.language_model.layers.2': 0, 'model.language_model.layers.3': 0, 'model.language_model.layers.4': 0, 'model.language_model.layers.5': 0, 'model.language_model.layers.6': 0, 'model.language_model.layers.7': 0, 'model.language_model.layers.8': 0, 'model.language_model.layers.9': 0, 'model.language_model.layers.10': 0, 'model.language_model.layers.11': 0, 'model.language_model.layers.12': 0, 'model.language_model.layers.13': 0, 'model.language_model.layers.14': 0, 'model.language_model.layers.15': 0, 'model.language_model.layers.16': 0, 'model.language_model.layers.17': 0, 'model.language_model.layers.18': 0, 'model.language_model.layers.19': 0, 'model.language_model.layers.20': 0, 'model.language_model.layers.21': 0, 'model.language_model.layers.22': 1, 'model.language_model.layers.23': 1, 'model.language_model.layers.24': 1, 'model.language_model.layers.25': 1, 'model.language_model.layers.26': 1, 'model.language_model.layers.27': 1, 'model.language_model.layers.28': 1, 'model.language_model.layers.29': 1, 'model.language_model.layers.30': 1, 'model.language_model.layers.31': 1, 'model.language_model.layers.32': 1, 'model.language_model.layers.33': 1, 'model.language_model.layers.34': 1, 'model.language_model.layers.35': 1, 'model.language_model.layers.36': 1, 'model.language_model.layers.37': 1, 'model.language_model.layers.38': 1, 'model.language_model.layers.39': 1, 'model.language_model.layers.40': 1, 'model.language_model.layers.41': 1, 'model.language_model.layers.42': 1, 'model.language_model.layers.43': 1, 'model.language_model.layers.44': 1, 'model.language_model.layers.45': 1, 'model.language_model.layers.46': 1, 'model.language_model.layers.47': 1, 'model.language_model.layers.48': 1, 'model.language_model.layers.49': 1, 'model.language_model.layers.50': 1, 'model.language_model.layers.51': 1, 'model.language_model.layers.52': 1, 'model.language_model.layers.53': 1, 'model.language_model.layers.54': 1, 'model.language_model.layers.55': 1, 'model.language_model.layers.56': 1, 'model.language_model.layers.57': 1, 'model.language_model.layers.58': 1, 'model.language_model.layers.59': 1, 'model.language_model.norm': 1, 'model.language_model.rotary_emb': 1, 'model.vision_tower': 1, 'model.embed_vision': 1}\n"}
+,{"stream_name":"stdout","time":288.970266744,"data":"Allocated GiB after load: [7.78, 10.01]\n"}
+,{"stream_name":"stdout","time":294.718879186,"data":"Train / validation examples: 58 12\n"}
+,{"stream_name":"stdout","time":295.81137241,"data":"Unsloth: Switching to float32 training since model cannot work with float16\n"}
+,{"stream_name":"stdout","time":338.129154352,"data":"Unsloth: Removed 2 out of 58 samples from train_dataset where all labels were -100 (no response marker found, usually truncation). This prevents NaN loss during training.\n"}
+,{"stream_name":"stdout","time":338.29795063,"data":"Prompt masking checked; effective train / validation examples: 56 12\n"}
+,{"stream_name":"stderr","time":338.450380116,"data":"Unsloth: Not an error, but Gemma4ForConditionalGeneration does not accept `num_items_in_batch`.\n"}
+,{"stream_name":"stderr","time":338.450416761,"data":"Using gradient accumulation will be very slightly less accurate.\n"}
+,{"stream_name":"stderr","time":338.450421671,"data":"Read more on gradient accumulation issues here: https://unsloth.ai/blog/gradient\n"}
+,{"stream_name":"stderr","time":338.450424956,"data":"\n"}
+,{"stream_name":"stderr","time":338.450427696,"data":"Unsloth: Not an error, but Gemma4ForConditionalGeneration does not accept `num_items_in_batch`.\n"}
+,{"stream_name":"stderr","time":338.450431295,"data":"Using gradient accumulation will be very slightly less accurate.\n"}
+,{"stream_name":"stderr","time":338.450448913,"data":"Read more on gradient accumulation issues here: https://unsloth.ai/blog/gradient\n"}
+,{"stream_name":"stderr","time":338.85471154,"data":"/usr/local/lib/python3.13/dist-packages/unsloth/import_fixes.py:4091: UserWarning: 'has_cuda' is deprecated, please use 'torch.backends.cuda.is_built()'\n"}
+,{"stream_name":"stderr","time":338.854767834,"data":"  return original(name)\n"}
+,{"stream_name":"stderr","time":338.854775005,"data":"/usr/local/lib/python3.13/dist-packages/unsloth/import_fixes.py:4091: UserWarning: 'has_cudnn' is deprecated, please use 'torch.backends.cudnn.is_available()'\n"}
+,{"stream_name":"stderr","time":338.854779937,"data":"  return original(name)\n"}
+,{"stream_name":"stderr","time":338.85478558,"data":"/usr/local/lib/python3.13/dist-packages/unsloth/import_fixes.py:4091: UserWarning: 'has_mps' is deprecated, please use 'torch.backends.mps.is_built()'\n"}
+,{"stream_name":"stderr","time":338.854808009,"data":"  return original(name)\n"}
+,{"stream_name":"stderr","time":338.854813287,"data":"/usr/local/lib/python3.13/dist-packages/unsloth/import_fixes.py:4091: UserWarning: 'has_mkldnn' is deprecated, please use 'torch.backends.mkldnn.is_available()'\n"}
+,{"stream_name":"stderr","time":338.854828972,"data":"  return original(name)\n"}
+,{"stream_name":"stderr","time":338.854833358,"data":"\n"}
+,{"stream_name":"stderr","time":338.854837305,"data":"/usr/local/lib/python3.13/dist-packages/unsloth/import_fixes.py:4091: UserWarning: 'has_cuda' is deprecated, please use 'torch.backends.cuda.is_built()'\n"}
+,{"stream_name":"stderr","time":338.854841415,"data":"  return original(name)\n"}
+,{"stream_name":"stderr","time":338.854845,"data":"/usr/local/lib/python3.13/dist-packages/unsloth/import_fixes.py:4091: UserWarning: 'has_cudnn' is deprecated, please use 'torch.backends.cudnn.is_available()'\n"}
+,{"stream_name":"stderr","time":338.854849199,"data":"  return original(name)\n"}
+,{"stream_name":"stderr","time":338.854852482,"data":"/usr/local/lib/python3.13/dist-packages/unsloth/import_fixes.py:4091: UserWarning: 'has_mps' is deprecated, please use 'torch.backends.mps.is_built()'\n"}
+,{"stream_name":"stderr","time":338.854856147,"data":"  return original(name)\n"}
+,{"stream_name":"stderr","time":338.854859405,"data":"/usr/local/lib/python3.13/dist-packages/unsloth/import_fixes.py:4091: UserWarning: 'has_mkldnn' is deprecated, please use 'torch.backends.mkldnn.is_available()'\n"}
+,{"stream_name":"stderr","time":338.854863077,"data":"  return original(name)\n"}
+,{"stream_name":"stderr","time":418.342796199,"data":"The tokenizer has new PAD/BOS/EOS tokens that differ from the model config and generation config. The model config and generation config were aligned accordingly, being updated with the tokenizer's values. Updated tokens: {'bos_token_id': 2}.\n"}
+,{"stream_name":"stderr","time":418.342865213,"data":"\n"}
+,{"stream_name":"stderr","time":418.342873163,"data":"The tokenizer has new PAD/BOS/EOS tokens that differ from the model config and generation config. The model config and generation config were aligned accordingly, being updated with the tokenizer's values. Updated tokens: {'bos_token_id': 2}.\n"}
+,{"stream_name":"stdout","time":418.344012839,"data":"{'eval_loss': '0.842', 'eval_model_preparation_time': '0.0001', 'eval_runtime': '79.19', 'eval_samples_per_second': '0.152', 'eval_steps_per_second': '0.152', 'epoch': 0}\n"}
+,{"stream_name":"stderr","time":419.191228077,"data":"==((====))==  Unsloth - 2x faster free finetuning | Num GPUs used = 2\n"}
+,{"stream_name":"stderr","time":419.191261867,"data":"   \\\\   /|    Num examples = 56 | Num Epochs = 1 | Total steps = 14\n"}
+,{"stream_name":"stderr","time":419.191268471,"data":"O^O/ \\_/ \\    Batch size per device = 1 | Gradient accumulation steps = 4\n"}
+,{"stream_name":"stderr","time":419.191273885,"data":"\\        /    Data Parallel GPUs = 1 | Total batch size (1 x 4 x 1) = 4\n"}
+,{"stream_name":"stderr","time":419.191279109,"data":" \"-____-\"     Trainable parameters = 61,214,720 of 31,334,301,232 (0.20% trained)\n"}
+,{"stream_name":"stderr","time":419.191284718,"data":"\n"}
+,{"stream_name":"stderr","time":419.191289858,"data":"==((====))==  Unsloth - 2x faster free finetuning | Num GPUs used = 2\n"}
+,{"stream_name":"stderr","time":419.191295171,"data":"   \\\\   /|    Num examples = 56 | Num Epochs = 1 | Total steps = 14\n"}
+,{"stream_name":"stderr","time":419.191300666,"data":"O^O/ \\_/ \\    Batch size per device = 1 | Gradient accumulation steps = 4\n"}
+,{"stream_name":"stderr","time":419.191306325,"data":"\\        /    Data Parallel GPUs = 1 | Total batch size (1 x 4 x 1) = 4\n"}
+,{"stream_name":"stderr","time":419.191311536,"data":" \"-____-\"     Trainable parameters = 61,214,720 of 31,334,301,232 (0.20% trained)\n"}
+,{"stream_name":"stdout","time":425.821583165,"data":"Unsloth: Will smartly offload gradients to save VRAM!\n"}
+,{"stream_name":"stdout","time":462.533985736,"data":"Unsloth: Double buffering enabled (parallel H2D + compute) for backward pass.\n"}
+,{"stream_name":"stdout","time":511.023266998,"data":"{'loss': '0.6942', 'grad_norm': '2.314', 'learning_rate': '0', 'epoch': '0.07143'}\n"}
+,{"stream_name":"stdout","time":560.005015044,"data":"{'loss': '0.6825', 'grad_norm': '6.97', 'learning_rate': '4e-05', 'epoch': '0.1429'}\n"}
+,{"stream_name":"stdout","time":616.848390669,"data":"{'loss': '0.8017', 'grad_norm': '4.42', 'learning_rate': '8e-05', 'epoch': '0.2143'}\n"}
+,{"stream_name":"stdout","time":663.418788128,"data":"{'loss': '0.99', 'grad_norm': '1.586', 'learning_rate': '7.333e-05', 'epoch': '0.2857'}\n"}
+,{"stream_name":"stdout","time":738.264870861,"data":"{'loss': '0.6285', 'grad_norm': '8.584', 'learning_rate': '6.667e-05', 'epoch': '0.3571'}\n"}
+,{"stream_name":"stdout","time":787.736064181,"data":"{'loss': '0.6986', 'grad_norm': '3.438', 'learning_rate': '6e-05', 'epoch': '0.4286'}\n"}
+,{"stream_name":"stdout","time":830.760990133,"data":"{'loss': '1.005', 'grad_norm': '1.474', 'learning_rate': '5.333e-05', 'epoch': '0.5'}\n"}
+,{"stream_name":"stdout","time":888.334934198,"data":"{'loss': '0.5511', 'grad_norm': '12.27', 'learning_rate': '4.667e-05', 'epoch': '0.5714'}\n"}
+,{"stream_name":"stdout","time":936.622419707,"data":"{'loss': '0.8107', 'grad_norm': '3.513', 'learning_rate': '4e-05', 'epoch': '0.6429'}\n"}
+,{"stream_name":"stdout","time":999.433528567,"data":"{'loss': '0.5967', 'grad_norm': '1.551', 'learning_rate': '3.333e-05', 'epoch': '0.7143'}\n"}
+,{"stream_name":"stdout","time":1060.969013583,"data":"{'loss': '0.5628', 'grad_norm': '5.805', 'learning_rate': '2.667e-05', 'epoch': '0.7857'}\n"}
+,{"stream_name":"stdout","time":1120.195847917,"data":"{'loss': '0.6765', 'grad_norm': '4.204', 'learning_rate': '2e-05', 'epoch': '0.8571'}\n"}
+,{"stream_name":"stdout","time":1150.983988829,"data":"{'loss': '0.7736', 'grad_norm': '5.28', 'learning_rate': '1.333e-05', 'epoch': '0.9286'}\n"}
+,{"stream_name":"stdout","time":1222.262944605,"data":"{'loss': '0.5391', 'grad_norm': '2.967', 'learning_rate': '6.667e-06', 'epoch': '1'}\n"}
+,{"stream_name":"stdout","time":1222.263005144,"data":"{'train_runtime': '800.8', 'train_samples_per_second': '0.07', 'train_steps_per_second': '0.017', 'train_loss': '0.7151', 'epoch': '1'}\n"}
+,{"stream_name":"stdout","time":1271.629590833,"data":"{'eval_loss': '0.6128', 'eval_model_preparation_time': '0.0001', 'eval_runtime': '49.34', 'eval_samples_per_second': '0.243', 'eval_steps_per_second': '0.243', 'epoch': '1'}\n"}
+,{"stream_name":"stdout","time":1271.629629305,"data":"   before_eval_loss  after_eval_loss  training_loss\n"}
+,{"stream_name":"stdout","time":1271.629633517,"data":"0          0.842021         0.612786       0.715093\n"}
+,{"stream_name":"stdout","time":1285.727239968,"data":"Trained candidate saved: /kaggle/working/submission.zip | SHA-256: a687d86222962132fcae02f4f6da0cc2bc0513f6fcc4d498f4952c0a04804d21\n"}
+,{"stream_name":"stdout","time":1298.853466496,"data":"Prompt control saved: /kaggle/working/exp004_prompt_control.zip | SHA-256: 3458738e42ef982e817e064dd9cc66decf5902156fa29fc303d2c15c5e59d0db\n"}
+,{"stream_name":"stdout","time":1299.163399286,"data":"GPU peaks: [9.34, 11.91] GiB | training: 13.4 min | held-out delta: -0.229\n"}
+,{"stream_name":"stdout","time":1299.240607995,"data":"Saved LoRA matrices by family: {'feed-forward': 360, 'attention': 460}\n"}
+,{"stream_name":"stdout","time":1299.556427192,"data":"Training and ZIP complete. Submit this successful Internet-off version via the Notebook tab.\n"}
+,{"stream_name":"stderr","time":1305.167669774,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":1305.167762644,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":1305.317194985,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":1305.31724354,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":1306.106029127,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":1306.226642263,"data":"[NbConvertApp] Writing 780379 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":1309.040280825,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":1309.891901215,"data":"[NbConvertApp] Support files will be in __results___files/\n"}
+,{"stream_name":"stderr","time":1309.891930152,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":1309.892294411,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":1309.892555652,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":1309.892780853,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":1309.89293894,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":1309.893168155,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":1309.893396197,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":1309.893556329,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":1309.893800244,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":1309.894057814,"data":"[NbConvertApp] Writing 575882 bytes to __results__.html\n"}
+]

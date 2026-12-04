@@ -1,0 +1,4 @@
+Candidate versus budget-fit,Candidate-only wins,Budget-fit-only wins,Net wins,Exact sign-test p
+Budget-aware prompt,2,2,0,1
+Budget-fit + edit-fallback and file-shortlist tools,1,2,-1,1
+Budget-aware + edit-fallback and file-shortlist tools,2,3,-1,1

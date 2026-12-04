@@ -1,0 +1,90 @@
+753793 loper-agent-753793-is-lora-really-helpful.md
+total_topics=1 listing=None output_dir=docs/discussions/gemma-4-developer-agent
+/home/kento/work/kaggle/Gemma4/.agents/skills/kaggle-discussion-archive/scripts/html_to_discussion_md.py:117: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  now = datetime.utcnow().isoformat(timespec="seconds") + "Z"
+
+752848 why-does-nobody-have-a-score-of-over-0-24.md
+total_topics=1 listing=None output_dir=docs/discussions/gemma-4-developer-agent
+/home/kento/work/kaggle/Gemma4/.agents/skills/kaggle-discussion-archive/scripts/html_to_discussion_md.py:117: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  now = datetime.utcnow().isoformat(timespec="seconds") + "Z"
+
+753524 1-task-0-017-simulation-leaderboard-stats.md
+total_topics=1 listing=None output_dir=docs/discussions/gemma-4-developer-agent
+/home/kento/work/kaggle/Gemma4/.agents/skills/kaggle-discussion-archive/scripts/html_to_discussion_md.py:117: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  now = datetime.utcnow().isoformat(timespec="seconds") + "Z"
+
+753521 -calls-emitted-before-the-thought-channel.md
+total_topics=1 listing=None output_dir=docs/discussions/gemma-4-developer-agent
+/home/kento/work/kaggle/Gemma4/.agents/skills/kaggle-discussion-archive/scripts/html_to_discussion_md.py:117: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  now = datetime.utcnow().isoformat(timespec="seconds") + "Z"
+
+753277 7-gemma-s-copying-bug-a-one-tensor-repair.md
+total_topics=1 listing=None output_dir=docs/discussions/gemma-4-developer-agent
+/home/kento/work/kaggle/Gemma4/.agents/skills/kaggle-discussion-archive/scripts/html_to_discussion_md.py:117: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  now = datetime.utcnow().isoformat(timespec="seconds") + "Z"
+
+753225 -submission-s-temperature-top-p-and-top-k.md
+total_topics=1 listing=None output_dir=docs/discussions/gemma-4-developer-agent
+/home/kento/work/kaggle/Gemma4/.agents/skills/kaggle-discussion-archive/scripts/html_to_discussion_md.py:117: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  now = datetime.utcnow().isoformat(timespec="seconds") + "Z"
+
+753499 m-statements-issue-text-or-pr-description.md
+total_topics=1 listing=None output_dir=docs/discussions/gemma-4-developer-agent
+/home/kento/work/kaggle/Gemma4/.agents/skills/kaggle-discussion-archive/scripts/html_to_discussion_md.py:117: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  now = datetime.utcnow().isoformat(timespec="seconds") + "Z"
+
+753624 4-graph-and-embedding-generation-pipeline.md
+total_topics=1 listing=None output_dir=docs/discussions/gemma-4-developer-agent
+/home/kento/work/kaggle/Gemma4/.agents/skills/kaggle-discussion-archive/scripts/html_to_discussion_md.py:117: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  now = datetime.utcnow().isoformat(timespec="seconds") + "Z"
+
+751707 ntions-make-about-a-quarter-of-real-fixes.md
+total_topics=1 listing=None output_dir=docs/discussions/gemma-4-developer-agent
+/home/kento/work/kaggle/Gemma4/.agents/skills/kaggle-discussion-archive/scripts/html_to_discussion_md.py:117: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  now = datetime.utcnow().isoformat(timespec="seconds") + "Z"
+
+751487 d-patches-pass-on-127-129-public-tasks-wa.md
+total_topics=1 listing=None output_dir=docs/discussions/gemma-4-developer-agent
+/home/kento/work/kaggle/Gemma4/.agents/skills/kaggle-discussion-archive/scripts/html_to_discussion_md.py:117: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  now = datetime.utcnow().isoformat(timespec="seconds") + "Z"
+
+751596 oss-falls-a-lot-solve-rate-doesn-t-move-w.md
+total_topics=1 listing=None output_dir=docs/discussions/gemma-4-developer-agent
+/home/kento/work/kaggle/Gemma4/.agents/skills/kaggle-discussion-archive/scripts/html_to_discussion_md.py:117: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  now = datetime.utcnow().isoformat(timespec="seconds") + "Z"
+
+750713 trajectories-lora-scaling-budgets-and-why.md
+total_topics=1 listing=None output_dir=docs/discussions/gemma-4-developer-agent
+/home/kento/work/kaggle/Gemma4/.agents/skills/kaggle-discussion-archive/scripts/html_to_discussion_md.py:117: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  now = datetime.utcnow().isoformat(timespec="seconds") + "Z"
+
+750961 -lora-trajectory-sft-on-gemma-4-coding-ag.md
+total_topics=1 listing=None output_dir=docs/discussions/gemma-4-developer-agent
+/home/kento/work/kaggle/Gemma4/.agents/skills/kaggle-discussion-archive/scripts/html_to_discussion_md.py:117: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  now = datetime.utcnow().isoformat(timespec="seconds") + "Z"
+
+748051 -is-dominated-by-those-who-trained-lora-s.md
+total_topics=1 listing=None output_dir=docs/discussions/gemma-4-developer-agent
+/home/kento/work/kaggle/Gemma4/.agents/skills/kaggle-discussion-archive/scripts/html_to_discussion_md.py:117: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  now = datetime.utcnow().isoformat(timespec="seconds") + "Z"
+
+752017 mit-compaction-settings-and-repository-sp.md
+total_topics=1 listing=None output_dir=docs/discussions/gemma-4-developer-agent
+/home/kento/work/kaggle/Gemma4/.agents/skills/kaggle-discussion-archive/scripts/html_to_discussion_md.py:117: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  now = datetime.utcnow().isoformat(timespec="seconds") + "Z"
+
+748287 -gemma-4-models-available-12b-e4b-and-e2b.md
+total_topics=1 listing=None output_dir=docs/discussions/gemma-4-developer-agent
+/home/kento/work/kaggle/Gemma4/.agents/skills/kaggle-discussion-archive/scripts/html_to_discussion_md.py:117: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  now = datetime.utcnow().isoformat(timespec="seconds") + "Z"
+
+744272 n-encoded-a-line-of-code-with-quotes-turn.md
+total_topics=1 listing=None output_dir=docs/discussions/gemma-4-developer-agent
+/home/kento/work/kaggle/Gemma4/.agents/skills/kaggle-discussion-archive/scripts/html_to_discussion_md.py:117: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  now = datetime.utcnow().isoformat(timespec="seconds") + "Z"
+
+749528 s-no-effect-on-outputs-current-wheelhouse.md
+total_topics=1 listing=None output_dir=docs/discussions/gemma-4-developer-agent
+/home/kento/work/kaggle/Gemma4/.agents/skills/kaggle-discussion-archive/scripts/html_to_discussion_md.py:117: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  now = datetime.utcnow().isoformat(timespec="seconds") + "Z"
+

@@ -1,0 +1,15 @@
+{
+  "ref": "cosmorin/gemma-4-v32-e06-davis-diffs-validated",
+  "url": "https://www.kaggle.com/code/cosmorin/gemma-4-v32-e06-davis-diffs-validated",
+  "retrieved_at": "2026-10-26T10:24:38.672431+00:00",
+  "listing": {
+    "ref": "cosmorin/gemma-4-v32-e06-davis-diffs-validated",
+    "title": "Gemma 4 V32 E06 Davis Diffs Validated",
+    "author": "cosmorin",
+    "lastRunTime": "2026-10-26 07:56:45",
+    "totalVotes": "1"
+  },
+  "result": "pulled cosmorin/gemma-4-v32-e06-davis-diffs-validated -> /home/kento/work/kaggle/Gemma4/docs/notebooks/gemma-4-developer-agent/cosmorin__gemma-4-v32-e06-davis-diffs-validated",
+  "path": "docs/notebooks/gemma-4-developer-agent/cosmorin__gemma-4-v32-e06-davis-diffs-validated/gemma-4-v32-e06-davis-diffs-validated.ipynb",
+  "sha256": "8761bbbc79a837865ca7f272aed69a0fa970cc6befc0e1415d217a44d6bbda64"
+}

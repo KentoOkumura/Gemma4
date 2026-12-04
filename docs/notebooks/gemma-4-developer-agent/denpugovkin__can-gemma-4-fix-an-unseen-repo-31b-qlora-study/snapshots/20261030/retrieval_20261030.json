@@ -1,0 +1,15 @@
+{
+  "ref": "denpugovkin/can-gemma-4-fix-an-unseen-repo-31b-qlora-study",
+  "url": "https://www.kaggle.com/code/denpugovkin/can-gemma-4-fix-an-unseen-repo-31b-qlora-study",
+  "retrieved_at": "2026-10-29T22:02:45.447542+00:00",
+  "listing": {
+    "ref": "denpugovkin/can-gemma-4-fix-an-unseen-repo-31b-qlora-study",
+    "title": "Can Gemma 4 Fix an Unseen Repo? | 31B QLoRA Study",
+    "author": "Den Pugovkin",
+    "lastRunTime": "2026-09-26 17:43:39.070000",
+    "totalVotes": "3"
+  },
+  "result": "pulled denpugovkin/can-gemma-4-fix-an-unseen-repo-31b-qlora-study",
+  "path": "docs/notebooks/gemma-4-developer-agent/denpugovkin__can-gemma-4-fix-an-unseen-repo-31b-qlora-study/snapshots/20261030/can-gemma-4-fix-an-unseen-repo-31b-qlora-study.ipynb",
+  "sha256": "ff9270595f7cbbd53dfd5e09853eb7f0a4fc10fcdd0ff6910b1173e33e84ed1a"
+}

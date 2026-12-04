@@ -1,0 +1,25 @@
+{
+  "topic": {
+    "id": 761995,
+    "title": "Current behavior when a submission reaches the 12-hour limit",
+    "url": "/competitions/gemma-4-developer-agent/discussion/761995",
+    "postDate": "2026-11-26T08:47:17.583Z",
+    "lastCommentDate": null,
+    "authorName": "renxiaohan",
+    "authorUrl": "https://www.kaggle.com/renxiaohan",
+    "votes": 1,
+    "commentCount": 0,
+    "forumName": "Google - The Gemma 4 Developer Agent Competition",
+    "forumId": 11630393,
+    "content": "<p>Hi <a href=\"/ryanholbrook\" target=\"_blank\">@ryanholbrook</a>,</p>\n<p>Following up on your comment about reconsidering how to handle unfinished public and private tasks fairly: could you please confirm the current scorer behavior?</p>\n<p>If the 12-hour generation budget is exhausted before all tasks finish, does:</p>\n<ol>\n<li>The entire submission fail with a timeout/error and receive no score, or</li>\n<li>The scorer retain completed results and assign zero to unfinished tasks?\nHas the proposed partial-scoring change been deployed, or should participants still budget for completing every task within the limit?</li>\n</ol>\n<p>A clarification would help us choose per-task budgets. Thanks!</p>"
+  },
+  "comment_pages": [
+    {
+      "page_token": null,
+      "next_page_token": null,
+      "comments": []
+    }
+  ],
+  "source": "https://www.kaggle.com/competitions/gemma-4-developer-agent/discussion/761995",
+  "retrieved_at": "2026-11-28T02:28:25.014980+00:00"
+}

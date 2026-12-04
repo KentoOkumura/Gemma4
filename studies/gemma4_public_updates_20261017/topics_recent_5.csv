@@ -1,0 +1,22 @@
+id,title,authorName,commentCount,votes,postDate
+747641, Submission 56947406 stuck in PENDING for 20+ hours and previous submissions throw kaggle error.,,1,6,2026-10-09 07:14:57.739000
+745882,Local evaluation failure report: Gemma 4 baseline,,2,2,2026-10-05 04:17:21.662000
+747168,Stronger models barely beat Gemma 4 31B in this harness — teacher comparison on 124 public tasks,,3,19,2026-10-08 08:34:09.033000
+747635,Submission PENDING for over 27 hours,,2,2,2026-10-09 06:53:55.642000
+746480,submission is running for 15h. is this due to evaluation ?,,37,21,2026-10-07 08:06:07.867000
+747101,Kaggle Error — submission ID 56913370,,5,0,2026-10-08 05:37:54.413000
+747369,HELP: Infra ERROR Kaggle,,6,2,2026-10-08 16:57:51.002000
+745138,vLLM's Gemma 4 tool-argument parser can loop forever on some malformed array arguments,,2,0,2026-10-02 13:30:50.604000
+743508,LoRA adapters are silently wiped in the patched vLLM 0.19.1 (Gemma4 decoder layers registered twice),,6,4,2026-09-26 06:03:03.949000
+745143,gemma4-swe-kit: open-source local evaluation tools that behave like the scorer's vLLM,,1,2,2026-10-02 13:56:44.297000
+744807,Submission errors after the Sep 30 wheelhouse update,,22,20,2026-10-01 02:01:14.842000
+746541,Max 1 Submission/day is too low,,10,10,2026-10-07 14:39:19.830000
+746944,How are URL-pointer-only tasks (e.g. rich_3471) meant to be solved in the air-gapped sandbox?,,1,5,2026-10-07 23:07:31.339000
+747186,Request: let submissions set the compaction summary prompt (ADK already supports it),,0,2,2026-10-08 09:14:12.135000
+745766,"Six immediate ""Kaggle Error"" submissions in Gemma 4 Developer Agent",,3,1,2026-10-04 08:58:32.506000
+747066,Failed submissions,,1,0,2026-10-08 04:16:04.022000
+747118,local agent,,0,0,2026-10-08 06:27:01.491000
+745364,Has anyone confirmed a LoRA adapter actually taking effect in a scored run?,,1,0,2026-10-03 04:09:51.189000
+746502,"How far did you get with prompts and config alone, before fine-tuning?",,1,0,2026-10-07 10:43:50.217000
+746658,ERROR OR STILL SCORING ?,,4,3,2026-10-07 17:00:54.870000
+Next Page Token = 6

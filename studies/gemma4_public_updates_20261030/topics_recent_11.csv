@@ -1,0 +1,23 @@
+Warning: Looks like you're using an outdated `kaggle` version (installed: 2.2.4), please consider upgrading to the latest version (2.2.5)
+id,title,authorName,commentCount,votes,postDate
+744331,"With LoRA enabled, the 4xL4 KV cache shrinks to ~7.6k tokens; requests longer than that hang",,4,4,2026-09-29 12:28:56.508000
+745780,Repeated “Kaggle Error” on agent submissions — where can I find evaluation diagnostics?,,0,1,2026-10-04 10:56:23.648000
+745691,[Multi-Agent SWE Architecture] Separating Bug Investigation from Surgical Patching with Gemma 4,,1,0,2026-10-03 18:27:35.069000
+744951,Hidden test set,,2,1,2026-10-01 15:00:33.356000
+745748,[Resource & Benchmark] 50 Multi-Turn Gemma 4 SWE-bench Trajectories + Closed-Loop TFD-Agent Framework,,0,1,2026-10-04 05:24:41.308000
+745731,Notes on the graph tools from auditing all 127 graphs,,0,0,2026-10-04 01:14:57.584000
+743140,What Results Did You Get with Representative Submissions?,,6,13,2026-09-25 02:09:29.282000
+745695,Hidden filename requirement in `fastapi_15661` (“Automate release preparation”),,0,0,2026-10-03 18:43:03.286000
+742882,Is the swegemma harness available for local evaluation?,,12,16,2026-09-23 21:47:08.957000
+745601, fastapi_15661 validation stops at ImportError during test collection,,0,0,2026-10-03 11:10:24.184000
+745575,Can TPU be used?,,0,0,2026-10-03 09:41:18.156000
+745543,Googel Gemma and ARC AGI 2 have same problem of queue,,0,0,2026-10-03 07:28:50.414000
+745028, undeclared tool ends the task and discards the patch,,4,3,2026-10-01 20:37:47.668000
+745269,Question: training an adapter on Colab with the Kaggle-hosted checkpoint,,0,0,2026-10-02 20:58:36.349000
+745267,"Supported authorization, skill-startup and patch-recovery hooks",,0,0,2026-10-02 20:48:13.193000
+745249,Missing python-multipart dependency in the FastAPI task environment,,0,0,2026-10-02 19:56:12.582000
+745220,"Task prompt: ""Workspace Layout"" omits the source package in 115/129 tasks, and ""Code Intelligence Tools"" tells the model to search by keyword (which always returns 0 results)",,0,0,2026-10-02 18:23:57.313000
+745154,Adapters / LoRA,,0,0,2026-10-02 14:36:21.055000
+745151,Failed patches and retry behavior,,0,0,2026-10-02 14:34:55.674000
+744794,Several harness issues make results hard to trust: request for fixes and a status update,,2,3,2026-10-01 00:38:13.461000
+Next Page Token = 12

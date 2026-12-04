@@ -1,0 +1,15 @@
+{
+  "ref": "cosmorin/gemma-4-idris-v24-e07-faithful-replica",
+  "url": "https://www.kaggle.com/code/cosmorin/gemma-4-idris-v24-e07-faithful-replica",
+  "retrieved_at": "2026-10-26T10:24:44.391192+00:00",
+  "listing": {
+    "ref": "cosmorin/gemma-4-idris-v24-e07-faithful-replica",
+    "title": "Gemma 4 Idris v24 E07 Faithful Replica",
+    "author": "cosmorin",
+    "lastRunTime": "2026-10-26 07:56:32.097000",
+    "totalVotes": "1"
+  },
+  "result": "pulled cosmorin/gemma-4-idris-v24-e07-faithful-replica -> /home/kento/work/kaggle/Gemma4/docs/notebooks/gemma-4-developer-agent/cosmorin__gemma-4-idris-v24-e07-faithful-replica",
+  "path": "docs/notebooks/gemma-4-developer-agent/cosmorin__gemma-4-idris-v24-e07-faithful-replica/gemma-4-idris-v24-e07-faithful-replica.ipynb",
+  "sha256": "bcc12f7bfc36acf4af4072d37faafb52992f0d5e457055c2bea6d1e7dc0a7fbc"
+}

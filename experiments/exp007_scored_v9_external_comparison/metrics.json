@@ -58,24 +58,34 @@
       "selected_model": null,
       "oof_prediction_sha": null,
       "test_prediction_content_sha": null,
-      "submission_sha": null
+      "submission_sha": "76fa9c00e6d66fffc9b4b9e76ef2244360bd5e80786b59261f14a307f83058c5"
     },
     "submission_validation": {
-      "passed": null,
-      "checked_at": null,
-      "row_count": null,
-      "id_column": null,
-      "target_columns": [],
-      "duplicate_id_count": null,
-      "missing_value_count": null,
-      "infinite_value_count": null,
-      "target_statistics": {},
+      "passed": true,
+      "submission": "/home/kento/work/kaggle/Gemma4/experiments/exp007_scored_v9_external_comparison/artifacts/submission.zip",
+      "submission_sha256": "76fa9c00e6d66fffc9b4b9e76ef2244360bd5e80786b59261f14a307f83058c5",
+      "submission_format": "agent_zip",
+      "validation_scope": "static",
+      "official_compile_checked": false,
+      "file_count": 6,
+      "unpacked_bytes": 54509995,
+      "root_config": "agent.yaml",
+      "agent_count": 1,
+      "models": [
+        "gemma-4-31b-it-qat-w4a16-ct"
+      ],
+      "adapters": [
+        "main_lora"
+      ],
       "errors": [],
-      "fallback_rows": null,
-      "prediction_min": null,
-      "prediction_max": null,
-      "prediction_mean": null,
-      "prediction_std": null
+      "warnings": [
+        "Static checks only: official ADK compilation, adapter tensor compatibility, skill execution, model execution and scoring are not checked."
+      ],
+      "validator_versions": {
+        "adk_submission": "0.2.13",
+        "swegemma": "0.2.10"
+      },
+      "checked_at": "2026-12-01T10:37:59.564973+00:00"
     },
     "cpu_gpu_comparison": {
       "cv_delta": null,
@@ -298,9 +308,36 @@
         "inference_v1_output/kernel.log": "97a42386ab53995ce7fab5c3d6c91304b2058ed41b8062dd18b75e812866d011",
         "inference_v1_output/v9_results/environment.json": "f1ece49bb03b33e7a728f970488609a843cadb12145a65a706364fda550ae66f"
       }
+    },
+    "official_submission": {
+      "kernel": "kentookumura/exp007-scored-v9-submission",
+      "kernel_version": 1,
+      "zip_sha256": "76fa9c00e6d66fffc9b4b9e76ef2244360bd5e80786b59261f14a307f83058c5"
     }
   },
   "notes": "非重複38課題の初回採点と照合を終了。ユーザー判断はresult.mdに記録。",
-  "submissions": {},
-  "updated_at": "2026-11-28T08:13:36.647561+00:00"
+  "submissions": {
+    "59043745": {
+      "cv": null,
+      "public_lb": 0.17,
+      "private_lb": null,
+      "submission_status": "complete",
+      "submitted_at": "2026-11-28T08:28:00.110000+00:00"
+    },
+    "59131659": {
+      "cv": null,
+      "public_lb": 0.17,
+      "private_lb": null,
+      "submission_status": "complete",
+      "submitted_at": "2026-11-30T01:07:45.260000+00:00"
+    },
+    "59201526": {
+      "cv": null,
+      "public_lb": 0.17,
+      "private_lb": null,
+      "submission_status": "complete",
+      "submitted_at": "2026-12-01T10:38:12.747000+00:00"
+    }
+  },
+  "updated_at": "2026-12-02T13:17:33.406289+00:00"
 }

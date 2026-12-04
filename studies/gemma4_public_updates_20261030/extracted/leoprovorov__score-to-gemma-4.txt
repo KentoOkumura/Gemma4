@@ -1,0 +1,64 @@
+
+CELL 0 markdown count=None
+# Gemma 4 Agent: Budget-Fit Single Agent
+
+A single agent on the official starter prompt, with the **time and tool-call budget chosen from measured runs** instead of guessed.
+
+**What is different from the starter**
+
+| Setting | Starter / common forks | Here | Why |
+|---|---|---|---|
+| Time per task | 4 min, or no cap | **8 min** | In 129 local runs, only about half of the fixes Gemma eventually finds are in the file after 4 minutes of scorer-speed time |
+| Tool calls per task | 40-100 | **28** | Runs that are still exploring after many calls almost never succeed; a hard call cap stops them and pays for the longer time cap |
+| Explore rule (prompt) | none | edit by the 12th call | Runs with no source edit by call 12 fail 87% of the time |
+| `max_output_tokens` | 16384 | **8192** | vLLM refuses any request with prompt + max output above 32,768 tokens, which kills long tasks |
+| Command timeout (`timeout_seconds`) | 60-120 s | **240 s** | In `swegemma/harness/verification.py` the scoring pytest run uses this same value as its timeout, and it runs whole test files. Locally the `requests` test files need about 100 s, so a correct patch can be scored as a failure with a short timeout. Agent commands rarely hit the limit (2 of about 3,700 calls in my runs) |
+| Graph tools | recommended by the prompt | discouraged | They only match exact fully-qualified ids and usually return nothing |
+
+The hidden test set runs about 120 tasks one after another within 12 hours, so every minute spent on a task that will fail is a minute taken from one that could pass. The caps above keep the total inside the limit: a scored run with these caps finished in under 12 hours.
+
+**How to use:** CPU, Internet off, Run All, then submit this notebook's `submission.zip`.
+
+Prompt base: the competition's official `sample_submission` prompt. Graph-tool behaviour: community audits in the discussion forum.
+
+Scores on the 58-task public leaderboard move by about ±2 tasks between identical submissions, so one score is not a comparison.
+
+CELL 1 code count=None
+import zipfile
+from pathlib import Path
+
+FILES = {
+ "agent.yaml": "name: swe_agent\nmodel: gemma-4-31b-it-qat-w4a16-ct\ninstruction: !include prompts/system.md\ntools:\n  - run_command\n  - read_file\n  - edit_file\n  - write_file\n  - get_status\n  - submit_patch\n  - get_code_neighbors\n  - search_similar_code\n  - get_code_subgraph\ngenerate_content_config: !include configs/sampling.yaml\n",
+ "configs/sampling.yaml": "temperature: 0.2\ntop_p: 0.95\nmax_output_tokens: 8192\nthinking_config:\n  thinking_budget: 4096\n  include_thoughts: true\n",
+ "eval_config.yaml": "evaluation:\n  timeout_seconds: 240\n  max_tool_calls: 28\n  max_time_minutes: 8\n  max_turns: 80\n",
+ "prompts/system.md": "You are an expert autonomous software engineer assigned to resolve an issue in a repository efficiently and decisively.\n\n## Core Objective: Fast, Minimal, and Precise Fixes\nAim to understand, resolve, and submit the fix in the minimum number of tool calls (under 8\u201310 turns). Move directly from the problem statement to the relevant files, apply the solution, verify with a targeted test, and submit.\n\n## Workflow\n\n### 1. Identify Target Files Immediately\n- Extrac [long line omitted]
+}
+
+out = Path("/kaggle/working") if Path("/kaggle/working").is_dir() else Path.cwd()
+# the scorer looks for an unpacked agent.yaml under /kaggle/working, so the bundle is written as files as well as the archive
+for name, text in FILES.items():
+    target = out / "submission_bundle" / name
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(text, encoding="utf-8")
+with zipfile.ZipFile(out / "submission.zip", "w", zipfile.ZIP_DEFLATED) as z:
+    for name, text in FILES.items():
+        z.writestr(name, text)
+with zipfile.ZipFile(out / "submission.zip") as z:
+    assert z.testzip() is None and "agent.yaml" in z.namelist()
+    print(f"submission.zip: {len(z.namelist())} files")
+    for n in z.namelist():
+        print("  ", n)
+print(FILES["eval_config.yaml"])
+
+CELL 2 markdown count=None
+## Notes: how reproducible is this exact file set?
+
+This notebook writes the Budget-Fit file set unchanged (SHA-256 of its file dictionary `c9829b6a...5003364`). Dariush Afshar's census of public notebooks (read 2026-10-22) found ten scored draws of these exact files: mean 0.166, lowest 0.13, highest 0.18. One public run is one draw from a spread of about 1.6 tasks of 58 (0.027), so a score of 0.13 to 0.20 from this file set is ordinary.
+
+| Question | Answer | Basis |
+|---|---|---|
+| Does a change of one prompt line beat this file set? | Not shown: a one-line contract check on a neighbouring base scored 0.15 in one run | own submission, one draw |
+| Does a higher published score mean a better bundle? | Not by itself: the 0.22 of a neighbouring bundle is the best of eight draws of those files, which averaged 0.156 | public census |
+| What is expected from this notebook | About 0.17, within 0.13 to 0.20 | ten draws |
+
+The unpacked `submission_bundle/` is written next to `submission.zip` because the scorer searches for an unpacked `agent.yaml` under `/kaggle/working`.

@@ -1,0 +1,32 @@
+{
+  "summary": {
+    "Budget-fit single agent": {
+      "n": 31,
+      "resolved": 9,
+      "wins_vs_budget_fit": 0,
+      "losses_vs_budget_fit": 0
+    },
+    "Budget-aware prompt": {
+      "n": 31,
+      "resolved": 9,
+      "wins_vs_budget_fit": 2,
+      "losses_vs_budget_fit": 2
+    },
+    "Budget-aware + edit-fallback and file-shortlist tools": {
+      "n": 31,
+      "resolved": 8,
+      "wins_vs_budget_fit": 2,
+      "losses_vs_budget_fit": 3
+    },
+    "Budget-fit + edit-fallback and file-shortlist tools": {
+      "n": 31,
+      "resolved": 8,
+      "wins_vs_budget_fit": 1,
+      "losses_vs_budget_fit": 2
+    }
+  },
+  "files": {
+    "fresh_screen_task_metrics.csv": "a8e3d398f4904cf59c737881825dcf89372546d1caca7c690e9109c97681814b",
+    "fresh_screen_protocol.json": "97fd689b07f1cb82150ea531345ae9951b86ba67fd1a8d1f6a065e2b26eadbae"
+  }
+}

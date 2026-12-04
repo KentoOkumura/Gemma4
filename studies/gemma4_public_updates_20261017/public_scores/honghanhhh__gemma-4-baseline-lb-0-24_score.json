@@ -1,0 +1,64 @@
+{
+  "retrieved_at": "2026-10-17T09:26:48.399766+00:00",
+  "request": {
+    "kernelIds": [
+      137377463
+    ],
+    "wantOutputFiles": false,
+    "unauthorizedAccessBehavior": "RETURN_NOTHING",
+    "deletedAccessBehavior": "RETURN_NOTHING",
+    "excludeResultsFilesOutputs": true,
+    "includeInvalidDataSources": false,
+    "outputFileTypes": []
+  },
+  "data": {
+    "kernels": [
+      {
+        "author": {
+          "id": 20179670,
+          "displayName": "Hanh Tran",
+          "userName": "honghanhhh",
+          "thumbnailUrl": "https://storage.googleapis.com/kaggle-avatars/thumbnails/20179670-kg.jpg?t=2026-03-13-10-25-50",
+          "profileUrl": "/honghanhhh",
+          "performanceTier": "EXPERT",
+          "thumbnailName": "20179670-kg.jpg?t=2026-03-13-10-25-50"
+        },
+        "dataSources": [
+          {
+            "reference": {
+              "sourceId": 149921
+            },
+            "name": "Google - The Gemma 4 Developer Agent Competition",
+            "dataSourceUrl": "/competitions/gemma-4-developer-agent",
+            "thumbnailUrl": "https://storage.googleapis.com/kaggle-competitions/kaggle/149921/logos/thumb76_76.png?GoogleAccessId=web-data@kaggle-161607.iam.gserviceaccount.com&Expires=1792274994&Signature=kCXmQMMwDRjwRg2LFawEQLNXvfzacHnrUlWc2QTK%2F1cCRV%2FBjNdoHs3Rtt9txjewZhNtdwYgvI8lH07L6pmFuUKEBfphdXS0ZUgbPI%2ByGhWpckIUMyDf9P5hVbEiUhE0Ts5jggNLtjzbbxcRJB624eeBQ3CX4h1%2FWlFe%2BnOT12r1RafwoX3DQ%2B8%2Fy6Cg5u3tSg9zAYLp5pl5rmUAzWIeTErleQ%2Fpr0Ht0iIURuVjPMfVftczFbRR%2Bmaai0xwX%2Fjd0eOqzhqFidxBy3TYGPJgnaJrfnmUwYh9A1jaacP3M3qQWhZgvd55jHCEDtcmxOgMZMN5F28v7UgcsNq9fipiLA%3D%3D&t=2026-08-07-17-13-03"
+          }
+        ],
+        "id": 137377463,
+        "scriptVersionId": 358348855,
+        "languageName": "Python",
+        "aceLanguageName": "python",
+        "isNotebook": true,
+        "bestPublicScore": 0.18,
+        "forumTopicId": 749142,
+        "lastRunExecutionTimeSeconds": 23,
+        "medal": "BRONZE",
+        "title": "Gemma 4 Baseline | LB 0.24",
+        "totalComments": 3,
+        "totalViews": 1029,
+        "totalVotes": 34,
+        "totalLines": 33,
+        "currentUrlSlug": "gemma-4-baseline-lb-0-24",
+        "scriptVersionDateCreated": "2026-10-14T13:22:53.887Z",
+        "dateEvaluated": "2026-10-14T13:22:55.820Z",
+        "hasLinkedSubmission": true,
+        "lastRunTime": "2026-10-14T13:22:55.820Z",
+        "scriptUrl": "/code/honghanhhh/gemma-4-baseline-lb-0-24",
+        "scriptCommentsUrl": "/code/honghanhhh/gemma-4-baseline-lb-0-24/comments",
+        "scriptInputUrl": "/code/honghanhhh/gemma-4-baseline-lb-0-24/input",
+        "scriptEditUrl": "/code/honghanhhh/gemma-4-baseline-lb-0-24/edit",
+        "hasDataOutputFiles": true,
+        "dateCreated": "2026-10-06T18:54:36.888102800Z"
+      }
+    ]
+  }
+}

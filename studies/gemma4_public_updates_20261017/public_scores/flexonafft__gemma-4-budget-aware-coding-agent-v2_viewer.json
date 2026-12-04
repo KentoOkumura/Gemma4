@@ -1,0 +1,213 @@
+{
+  "retrieved_at": "2026-10-17T09:28:10.042659+00:00",
+  "request": {
+    "authorUserName": "flexonafft",
+    "kernelSlug": "gemma-4-budget-aware-coding-agent-v2",
+    "kernelVersionId": 0,
+    "tab": "code"
+  },
+  "data": {
+    "kernel": {
+      "id": 135978120,
+      "title": "Gemma 4 | Budget - Aware Coding Agent v2",
+      "currentRunId": 357955943,
+      "mostRecentRunId": 357955943,
+      "url": "/code/flexonafft/gemma-4-budget-aware-coding-agent-v2",
+      "upvoteCount": 148,
+      "viewCount": 2358,
+      "forkCount": 180,
+      "bestPublicScore": 0.22,
+      "author": {
+        "id": 31573099,
+        "displayName": "Igor Zharov",
+        "userName": "flexonafft",
+        "thumbnailUrl": "https://storage.googleapis.com/kaggle-avatars/thumbnails/31573099-kg.jpg?t=2026-08-01-13-02-23",
+        "profileUrl": "/flexonafft",
+        "performanceTier": "MASTER",
+        "progressionOptOut": false
+      },
+      "updatedTime": "2026-10-13T10:14:40.733333300Z",
+      "selfLink": "/kernels/135978120",
+      "dockerImagePinningType": "DOCKER_IMAGE_PINNING_TYPE_ORIGINAL",
+      "originalDockerImageId": 31429,
+      "medal": "GOLD",
+      "topicId": 749868,
+      "slug": "gemma-4-budget-aware-coding-agent-v2",
+      "hasLinkedSubmission": true,
+      "canToggleVisibility": true
+    },
+    "kernelRun": {
+      "id": 357955943,
+      "kernelId": 135978120,
+      "status": "COMPLETE",
+      "kernelVersionType": "BATCH",
+      "sourceType": "EDITOR_TYPE_NOTEBOOK",
+      "language": "LANGUAGE_PYTHON",
+      "title": "Gemma 4 | Budget - Aware Coding Agent v2",
+      "dateCreated": "2026-10-13T10:14:39.527Z",
+      "dateEvaluated": "2026-10-13T10:14:40.733Z",
+      "workerUptimeSeconds": 313,
+      "workerIpAddress": "172.21.0.80    ",
+      "workerIpAddressExternal": "35.196.233.226 ",
+      "scriptLanguageId": 9,
+      "scriptLanguageName": "IPython Notebook HTML",
+      "renderedOutputUrl": "https://www.kaggleusercontent.com/kf/357955943/eyJhbGciOiJkaXIiLCJlbmMiOiJBMTI4Q0JDLUhTMjU2In0..unzd6_mPRrAcko99dusRGQ.TLCluFVbYNMNERZuYIXqMrL36fpinpxlNdADI4KHYJHI7cHV_TNRO_V5slVl4Ob_laBSfdYbPATLfLtkIC_vybMX2Nn2_kFk0BIplOGsRThfpXlBrBHQzLHGaaOkj1OEIGoydiHcdlkSMtI7VaJQrary3nvr000RpNobN2BYe59et5LE77BoqPLbj4N9y06vy-ji7rzhE-1Hhe7-J8ybzK0g1iU78OPwVXgonMZ6CbXAFK-dZSrc7QInwk_Z1onzKh19uUJ9FXPkSYbsGeVTC45_mhS0E0V3CR4SQBtDhglIKPHimwzyMmoQLJGZKV862s145vIsHiWyK0Sdj2aeCrltxkfFC2RqkSX4c3BIfArYJI7sD04IH0tMpP2ous93qSXXvAAn6km1CB41zUGfvTO4cQR623T2hu-6YnjZ6EYFG_T2YsX_H7KCkhsA5HKKE5odOlpzKm6LNtKZDnNrfzm_ZVpnsPlkW93nf6dLO7NQU-m07xtzqJDwMwCZBFhgpoRtBNp_ZYbVYWRtGRzRSOtK_T4nE0KTmZ5pspDxx1OejS8BfNzuVAueoAxsHY7UXNya8RaDPamWbE50zyZ376jSA3fnoDA5kpgnMoXufYOu5NggZaiJ2WTPOZLGJ-p2cFJLPzKLR5UD7iiW9yeRzQ.TvLc7EPSdTfflL5Uj5Hzjg/__results__.html?sharingControls=true",
+      "isolatorResults": "<results><dockerfile_url>gcr.io/kaggle-images/python@sha256:dafd4ce5668bbf1ad422e4c109e0f18c9623c3a7c7f48b0235f13142755c40b9</dockerfile_url><docker_image_digest>dafd4ce5668bbf1ad422e4c109e0f18c9623c3a7c7f48b0235f13142755c40b9</docker_image_digest><docker_image_id>sha256:baf69fed26af6330ecb1c477f3aa0470f5d83a390ab86b63ac3239d5c153b624</docker_image_id><docker_image_name>gcr.io/kaggle-images/python@sha256:dafd4ce5668bbf1ad422e4c109e0f18c9623c3a7c7f48b0235f13142755c40b9</docker_image_name><exit_code>0</exit_code><output_size_bytes>3713</output_size_bytes><run_time_seconds>22.9826382</run_time_seconds><used_all_space>false</used_all_space><timeout_exceeded>false</timeout_exceeded><out_of_memory>false</out_of_memory><invalid_path_errors>false</invalid_path_errors><succeeded>true</succeeded><was_killed>false</was_killed><infra_container_error>false</infra_container_error></results>",
+      "runInfo": {
+        "dockerfileUrl": "https://github.com/Kaggle/docker-python/blob/main/Dockerfile.tmpl",
+        "dockerHubUrl": "https://gcr.io/kaggle-images/python@sha256:dafd4ce5668bbf1ad422e4c109e0f18c9623c3a7c7f48b0235f13142755c40b9",
+        "dockerImageDigest": "dafd4ce5668bbf1ad422e4c109e0f18c9623c3a7c7f48b0235f13142755c40b9",
+        "dockerImageId": "sha256:baf69fed26af6330ecb1c477f3aa0470f5d83a390ab86b63ac3239d5c153b624",
+        "dockerImageName": "gcr.io/kaggle-images/python@sha256:dafd4ce5668bbf1ad422e4c109e0f18c9623c3a7c7f48b0235f13142755c40b9",
+        "outputSizeBytes": 3713,
+        "runTimeSeconds": 22.9826382,
+        "succeeded": true
+      },
+      "dockerImageVersionId": 31429,
+      "dataSources": [
+        {
+          "sourceId": 149921,
+          "databundleVersionId": 21804019,
+          "mountSlug": "competitions/gemma-4-developer-agent"
+        }
+      ],
+      "useNewKernelsBackend": true,
+      "authorUserId": 31573099,
+      "kernelVersionNumber": 10
+    },
+    "author": {
+      "id": 31573099,
+      "displayName": "Igor Zharov",
+      "userName": "flexonafft",
+      "thumbnailUrl": "https://storage.googleapis.com/kaggle-avatars/thumbnails/31573099-kg.jpg?t=2026-08-01-13-02-23",
+      "profileUrl": "/flexonafft",
+      "performanceTier": "MASTER",
+      "progressionOptOut": false
+    },
+    "baseUrl": "/code/flexonafft/gemma-4-budget-aware-coding-agent-v2",
+    "collaborators": {
+      "owner": {
+        "userId": 31573099,
+        "profileUrl": "/flexonafft",
+        "thumbnailUrl": "https://storage.googleapis.com/kaggle-avatars/thumbnails/31573099-kg.jpg?t=2026-08-01-13-02-23",
+        "name": "Igor Zharov",
+        "slug": "flexonafft",
+        "userTier": "MASTER",
+        "type": "OWNER",
+        "progressionOptOut": false
+      }
+    },
+    "initialTab": "code",
+    "outputFiles": [
+      {
+        "kernelSessionId": 357955943,
+        "kernelId": 135978120,
+        "name": "submission.zip",
+        "contentLength": 3713,
+        "fullPath": "submission.zip",
+        "downloadUrl": "https://www.kaggleusercontent.com/kf/357955943/eyJhbGciOiJkaXIiLCJlbmMiOiJBMTI4Q0JDLUhTMjU2In0..Fnln6PzcIAyXBNN9-3mmIw.5XMfsK_nk-MsxjYGYC9iUPvaNot14MFV2dhHdbcoT_tVJlIt6Sb9lRsdntI7-8mSLure17npcWcr9JQU5JVH9KdA-7iaz4sRUA5Lys12DWscft7ztCNoroltusC8jqkRbp-SRyCA8bncgSrU7DwHjjbDs1puhEz6EwVwtOmvcVypfM3cZDy6GUD3K0UsWDAA51al8dsf4LuYlFUAya1ivelxhBGlh3SwMuYNOwjysW-w6LnE6Z1J_M2kj6o0q3d-shReJj5nskAEO6EVkG2Jqfwq6NggJnrAMFRVtu6tWrq6H-SAYJCbZF1TAALT5oDjJETO6Y3qIcvW7lZgAKLaUUrRLI0geAFMz17hcrk9aue1gVjinfZ4s6JCXXXvhnrnSimvD0JlL4GsHhdl94AAKn6LvFCcZXQzDPbvp-xQv2JMnVhjz6xU9RDhE4oYmsBVt1b0xfQrRQGO_lbL99AtgZwWb7r76rt3Fn4j9BcturR_OMcRg5YM7_7pSq9UgWndQvYZBSWFY2I3VcxHQffXqFJDKBEs5WBZZmfELsQBKfCT5HYjT4PRYgRqgIiYUSMq-AvmUI9eNWRG2-JoGkErwh88_2_4WHEI4e6YzNXW8xpbjIg0ikKsff449fZWnxM1G6xfKlgdlc51a3Ay16l7MQ.wIffrYGMRt5yI8s0SkpHUQ/submission.zip",
+        "fileType": ""
+      }
+    ],
+    "dataSources": [
+      {
+        "sourceId": 149921,
+        "databundleVersionId": 21804019,
+        "mountSlug": "competitions/gemma-4-developer-agent"
+      }
+    ],
+    "renderableDataSources": [
+      {
+        "reference": {
+          "sourceId": 149921
+        },
+        "name": "Google - The Gemma 4 Developer Agent Competition",
+        "dataSourceUrl": "/competitions/gemma-4-developer-agent",
+        "thumbnailUrl": "https://storage.googleapis.com/kaggle-competitions/kaggle/149921/logos/thumb76_76.png?GoogleAccessId=web-data@kaggle-161607.iam.gserviceaccount.com&Expires=1792274994&Signature=kCXmQMMwDRjwRg2LFawEQLNXvfzacHnrUlWc2QTK%2F1cCRV%2FBjNdoHs3Rtt9txjewZhNtdwYgvI8lH07L6pmFuUKEBfphdXS0ZUgbPI%2ByGhWpckIUMyDf9P5hVbEiUhE0Ts5jggNLtjzbbxcRJB624eeBQ3CX4h1%2FWlFe%2BnOT12r1RafwoX3DQ%2B8%2Fy6Cg5u3tSg9zAYLp5pl5rmUAzWIeTErleQ%2Fpr0Ht0iIURuVjPMfVftczFbRR%2Bmaai0xwX%2Fjd0eOqzhqFidxBy3TYGPJgnaJrfnmUwYh9A1jaacP3M3qQWhZgvd55jHCEDtcmxOgMZMN5F28v7UgcsNq9fipiLA%3D%3D&t=2026-08-07-17-13-03"
+      }
+    ],
+    "downloadAllFilesUrl": "/code/svzip/357955943",
+    "submission": {
+      "id": 57139437,
+      "sourceScriptVersionId": 357955943,
+      "scoreFormatted": "0.22"
+    },
+    "bestSubmissionScore": {
+      "scoreFormatted": "0.22",
+      "kernelVersionName": "--try batched-search & edit-recovery",
+      "kernelVersionNumber": 10,
+      "kernelSessionUrl": "/code/flexonafft/gemma-4-budget-aware-coding-agent-v2?scriptVersionId=357955943"
+    },
+    "menuLinks": [
+      {
+        "href": "/code/flexonafft/gemma-4-budget-aware-coding-agent-v2/code",
+        "tab": "code",
+        "text": "Code",
+        "title": "Code"
+      },
+      {
+        "href": "/code/flexonafft/gemma-4-budget-aware-coding-agent-v2/notebook",
+        "tab": "notebook",
+        "text": "Notebook",
+        "title": "Notebook"
+      },
+      {
+        "href": "/code/flexonafft/gemma-4-budget-aware-coding-agent-v2/execution",
+        "showOnMobile": false,
+        "tab": "execution",
+        "text": "Execution Info",
+        "title": "Execution Info"
+      },
+      {
+        "href": "/code/flexonafft/gemma-4-budget-aware-coding-agent-v2/log",
+        "showOnMobile": false,
+        "tab": "log",
+        "text": "Log",
+        "title": "Log"
+      },
+      {
+        "count": 0,
+        "href": "/code/flexonafft/gemma-4-budget-aware-coding-agent-v2/data",
+        "tab": "data",
+        "text": "Input",
+        "title": "Input"
+      },
+      {
+        "href": "/code/flexonafft/gemma-4-budget-aware-coding-agent-v2/output",
+        "showOnMobile": false,
+        "tab": "output",
+        "text": "Output",
+        "title": "Output"
+      },
+      {
+        "count": 5,
+        "href": "/code/flexonafft/gemma-4-budget-aware-coding-agent-v2/comments",
+        "showZeroCountExplicitly": true,
+        "tab": "comments",
+        "text": "Comments",
+        "title": "Comments"
+      }
+    ],
+    "voteButton": {
+      "totalVotes": 148,
+      "medalVotes": 58,
+      "canUpvote": true,
+      "currentUserInfo": {
+        "id": 2374911,
+        "displayName": "scratchpad",
+        "userName": "scratchpad",
+        "thumbnailUrl": "https://storage.googleapis.com/kaggle-avatars/thumbnails/default-thumb.png",
+        "profileUrl": "/scratchpad",
+        "performanceTier": "CONTRIBUTOR"
+      },
+      "showVoters": true,
+      "alwaysShowVoters": true,
+      "kernelId": 135978120
+    },
+    "showSharingControls": true,
+    "moderationStatus": "PRIVATED_MODERATION_STATUS_NO_ABUSE",
+    "description": "",
+    "totalVersionCount": 10,
+    "currentVersionNumber": 10
+  }
+}

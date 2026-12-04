@@ -1,0 +1,15 @@
+{
+  "ref": "prvsiyan/gemma-and-the-shape-of-doubt",
+  "url": "https://www.kaggle.com/code/prvsiyan/gemma-and-the-shape-of-doubt",
+  "retrieved_at": "2026-10-17T09:08:21.096829+00:00",
+  "listing": {
+    "ref": "prvsiyan/gemma-and-the-shape-of-doubt",
+    "title": "Gemma and the Shape of Doubt",
+    "author": "prvsiyan",
+    "lastRunTime": "2026-10-15 16:17:01.090000",
+    "totalVotes": "29"
+  },
+  "result": "pulled prvsiyan/gemma-and-the-shape-of-doubt -> /home/kento/work/kaggle/Gemma4/docs/notebooks/gemma-4-developer-agent/prvsiyan__gemma-and-the-shape-of-doubt",
+  "path": "docs/notebooks/gemma-4-developer-agent/prvsiyan__gemma-and-the-shape-of-doubt/gemma-and-the-shape-of-doubt.ipynb",
+  "sha256": "2ac2ac29d53d11293ba557651ab6491cfdbcfa2575fc63eb710aecdd97efe6f0"
+}

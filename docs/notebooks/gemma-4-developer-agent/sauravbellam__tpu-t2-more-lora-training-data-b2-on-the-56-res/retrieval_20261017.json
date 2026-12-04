@@ -1,0 +1,15 @@
+{
+  "ref": "sauravbellam/tpu-t2-more-lora-training-data-b2-on-the-56-res",
+  "url": "https://www.kaggle.com/code/sauravbellam/tpu-t2-more-lora-training-data-b2-on-the-56-res",
+  "retrieved_at": "2026-10-17T09:08:32.740008+00:00",
+  "listing": {
+    "ref": "sauravbellam/tpu-t2-more-lora-training-data-b2-on-the-56-res",
+    "title": "TPU T2 — more LoRA training data: B2 on the 56 res",
+    "author": "Saurav Bellam",
+    "lastRunTime": "2026-10-15 02:32:20.977000",
+    "totalVotes": "0"
+  },
+  "result": "pulled sauravbellam/tpu-t2-more-lora-training-data-b2-on-the-56-res -> /home/kento/work/kaggle/Gemma4/docs/notebooks/gemma-4-developer-agent/sauravbellam__tpu-t2-more-lora-training-data-b2-on-the-56-res",
+  "path": "docs/notebooks/gemma-4-developer-agent/sauravbellam__tpu-t2-more-lora-training-data-b2-on-the-56-res/tpu-t2-more-lora-training-data-b2-on-the-56-res.ipynb",
+  "sha256": "9d0884d773b93c20553cfc5d7867eace7f9517ba9821babb3fc0f29d0c5b3e93"
+}

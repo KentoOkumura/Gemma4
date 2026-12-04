@@ -1,0 +1,61 @@
+{
+  "retrieved_at": "2026-10-17T09:26:57.911053+00:00",
+  "request": {
+    "kernelIds": [
+      137943956
+    ],
+    "wantOutputFiles": false,
+    "unauthorizedAccessBehavior": "RETURN_NOTHING",
+    "deletedAccessBehavior": "RETURN_NOTHING",
+    "excludeResultsFilesOutputs": true,
+    "includeInvalidDataSources": false,
+    "outputFileTypes": []
+  },
+  "data": {
+    "kernels": [
+      {
+        "author": {
+          "id": 18445667,
+          "displayName": "lyambdadelta",
+          "userName": "lambdaderta",
+          "thumbnailUrl": "https://storage.googleapis.com/kaggle-avatars/thumbnails/18445667-kg.jpg?t=2026-09-28-01-14-06",
+          "profileUrl": "/lambdaderta",
+          "performanceTier": "CONTRIBUTOR",
+          "thumbnailName": "18445667-kg.jpg?t=2026-09-28-01-14-06"
+        },
+        "dataSources": [
+          {
+            "reference": {
+              "sourceId": 149921
+            },
+            "name": "Google - The Gemma 4 Developer Agent Competition",
+            "dataSourceUrl": "/competitions/gemma-4-developer-agent",
+            "thumbnailUrl": "https://storage.googleapis.com/kaggle-competitions/kaggle/149921/logos/thumb76_76.png?GoogleAccessId=web-data@kaggle-161607.iam.gserviceaccount.com&Expires=1792274994&Signature=kCXmQMMwDRjwRg2LFawEQLNXvfzacHnrUlWc2QTK%2F1cCRV%2FBjNdoHs3Rtt9txjewZhNtdwYgvI8lH07L6pmFuUKEBfphdXS0ZUgbPI%2ByGhWpckIUMyDf9P5hVbEiUhE0Ts5jggNLtjzbbxcRJB624eeBQ3CX4h1%2FWlFe%2BnOT12r1RafwoX3DQ%2B8%2Fy6Cg5u3tSg9zAYLp5pl5rmUAzWIeTErleQ%2Fpr0Ht0iIURuVjPMfVftczFbRR%2Bmaai0xwX%2Fjd0eOqzhqFidxBy3TYGPJgnaJrfnmUwYh9A1jaacP3M3qQWhZgvd55jHCEDtcmxOgMZMN5F28v7UgcsNq9fipiLA%3D%3D&t=2026-08-07-17-13-03"
+          }
+        ],
+        "id": 137943956,
+        "scriptVersionId": 359129363,
+        "languageName": "Python",
+        "aceLanguageName": "python",
+        "isNotebook": true,
+        "bestPublicScore": 0.17,
+        "lastRunExecutionTimeSeconds": 24,
+        "title": "Single-Agent tuning",
+        "totalViews": 85,
+        "totalVotes": 3,
+        "totalLines": 140,
+        "currentUrlSlug": "single-agent-tuning",
+        "scriptVersionDateCreated": "2026-10-16T20:00:29.357Z",
+        "dateEvaluated": "2026-10-16T20:00:31.633Z",
+        "hasLinkedSubmission": true,
+        "lastRunTime": "2026-10-16T20:00:31.633Z",
+        "scriptUrl": "/code/lambdaderta/single-agent-tuning",
+        "scriptCommentsUrl": "/code/lambdaderta/single-agent-tuning/comments",
+        "scriptInputUrl": "/code/lambdaderta/single-agent-tuning/input",
+        "scriptEditUrl": "/code/lambdaderta/single-agent-tuning/edit",
+        "hasDataOutputFiles": true,
+        "dateCreated": "2026-10-10T00:46:53.890561500Z"
+      }
+    ]
+  }
+}
